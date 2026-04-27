@@ -1,16 +1,18 @@
 [package]
-name = "xsd-types"
-version = "0.9.6"
-edition = "2021"
-authors = ["Timothée Haudebourg <author@haudebourg.net>"]
+name = "xsd-rs"
 description = "XSD data types."
-categories = ["data-structures"]
-keywords = ["xsd", "w3c", "datatype"]
-repository = "https://github.com/timothee-haudebourg/xsd-types"
-documentation = "https://docs.rs/xsd-types"
-license = "MIT/Apache-2.0"
+version = "0.10.0"
+edition = "2024"
+rust-version = "1.85.0"
+authors = [
+    "Timothée Haudebourg <author@haudebourg.net>",
+    "Matej Škvarč <matej.skvarc@senlab.io>",
+]
+license = "MIT OR Apache-2.0"
 readme = "README.md"
-rust-version = "1.70"
+repository = "https://github.com/mskvarc/xsd-rs/"
+keywords = ["xsd", "w3c", "datatype"]
+categories = ["data-structures"]
 
 [features]
 serde = ["dep:serde"]
