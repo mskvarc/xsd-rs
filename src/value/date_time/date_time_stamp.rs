@@ -2,9 +2,9 @@ use chrono::{Datelike, FixedOffset, Timelike, Utc};
 use std::{cmp::Ordering, fmt, hash::Hash, str::FromStr};
 
 use crate::{
-	format_nanoseconds, format_timezone,
-	lexical::{date_time::InvalidDateTimeStamp, LexicalFormOf},
-	Datatype, DateTimeDatatype, DisplayYear, ParseXsd, XsdValue,
+	Datatype, DateTimeDatatype, DisplayYear, ParseXsd, XsdValue, format_nanoseconds,
+	format_timezone,
+	lexical::{LexicalFormOf, date_time::InvalidDateTimeStamp},
 };
 
 #[derive(Debug, thiserror::Error)]
@@ -134,6 +134,9 @@ impl fmt::Display for DateTimeStamp {
 pub enum DateTimeStampFromStrError {
 	#[error("invalid date syntax")]
 	Syntax(#[from] InvalidDateTimeStamp<String>),
+
+	#[error("invalid timezone")]
+	Timezone(#[from] InvalidTimezone),
 
 	#[error(transparent)]
 	Value(#[from] InvalidDateTimeStampValue),

@@ -324,9 +324,9 @@ impl FractionalPart {
 	/// The input byte slice must be a valid fractional part lexical
 	/// representation.
 	#[inline(always)]
-	pub unsafe fn new_unchecked<S: ?Sized + AsRef<[u8]>>(s: &S) -> &Self {
+	pub unsafe fn new_unchecked<S: ?Sized + AsRef<[u8]>>(s: &S) -> &Self { unsafe {
 		std::mem::transmute(s.as_ref())
-	}
+	}}
 
 	#[inline(always)]
 	pub fn empty<'a>() -> &'a Self {

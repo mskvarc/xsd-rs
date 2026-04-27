@@ -30,9 +30,9 @@ impl NormalizedStr {
 	/// # Safety
 	///
 	/// The input `value` must be an XSD normalized string.
-	pub unsafe fn new_unchecked(value: &str) -> &Self {
+	pub unsafe fn new_unchecked(value: &str) -> &Self { unsafe {
 		std::mem::transmute(value)
-	}
+	}}
 
 	pub fn as_str(&self) -> &str {
 		&self.0

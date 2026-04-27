@@ -113,15 +113,15 @@ macro_rules! lexical_form {
 
 			$(#[$new_unchecked_meta])*
 			#[inline(always)]
-			pub unsafe fn new_unchecked<S: ?Sized + AsRef<[u8]>>(s: &S) -> &Self {
+			pub unsafe fn new_unchecked<S: ?Sized + AsRef<[u8]>>(s: &S) -> &Self { unsafe {
 				std::mem::transmute(s.as_ref())
-			}
+			}}
 
 			$(#[$new_unchecked_meta])*
 			#[inline(always)]
-			pub const unsafe fn new_unchecked_from_slice(s: &[u8]) -> &Self {
+			pub const unsafe fn new_unchecked_from_slice(s: &[u8]) -> &Self { unsafe {
 				std::mem::transmute(s)
-			}
+			}}
 
 			#[inline(always)]
 			pub fn as_str(&self) -> &str {
@@ -209,9 +209,9 @@ macro_rules! lexical_form {
 
 			$(#[$new_unchecked_meta])*
 			#[inline(always)]
-			pub unsafe fn new_unchecked(s: impl Into<Vec<u8>>) -> Self {
+			pub unsafe fn new_unchecked(s: impl Into<Vec<u8>>) -> Self { unsafe {
 				std::mem::transmute(s.into())
-			}
+			}}
 
 			#[inline(always)]
 			pub fn $as_ref(&self) -> &$ty {

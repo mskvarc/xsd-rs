@@ -1,11 +1,9 @@
+use super::LexicalFormOf;
+use crate::lexical::lexical_form;
 use std::borrow::{Borrow, ToOwned};
 use std::cmp::Ordering;
 use std::fmt;
 use std::hash::{Hash, Hasher};
-
-use crate::lexical::lexical_form;
-
-use super::{Lexical, LexicalFormOf};
 
 fn check_bytes(s: &[u8]) -> bool {
 	match std::str::from_utf8(s) {
