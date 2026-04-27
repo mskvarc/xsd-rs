@@ -1,4 +1,5 @@
 mod any_uri;
+pub use any_uri::{AnyUri, AnyUriBuf, InvalidAnyUri};
 mod base64_binary;
 mod boolean;
 pub mod date;

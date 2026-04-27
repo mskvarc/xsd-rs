@@ -51,13 +51,13 @@ class Datatype
 		puts "}"
 
 		puts "impl #{@name}Datatype {"
-		puts "\tpub fn from_iri(iri: &Iri) -> Option<Self> {"
-		puts "\t\tif iri == #{@iri} {"
+		puts "\tpub fn from_iri(iri: &Iri<&str>) -> Option<Self> {"
+		puts "\t\tif *iri == #{@iri} {"
 		puts "\t\t\treturn Some(Self::#{@name})"
 		puts "\t\t}"
 		@subclasses.each do |c|
 			if c.subclasses.empty? then
-				puts "\t\tif iri == #{c.iri} {"
+				puts "\t\tif *iri == #{c.iri} {"
 				puts "\t\t\treturn Some(Self::#{c.name})"
 				puts "\t\t}"
 			else
@@ -68,7 +68,7 @@ class Datatype
 		end
 		puts "\t\tNone"
 		puts "\t}"
-		puts "\tpub fn iri(&self) -> &'static Iri {"
+		puts "\tpub fn iri(&self) -> Iri<&'static str> {"
 		puts "\t\tmatch self {"
 		puts "\t\t\tSelf::#{@name} => #{@iri},"
 		@subclasses.each do |c|
@@ -450,10 +450,10 @@ def generate_datatype_enum(classes)
 	puts "}"
 
 	puts "impl Datatype {"
-	puts "\tpub fn from_iri(iri: &Iri) -> Option<Self> {"
+	puts "\tpub fn from_iri(iri: &Iri<&str>) -> Option<Self> {"
 	classes.each do |c|
 		if c.subclasses.empty? then
-			puts "\t\tif iri == #{c.iri} {"
+			puts "\t\tif *iri == #{c.iri} {"
 			puts "\t\t\treturn Some(Self::#{c.name})"
 			puts "\t\t}"
 		else
@@ -464,7 +464,7 @@ def generate_datatype_enum(classes)
 	end
 	puts "\t\tNone"
 	puts "\t}"
-	puts "\tpub fn iri(&self) -> &'static Iri {"
+	puts "\tpub fn iri(&self) -> Iri<&'static str> {"
 	puts "\t\tmatch self {"
 	classes.each do |c|
 		if c.subclasses.empty? then
@@ -597,7 +597,7 @@ def generate_value_enum(classes)
 	end
 end
 
-puts "use iref::Iri;"
+puts "use iri_rs::Iri;"
 puts "use std::fmt;"
 puts "use crate::{"
 puts "XsdValue,"

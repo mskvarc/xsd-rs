@@ -8,16 +8,16 @@ use super::{
 	YearMonthDuration,
 };
 use crate::{
-	ParseXsd, XsdValue, XSD_ANY_URI, XSD_BASE64_BINARY, XSD_BOOLEAN, XSD_BYTE, XSD_DATE,
-	XSD_DATE_TIME, XSD_DATE_TIME_STAMP, XSD_DAY_TIME_DURATION, XSD_DECIMAL, XSD_DOUBLE,
-	XSD_DURATION, XSD_FLOAT, XSD_G_DAY, XSD_G_MONTH, XSD_G_MONTH_DAY, XSD_G_YEAR, XSD_G_YEAR_MONTH,
-	XSD_HEX_BINARY, XSD_ID, XSD_IDREF, XSD_INT, XSD_INTEGER, XSD_LANGUAGE, XSD_LONG, XSD_NAME,
-	XSD_NC_NAME, XSD_NEGATIVE_INTEGER, XSD_NMTOKEN, XSD_NON_NEGATIVE_INTEGER,
-	XSD_NON_POSITIVE_INTEGER, XSD_NORMALIZED_STRING, XSD_POSITIVE_INTEGER, XSD_Q_NAME, XSD_SHORT,
-	XSD_STRING, XSD_TIME, XSD_TOKEN, XSD_UNSIGNED_BYTE, XSD_UNSIGNED_INT, XSD_UNSIGNED_LONG,
-	XSD_UNSIGNED_SHORT, XSD_YEAR_MONTH_DURATION,
+	ParseXsd, XSD_ANY_URI, XSD_BASE64_BINARY, XSD_BOOLEAN, XSD_BYTE, XSD_DATE, XSD_DATE_TIME,
+	XSD_DATE_TIME_STAMP, XSD_DAY_TIME_DURATION, XSD_DECIMAL, XSD_DOUBLE, XSD_DURATION, XSD_FLOAT,
+	XSD_G_DAY, XSD_G_MONTH, XSD_G_MONTH_DAY, XSD_G_YEAR, XSD_G_YEAR_MONTH, XSD_HEX_BINARY, XSD_ID,
+	XSD_IDREF, XSD_INT, XSD_INTEGER, XSD_LANGUAGE, XSD_LONG, XSD_NAME, XSD_NC_NAME,
+	XSD_NEGATIVE_INTEGER, XSD_NMTOKEN, XSD_NON_NEGATIVE_INTEGER, XSD_NON_POSITIVE_INTEGER,
+	XSD_NORMALIZED_STRING, XSD_POSITIVE_INTEGER, XSD_Q_NAME, XSD_SHORT, XSD_STRING, XSD_TIME,
+	XSD_TOKEN, XSD_UNSIGNED_BYTE, XSD_UNSIGNED_INT, XSD_UNSIGNED_LONG, XSD_UNSIGNED_SHORT,
+	XSD_YEAR_MONTH_DURATION, XsdValue,
 };
-use iref::Iri;
+use iri_rs::Iri;
 use std::fmt;
 /// XSD value parse error.
 #[derive(Debug, thiserror::Error)]
@@ -46,14 +46,14 @@ pub enum Datatype {
 	QName,
 }
 impl Datatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_BOOLEAN {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_BOOLEAN {
 			return Some(Self::Boolean);
 		}
-		if iri == XSD_FLOAT {
+		if *iri == XSD_FLOAT {
 			return Some(Self::Float);
 		}
-		if iri == XSD_DOUBLE {
+		if *iri == XSD_DOUBLE {
 			return Some(Self::Double);
 		}
 		if let Some(t) = DecimalDatatype::from_iri(iri) {
@@ -68,42 +68,42 @@ impl Datatype {
 		if let Some(t) = DateTimeDatatype::from_iri(iri) {
 			return Some(Self::DateTime(t));
 		}
-		if iri == XSD_TIME {
+		if *iri == XSD_TIME {
 			return Some(Self::Time);
 		}
-		if iri == XSD_DATE {
+		if *iri == XSD_DATE {
 			return Some(Self::Date);
 		}
-		if iri == XSD_G_YEAR_MONTH {
+		if *iri == XSD_G_YEAR_MONTH {
 			return Some(Self::GYearMonth);
 		}
-		if iri == XSD_G_YEAR {
+		if *iri == XSD_G_YEAR {
 			return Some(Self::GYear);
 		}
-		if iri == XSD_G_MONTH_DAY {
+		if *iri == XSD_G_MONTH_DAY {
 			return Some(Self::GMonthDay);
 		}
-		if iri == XSD_G_DAY {
+		if *iri == XSD_G_DAY {
 			return Some(Self::GDay);
 		}
-		if iri == XSD_G_MONTH {
+		if *iri == XSD_G_MONTH {
 			return Some(Self::GMonth);
 		}
-		if iri == XSD_BASE64_BINARY {
+		if *iri == XSD_BASE64_BINARY {
 			return Some(Self::Base64Binary);
 		}
-		if iri == XSD_HEX_BINARY {
+		if *iri == XSD_HEX_BINARY {
 			return Some(Self::HexBinary);
 		}
-		if iri == XSD_ANY_URI {
+		if *iri == XSD_ANY_URI {
 			return Some(Self::AnyUri);
 		}
-		if iri == XSD_Q_NAME {
+		if *iri == XSD_Q_NAME {
 			return Some(Self::QName);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Boolean => XSD_BOOLEAN,
 			Self::Float => XSD_FLOAT,
@@ -183,8 +183,8 @@ pub enum DecimalDatatype {
 	Integer(IntegerDatatype),
 }
 impl DecimalDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_DECIMAL {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_DECIMAL {
 			return Some(Self::Decimal);
 		}
 		if let Some(t) = IntegerDatatype::from_iri(iri) {
@@ -192,7 +192,7 @@ impl DecimalDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Decimal => XSD_DECIMAL,
 			Self::Integer(t) => t.iri(),
@@ -360,8 +360,8 @@ pub enum StringDatatype {
 	NormalizedString(NormalizedStringDatatype),
 }
 impl StringDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_STRING {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_STRING {
 			return Some(Self::String);
 		}
 		if let Some(t) = NormalizedStringDatatype::from_iri(iri) {
@@ -369,7 +369,7 @@ impl StringDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::String => XSD_STRING,
 			Self::NormalizedString(t) => t.iri(),
@@ -454,19 +454,19 @@ pub enum DurationDatatype {
 	YearMonthDuration,
 }
 impl DurationDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_DURATION {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_DURATION {
 			return Some(Self::Duration);
 		}
-		if iri == XSD_DAY_TIME_DURATION {
+		if *iri == XSD_DAY_TIME_DURATION {
 			return Some(Self::DayTimeDuration);
 		}
-		if iri == XSD_YEAR_MONTH_DURATION {
+		if *iri == XSD_YEAR_MONTH_DURATION {
 			return Some(Self::YearMonthDuration);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Duration => XSD_DURATION,
 			Self::DayTimeDuration => XSD_DAY_TIME_DURATION,
@@ -494,16 +494,16 @@ pub enum DateTimeDatatype {
 	DateTimeStamp,
 }
 impl DateTimeDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_DATE_TIME {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_DATE_TIME {
 			return Some(Self::DateTime);
 		}
-		if iri == XSD_DATE_TIME_STAMP {
+		if *iri == XSD_DATE_TIME_STAMP {
 			return Some(Self::DateTimeStamp);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::DateTime => XSD_DATE_TIME,
 			Self::DateTimeStamp => XSD_DATE_TIME_STAMP,
@@ -1887,8 +1887,8 @@ pub enum IntegerDatatype {
 	Long(LongDatatype),
 }
 impl IntegerDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_INTEGER {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_INTEGER {
 			return Some(Self::Integer);
 		}
 		if let Some(t) = NonPositiveIntegerDatatype::from_iri(iri) {
@@ -1902,7 +1902,7 @@ impl IntegerDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Integer => XSD_INTEGER,
 			Self::NonPositiveInteger(t) => t.iri(),
@@ -2373,16 +2373,16 @@ pub enum NonPositiveIntegerDatatype {
 	NegativeInteger,
 }
 impl NonPositiveIntegerDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_NON_POSITIVE_INTEGER {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_NON_POSITIVE_INTEGER {
 			return Some(Self::NonPositiveInteger);
 		}
-		if iri == XSD_NEGATIVE_INTEGER {
+		if *iri == XSD_NEGATIVE_INTEGER {
 			return Some(Self::NegativeInteger);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::NonPositiveInteger => XSD_NON_POSITIVE_INTEGER,
 			Self::NegativeInteger => XSD_NEGATIVE_INTEGER,
@@ -2493,11 +2493,11 @@ pub enum NonNegativeIntegerDatatype {
 	UnsignedLong(UnsignedLongDatatype),
 }
 impl NonNegativeIntegerDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_NON_NEGATIVE_INTEGER {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_NON_NEGATIVE_INTEGER {
 			return Some(Self::NonNegativeInteger);
 		}
-		if iri == XSD_POSITIVE_INTEGER {
+		if *iri == XSD_POSITIVE_INTEGER {
 			return Some(Self::PositiveInteger);
 		}
 		if let Some(t) = UnsignedLongDatatype::from_iri(iri) {
@@ -2505,7 +2505,7 @@ impl NonNegativeIntegerDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::NonNegativeInteger => XSD_NON_NEGATIVE_INTEGER,
 			Self::PositiveInteger => XSD_POSITIVE_INTEGER,
@@ -2639,8 +2639,8 @@ pub enum LongDatatype {
 	Int(IntDatatype),
 }
 impl LongDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_LONG {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_LONG {
 			return Some(Self::Long);
 		}
 		if let Some(t) = IntDatatype::from_iri(iri) {
@@ -2648,7 +2648,7 @@ impl LongDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Long => XSD_LONG,
 			Self::Int(t) => t.iri(),
@@ -3053,8 +3053,8 @@ pub enum UnsignedLongDatatype {
 	UnsignedInt(UnsignedIntDatatype),
 }
 impl UnsignedLongDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_UNSIGNED_LONG {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_UNSIGNED_LONG {
 			return Some(Self::UnsignedLong);
 		}
 		if let Some(t) = UnsignedIntDatatype::from_iri(iri) {
@@ -3062,7 +3062,7 @@ impl UnsignedLongDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::UnsignedLong => XSD_UNSIGNED_LONG,
 			Self::UnsignedInt(t) => t.iri(),
@@ -3270,8 +3270,8 @@ pub enum UnsignedIntDatatype {
 	UnsignedShort(UnsignedShortDatatype),
 }
 impl UnsignedIntDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_UNSIGNED_INT {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_UNSIGNED_INT {
 			return Some(Self::UnsignedInt);
 		}
 		if let Some(t) = UnsignedShortDatatype::from_iri(iri) {
@@ -3279,7 +3279,7 @@ impl UnsignedIntDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::UnsignedInt => XSD_UNSIGNED_INT,
 			Self::UnsignedShort(t) => t.iri(),
@@ -3367,16 +3367,16 @@ pub enum UnsignedShortDatatype {
 	UnsignedByte,
 }
 impl UnsignedShortDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_UNSIGNED_SHORT {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_UNSIGNED_SHORT {
 			return Some(Self::UnsignedShort);
 		}
-		if iri == XSD_UNSIGNED_BYTE {
+		if *iri == XSD_UNSIGNED_BYTE {
 			return Some(Self::UnsignedByte);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::UnsignedShort => XSD_UNSIGNED_SHORT,
 			Self::UnsignedByte => XSD_UNSIGNED_BYTE,
@@ -3498,8 +3498,8 @@ pub enum IntDatatype {
 	Short(ShortDatatype),
 }
 impl IntDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_INT {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_INT {
 			return Some(Self::Int);
 		}
 		if let Some(t) = ShortDatatype::from_iri(iri) {
@@ -3507,7 +3507,7 @@ impl IntDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Int => XSD_INT,
 			Self::Short(t) => t.iri(),
@@ -3591,16 +3591,16 @@ pub enum ShortDatatype {
 	Byte,
 }
 impl ShortDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_SHORT {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_SHORT {
 			return Some(Self::Short);
 		}
-		if iri == XSD_BYTE {
+		if *iri == XSD_BYTE {
 			return Some(Self::Byte);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Short => XSD_SHORT,
 			Self::Byte => XSD_BYTE,
@@ -4161,8 +4161,8 @@ pub enum NormalizedStringDatatype {
 	Token(TokenDatatype),
 }
 impl NormalizedStringDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_NORMALIZED_STRING {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_NORMALIZED_STRING {
 			return Some(Self::NormalizedString);
 		}
 		if let Some(t) = TokenDatatype::from_iri(iri) {
@@ -4170,7 +4170,7 @@ impl NormalizedStringDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::NormalizedString => XSD_NORMALIZED_STRING,
 			Self::Token(t) => t.iri(),
@@ -4553,22 +4553,22 @@ pub enum TokenDatatype {
 	NMToken,
 }
 impl TokenDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_TOKEN {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_TOKEN {
 			return Some(Self::Token);
 		}
-		if iri == XSD_LANGUAGE {
+		if *iri == XSD_LANGUAGE {
 			return Some(Self::Language);
 		}
 		if let Some(t) = NameDatatype::from_iri(iri) {
 			return Some(Self::Name(t));
 		}
-		if iri == XSD_NMTOKEN {
+		if *iri == XSD_NMTOKEN {
 			return Some(Self::NMToken);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Token => XSD_TOKEN,
 			Self::Language => XSD_LANGUAGE,
@@ -4861,8 +4861,8 @@ pub enum NameDatatype {
 	NCName(NCNameDatatype),
 }
 impl NameDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_NAME {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_NAME {
 			return Some(Self::Name);
 		}
 		if let Some(t) = NCNameDatatype::from_iri(iri) {
@@ -4870,7 +4870,7 @@ impl NameDatatype {
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::Name => XSD_NAME,
 			Self::NCName(t) => t.iri(),
@@ -5068,19 +5068,19 @@ pub enum NCNameDatatype {
 	IdRef,
 }
 impl NCNameDatatype {
-	pub fn from_iri(iri: &Iri) -> Option<Self> {
-		if iri == XSD_NC_NAME {
+	pub fn from_iri(iri: &Iri<&str>) -> Option<Self> {
+		if *iri == XSD_NC_NAME {
 			return Some(Self::NCName);
 		}
-		if iri == XSD_ID {
+		if *iri == XSD_ID {
 			return Some(Self::Id);
 		}
-		if iri == XSD_IDREF {
+		if *iri == XSD_IDREF {
 			return Some(Self::IdRef);
 		}
 		None
 	}
-	pub fn iri(&self) -> &'static Iri {
+	pub fn iri(&self) -> Iri<&'static str> {
 		match self {
 			Self::NCName => XSD_NC_NAME,
 			Self::Id => XSD_ID,
