@@ -1,74 +1,88 @@
-# XSD Types for Rust
+# xsd-rs
 
-[![CI](https://github.com/timothee-haudebourg/xsd-types/workflows/CI/badge.svg)](https://github.com/timothee-haudebourg/xsd-types/actions)
-[![Crate informations](https://img.shields.io/crates/v/xsd-types.svg?style=flat-square)](https://crates.io/crates/xsd-types)
-[![License](https://img.shields.io/crates/l/xsd-types.svg?style=flat-square)](https://github.com/timothee-haudebourg/xsd-types#license)
-[![Documentation](https://img.shields.io/badge/docs-latest-blue.svg?style=flat-square)](https://docs.rs/xsd-types)
+[![Crate](https://img.shields.io/crates/v/xsd-rs.svg?style=flat-square)](https://crates.io/crates/xsd-rs)
+[![Docs](https://img.shields.io/docsrs/xsd-rs?style=flat-square)](https://docs.rs/xsd-rs)
+[![MSRV](https://img.shields.io/crates/msrv/xsd-rs?style=flat-square)](https://crates.io/crates/xsd-rs)
+[![License](https://img.shields.io/crates/l/xsd-rs.svg?style=flat-square)](#license)
 
-<!-- cargo-rdme start -->
+Safe Rust representations of [XSD built-in data types](https://www.w3.org/TR/xmlschema-2/#built-in-datatypes) — `decimal`, `integer`, `double`, `dateTime`, `duration`, `base64Binary`, `hexBinary`, and the rest.
 
-This crate aims at providing safe representations
-of [XSD built-in data types][xsd].
-
-[xsd]: <https://www.w3.org/TR/xmlschema-2/#built-in-datatypes>
-
-## Usage
-
-For each XSD datatype, this library provides two families of types:
-one representing the *lexical space* of the datatype (see the [`lexical`]
-module), and one representing the *value space* of the datatype (see the
-[`value`] module).
-
-For instance, assume we wish to store the lexical representation of an
-[XSD decimal][xsd-decimal] datatype value. We can use the
-`lexical::Decimal` type (or its owned variant, `lexical::DecimalBuf`)
-
-[`lexical`]: https://docs.rs/xsd-types/latest/xsd_types/lexical/
-[`value`]: https://docs.rs/xsd-types/latest/xsd_types/value/
-[xsd-decimal]: <https://www.w3.org/TR/xmlschema11-2/#decimal>
+For each datatype, two families of types: one for the *lexical space* (the textual form, in [`lexical`](https://docs.rs/xsd-rs/latest/xsd_rs/lexical/)), one for the *value space* (the parsed value, in [`value`](https://docs.rs/xsd-rs/latest/xsd_rs/value/)).
 
 ```rust
 let string = "3.141592653589793";
 
 // Parse the lexical representation (lexical domain).
-let lexical_repr = xsd_types::lexical::Decimal::new(string).unwrap();
+let lexical_repr = xsd_rs::lexical::Decimal::new(string).unwrap();
 
-// Interprets the lexical representation (value domain).
-use xsd_types::lexical::LexicalFormOf;
-let value_repr: xsd_types::Decimal = lexical_repr.try_as_value().unwrap();
+// Interpret the lexical representation (value domain).
+use xsd_rs::lexical::LexicalFormOf;
+let value_repr: xsd_rs::Decimal = lexical_repr.try_as_value().unwrap();
 ```
 
-Of course it is possible to parse the value directly into the value domain
-using `FromStr`:
+Or straight to the value domain via `FromStr`:
+
 ```rust
-let value_repr: xsd_types::Decimal = "3.141592653589793".parse().unwrap();
+let value_repr: xsd_rs::Decimal = "3.141592653589793".parse().unwrap();
 ```
 
-### Any value
+---
 
-The [`Value`] type provides a simple way to represent *any* XSD value.
+## Why this fork
+
+Fork of [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée Haudebourg](https://github.com/timothee-haudebourg/xsd-types). Public API and XSD behavior unchanged — drop-in replacement. This fork adds:
+
+- Rust 2024 edition, MSRV 1.85.
+- Renamed crate: `xsd-types` → `xsd-rs`. Depends on [`iri-rs`](https://crates.io/crates/iri-rs) (fork of `iref`) instead of `iref`, which is the point of the fork.
+- `build.rs`-driven generation of the `Datatype` / `Value` enums and IRI constants — single source of truth.
+- SIMD-accelerated `base64Binary` (via [`base64-simd`](https://crates.io/crates/base64-simd)) and `hexBinary` (via [`faster-hex`](https://crates.io/crates/faster-hex)) encode/decode.
+- Criterion bench suite (`parse`, `binary`).
+
+Credit and history preserved — see [Attribution](#attribution).
+
+## Install
+
+```sh
+cargo add xsd-rs
+```
+
+## Feature flags
+
+| Flag    | Default | Enables                                          |
+| ------- | :-----: | ------------------------------------------------ |
+| `serde` |         | `Serialize` / `Deserialize` for all types        |
+| `time` |         | Interop with the [`time`](https://crates.io/crates/time) crate |
+
+## Any value
+
+The `Value` type represents *any* XSD value. Pick the datatype by IRI, parse the string, get a typed value back:
 
 ```rust
-use xsd_types::{XSD_DATE, Datatype, Value};
-let dt = Datatype::from_iri(XSD_DATE).unwrap();
+use xsd_rs::{XSD_DATE, Datatype, Value};
+
+let dt = Datatype::from_iri(&XSD_DATE).unwrap();
 let value: Value = dt.parse("1758-12-25").unwrap(); // Halley is back!
 ```
 
-[`Value`]: crate::Value
+## Benchmarks
 
-<!-- cargo-rdme end -->
+```sh
+cargo bench
+```
+
+Criterion output: `target/criterion/`.
+
+## MSRV
+
+Rust 1.85 (edition 2024).
+
+## Attribution
+
+Original crate: [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée Haudebourg](https://github.com/timothee-haudebourg/xsd-types). Upstream commits are preserved in this repo's history under their original authorship. This fork is edition 2024 polish, a swap to `iri-rs`, and a small layer of performance work on top of the original design.
 
 ## License
 
-Licensed under either of
+Dual-licensed, same as upstream. Pick whichever fits:
 
- * Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
- * MIT license ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
-
-at your option.
-
-### Contribution
-
-Unless you explicitly state otherwise, any contribution intentionally submitted
-for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any
-additional terms or conditions.
+- [Apache-2.0](LICENSE-APACHE.md)
+- [MIT](LICENSE-MIT.md)
