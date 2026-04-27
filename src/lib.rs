@@ -48,8 +48,7 @@
 //! ```
 //!
 //! [`Value`]: crate::Value
-use iri_rs::Iri;
-use iri_rs::iri;
+use iri_rs::{Iri, iri};
 
 /// Lexical domain types.
 pub mod lexical;
@@ -67,25 +66,25 @@ pub use types::*;
 
 /// XSD primitive datatype.
 pub enum PrimitiveDatatype {
-	String,
-	Boolean,
-	Decimal,
-	Float,
-	Double,
-	Duration,
-	DateTime,
-	Time,
-	Date,
-	GYearMonth,
-	GYear,
-	GMonthDay,
-	GDay,
-	GMonth,
-	HexBinary,
-	Base64Binary,
-	AnyUri,
-	QName,
-	Notation,
+    String,
+    Boolean,
+    Decimal,
+    Float,
+    Double,
+    Duration,
+    DateTime,
+    Time,
+    Date,
+    GYearMonth,
+    GYear,
+    GMonthDay,
+    GDay,
+    GMonth,
+    HexBinary,
+    Base64Binary,
+    AnyUri,
+    QName,
+    Notation,
 }
 
 /// <http://www.w3.org/2001/XMLSchema#duration> datatype IRI.
@@ -95,8 +94,7 @@ pub const XSD_DURATION: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSche
 pub const XSD_DAY_TIME_DURATION: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#dayTimeDuration");
 
 /// <http://www.w3.org/2001/XMLSchema#yearMonthDuration> datatype IRI.
-pub const XSD_YEAR_MONTH_DURATION: Iri<&'static str> =
-	iri!("http://www.w3.org/2001/XMLSchema#yearMonthDuration");
+pub const XSD_YEAR_MONTH_DURATION: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#yearMonthDuration");
 
 /// <http://www.w3.org/2001/XMLSchema#dateTime> datatype IRI.
 pub const XSD_DATE_TIME: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#dateTime");
@@ -195,8 +193,7 @@ pub const XSD_ENTITIES: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSche
 pub const XSD_INTEGER: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#integer");
 
 /// <http://www.w3.org/2001/XMLSchema#nonPositiveInteger> datatype IRI.
-pub const XSD_NON_POSITIVE_INTEGER: Iri<&'static str> =
-	iri!("http://www.w3.org/2001/XMLSchema#nonPositiveInteger");
+pub const XSD_NON_POSITIVE_INTEGER: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#nonPositiveInteger");
 
 /// <http://www.w3.org/2001/XMLSchema#negativeInteger> datatype IRI.
 pub const XSD_NEGATIVE_INTEGER: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#negativeInteger");
@@ -214,8 +211,7 @@ pub const XSD_SHORT: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#
 pub const XSD_BYTE: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#byte");
 
 /// <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> datatype IRI.
-pub const XSD_NON_NEGATIVE_INTEGER: Iri<&'static str> =
-	iri!("http://www.w3.org/2001/XMLSchema#nonNegativeInteger");
+pub const XSD_NON_NEGATIVE_INTEGER: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#nonNegativeInteger");
 
 /// <http://www.w3.org/2001/XMLSchema#unsignedLong> datatype IRI.
 pub const XSD_UNSIGNED_LONG: Iri<&'static str> = iri!("http://www.w3.org/2001/XMLSchema#unsignedLong");
@@ -234,22 +230,21 @@ pub const XSD_POSITIVE_INTEGER: Iri<&'static str> = iri!("http://www.w3.org/2001
 
 /// Parse a value directly from its XSD lexical form.
 pub trait ParseXsd: Sized {
-	type LexicalForm: LexicalFormOf<Self> + ?Sized;
+    type LexicalForm: LexicalFormOf<Self> + ?Sized;
 
-	fn parse_xsd(lexical_value: &str) -> ParseXsdResult<Self, Self::LexicalForm> {
-		Self::LexicalForm::parse(lexical_value)
-			.map_err(ParseXsdError::InvalidLexicalForm)?
-			.try_as_value()
-			.map_err(ParseXsdError::InvalidValue)
-	}
+    fn parse_xsd(lexical_value: &str) -> ParseXsdResult<Self, Self::LexicalForm> {
+        Self::LexicalForm::parse(lexical_value)
+            .map_err(ParseXsdError::InvalidLexicalForm)?
+            .try_as_value()
+            .map_err(ParseXsdError::InvalidValue)
+    }
 }
 
 /// XSD lexical parse result.
-pub type ParseXsdResult<T, L> =
-	Result<T, ParseXsdError<<L as Lexical>::Error, <L as LexicalFormOf<T>>::ValueError>>;
+pub type ParseXsdResult<T, L> = Result<T, ParseXsdError<<L as Lexical>::Error, <L as LexicalFormOf<T>>::ValueError>>;
 
 /// XSD lexical parse error.
 pub enum ParseXsdError<L, V> {
-	InvalidLexicalForm(L),
-	InvalidValue(V),
+    InvalidLexicalForm(L),
+    InvalidValue(V),
 }

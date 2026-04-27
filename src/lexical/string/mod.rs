@@ -19,9 +19,9 @@ pub use token::*;
 use super::LexicalFormOf;
 
 impl LexicalFormOf<String> for str {
-	type ValueError = std::convert::Infallible;
+    type ValueError = std::convert::Infallible;
 
-	fn try_as_value(&self) -> Result<String, Self::ValueError> {
-		Ok(self.to_string())
-	}
+    fn try_as_value(&self) -> Result<String, Self::ValueError> {
+        Ok(self.to_string())
+    }
 }

@@ -25,10 +25,7 @@ pub(crate) use date_time::parse_timezone;
 pub use date_time::{DateTime, DateTimeBuf, DateTimeStamp, DateTimeStampBuf, InvalidDateTime};
 pub use decimal::*;
 pub use double::{Double, DoubleBuf, InvalidDouble};
-pub use duration::{
-	DayTimeDuration, DayTimeDurationBuf, Duration, DurationBuf, InvalidDuration, YearMonthDuration,
-	YearMonthDurationBuf,
-};
+pub use duration::{DayTimeDuration, DayTimeDurationBuf, Duration, DurationBuf, InvalidDuration, YearMonthDuration, YearMonthDurationBuf};
 pub use float::{Float, FloatBuf, InvalidFloat};
 pub use g_day::{GDay, GDayBuf, InvalidGDay};
 pub use g_month::{GMonth, GMonthBuf, InvalidGMonth};
@@ -42,33 +39,33 @@ pub use time::{InvalidTime, Time, TimeBuf};
 
 /// Lexical type.
 pub trait Lexical {
-	type Error;
+    type Error;
 
-	fn parse(value: &str) -> Result<&Self, Self::Error>;
+    fn parse(value: &str) -> Result<&Self, Self::Error>;
 }
 
 impl Lexical for str {
-	type Error = std::convert::Infallible;
+    type Error = std::convert::Infallible;
 
-	fn parse(value: &str) -> Result<&Self, Self::Error> {
-		Ok(value)
-	}
+    fn parse(value: &str) -> Result<&Self, Self::Error> {
+        Ok(value)
+    }
 }
 
 pub trait LexicalFormOf<V>: Lexical {
-	type ValueError;
+    type ValueError;
 
-	fn try_as_value(&self) -> Result<V, Self::ValueError>;
+    fn try_as_value(&self) -> Result<V, Self::ValueError>;
 
-	fn as_value(&self) -> V
-	where
-		Self: LexicalFormOf<V, ValueError = std::convert::Infallible>,
-	{
-		unsafe {
-			// SAFETY: the error type is not constructible.
-			self.try_as_value().unwrap_unchecked()
-		}
-	}
+    fn as_value(&self) -> V
+    where
+        Self: LexicalFormOf<V, ValueError = std::convert::Infallible>,
+    {
+        unsafe {
+            // SAFETY: the error type is not constructible.
+            self.try_as_value().unwrap_unchecked()
+        }
+    }
 }
 
 macro_rules! lexical_form {

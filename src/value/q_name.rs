@@ -1,6 +1,6 @@
-pub use crate::lexical::{QName, QNameBuf};
 use crate::ParseXsd;
+pub use crate::lexical::{QName, QNameBuf};
 
 impl ParseXsd for QNameBuf {
-	type LexicalForm = QName;
+    type LexicalForm = QName;
 }

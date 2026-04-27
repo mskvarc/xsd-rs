@@ -28,79 +28,66 @@ use super::{Lexical, LexicalFormOf};
 pub struct GMonthDay(str);
 
 impl GMonthDay {
-	pub fn parts(&self) -> Parts<'_> {
-		Parts {
-			month: &self.0[2..4],
-			day: &self.0[5..7],
-			timezone: if self.0.len() > 7 {
-				Some(&self.0[7..])
-			} else {
-				None
-			},
-		}
-	}
+    pub fn parts(&self) -> Parts<'_> {
+        Parts {
+            month: &self.0[2..4],
+            day: &self.0[5..7],
+            timezone: if self.0.len() > 7 { Some(&self.0[7..]) } else { None },
+        }
+    }
 }
 
 impl Lexical for GMonthDay {
-	type Error = InvalidGMonthDay<String>;
+    type Error = InvalidGMonthDay<String>;
 
-	fn parse(value: &str) -> Result<&Self, Self::Error> {
-		Self::new(value).map_err(|_| InvalidGMonthDay(value.to_owned()))
-	}
+    fn parse(value: &str) -> Result<&Self, Self::Error> {
+        Self::new(value).map_err(|_| InvalidGMonthDay(value.to_owned()))
+    }
 }
 
 impl LexicalFormOf<crate::GMonthDay> for GMonthDay {
-	type ValueError = std::convert::Infallible;
+    type ValueError = std::convert::Infallible;
 
-	fn try_as_value(&self) -> Result<crate::GMonthDay, Self::ValueError> {
-		Ok(self.parts().to_g_month_day())
-	}
+    fn try_as_value(&self) -> Result<crate::GMonthDay, Self::ValueError> {
+        Ok(self.parts().to_g_month_day())
+    }
 }
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Parts<'a> {
-	pub month: &'a str,
-	pub day: &'a str,
-	pub timezone: Option<&'a str>,
+    pub month: &'a str,
+    pub day: &'a str,
+    pub timezone: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
-	pub fn new(month: &'a str, day: &'a str, timezone: Option<&'a str>) -> Self {
-		Self {
-			month,
-			day,
-			timezone,
-		}
-	}
+    pub fn new(month: &'a str, day: &'a str, timezone: Option<&'a str>) -> Self {
+        Self { month, day, timezone }
+    }
 
-	fn to_g_month_day(&self) -> crate::GMonthDay {
-		crate::GMonthDay::new(
-			self.month.parse().unwrap(),
-			self.day.parse().unwrap(),
-			self.timezone.map(parse_timezone),
-		)
-		.unwrap()
-	}
+    fn to_g_month_day(&self) -> crate::GMonthDay {
+        crate::GMonthDay::new(self.month.parse().unwrap(), self.day.parse().unwrap(), self.timezone.map(parse_timezone)).unwrap()
+    }
 }
 
 #[cfg(test)]
 mod tests {
-	use super::*;
+    use super::*;
 
-	#[test]
-	fn parsing() {
-		let vectors = [
-			("--01-12", Parts::new("01", "12", None)),
-			("--03-31Z", Parts::new("03", "31", Some("Z"))),
-			("--02-20+05:00", Parts::new("02", "20", Some("+05:00"))),
-		];
+    #[test]
+    fn parsing() {
+        let vectors = [
+            ("--01-12", Parts::new("01", "12", None)),
+            ("--03-31Z", Parts::new("03", "31", Some("Z"))),
+            ("--02-20+05:00", Parts::new("02", "20", Some("+05:00"))),
+        ];
 
-		for (input, parts) in vectors {
-			let lexical_repr = GMonthDay::new(input).unwrap();
-			assert_eq!(lexical_repr.parts(), parts);
+        for (input, parts) in vectors {
+            let lexical_repr = GMonthDay::new(input).unwrap();
+            assert_eq!(lexical_repr.parts(), parts);
 
-			let value = lexical_repr.try_as_value().unwrap();
-			assert_eq!(value.to_string().as_str(), input)
-		}
-	}
+            let value = lexical_repr.try_as_value().unwrap();
+            assert_eq!(value.to_string().as_str(), input)
+        }
+    }
 }

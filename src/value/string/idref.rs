@@ -18,11 +18,11 @@ use crate::ParseXsd;
 ///
 #[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[grammar(
-	sized(IdRefBuf, derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash)),
-	cache = "automata/ncname.automaton.cbor"
+    sized(IdRefBuf, derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash)),
+    cache = "automata/ncname.automaton.cbor"
 )]
 pub struct IdRef(str);
 
 impl ParseXsd for IdRefBuf {
-	type LexicalForm = crate::lexical::IdRef;
+    type LexicalForm = crate::lexical::IdRef;
 }

@@ -21,11 +21,11 @@ pub use token::*;
 pub type String = std::string::String;
 
 impl XsdValue for String {
-	fn datatype(&self) -> Datatype {
-		Datatype::String(crate::StringDatatype::String)
-	}
+    fn datatype(&self) -> Datatype {
+        Datatype::String(crate::StringDatatype::String)
+    }
 }
 
 impl ParseXsd for String {
-	type LexicalForm = str;
+    type LexicalForm = str;
 }

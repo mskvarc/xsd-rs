@@ -26,17 +26,17 @@ use super::{Lexical, LexicalFormOf};
 pub struct QName(str);
 
 impl Lexical for QName {
-	type Error = InvalidQName<String>;
+    type Error = InvalidQName<String>;
 
-	fn parse(value: &str) -> Result<&Self, Self::Error> {
-		Self::new(value).map_err(|_| InvalidQName(value.to_owned()))
-	}
+    fn parse(value: &str) -> Result<&Self, Self::Error> {
+        Self::new(value).map_err(|_| InvalidQName(value.to_owned()))
+    }
 }
 
 impl LexicalFormOf<QNameBuf> for QName {
-	type ValueError = std::convert::Infallible;
+    type ValueError = std::convert::Infallible;
 
-	fn try_as_value(&self) -> Result<QNameBuf, Self::ValueError> {
-		Ok(self.to_owned())
-	}
+    fn try_as_value(&self) -> Result<QNameBuf, Self::ValueError> {
+        Ok(self.to_owned())
+    }
 }

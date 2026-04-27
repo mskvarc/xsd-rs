@@ -18,14 +18,11 @@ use crate::ParseXsd;
 ///
 #[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[grammar(
-	sized(
-		NMTokenBuf,
-		derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash)
-	),
-	cache = "automata/nmtoken.automaton.cbor"
+    sized(NMTokenBuf, derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash)),
+    cache = "automata/nmtoken.automaton.cbor"
 )]
 pub struct NMToken(str);
 
 impl ParseXsd for NMTokenBuf {
-	type LexicalForm = crate::lexical::NMToken;
+    type LexicalForm = crate::lexical::NMToken;
 }

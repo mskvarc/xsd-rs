@@ -18,14 +18,11 @@ use crate::ParseXsd;
 ///
 #[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[grammar(
-	sized(
-		NCNameBuf,
-		derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash)
-	),
-	cache = "automata/ncname.automaton.cbor"
+    sized(NCNameBuf, derive(Debug, Display, PartialEq, Eq, PartialOrd, Ord, Hash)),
+    cache = "automata/ncname.automaton.cbor"
 )]
 pub struct NCName(str);
 
 impl ParseXsd for NCNameBuf {
-	type LexicalForm = crate::lexical::NCName;
+    type LexicalForm = crate::lexical::NCName;
 }

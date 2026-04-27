@@ -39,42 +39,42 @@ pub use time::*;
 use crate::{Datatype, Value, ValueRef};
 
 pub trait XsdValue {
-	/// Returns the XSD datatype that best describes the value.
-	fn datatype(&self) -> Datatype;
+    /// Returns the XSD datatype that best describes the value.
+    fn datatype(&self) -> Datatype;
 }
 
 impl From<Value> for std::string::String {
-	fn from(value: Value) -> Self {
-		value.to_string()
-	}
+    fn from(value: Value) -> Self {
+        value.to_string()
+    }
 }
 
 pub enum CowValue<'a> {
-	Borrowed(ValueRef<'a>),
-	Owned(Value),
+    Borrowed(ValueRef<'a>),
+    Owned(Value),
 }
 
 impl<'a> CowValue<'a> {
-	pub fn as_value_ref(&self) -> ValueRef<'_> {
-		match self {
-			Self::Borrowed(v) => *v,
-			Self::Owned(v) => v.as_ref(),
-		}
-	}
+    pub fn as_value_ref(&self) -> ValueRef<'_> {
+        match self {
+            Self::Borrowed(v) => *v,
+            Self::Owned(v) => v.as_ref(),
+        }
+    }
 
-	pub fn into_owned(self) -> Value {
-		match self {
-			Self::Borrowed(v) => v.into_owned(),
-			Self::Owned(v) => v,
-		}
-	}
+    pub fn into_owned(self) -> Value {
+        match self {
+            Self::Borrowed(v) => v.into_owned(),
+            Self::Owned(v) => v,
+        }
+    }
 }
 
 impl<'a> XsdValue for CowValue<'a> {
-	fn datatype(&self) -> Datatype {
-		match self {
-			Self::Borrowed(v) => v.datatype(),
-			Self::Owned(v) => v.datatype(),
-		}
-	}
+    fn datatype(&self) -> Datatype {
+        match self {
+            Self::Borrowed(v) => v.datatype(),
+            Self::Owned(v) => v.datatype(),
+        }
+    }
 }
