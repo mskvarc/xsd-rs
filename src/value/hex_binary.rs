@@ -32,21 +32,11 @@ impl HexBinaryBuf {
 
     pub fn decode(input: impl AsRef<[u8]>) -> Result<Self, InvalidHex> {
         let input = input.as_ref();
-        let mut bytes = Vec::with_capacity(input.len() / 2);
-
-        let mut iter = input.iter();
-        while let Some(&a) = iter.next() {
-            let a = decode_char(a)?;
-
-            match iter.next() {
-                Some(&b) => {
-                    let b = decode_char(b)?;
-                    bytes.push(a << 4 | b)
-                }
-                None => return Err(InvalidHex),
-            }
+        if input.len() % 2 != 0 {
+            return Err(InvalidHex);
         }
-
+        let mut bytes = vec![0u8; input.len() / 2];
+        faster_hex::hex_decode(input, &mut bytes).map_err(|_| InvalidHex)?;
         Ok(Self(bytes))
     }
 
@@ -64,15 +54,6 @@ impl HexBinaryBuf {
 
     pub fn as_hex_binary_mut(&mut self) -> &mut HexBinary {
         HexBinary::new_mut(&mut self.0)
-    }
-}
-
-fn decode_char(c: u8) -> Result<u8, InvalidHex> {
-    match c {
-        b'0'..=b'9' => Ok(c - b'0'),
-        b'A'..=b'F' => Ok(0xa + (c - b'A')),
-        b'a'..=b'f' => Ok(0xa + (c - b'a')),
-        _ => Err(InvalidHex),
     }
 }
 
@@ -190,11 +171,7 @@ impl<'a> From<&'a mut [u8]> for &'a mut HexBinary {
 
 impl fmt::Display for HexBinary {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for c in self.chars() {
-            c.fmt(f)?
-        }
-
-        Ok(())
+        f.write_str(&faster_hex::hex_string_upper(&self.0))
     }
 }
 

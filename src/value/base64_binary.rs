@@ -37,36 +37,7 @@ impl Base64BinaryBuf {
     }
 
     pub fn decode(input: impl AsRef<[u8]>) -> Result<Self, InvalidBase64> {
-        let input = input.as_ref();
-        let mut bytes = Vec::with_capacity(input.len() * 3 / 4);
-        let mut buffer = 0u16;
-        let mut buffer_len = 0u16;
-        let mut padding = false;
-
-        for &c in input {
-            if c == 0x20 {
-                continue;
-            }
-
-            if padding {
-                if c != b'=' {
-                    return Err(InvalidBase64);
-                }
-            } else if c == b'=' {
-                padding = true
-            } else {
-                buffer_len += 6;
-                buffer = buffer << 6 | decode_char(c)? as u16;
-
-                while buffer_len >= 8 {
-                    buffer_len -= 8;
-                    let b = buffer >> buffer_len;
-                    bytes.push(b as u8)
-                }
-            }
-        }
-
-        Ok(Self(bytes))
+        base64_simd::forgiving_decode_to_vec(input.as_ref()).map(Self).map_err(|_| InvalidBase64)
     }
 
     pub fn into_bytes(self) -> Vec<u8> {
@@ -83,17 +54,6 @@ impl Base64BinaryBuf {
 
     pub fn as_base64_binary_mut(&mut self) -> &mut Base64Binary {
         Base64Binary::new_mut(&mut self.0)
-    }
-}
-
-fn decode_char(c: u8) -> Result<u8, InvalidBase64> {
-    match c {
-        b'A'..=b'Z' => Ok(c - b'A'),
-        b'a'..=b'z' => Ok(c - b'a' + 26),
-        b'0'..=b'9' => Ok(c - b'0' + 52),
-        b'+' => Ok(62),
-        b'/' => Ok(63),
-        _ => Err(InvalidBase64),
     }
 }
 
@@ -213,11 +173,7 @@ impl<'a> From<&'a mut [u8]> for &'a mut Base64Binary {
 
 impl fmt::Display for Base64Binary {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        for c in self.chars() {
-            c.fmt(f)?;
-        }
-
-        Ok(())
+        f.write_str(&base64_simd::STANDARD.encode_to_string(&self.0))
     }
 }
 
