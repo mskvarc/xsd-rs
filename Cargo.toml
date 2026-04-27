@@ -32,3 +32,14 @@ serde = { version = "1.0.228", optional = true }
 static-regular-grammar = "2.0.2"
 thiserror = "2.0.18"
 time = { version = "0.3.47", optional = true }
+
+[dev-dependencies]
+criterion = "0.8.2"
+
+[[bench]]
+name = "parse"
+harness = false
+
+[[bench]]
+name = "binary"
+harness = false
