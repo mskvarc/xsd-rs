@@ -284,10 +284,10 @@ impl TryFrom<DateTime> for time::OffsetDateTime {
 	fn try_from(value: DateTime) -> Result<Self, MissingTimezone> {
 		match value.offset {
 			Some(offset) => {
-				let date_time = match value.date_time.timestamp_nanos_opt() {
+				let date_time = match value.date_time.and_utc().timestamp_nanos_opt() {
 					Some(t) => time::OffsetDateTime::from_unix_timestamp_nanos(t as i128).unwrap(),
 					None => time::OffsetDateTime::from_unix_timestamp_nanos(
-						value.date_time.timestamp_micros() as i128 * 1000,
+						value.date_time.and_utc().timestamp_micros() as i128 * 1000,
 					)
 					.unwrap(),
 				};

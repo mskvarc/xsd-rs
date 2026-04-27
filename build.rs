@@ -474,7 +474,7 @@ impl Datatype {
 			let _ = writeln!(out, "}}");
 
 			let _ = writeln!(out, "impl {}Value {{", self.name);
-			let _ = writeln!(out, "\tpub fn as_ref(&self) -> {}ValueRef {{", self.name);
+			let _ = writeln!(out, "\tpub fn as_ref(&self) -> {}ValueRef<'_> {{", self.name);
 			let _ = writeln!(out, "\t\tmatch self {{");
 			self.generate_value_variants_as_ref(out, &format!("{}ValueRef", self.name));
 			let _ = writeln!(out, "\t\t}}");
@@ -691,7 +691,7 @@ fn generate_root_value_enum(out: &mut String, classes: &[Datatype]) {
 	let _ = writeln!(out, "}}");
 
 	let _ = writeln!(out, "impl Value {{");
-	let _ = writeln!(out, "\tpub fn as_ref(&self) -> ValueRef {{");
+	let _ = writeln!(out, "\tpub fn as_ref(&self) -> ValueRef<'_> {{");
 	let _ = writeln!(out, "\t\tmatch self {{");
 	for c in classes {
 		c.generate_value_variants_as_ref(out, "ValueRef");
