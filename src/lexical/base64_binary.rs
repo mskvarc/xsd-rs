@@ -44,6 +44,7 @@ impl Base64Binary {
     }
 
     #[inline(always)]
+    /// Decodes this lexical form into a byte sequence.
     pub fn value(&self) -> crate::Base64BinaryBuf {
         crate::Base64BinaryBuf::decode(self.as_bytes()).unwrap()
     }

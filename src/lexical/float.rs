@@ -1,3 +1,5 @@
+//! Lexical space of the `xsd:float` datatype.
+
 use super::{Decimal, Integer, NonNegativeInteger, NonPositiveInteger, Overflow, lexical_form};
 use std::{
     borrow::{Borrow, ToOwned},
@@ -35,19 +37,25 @@ lexical_form! {
     parent_forms: {}
 }
 
+/// The `NaN` lexical form.
 pub const NAN: &Float = unsafe { Float::new_unchecked_from_slice(b"NaN") };
+/// The `INF` lexical form.
 pub const POSITIVE_INFINITY: &Float = unsafe { Float::new_unchecked_from_slice(b"INF") };
+/// The `-INF` lexical form.
 pub const NEGATIVE_INFINITY: &Float = unsafe { Float::new_unchecked_from_slice(b"-INF") };
 
 impl Float {
+    /// Checks whether this lexical form denotes an infinity.
     pub fn is_infinite(&self) -> bool {
         matches!(&self.0, b"INF" | b"-INF")
     }
 
+    /// Checks whether this lexical form denotes a finite number.
     pub fn is_finite(&self) -> bool {
         !matches!(&self.0, b"INF" | b"-INF" | b"NaN")
     }
 
+    /// Checks whether this lexical form denotes `NaN`.
     pub fn is_nan(&self) -> bool {
         &self.0 == b"NaN"
     }
@@ -62,6 +70,8 @@ impl Float {
         None
     }
 
+    /// Returns the mantissa of this lexical form, or `None` for `NaN` and
+    /// the infinities.
     pub fn mantissa(&self) -> Option<&Decimal> {
         if self.is_finite() {
             Some(match self.exponent_separator_index() {
@@ -73,6 +83,7 @@ impl Float {
         }
     }
 
+    /// Returns the exponent of this lexical form, if it has one.
     pub fn exponent(&self) -> Option<&Integer> {
         if self.is_finite() {
             self.exponent_separator_index().map(|e| unsafe { Integer::new_unchecked(&self[(e + 1)..]) })
@@ -81,6 +92,7 @@ impl Float {
         }
     }
 
+    /// Interprets this lexical form as a [`Float`](crate::Float) value.
     pub fn value(&self) -> crate::Float {
         self.into()
     }
@@ -206,16 +218,19 @@ impl<'a> From<&'a NonPositiveInteger> for &'a Float {
 
 impl FloatBuf {
     #[inline(always)]
+    /// Returns the owned `NaN` lexical form.
     pub fn nan() -> Self {
         NAN.to_owned()
     }
 
     #[inline(always)]
+    /// Returns the owned `INF` lexical form.
     pub fn positive_infinity() -> Self {
         POSITIVE_INFINITY.to_owned()
     }
 
     #[inline(always)]
+    /// Returns the owned `-INF` lexical form.
     pub fn negative_infinity() -> Self {
         NEGATIVE_INFINITY.to_owned()
     }

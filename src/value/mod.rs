@@ -1,4 +1,5 @@
 mod any_uri;
+/// Value space of the `xsd:base64Binary` datatype.
 pub mod base64_binary;
 mod boolean;
 mod date;
@@ -12,6 +13,7 @@ mod g_month;
 mod g_month_day;
 mod g_year;
 mod g_year_month;
+/// Value space of the `xsd:hexBinary` datatype.
 pub mod hex_binary;
 mod q_name;
 mod string;
@@ -38,6 +40,7 @@ pub use time::*;
 
 use crate::{Datatype, Value, ValueRef};
 
+/// A value of some XSD datatype.
 pub trait XsdValue {
     /// Returns the XSD datatype that best describes the value.
     fn datatype(&self) -> Datatype;
@@ -49,12 +52,16 @@ impl From<Value> for std::string::String {
     }
 }
 
+/// Either a borrowed or an owned XSD value.
 pub enum CowValue<'a> {
+    /// A borrowed value.
     Borrowed(ValueRef<'a>),
+    /// An owned value.
     Owned(Value),
 }
 
 impl<'a> CowValue<'a> {
+    /// Borrows this value.
     pub fn as_value_ref(&self) -> ValueRef<'_> {
         match self {
             Self::Borrowed(v) => *v,
@@ -62,6 +69,7 @@ impl<'a> CowValue<'a> {
         }
     }
 
+    /// Converts this value into an owned one, cloning it if borrowed.
     pub fn into_owned(self) -> Value {
         match self {
             Self::Borrowed(v) => v.into_owned(),

@@ -9,20 +9,26 @@ use std::{
 /// Numeric sign.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
 pub enum Sign {
+    /// The value is strictly less than zero.
     Negative,
+    /// The value is zero.
     Zero,
+    /// The value is strictly greater than zero.
     Positive,
 }
 
 impl Sign {
+    /// Checks whether the sign is [`Sign::Positive`].
     pub fn is_positive(&self) -> bool {
         matches!(self, Self::Positive)
     }
 
+    /// Checks whether the sign is [`Sign::Negative`].
     pub fn is_negative(&self) -> bool {
         matches!(self, Self::Negative)
     }
 
+    /// Checks whether the sign is [`Sign::Zero`].
     pub fn is_zero(&self) -> bool {
         matches!(self, Self::Zero)
     }
@@ -108,6 +114,7 @@ impl Decimal {
         true
     }
 
+    /// Returns the sign of this decimal.
     pub fn sign(&self) -> Sign {
         let mut sign_positive = true;
         for c in &self.0 {
@@ -128,6 +135,7 @@ impl Decimal {
     }
 
     #[inline(always)]
+    /// Returns the integer part of this decimal, sign included.
     pub fn integer_part(&self) -> &Integer {
         match self.split_once('.') {
             Some((integer_part, _)) => unsafe { Integer::new_unchecked(integer_part) },
@@ -136,12 +144,15 @@ impl Decimal {
     }
 
     #[inline(always)]
+    /// Returns the fractional part of this decimal, if it has one.
     pub fn fractional_part(&self) -> Option<&FractionalPart> {
         self.split_once('.')
             .map(|(_, fractional_part)| unsafe { FractionalPart::new_unchecked(fractional_part) })
     }
 
     #[inline(always)]
+    /// Returns the fractional part of this decimal with trailing zeros
+    /// removed, if anything remains.
     pub fn trimmed_fractional_part(&self) -> Option<&FractionalPart> {
         self.split_once('.').and_then(|(_, fractional_part)| {
             let f = unsafe { FractionalPart::new_unchecked(fractional_part) }.trimmed();
@@ -150,6 +161,7 @@ impl Decimal {
     }
 
     #[inline(always)]
+    /// Splits this decimal into its integer and fractional parts.
     pub fn parts(&self) -> (&Integer, Option<&FractionalPart>) {
         match self.split_once('.') {
             Some((i, f)) => unsafe { (Integer::new_unchecked(i), Some(FractionalPart::new_unchecked(f))) },
@@ -157,6 +169,7 @@ impl Decimal {
         }
     }
 
+    /// Interprets this lexical form as a [`Decimal`](crate::Decimal) value.
     pub fn value(&self) -> crate::Decimal {
         self.to_owned().into()
     }
@@ -304,6 +317,8 @@ impl TryFrom<DecimalBuf> for f64 {
     }
 }
 
+/// Fractional part of a decimal lexical representation: the digits
+/// following the decimal point.
 pub struct FractionalPart([u8]);
 
 impl FractionalPart {
@@ -319,21 +334,25 @@ impl FractionalPart {
     }
 
     #[inline(always)]
+    /// Returns the empty fractional part.
     pub fn empty<'a>() -> &'a Self {
         unsafe { Self::new_unchecked(b"") }
     }
 
     #[inline(always)]
+    /// Returns this fractional part as a string slice.
     pub fn as_str(&self) -> &str {
         unsafe { core::str::from_utf8_unchecked(&self.0) }
     }
 
     #[inline(always)]
+    /// Returns this fractional part as a byte slice.
     pub fn as_bytes(&self) -> &[u8] {
         &self.0
     }
 
     #[inline(always)]
+    /// Checks whether this fractional part has no digits.
     pub fn is_empty(&self) -> bool {
         self.0.is_empty()
     }

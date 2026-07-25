@@ -20,6 +20,8 @@ use crate::{
 
 use super::Sign;
 
+/// Value space of the `xsd:nonPositiveInteger` datatype: an arbitrary
+/// precision integer less than or equal to zero.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct NonPositiveInteger(BigInt);
 
@@ -65,24 +67,35 @@ impl NonPositiveInteger {
         Self(BigInt::from_signed_bytes_le(bytes))
     }
 
+    /// Creates a non positive integer from its big-endian two's complement
+    /// bytes.
+    ///
+    /// Returns [`IntegerIsPositive`] if the represented number is positive.
     pub fn from_signed_bytes_be(bytes: &[u8]) -> Result<Self, IntegerIsPositive> {
         Integer::from_signed_bytes_be(bytes).try_into()
     }
 
+    /// Creates a non positive integer from its little-endian two's complement
+    /// bytes.
+    ///
+    /// Returns [`IntegerIsPositive`] if the represented number is positive.
     pub fn from_signed_bytes_le(bytes: &[u8]) -> Result<Self, IntegerIsPositive> {
         Integer::from_signed_bytes_le(bytes).try_into()
     }
 
+    /// Consumes this value, returning the underlying big integer.
     #[inline(always)]
     pub fn into_big_int(self) -> BigInt {
         self.0
     }
 
+    /// Returns the integer `0`.
     #[inline(always)]
     pub fn zero() -> Self {
         Self(BigInt::zero())
     }
 
+    /// Checks whether this integer is `0`.
     #[inline(always)]
     pub fn is_zero(&self) -> bool {
         self.0.is_zero()
@@ -107,18 +120,22 @@ impl NonPositiveInteger {
         }
     }
 
+    /// Returns this integer's sign and big-endian magnitude bytes.
     pub fn to_bytes_be(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_be()
     }
 
+    /// Returns this integer's sign and little-endian magnitude bytes.
     pub fn to_bytes_le(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_le()
     }
 
+    /// Returns this integer's big-endian two's complement bytes.
     pub fn to_signed_bytes_be(&self) -> Vec<u8> {
         self.0.to_signed_bytes_be()
     }
 
+    /// Returns this integer's little-endian two's complement bytes.
     pub fn to_signed_bytes_le(&self) -> Vec<u8> {
         self.0.to_signed_bytes_le()
     }
@@ -213,9 +230,13 @@ impl_integer_arithmetic!(
     }
 );
 
+/// Error raised when a [`NonPositiveInteger`] does not fit in the target type.
 #[derive(Debug, thiserror::Error)]
 #[error("integer out of supported bounds: {0}")]
-pub struct NonPositiveIntegerOutOfTargetBounds(pub NonPositiveInteger);
+pub struct NonPositiveIntegerOutOfTargetBounds(
+    /// The integer that could not be converted.
+    pub NonPositiveInteger,
+);
 
 macro_rules! try_into {
 	{ $( $ty:ty ),* } => {
@@ -233,6 +254,8 @@ macro_rules! try_into {
 
 try_into!(u8, u16, u32, u64, usize, i8, i16, i32, i64, isize);
 
+/// Error raised when converting a positive [`Integer`] into a type whose
+/// value space excludes positive numbers.
 #[derive(Debug, thiserror::Error)]
 #[error("integer {0} is negative")]
 pub struct IntegerIsPositive(Integer);
@@ -249,6 +272,8 @@ impl TryFrom<Integer> for NonPositiveInteger {
     }
 }
 
+/// Value space of the `xsd:negativeInteger` datatype: an arbitrary
+/// precision integer strictly less than zero.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct NegativeInteger(BigInt);
 
@@ -302,26 +327,32 @@ impl NegativeInteger {
         Self(BigInt::from_signed_bytes_le(bytes))
     }
 
+    /// Consumes this value, returning the underlying big integer.
     pub fn into_big_int(self) -> BigInt {
         self.0
     }
 
+    /// Checks whether this integer is `-1`.
     pub fn is_minus_one(&self) -> bool {
         matches!(i8::try_from(&self.0), Ok(-1))
     }
 
+    /// Returns this integer's sign and big-endian magnitude bytes.
     pub fn to_bytes_be(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_be()
     }
 
+    /// Returns this integer's sign and little-endian magnitude bytes.
     pub fn to_bytes_le(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_le()
     }
 
+    /// Returns this integer's big-endian two's complement bytes.
     pub fn to_signed_bytes_be(&self) -> Vec<u8> {
         self.0.to_signed_bytes_be()
     }
 
+    /// Returns this integer's little-endian two's complement bytes.
     pub fn to_signed_bytes_le(&self) -> Vec<u8> {
         self.0.to_signed_bytes_le()
     }

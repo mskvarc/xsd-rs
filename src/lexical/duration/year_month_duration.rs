@@ -17,6 +17,7 @@ use static_regular_grammar::RegularGrammar;
 pub struct YearMonthDuration(str);
 
 impl YearMonthDuration {
+    /// Splits this lexical form into its year and month components.
     pub fn parts(&self) -> Parts<'_> {
         enum State {
             Sign,
@@ -82,13 +83,19 @@ impl LexicalFormOf<crate::YearMonthDuration> for YearMonthDuration {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:yearMonthDuration` lexical representation.
 pub struct Parts<'a> {
+    /// Whether the duration is negative.
     pub is_negative: bool,
+    /// Number of years, if present.
     pub year: Option<&'a str>,
+    /// Number of months, if present.
     pub month: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:yearMonthDuration` lexical
+    /// representation.
     pub fn new(is_negative: bool, year: Option<&'a str>, month: Option<&'a str>) -> Self {
         Self { is_negative, year, month }
     }

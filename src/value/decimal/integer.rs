@@ -54,42 +54,51 @@ impl Integer {
         Self(n)
     }
 
+    /// Creates an integer from its sign and big-endian magnitude bytes.
     pub fn from_bytes_be(sign: Sign, bytes: &[u8]) -> Self {
         Self(BigInt::from_bytes_be(sign, bytes))
     }
 
+    /// Creates an integer from its sign and little-endian magnitude bytes.
     pub fn from_bytes_le(sign: Sign, bytes: &[u8]) -> Self {
         Self(BigInt::from_bytes_le(sign, bytes))
     }
 
+    /// Creates an integer from its big-endian two's complement bytes.
     pub fn from_signed_bytes_be(bytes: &[u8]) -> Self {
         Self(BigInt::from_signed_bytes_be(bytes))
     }
 
+    /// Creates an integer from its little-endian two's complement bytes.
     pub fn from_signed_bytes_le(bytes: &[u8]) -> Self {
         Self(BigInt::from_signed_bytes_le(bytes))
     }
 
+    /// Returns the integer `0`.
     #[inline(always)]
     pub fn zero() -> Self {
         Self(BigInt::zero())
     }
 
+    /// Checks whether this integer is `0`.
     #[inline(always)]
     pub fn is_zero(&self) -> bool {
         self.0.is_zero()
     }
 
+    /// Checks whether this integer is strictly greater than `0`.
     #[inline(always)]
     pub fn is_positive(&self) -> bool {
         self.0.is_positive()
     }
 
+    /// Checks whether this integer is strictly less than `0`.
     #[inline(always)]
     pub fn is_negative(&self) -> bool {
         self.0.is_negative()
     }
 
+    /// Returns the most specific XSD integer datatype this value belongs to.
     pub fn integer_type(&self) -> IntegerDatatype {
         if self.0 >= BigInt::zero() {
             if self.0 > BigInt::zero() {
@@ -130,18 +139,22 @@ impl Integer {
         }
     }
 
+    /// Returns this integer's sign and big-endian magnitude bytes.
     pub fn to_bytes_be(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_be()
     }
 
+    /// Returns this integer's sign and little-endian magnitude bytes.
     pub fn to_bytes_le(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_le()
     }
 
+    /// Returns this integer's big-endian two's complement bytes.
     pub fn to_signed_bytes_be(&self) -> Vec<u8> {
         self.0.to_signed_bytes_be()
     }
 
+    /// Returns this integer's little-endian two's complement bytes.
     pub fn to_signed_bytes_le(&self) -> Vec<u8> {
         self.0.to_signed_bytes_le()
     }
@@ -238,9 +251,13 @@ impl Borrow<BigInt> for Integer {
     }
 }
 
+/// Error raised when an [`Integer`] does not fit in the target type.
 #[derive(Debug, thiserror::Error)]
 #[error("integer out of supported bounds: {0}")]
-pub struct IntegerOutOfTargetBounds(pub Integer);
+pub struct IntegerOutOfTargetBounds(
+    /// The integer that could not be converted.
+    pub Integer,
+);
 
 macro_rules! from {
 	{ $( $ty:ty ),* } => {
@@ -280,9 +297,13 @@ macro_rules! try_into {
 
 try_into!(u8, u16, u32, u64, usize, i8, i16, i32, i64, isize);
 
+/// Value space of the `xsd:long` datatype.
 pub type Long = i64;
 
+/// XSD datatype classification for [`Long`] values.
 pub trait XsdLong {
+    /// Returns the most specific `xsd:long`-derived datatype this value
+    /// belongs to.
     fn long_type(&self) -> LongDatatype;
 }
 
@@ -318,9 +339,13 @@ impl LexicalFormOf<Long> for lexical::Integer {
     }
 }
 
+/// Value space of the `xsd:int` datatype.
 pub type Int = i32;
 
+/// XSD datatype classification for [`Int`] values.
 pub trait XsdInt {
+    /// Returns the most specific `xsd:int`-derived datatype this value
+    /// belongs to.
     fn int_type(&self) -> IntDatatype;
 }
 
@@ -354,9 +379,13 @@ impl LexicalFormOf<Int> for lexical::Integer {
     }
 }
 
+/// Value space of the `xsd:short` datatype.
 pub type Short = i16;
 
+/// XSD datatype classification for [`Short`] values.
 pub trait XsdShort {
+    /// Returns the most specific `xsd:short`-derived datatype this value
+    /// belongs to.
     fn short_type(&self) -> ShortDatatype;
 }
 
@@ -388,6 +417,7 @@ impl LexicalFormOf<Short> for lexical::Integer {
     }
 }
 
+/// Value space of the `xsd:byte` datatype.
 pub type Byte = i8;
 
 impl XsdValue for Byte {

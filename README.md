@@ -48,10 +48,10 @@ cargo add xsd-rs
 
 ## Feature flags
 
-| Flag    | Default | Enables                                          |
-| ------- | :-----: | ------------------------------------------------ |
-| `serde` |         | `Serialize` / `Deserialize` for all types        |
-| `time` |         | Interop with the [`time`](https://crates.io/crates/time) crate |
+| Flag    | Default | Enables                                                        |
+| ------- | :-----: | -------------------------------------------------------------- |
+| `serde` |         | `Serialize` / `Deserialize` for all types                       |
+| `time`  |         | Interop with the [`time`](https://crates.io/crates/time) crate  |
 
 ## Any value
 
@@ -84,5 +84,5 @@ Original crate: [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée 
 
 Dual-licensed, same as upstream. Pick whichever fits:
 
-- [Apache-2.0](LICENSE-APACHE.md)
-- [MIT](LICENSE-MIT.md)
+- [Apache-2.0](https://github.com/mskvarc/xsd-rs/blob/master/LICENSE-APACHE.md)
+- [MIT](https://github.com/mskvarc/xsd-rs/blob/master/LICENSE-MIT.md)

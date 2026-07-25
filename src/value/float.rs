@@ -16,16 +16,24 @@ use crate::{
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
+/// Value space of the `xsd:float` datatype: an IEEE 754 single precision
+/// number with a total order, `NaN` included.
 pub struct Float(OrderedFloat<f32>);
 
 impl Float {
+    /// Negative infinity.
     pub const NEG_INFINITY: Self = Self(OrderedFloat(f32::NEG_INFINITY));
+    /// Positive infinity.
     pub const INFINITY: Self = Self(OrderedFloat(f32::INFINITY));
+    /// Smallest finite value.
     pub const MIN: Self = Self(OrderedFloat(f32::MIN));
+    /// Largest finite value.
     pub const MAX: Self = Self(OrderedFloat(f32::MAX));
+    /// Not a number.
     pub const NAN: Self = Self(OrderedFloat(f32::NAN));
 
     #[inline(always)]
+    /// Creates a value from an [`f32`].
     pub fn new(f: f32) -> Self {
         Self(OrderedFloat(f))
     }

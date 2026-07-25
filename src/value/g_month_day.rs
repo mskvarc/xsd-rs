@@ -6,6 +6,8 @@ use core::fmt;
 const MONTH_MAX_LEN: [u8; 12] = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:gMonthDay` datatype: a month and a day of the
+/// month, with an optional timezone offset.
 pub struct GMonthDay {
     month: u8,
     day: u8,
@@ -13,6 +15,7 @@ pub struct GMonthDay {
 }
 
 impl GMonthDay {
+    /// Creates a month and day, or `None` if either is out of range.
     pub fn new(month: u8, day: u8, offset: Option<FixedOffset>) -> Option<Self> {
         if month > 0 {
             let max_day = *MONTH_MAX_LEN.get(month as usize - 1)?;

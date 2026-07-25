@@ -5,13 +5,20 @@ use crate::ParseXsd;
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid token `{0}`")]
+/// Error raised when a string is not in the `xsd:token` lexical space:
+/// it carries leading, trailing or repeated whitespace, or a carriage
+/// return, line feed or tab.
 pub struct InvalidToken<T = String>(pub T);
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
+/// Borrowed value space of the `xsd:token` datatype.
 pub struct Token(str);
 
 impl Token {
+    /// Borrows a string as a token.
+    ///
+    /// Returns [`InvalidToken`] if the string is not a valid token.
     pub fn new(value: &str) -> Result<&Self, InvalidToken<&str>> {
         if Self::validate(value) {
             Ok(unsafe { Self::new_unchecked(value) })
@@ -54,6 +61,7 @@ impl Token {
         unsafe { std::mem::transmute(value) }
     }
 
+    /// Returns this value as a string slice.
     pub fn as_str(&self) -> &str {
         &self.0
     }
@@ -74,9 +82,13 @@ impl ToOwned for Token {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Owned value space of the `xsd:token` datatype.
 pub struct TokenBuf(String);
 
 impl TokenBuf {
+    /// Creates a token from an owned string.
+    ///
+    /// Returns [`InvalidToken`] if the string is not a valid token.
     pub fn new(value: String) -> Result<Self, InvalidToken> {
         if Token::validate(&value) { Ok(Self(value)) } else { Err(InvalidToken(value)) }
     }
@@ -90,10 +102,12 @@ impl TokenBuf {
         Self(value)
     }
 
+    /// Borrows this value as a [`Token`].
     pub fn as_token(&self) -> &Token {
         unsafe { Token::new_unchecked(self.0.as_str()) }
     }
 
+    /// Consumes this value, returning the underlying string.
     pub fn into_string(self) -> String {
         self.0
     }

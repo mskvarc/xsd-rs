@@ -9,13 +9,17 @@ use crate::{
 use core::fmt;
 use std::str::FromStr;
 
+/// Value space of the `xsd:dayTimeDuration` datatype.
 pub mod day_time_duration;
 pub use day_time_duration::*;
 
+/// Value space of the `xsd:yearMonthDuration` datatype.
 pub mod year_month_duration;
 pub use year_month_duration::*;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:duration` datatype: a months component and a
+/// seconds component, either of which may be zero.
 pub struct Duration {
     is_negative: bool,
     months: u32,
@@ -24,6 +28,9 @@ pub struct Duration {
 }
 
 impl Duration {
+    /// Creates a duration from its sign, months, seconds and nanoseconds.
+    ///
+    /// Nanoseconds beyond a full second are carried into `seconds`.
     pub fn new(is_negative: bool, months: u32, mut seconds: u32, mut nano_seconds: u32) -> Self {
         // Normalize nanoseconds.
         let s = nano_seconds / 1_000_000_000;
@@ -40,6 +47,7 @@ impl Duration {
         }
     }
 
+    /// Consumes this value, returning its lexical representation.
     pub fn into_string(self) -> String {
         self.to_string()
     }

@@ -63,6 +63,8 @@ impl PositiveInteger {
     }
 
     #[inline(always)]
+    /// Interprets this lexical form as a
+    /// [`PositiveInteger`](crate::PositiveInteger) value.
     pub fn value(&self) -> crate::PositiveInteger {
         use num_bigint::BigInt;
         unsafe { crate::PositiveInteger::new_unchecked(BigInt::from_str(self.as_str()).unwrap()) }
@@ -96,6 +98,7 @@ impl PartialOrd for PositiveInteger {
 }
 
 impl PositiveIntegerBuf {
+    /// Returns the owned `1` lexical form.
     pub fn one() -> Self {
         unsafe { Self::new_unchecked("1".to_string()) }
     }

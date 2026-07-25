@@ -104,6 +104,7 @@ pub struct DecimalCheck {
 }
 
 impl DecimalCheck {
+    /// Checks whether `r` has a finite decimal representation.
     pub fn is_decimal(&mut self, r: &BigRational) -> bool {
         self.set.clear();
 
@@ -172,16 +173,19 @@ impl Decimal {
         }
     }
 
+    /// Borrows the underlying rational number.
     #[inline(always)]
     pub fn as_big_rational(&self) -> &BigRational {
         &self.data
     }
 
+    /// Consumes this value, returning the underlying rational number.
     #[inline(always)]
     pub fn into_big_rational(self) -> BigRational {
         self.data
     }
 
+    /// Returns the decimal `0`.
     #[inline(always)]
     pub fn zero() -> Self {
         Self {
@@ -190,21 +194,25 @@ impl Decimal {
         }
     }
 
+    /// Checks whether this decimal is `0`.
     #[inline(always)]
     pub fn is_zero(&self) -> bool {
         self.data.is_zero()
     }
 
+    /// Checks whether this decimal is strictly greater than `0`.
     #[inline(always)]
     pub fn is_positive(&self) -> bool {
         self.data.is_positive()
     }
 
+    /// Checks whether this decimal is strictly less than `0`.
     #[inline(always)]
     pub fn is_negative(&self) -> bool {
         self.data.is_negative()
     }
 
+    /// Borrows this decimal as an [`Integer`], if it has no fractional part.
     pub fn as_integer(&self) -> Option<&Integer> {
         if self.data.is_integer() {
             Some(Integer::from_bigint_ref(self.data.numer()))
@@ -213,6 +221,8 @@ impl Decimal {
         }
     }
 
+    /// Converts this decimal into an [`Integer`], if it has no fractional
+    /// part.
     pub fn into_integer(self) -> Option<Integer> {
         if self.data.is_integer() {
             Some(Integer::from(self.data.numer().clone())) // TODO avoid cloning.
@@ -221,6 +231,8 @@ impl Decimal {
         }
     }
 
+    /// Returns the most specific `xsd:decimal`-derived datatype this value
+    /// belongs to.
     pub fn decimal_type(&self) -> DecimalDatatype {
         if self.data.is_integer() {
             if self.data >= BigRational::zero() {
@@ -255,23 +267,31 @@ impl Decimal {
         }
     }
 
+    /// Returns the lexical representation of this decimal, computing and
+    /// caching it on first use.
     #[inline(always)]
     pub fn lexical_representation(&self) -> &lexical::DecimalBuf {
         self.lexical.get_or_init(|| decimal_lexical_representation(&self.data).unwrap())
     }
 
+    /// Converts this decimal into an [`f64`], if it is representable.
     pub fn as_f64(&self) -> Option<f64> {
         self.data.to_f64()
     }
 
+    /// Converts this decimal into an [`f32`], if it is representable.
     pub fn as_f32(&self) -> Option<f32> {
         self.data.to_f32()
     }
 
+    /// Converts this decimal into an `xsd:float` value, if it is
+    /// representable.
     pub fn as_float(&self) -> Option<Float> {
         self.as_f32().map(Float::from)
     }
 
+    /// Converts this decimal into an `xsd:double` value, if it is
+    /// representable.
     pub fn as_double(&self) -> Option<Double> {
         self.as_f64().map(Double::from)
     }
@@ -371,6 +391,7 @@ macro_rules! try_into_int {
 	};
 }
 
+/// Error raised when a [`Decimal`] cannot be converted into the target type.
 #[derive(Debug, thiserror::Error)]
 #[error("decimal number conversion failed")]
 pub struct FromDecimalError;
@@ -495,14 +516,18 @@ impl LexicalFormOf<Decimal> for lexical::Decimal {
     }
 }
 
+/// Error raised when a floating point value has no decimal representation.
 #[derive(Debug, thiserror::Error)]
 pub enum NonDecimalFloat {
+    /// The value is not a number.
     #[error("float is NaN")]
     Nan,
 
+    /// The value is positive infinity.
     #[error("float is positive infinity")]
     PositiveInfinity,
 
+    /// The value is negative infinity.
     #[error("float is negative infinity")]
     NegativeInfinity,
 }

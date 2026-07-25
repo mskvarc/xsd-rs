@@ -24,6 +24,8 @@ use crate::{
 
 use super::Sign;
 
+/// Value space of the `xsd:nonNegativeInteger` datatype: an arbitrary
+/// precision integer greater than or equal to zero.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct NonNegativeInteger(BigInt);
 
@@ -69,29 +71,42 @@ impl NonNegativeInteger {
         Self(BigInt::from_signed_bytes_le(bytes))
     }
 
+    /// Creates a non negative integer from its big-endian two's complement
+    /// bytes.
+    ///
+    /// Returns [`IntegerIsNegative`] if the represented number is negative.
     pub fn from_signed_bytes_be(bytes: &[u8]) -> Result<Self, IntegerIsNegative> {
         Integer::from_signed_bytes_be(bytes).try_into()
     }
 
+    /// Creates a non negative integer from its little-endian two's complement
+    /// bytes.
+    ///
+    /// Returns [`IntegerIsNegative`] if the represented number is negative.
     pub fn from_signed_bytes_le(bytes: &[u8]) -> Result<Self, IntegerIsNegative> {
         Integer::from_signed_bytes_le(bytes).try_into()
     }
 
+    /// Consumes this value, returning the underlying big integer.
     #[inline(always)]
     pub fn into_big_int(self) -> BigInt {
         self.0
     }
 
+    /// Returns the integer `0`.
     #[inline(always)]
     pub fn zero() -> Self {
         Self(BigInt::zero())
     }
 
+    /// Checks whether this integer is `0`.
     #[inline(always)]
     pub fn is_zero(&self) -> bool {
         self.0.is_zero()
     }
 
+    /// Returns the most specific `xsd:nonNegativeInteger`-derived datatype
+    /// this value belongs to.
     pub fn non_negative_integer_type(&self) -> NonNegativeIntegerDatatype {
         if self.0 > BigInt::zero() {
             if self.0 <= *U8_MAX {
@@ -120,18 +135,22 @@ impl NonNegativeInteger {
         }
     }
 
+    /// Returns this integer's sign and big-endian magnitude bytes.
     pub fn to_bytes_be(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_be()
     }
 
+    /// Returns this integer's sign and little-endian magnitude bytes.
     pub fn to_bytes_le(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_le()
     }
 
+    /// Returns this integer's big-endian two's complement bytes.
     pub fn to_signed_bytes_be(&self) -> Vec<u8> {
         self.0.to_signed_bytes_be()
     }
 
+    /// Returns this integer's little-endian two's complement bytes.
     pub fn to_signed_bytes_le(&self) -> Vec<u8> {
         self.0.to_signed_bytes_le()
     }
@@ -205,6 +224,8 @@ impl Borrow<BigInt> for NonNegativeInteger {
     }
 }
 
+/// Error raised when converting a negative [`Integer`] into a type whose
+/// value space excludes negative numbers.
 #[derive(Debug, thiserror::Error)]
 #[error("integer {0} is negative")]
 pub struct IntegerIsNegative(Integer);
@@ -235,9 +256,13 @@ macro_rules! from {
 
 from!(u8, u16, u32, u64, usize);
 
+/// Error raised when a [`NonNegativeInteger`] does not fit in the target type.
 #[derive(Debug, thiserror::Error)]
 #[error("integer out of supported bounds: {0}")]
-pub struct NonNegativeIntegerOutOfTargetBounds(pub NonNegativeInteger);
+pub struct NonNegativeIntegerOutOfTargetBounds(
+    /// The integer that could not be converted.
+    pub NonNegativeInteger,
+);
 
 macro_rules! try_into {
 	{ $( $ty:ty ),* } => {
@@ -275,9 +300,13 @@ impl_integer_arithmetic!(
     }
 );
 
+/// Value space of the `xsd:unsignedLong` datatype.
 pub type UnsignedLong = u64;
 
+/// XSD datatype classification for [`UnsignedLong`] values.
 pub trait XsdUnsignedLong {
+    /// Returns the most specific `xsd:unsignedLong`-derived datatype this
+    /// value belongs to.
     fn unsigned_long_type(&self) -> UnsignedLongDatatype;
 }
 
@@ -313,9 +342,13 @@ impl LexicalFormOf<UnsignedLong> for lexical::NonNegativeInteger {
     }
 }
 
+/// Value space of the `xsd:unsignedInt` datatype.
 pub type UnsignedInt = u32;
 
+/// XSD datatype classification for [`UnsignedInt`] values.
 pub trait XsdUnsignedInt {
+    /// Returns the most specific `xsd:unsignedInt`-derived datatype this
+    /// value belongs to.
     fn unsigned_int_type(&self) -> UnsignedIntDatatype;
 }
 
@@ -349,9 +382,13 @@ impl LexicalFormOf<UnsignedInt> for lexical::NonNegativeInteger {
     }
 }
 
+/// Value space of the `xsd:unsignedShort` datatype.
 pub type UnsignedShort = u16;
 
+/// XSD datatype classification for [`UnsignedShort`] values.
 pub trait XsdUnsignedShort {
+    /// Returns the most specific `xsd:unsignedShort`-derived datatype this
+    /// value belongs to.
     fn unsigned_short_type(&self) -> UnsignedShortDatatype;
 }
 
@@ -383,6 +420,7 @@ impl LexicalFormOf<UnsignedShort> for lexical::NonNegativeInteger {
     }
 }
 
+/// Value space of the `xsd:unsignedByte` datatype.
 pub type UnsignedByte = u8;
 
 impl XsdValue for UnsignedByte {
@@ -403,6 +441,8 @@ impl LexicalFormOf<UnsignedByte> for lexical::NonNegativeInteger {
     }
 }
 
+/// Value space of the `xsd:positiveInteger` datatype: an arbitrary
+/// precision integer strictly greater than zero.
 #[derive(Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct PositiveInteger(BigInt);
 
@@ -448,26 +488,32 @@ impl PositiveInteger {
         Self(BigInt::from_signed_bytes_le(bytes))
     }
 
+    /// Consumes this value, returning the underlying big integer.
     pub fn into_big_int(self) -> BigInt {
         self.0
     }
 
+    /// Checks whether this integer is `1`.
     pub fn is_one(&self) -> bool {
         matches!(u8::try_from(&self.0), Ok(1))
     }
 
+    /// Returns this integer's sign and big-endian magnitude bytes.
     pub fn to_bytes_be(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_be()
     }
 
+    /// Returns this integer's sign and little-endian magnitude bytes.
     pub fn to_bytes_le(&self) -> (Sign, Vec<u8>) {
         self.0.to_bytes_le()
     }
 
+    /// Returns this integer's big-endian two's complement bytes.
     pub fn to_signed_bytes_be(&self) -> Vec<u8> {
         self.0.to_signed_bytes_be()
     }
 
+    /// Returns this integer's little-endian two's complement bytes.
     pub fn to_signed_bytes_le(&self) -> Vec<u8> {
         self.0.to_signed_bytes_le()
     }

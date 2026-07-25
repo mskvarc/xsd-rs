@@ -18,6 +18,7 @@ pub use nmtoken::*;
 pub use normalized::*;
 pub use token::*;
 
+/// Value space of the `xsd:string` datatype.
 pub type String = std::string::String;
 
 impl XsdValue for String {

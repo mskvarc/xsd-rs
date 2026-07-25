@@ -18,15 +18,21 @@ pub struct InvalidTimezone(chrono::NaiveDateTime, FixedOffset);
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid datetimestamp value")]
+/// Error raised when a lexical form denotes no valid date-time-stamp value.
 pub struct InvalidDateTimeStampValue;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:dateTimeStamp` datatype: an `xsd:dateTime`
+/// whose timezone offset is required.
 pub struct DateTimeStamp {
+    /// Date and time of day, in the timezone given by `offset`.
     pub date_time: chrono::NaiveDateTime,
+    /// Timezone offset, always present.
     pub offset: FixedOffset,
 }
 
 impl DateTimeStamp {
+    /// Creates a date-time-stamp from a naive date-time and an offset.
     pub fn new(date_time: chrono::NaiveDateTime, offset: FixedOffset) -> Self {
         Self { date_time, offset }
     }
@@ -46,6 +52,7 @@ impl DateTimeStamp {
         now.with_nanosecond(ns).unwrap_or(now).into()
     }
 
+    /// Consumes this value, returning its lexical representation.
     pub fn into_string(self) -> String {
         self.to_string()
     }
@@ -136,14 +143,18 @@ impl fmt::Display for DateTimeStamp {
 }
 
 #[derive(Debug, thiserror::Error)]
+/// Error raised when parsing a string as an `xsd:dateTimeStamp` value.
 pub enum DateTimeStampFromStrError {
     #[error("invalid date syntax")]
+    /// The string is not in the `xsd:dateTimeStamp` lexical space.
     Syntax(#[from] InvalidDateTimeStamp<String>),
 
     #[error("invalid timezone")]
+    /// The timezone cannot be applied to the date-time.
     Timezone(#[from] InvalidTimezone),
 
     #[error(transparent)]
+    /// The string is a valid lexical form but denotes no date-time value.
     Value(#[from] InvalidDateTimeStampValue),
 }
 

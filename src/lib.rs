@@ -65,25 +65,50 @@ mod types;
 pub use types::*;
 
 /// XSD primitive datatype.
+///
+/// The nineteen datatypes of [XSD 1.1 Part 2 §3.3][s33], from which every
+/// other built-in datatype is derived by restriction or by list/union
+/// construction.
+///
+/// [s33]: <https://www.w3.org/TR/xmlschema11-2/#built-in-primitive-datatypes>
 pub enum PrimitiveDatatype {
+    /// The `xsd:string` datatype.
     String,
+    /// The `xsd:boolean` datatype.
     Boolean,
+    /// The `xsd:decimal` datatype.
     Decimal,
+    /// The `xsd:float` datatype.
     Float,
+    /// The `xsd:double` datatype.
     Double,
+    /// The `xsd:duration` datatype.
     Duration,
+    /// The `xsd:dateTime` datatype.
     DateTime,
+    /// The `xsd:time` datatype.
     Time,
+    /// The `xsd:date` datatype.
     Date,
+    /// The `xsd:gYearMonth` datatype.
     GYearMonth,
+    /// The `xsd:gYear` datatype.
     GYear,
+    /// The `xsd:gMonthDay` datatype.
     GMonthDay,
+    /// The `xsd:gDay` datatype.
     GDay,
+    /// The `xsd:gMonth` datatype.
     GMonth,
+    /// The `xsd:hexBinary` datatype.
     HexBinary,
+    /// The `xsd:base64Binary` datatype.
     Base64Binary,
+    /// The `xsd:anyURI` datatype.
     AnyUri,
+    /// The `xsd:QName` datatype.
     QName,
+    /// The `xsd:NOTATION` datatype.
     Notation,
 }
 
@@ -230,8 +255,14 @@ pub const XSD_POSITIVE_INTEGER: Iri<&'static str> = iri!("http://www.w3.org/2001
 
 /// Parse a value directly from its XSD lexical form.
 pub trait ParseXsd: Sized {
+    /// Lexical form this value is parsed from.
     type LexicalForm: LexicalFormOf<Self> + ?Sized;
 
+    /// Parses `lexical_value` into a value of this type.
+    ///
+    /// Returns [`ParseXsdError::InvalidLexicalForm`] if the string is not in
+    /// the lexical space, and [`ParseXsdError::InvalidValue`] if it is but
+    /// denotes no value of this type.
     fn parse_xsd(lexical_value: &str) -> ParseXsdResult<Self, Self::LexicalForm> {
         Self::LexicalForm::parse(lexical_value)
             .map_err(ParseXsdError::InvalidLexicalForm)?
@@ -245,6 +276,9 @@ pub type ParseXsdResult<T, L> = Result<T, ParseXsdError<<L as Lexical>::Error, <
 
 /// XSD lexical parse error.
 pub enum ParseXsdError<L, V> {
+    /// The string is not in the lexical space of the datatype.
     InvalidLexicalForm(L),
+    /// The string is a valid lexical form, but denotes no value of the
+    /// target type — a numeric literal out of range, for instance.
     InvalidValue(V),
 }

@@ -13,26 +13,35 @@ use std::str::FromStr;
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid date value")]
+/// Error raised when a lexical form denotes no valid date value.
 pub struct InvalidDateValue;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:date` datatype: a calendar date with an
+/// optional timezone offset.
 pub struct Date {
+    /// Calendar date.
     pub date: NaiveDate,
+    /// Timezone offset, if the lexical form carried one.
     pub offset: Option<FixedOffset>,
 }
 
 impl Date {
+    /// Creates a date from a naive date and an optional offset.
     pub fn new(date: NaiveDate, offset: Option<FixedOffset>) -> Self {
         Self { date, offset }
     }
 }
 
 #[derive(Debug, thiserror::Error)]
+/// Error raised when parsing a string as an `xsd:date` value.
 pub enum DateFromStrError {
     #[error("invalid date syntax")]
+    /// The string is not in the `xsd:date` lexical space.
     Syntax(#[from] InvalidDate<String>),
 
     #[error(transparent)]
+    /// The string is a valid lexical form but denotes no date value.
     Value(#[from] InvalidDateValue),
 }
 

@@ -43,6 +43,7 @@ lexical_form! {
 
 impl AnyUri {
     #[inline]
+    /// Borrows this lexical form as a URI.
     pub fn as_uri(&self) -> iri_rs::Uri<&str> {
         iri_rs::Uri::parse(self.as_str()).unwrap()
     }
@@ -50,11 +51,13 @@ impl AnyUri {
 
 impl AnyUriBuf {
     #[inline]
+    /// Borrows this lexical form as a URI.
     pub fn as_uri(&self) -> iri_rs::Uri<&str> {
         iri_rs::Uri::parse(self.as_str()).unwrap()
     }
 
     #[inline]
+    /// Interprets this lexical form as an `xsd:anyURI` value.
     pub fn value(&self) -> Self {
         self.clone()
     }

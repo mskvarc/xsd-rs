@@ -1,3 +1,5 @@
+//! Lexical space of the `xsd:time` datatype.
+
 use static_regular_grammar::RegularGrammar;
 
 use crate::{InvalidTimeValue, utils::byte_index_of};
@@ -57,14 +59,20 @@ impl LexicalFormOf<crate::Time> for Time {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:time` lexical representation.
 pub struct Parts<'a> {
+    /// Hours, two digits.
     pub hours: &'a str,
+    /// Minutes, two digits.
     pub minutes: &'a str,
+    /// Seconds, with an optional fractional part.
     pub seconds: &'a str,
+    /// Timezone offset, if present.
     pub timezone: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:time` lexical representation.
     pub fn new(hours: &'a str, minutes: &'a str, seconds: &'a str, timezone: Option<&'a str>) -> Self {
         Self {
             hours,

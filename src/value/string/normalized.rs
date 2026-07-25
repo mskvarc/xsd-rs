@@ -5,13 +5,20 @@ use crate::ParseXsd;
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid normalized string `{0}`")]
+/// Error raised when a string is not in the `xsd:normalizedString`
+/// lexical space: it carries a carriage return, line feed or tab.
 pub struct InvalidNormalizedStr<T = String>(pub T);
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[repr(transparent)]
+/// Borrowed value space of the `xsd:normalizedString` datatype.
 pub struct NormalizedStr(str);
 
 impl NormalizedStr {
+    /// Borrows a string as a normalized string.
+    ///
+    /// Returns [`InvalidNormalizedStr`] if it carries a carriage return,
+    /// line feed or tab.
     pub fn new(value: &str) -> Result<&Self, InvalidNormalizedStr<&str>> {
         if Self::validate(value) {
             Ok(unsafe { Self::new_unchecked(value) })
@@ -34,6 +41,7 @@ impl NormalizedStr {
         unsafe { std::mem::transmute(value) }
     }
 
+    /// Returns this value as a string slice.
     pub fn as_str(&self) -> &str {
         &self.0
     }
@@ -54,9 +62,14 @@ impl ToOwned for NormalizedStr {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Owned value space of the `xsd:normalizedString` datatype.
 pub struct NormalizedString(String);
 
 impl NormalizedString {
+    /// Creates a normalized string from an owned string.
+    ///
+    /// Returns [`InvalidNormalizedStr`] if it carries a carriage return,
+    /// line feed or tab.
     pub fn new(value: String) -> Result<Self, InvalidNormalizedStr> {
         if NormalizedStr::validate(&value) {
             Ok(Self(value))
@@ -75,10 +88,12 @@ impl NormalizedString {
         Self(value)
     }
 
+    /// Borrows this value as a [`NormalizedStr`].
     pub fn as_normalized_str(&self) -> &NormalizedStr {
         unsafe { NormalizedStr::new_unchecked(self.0.as_str()) }
     }
 
+    /// Consumes this value, returning the underlying string.
     pub fn into_string(self) -> String {
         self.0
     }

@@ -63,6 +63,8 @@ impl NegativeInteger {
     }
 
     #[inline(always)]
+    /// Interprets this lexical form as a
+    /// [`NegativeInteger`](crate::NegativeInteger) value.
     pub fn value(&self) -> crate::NegativeInteger {
         use num_bigint::BigInt;
         unsafe { crate::NegativeInteger::new_unchecked(BigInt::from_str(self.as_str()).unwrap()) }
@@ -96,6 +98,7 @@ impl PartialOrd for NegativeInteger {
 }
 
 impl NegativeIntegerBuf {
+    /// Returns the owned `-1` lexical form.
     pub fn minus_one() -> Self {
         unsafe { Self::new_unchecked("-1".to_string()) }
     }

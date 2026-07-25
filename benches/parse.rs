@@ -125,7 +125,7 @@ fn bench_value_parse(c: &mut Criterion) {
     group.bench_function("date_time", |b| {
         b.iter(|| {
             for s in DATE_TIMES {
-                let lex = <DateTime as xsd_rs::lexical::Lexical>::parse(*s).unwrap();
+                let lex = <DateTime as xsd_rs::lexical::Lexical>::parse(s).unwrap();
                 let _: xsd_rs::DateTime = black_box(lex).try_as_value().unwrap();
             }
         });
@@ -133,7 +133,7 @@ fn bench_value_parse(c: &mut Criterion) {
     group.bench_function("duration", |b| {
         b.iter(|| {
             for s in DURATIONS {
-                let lex = <Duration as xsd_rs::lexical::Lexical>::parse(*s).unwrap();
+                let lex = <Duration as xsd_rs::lexical::Lexical>::parse(s).unwrap();
                 let _: xsd_rs::Duration = black_box(lex).try_as_value().unwrap();
             }
         });

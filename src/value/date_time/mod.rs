@@ -15,32 +15,43 @@ pub use date_time_stamp::*;
 
 #[derive(Debug, thiserror::Error)]
 #[error("missing timezone")]
+/// Error raised when a timezone is required but absent.
 pub struct MissingTimezone;
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid timezone")]
+/// Error raised when a date-time cannot be expressed in the given timezone.
 pub struct InvalidTimezone(chrono::NaiveDateTime, FixedOffset);
 
 #[derive(Debug, thiserror::Error)]
+/// Error raised while resolving the timezone of a date-time.
 pub enum TimezoneError {
     #[error(transparent)]
+    /// The timezone is absent.
     Missing(#[from] MissingTimezone),
 
     #[error(transparent)]
+    /// The timezone cannot be applied to the date-time.
     Invalid(#[from] InvalidTimezone),
 }
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid datetime value")]
+/// Error raised when a lexical form denotes no valid date-time value.
 pub struct InvalidDateTimeValue;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:dateTime` datatype: a date and a time of day,
+/// with an optional timezone offset.
 pub struct DateTime {
+    /// Date and time of day, in the timezone given by `offset`.
     pub date_time: chrono::NaiveDateTime,
+    /// Timezone offset, if the lexical form carried one.
     pub offset: Option<FixedOffset>,
 }
 
 impl DateTime {
+    /// Creates a date-time from a naive date-time and an optional offset.
     pub fn new(date_time: chrono::NaiveDateTime, offset: Option<FixedOffset>) -> Self {
         Self { date_time, offset }
     }
@@ -59,6 +70,7 @@ impl DateTime {
         now.with_nanosecond(ns).unwrap_or(now).into()
     }
 
+    /// Consumes this value, returning its lexical representation.
     pub fn into_string(self) -> String {
         self.to_string()
     }
@@ -206,11 +218,14 @@ impl fmt::Display for DisplayYear {
 }
 
 #[derive(Debug, thiserror::Error)]
+/// Error raised when parsing a string as an `xsd:dateTime` value.
 pub enum DateTimeFromStrError {
     #[error("invalid date syntax")]
+    /// The string is not in the `xsd:dateTime` lexical space.
     Syntax(#[from] InvalidDateTime<String>),
 
     #[error(transparent)]
+    /// The string is a valid lexical form but denotes no date-time value.
     Value(#[from] InvalidDateTimeValue),
 }
 

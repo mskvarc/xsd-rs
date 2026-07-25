@@ -1,3 +1,5 @@
+//! Lexical space of the `xsd:gYearMonth` datatype.
+
 use static_regular_grammar::RegularGrammar;
 
 use crate::{lexical::parse_timezone, utils::byte_index_of};
@@ -31,6 +33,7 @@ use super::{Lexical, LexicalFormOf};
 pub struct GYearMonth(str);
 
 impl GYearMonth {
+    /// Splits this lexical form into its year, month and timezone parts.
     pub fn parts(&self) -> Parts<'_> {
         let year_end = byte_index_of(self.0.as_bytes(), 4, b'-').unwrap();
         let month_end = year_end + 3;
@@ -60,13 +63,18 @@ impl LexicalFormOf<crate::GYearMonth> for GYearMonth {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:gYearMonth` lexical representation.
 pub struct Parts<'a> {
+    /// Year, four digits or more.
     pub year: &'a str,
+    /// Month, two digits.
     pub month: &'a str,
+    /// Timezone offset, if present.
     pub timezone: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:gYearMonth` lexical representation.
     pub fn new(year: &'a str, month: &'a str, timezone: Option<&'a str>) -> Self {
         Self { year, month, timezone }
     }

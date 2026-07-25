@@ -16,20 +16,28 @@ const CHARS: [char; 16] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A'
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid hexadecimal")]
+/// Error raised when a string is not a valid `xsd:hexBinary` lexical form.
 pub struct InvalidHex;
 
 #[derive(Debug, Default, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Owned value space of the `xsd:hexBinary` datatype: an arbitrary byte
+/// sequence.
 pub struct HexBinaryBuf(Vec<u8>);
 
 impl HexBinaryBuf {
+    /// Creates an empty byte sequence.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Creates a byte sequence from owned bytes.
     pub fn from_bytes(bytes: Vec<u8>) -> Self {
         Self(bytes)
     }
 
+    /// Decodes a hexadecimal string into a byte sequence.
+    ///
+    /// Returns [`InvalidHex`] if `input` is not valid hexadecimal.
     pub fn decode(input: impl AsRef<[u8]>) -> Result<Self, InvalidHex> {
         let input = input.as_ref();
         if input.len() % 2 != 0 {
@@ -40,18 +48,22 @@ impl HexBinaryBuf {
         Ok(Self(bytes))
     }
 
+    /// Consumes this value, returning the underlying bytes.
     pub fn into_bytes(self) -> Vec<u8> {
         self.0
     }
 
+    /// Returns the underlying bytes.
     pub fn as_bytes(&self) -> &[u8] {
         &self.0
     }
 
+    /// Borrows this value as a [`HexBinary`].
     pub fn as_hex_binary(&self) -> &HexBinary {
         HexBinary::new(&self.0)
     }
 
+    /// Mutably borrows this value as a [`HexBinary`].
     pub fn as_hex_binary_mut(&mut self) -> &mut HexBinary {
         HexBinary::new_mut(&mut self.0)
     }
@@ -128,17 +140,21 @@ impl LexicalFormOf<HexBinaryBuf> for lexical::HexBinary {
 }
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Borrowed value space of the `xsd:hexBinary` datatype.
 pub struct HexBinary([u8]);
 
 impl HexBinary {
+    /// Borrows a byte slice as an `xsd:hexBinary` value.
     pub fn new(bytes: &[u8]) -> &Self {
         unsafe { std::mem::transmute(bytes) }
     }
 
+    /// Mutably borrows a byte slice as an `xsd:hexBinary` value.
     pub fn new_mut(bytes: &mut [u8]) -> &mut Self {
         unsafe { std::mem::transmute(bytes) }
     }
 
+    /// Returns an iterator over the hexadecimal digits of the lexical form.
     pub fn chars(&self) -> Chars<'_> {
         Chars {
             pending: None,
@@ -146,6 +162,7 @@ impl HexBinary {
         }
     }
 
+    /// Returns the underlying bytes.
     pub fn as_bytes(&self) -> &[u8] {
         &self.0
     }
@@ -189,6 +206,7 @@ impl XsdValue for HexBinary {
     }
 }
 
+/// Iterator over the hexadecimal digits of a [`HexBinary`] value.
 pub struct Chars<'a> {
     pending: Option<char>,
     bytes: std::slice::Iter<'a, u8>,

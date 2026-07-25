@@ -72,6 +72,7 @@ impl NonPositiveInteger {
         true
     }
 
+    /// Returns the sign of this integer.
     pub fn sign(&self) -> Sign {
         for c in &self.0 {
             match c {
@@ -100,6 +101,8 @@ impl NonPositiveInteger {
     }
 
     #[inline(always)]
+    /// Interprets this lexical form as a
+    /// [`NonPositiveInteger`](crate::NonPositiveInteger) value.
     pub fn value(&self) -> crate::NonPositiveInteger {
         use num_bigint::BigInt;
         unsafe { crate::NonPositiveInteger::new_unchecked(BigInt::from_str(self.as_str()).unwrap()) }
@@ -164,10 +167,12 @@ impl PartialOrd for NonPositiveInteger {
 }
 
 impl NonPositiveIntegerBuf {
+    /// Returns the owned `0` lexical form.
     pub fn zero() -> Self {
         unsafe { Self::new_unchecked("0".to_string()) }
     }
 
+    /// Returns the owned `-1` lexical form.
     pub fn minus_one() -> Self {
         unsafe { Self::new_unchecked("-1".to_string()) }
     }

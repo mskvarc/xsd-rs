@@ -10,6 +10,8 @@ use core::fmt;
 use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:dayTimeDuration` datatype: a duration with no
+/// months component.
 pub struct DayTimeDuration {
     is_negative: bool,
     seconds: u32,
@@ -17,6 +19,9 @@ pub struct DayTimeDuration {
 }
 
 impl DayTimeDuration {
+    /// Creates a duration from its sign, seconds and nanoseconds.
+    ///
+    /// Nanoseconds beyond a full second are carried into `seconds`.
     pub fn new(is_negative: bool, mut seconds: u32, mut nano_seconds: u32) -> Self {
         // Normalize nanoseconds.
         let s = nano_seconds / 1_000_000_000;
@@ -32,6 +37,7 @@ impl DayTimeDuration {
         }
     }
 
+    /// Consumes this value, returning its lexical representation.
     pub fn into_string(self) -> String {
         self.to_string()
     }

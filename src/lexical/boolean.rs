@@ -37,6 +37,7 @@ lexical_form! {
 }
 
 impl Boolean {
+    /// Interprets this lexical form as a boolean value.
     pub fn value(&self) -> crate::Boolean {
         crate::Boolean(matches!(&self.0, b"true" | b"1"))
     }

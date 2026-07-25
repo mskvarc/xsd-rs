@@ -9,16 +9,20 @@ use core::fmt;
 use std::str::FromStr;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:yearMonthDuration` datatype: a duration with no
+/// seconds component.
 pub struct YearMonthDuration {
     is_negative: bool,
     months: u32,
 }
 
 impl YearMonthDuration {
+    /// Creates a duration from its sign and number of months.
     pub fn new(is_negative: bool, months: u32) -> Self {
         Self { is_negative, months }
     }
 
+    /// Consumes this value, returning its lexical representation.
     pub fn into_string(self) -> String {
         self.to_string()
     }

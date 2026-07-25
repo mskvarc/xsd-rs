@@ -44,6 +44,7 @@ impl HexBinary {
     }
 
     #[inline(always)]
+    /// Decodes this lexical form into a byte sequence.
     pub fn value(&self) -> crate::HexBinaryBuf {
         crate::HexBinaryBuf::decode(self.as_bytes()).unwrap()
     }

@@ -8,6 +8,7 @@ use crate::{
 };
 
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Value space of the `xsd:boolean` datatype.
 pub struct Boolean(pub bool);
 
 impl From<bool> for Boolean {

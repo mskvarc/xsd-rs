@@ -22,36 +22,49 @@ const PADDING: char = '=';
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid base64")]
+/// Error raised when a string is not a valid `xsd:base64Binary` lexical
+/// form.
 pub struct InvalidBase64;
 
 #[derive(Debug, Default, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Owned value space of the `xsd:base64Binary` datatype: an arbitrary byte
+/// sequence.
 pub struct Base64BinaryBuf(Vec<u8>);
 
 impl Base64BinaryBuf {
+    /// Creates an empty byte sequence.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Creates a byte sequence from owned bytes.
     pub fn from_bytes(bytes: Vec<u8>) -> Self {
         Self(bytes)
     }
 
+    /// Decodes a base64 string into a byte sequence.
+    ///
+    /// Returns [`InvalidBase64`] if `input` is not valid base64.
     pub fn decode(input: impl AsRef<[u8]>) -> Result<Self, InvalidBase64> {
         base64_simd::forgiving_decode_to_vec(input.as_ref()).map(Self).map_err(|_| InvalidBase64)
     }
 
+    /// Consumes this value, returning the underlying bytes.
     pub fn into_bytes(self) -> Vec<u8> {
         self.0
     }
 
+    /// Returns the underlying bytes.
     pub fn as_bytes(&self) -> &[u8] {
         &self.0
     }
 
+    /// Borrows this value as a [`Base64Binary`].
     pub fn as_base64_binary(&self) -> &Base64Binary {
         Base64Binary::new(&self.0)
     }
 
+    /// Mutably borrows this value as a [`Base64Binary`].
     pub fn as_base64_binary_mut(&mut self) -> &mut Base64Binary {
         Base64Binary::new_mut(&mut self.0)
     }
@@ -128,17 +141,21 @@ impl LexicalFormOf<Base64BinaryBuf> for lexical::Base64Binary {
 }
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Borrowed value space of the `xsd:base64Binary` datatype.
 pub struct Base64Binary([u8]);
 
 impl Base64Binary {
+    /// Borrows a byte slice as an `xsd:base64Binary` value.
     pub fn new(bytes: &[u8]) -> &Self {
         unsafe { std::mem::transmute(bytes) }
     }
 
+    /// Mutably borrows a byte slice as an `xsd:base64Binary` value.
     pub fn new_mut(bytes: &mut [u8]) -> &mut Self {
         unsafe { std::mem::transmute(bytes) }
     }
 
+    /// Returns an iterator over the base64 characters of the lexical form.
     pub fn chars(&self) -> Chars<'_> {
         Chars {
             offset: 0,
@@ -148,6 +165,7 @@ impl Base64Binary {
         }
     }
 
+    /// Returns the underlying bytes.
     pub fn as_bytes(&self) -> &[u8] {
         &self.0
     }
@@ -185,6 +203,7 @@ impl ToOwned for Base64Binary {
     }
 }
 
+/// Iterator over the base64 characters of a [`Base64Binary`] value.
 pub struct Chars<'a> {
     offset: u8,
     rest: u8,

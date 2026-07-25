@@ -5,15 +5,21 @@ use core::fmt;
 
 #[derive(Debug, thiserror::Error)]
 #[error("invalid time value")]
+/// Error raised when a lexical form denotes no valid time value.
 pub struct InvalidTimeValue;
 
 #[derive(Debug, Clone, Copy)]
+/// Value space of the `xsd:time` datatype: a time of day with an optional
+/// timezone offset.
 pub struct Time {
+    /// Time of day.
     pub time: NaiveTime,
+    /// Timezone offset, if the lexical form carried one.
     pub offset: Option<FixedOffset>,
 }
 
 impl Time {
+    /// Creates a time from a naive time and an optional offset.
     pub fn new(time: NaiveTime, offset: Option<FixedOffset>) -> Self {
         Self { time, offset }
     }

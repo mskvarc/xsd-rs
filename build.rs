@@ -49,12 +49,14 @@ impl Datatype {
 
     fn generate_value_variants(&self, out: &mut String) {
         self.each_subtype(&mut |t| {
+            let _ = writeln!(out, "\t/// An `xsd:{}` value.", xsd_name(t.iri));
             let _ = writeln!(out, "\t{}({}),", t.name, t.owned_name);
         });
     }
 
     fn generate_value_ref_variants(&self, out: &mut String) {
         self.each_subtype(&mut |t| {
+            let _ = writeln!(out, "\t/// A borrowed `xsd:{}` value.", xsd_name(t.iri));
             if t.is_copy() {
                 let _ = writeln!(out, "\t{}({}),", t.name, t.ref_name);
             } else {
@@ -231,12 +233,15 @@ impl Datatype {
         let _ = writeln!(out, "#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]");
         let _ = writeln!(out, "pub enum {}Datatype {{", self.name);
 
+        let _ = writeln!(out, "\t/// The `xsd:{}` datatype itself.", xsd_name(self.iri));
         let _ = writeln!(out, "\t{},", self.name);
 
         for c in &self.subclasses {
             if c.subclasses.is_empty() {
+                let _ = writeln!(out, "\t/// The `xsd:{}` datatype.", xsd_name(c.iri));
                 let _ = writeln!(out, "\t{},", c.name);
             } else {
+                let _ = writeln!(out, "\t/// The `xsd:{}` datatype or one of its derived types.", xsd_name(c.iri));
                 let _ = writeln!(out, "\t{}({}Datatype),", c.name, c.name);
             }
         }
@@ -244,6 +249,11 @@ impl Datatype {
         let _ = writeln!(out, "}}");
 
         let _ = writeln!(out, "impl {}Datatype {{", self.name);
+        let _ = writeln!(
+            out,
+            "\t/// Returns the datatype identified by `iri`, if it is `xsd:{}` or one of its derived types.",
+            xsd_name(self.iri)
+        );
         let _ = writeln!(out, "\tpub fn from_iri(iri: &Iri<&str>) -> Option<Self> {{");
         let _ = writeln!(out, "\t\tif *iri == {} {{", self.iri);
         let _ = writeln!(out, "\t\t\treturn Some(Self::{})", self.name);
@@ -261,6 +271,7 @@ impl Datatype {
         }
         let _ = writeln!(out, "\t\tNone");
         let _ = writeln!(out, "\t}}");
+        let _ = writeln!(out, "\t/// Returns the IRI of this datatype.");
         let _ = writeln!(out, "\tpub fn iri(&self) -> Iri<&'static str> {{");
         let _ = writeln!(out, "\t\tmatch self {{");
         let _ = writeln!(out, "\t\t\tSelf::{} => {},", self.name, self.iri);
@@ -273,6 +284,9 @@ impl Datatype {
         }
         let _ = writeln!(out, "\t\t}}");
         let _ = writeln!(out, "\t}}");
+        let _ = writeln!(out, "\t/// Parses `value` in the lexical space of this datatype.");
+        let _ = writeln!(out, "\t///");
+        let _ = writeln!(out, "\t/// Returns [`ParseError`] if `value` is not in the lexical space.");
         let _ = writeln!(out, "\tpub fn parse(&self, value: &str) -> Result<{}Value, ParseError> {{", self.name);
         let _ = writeln!(out, "\t\tmatch self {{");
         let _ = writeln!(
@@ -315,6 +329,7 @@ impl Datatype {
         let _ = writeln!(out, "}}");
 
         let _ = writeln!(out, "impl {}Value {{", self.name);
+        let _ = writeln!(out, "\t/// Returns the datatype of this value.");
         let _ = writeln!(out, "\tpub fn datatype(&self) -> {}Datatype {{", self.name);
         let _ = writeln!(out, "\t\tmatch self {{");
         let _ = writeln!(out, "\t\t\tSelf::{}(_) => {}Datatype::{},", self.name, self.name, self.name);
@@ -358,6 +373,7 @@ impl Datatype {
             let _ = writeln!(out, "}}");
 
             let _ = writeln!(out, "impl {}Value {{", self.name);
+            let _ = writeln!(out, "\t/// Borrows this value.");
             let _ = writeln!(out, "\tpub fn as_ref(&self) -> {}ValueRef<'_> {{", self.name);
             let _ = writeln!(out, "\t\tmatch self {{");
             self.generate_value_variants_as_ref(out, &format!("{}ValueRef", self.name));
@@ -366,6 +382,7 @@ impl Datatype {
             let _ = writeln!(out, "}}");
 
             let _ = writeln!(out, "impl<'a> {}ValueRef<'a> {{", self.name);
+            let _ = writeln!(out, "\t/// Returns the datatype of this value.");
             let _ = writeln!(out, "\tpub fn datatype(&self) -> {}Datatype {{", self.name);
             let _ = writeln!(out, "\t\tmatch self {{");
             let _ = writeln!(out, "\t\t\tSelf::{}(_) => {}Datatype::{},", self.name, self.name, self.name);
@@ -377,6 +394,7 @@ impl Datatype {
             }
             let _ = writeln!(out, "\t\t}}");
             let _ = writeln!(out, "\t}}");
+            let _ = writeln!(out, "\t/// Clones this borrowed value into an owned one.");
             let _ = writeln!(out, "\tpub fn cloned(&self) -> {}Value {{", self.name);
             let _ = writeln!(out, "\t\tmatch *self {{");
             self.generate_value_ref_variants_to_owned(out, &format!("{}Value", self.name));
@@ -414,6 +432,27 @@ impl Datatype {
     }
 }
 
+/// Turns an IRI constant name into the XSD datatype name it denotes,
+/// e.g. `XSD_NON_NEGATIVE_INTEGER` into `nonNegativeInteger`.
+fn xsd_name(iri_const: &str) -> String {
+    let mut out = String::new();
+    for (i, word) in iri_const.trim_start_matches("XSD_").split('_').enumerate() {
+        let mut chars = word.chars();
+        match chars.next() {
+            Some(first) if i == 0 => {
+                out.extend(first.to_lowercase());
+                out.push_str(&chars.as_str().to_lowercase());
+            }
+            Some(first) => {
+                out.extend(first.to_uppercase());
+                out.push_str(&chars.as_str().to_lowercase());
+            }
+            None => {}
+        }
+    }
+    out
+}
+
 fn variant(name: &str, pattern: Option<&str>) -> String {
     match pattern {
         None => name.to_string(),
@@ -428,8 +467,10 @@ fn generate_root_datatype_enum(out: &mut String, classes: &[Datatype]) {
 
     for c in classes {
         if c.subclasses.is_empty() {
+            let _ = writeln!(out, "\t/// The `xsd:{}` datatype.", xsd_name(c.iri));
             let _ = writeln!(out, "\t{},", c.name);
         } else {
+            let _ = writeln!(out, "\t/// The `xsd:{}` datatype or one of its derived types.", xsd_name(c.iri));
             let _ = writeln!(out, "\t{}({}Datatype),", c.name, c.name);
         }
     }
@@ -437,6 +478,7 @@ fn generate_root_datatype_enum(out: &mut String, classes: &[Datatype]) {
     let _ = writeln!(out, "}}");
 
     let _ = writeln!(out, "impl Datatype {{");
+    let _ = writeln!(out, "\t/// Returns the XSD datatype identified by `iri`, if any.");
     let _ = writeln!(out, "\tpub fn from_iri(iri: &Iri<&str>) -> Option<Self> {{");
     for c in classes {
         if c.subclasses.is_empty() {
@@ -451,6 +493,7 @@ fn generate_root_datatype_enum(out: &mut String, classes: &[Datatype]) {
     }
     let _ = writeln!(out, "\t\tNone");
     let _ = writeln!(out, "\t}}");
+    let _ = writeln!(out, "\t/// Returns the IRI of this datatype.");
     let _ = writeln!(out, "\tpub fn iri(&self) -> Iri<&'static str> {{");
     let _ = writeln!(out, "\t\tmatch self {{");
     for c in classes {
@@ -462,6 +505,9 @@ fn generate_root_datatype_enum(out: &mut String, classes: &[Datatype]) {
     }
     let _ = writeln!(out, "\t\t}}");
     let _ = writeln!(out, "\t}}");
+    let _ = writeln!(out, "\t/// Parses `value` in the lexical space of this datatype.");
+    let _ = writeln!(out, "\t///");
+    let _ = writeln!(out, "\t/// Returns [`ParseError`] if `value` is not in the lexical space.");
     let _ = writeln!(out, "\tpub fn parse(&self, value: &str) -> Result<Value, ParseError> {{");
     let _ = writeln!(out, "\t\tmatch self {{");
     for c in classes {
@@ -496,6 +542,7 @@ fn generate_root_value_enum(out: &mut String, classes: &[Datatype]) {
     let _ = writeln!(out, "}}");
 
     let _ = writeln!(out, "impl Value {{");
+    let _ = writeln!(out, "\t/// Returns the datatype of this value.");
     let _ = writeln!(out, "\tpub fn datatype(&self) -> Datatype {{");
     let _ = writeln!(out, "\t\tmatch self {{");
     for c in classes {
@@ -542,6 +589,7 @@ fn generate_root_value_enum(out: &mut String, classes: &[Datatype]) {
     let _ = writeln!(out, "}}");
 
     let _ = writeln!(out, "impl Value {{");
+    let _ = writeln!(out, "\t/// Borrows this value.");
     let _ = writeln!(out, "\tpub fn as_ref(&self) -> ValueRef<'_> {{");
     let _ = writeln!(out, "\t\tmatch self {{");
     for c in classes {
@@ -552,6 +600,7 @@ fn generate_root_value_enum(out: &mut String, classes: &[Datatype]) {
     let _ = writeln!(out, "}}");
 
     let _ = writeln!(out, "impl<'a> ValueRef<'a> {{");
+    let _ = writeln!(out, "\t/// Returns the datatype of this value.");
     let _ = writeln!(out, "\tpub fn datatype(&self) -> Datatype {{");
     let _ = writeln!(out, "\t\tmatch self {{");
     for c in classes {
@@ -561,6 +610,7 @@ fn generate_root_value_enum(out: &mut String, classes: &[Datatype]) {
     }
     let _ = writeln!(out, "\t\t}}");
     let _ = writeln!(out, "\t}}");
+    let _ = writeln!(out, "\t/// Converts this borrowed value into an owned one.");
     let _ = writeln!(out, "\tpub fn into_owned(self) -> Value {{");
     let _ = writeln!(out, "\t\tmatch self {{");
     for c in classes {
@@ -568,6 +618,7 @@ fn generate_root_value_enum(out: &mut String, classes: &[Datatype]) {
     }
     let _ = writeln!(out, "\t\t}}");
     let _ = writeln!(out, "\t}}");
+    let _ = writeln!(out, "\t/// Clones this borrowed value into an owned one.");
     let _ = writeln!(out, "\tpub fn cloned(&self) -> Value {{");
     let _ = writeln!(out, "\t\tself.into_owned()");
     let _ = writeln!(out, "\t}}");

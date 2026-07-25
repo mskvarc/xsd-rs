@@ -38,9 +38,16 @@ pub use string::*;
 pub use time::{InvalidTime, Time, TimeBuf};
 
 /// Lexical type.
+///
+/// A type representing the *lexical space* of a datatype: the set of strings
+/// that denote a value, before any interpretation into the value space.
 pub trait Lexical {
+    /// Error raised when a string is not in the lexical space.
     type Error;
 
+    /// Parses `value`, borrowing it as a lexical form.
+    ///
+    /// Returns [`Self::Error`] if `value` is not in the lexical space.
     fn parse(value: &str) -> Result<&Self, Self::Error>;
 }
 
@@ -52,11 +59,27 @@ impl Lexical for str {
     }
 }
 
+/// Lexical form of a value type `V`.
+///
+/// Bridges the lexical space to the value space: implementors know how to
+/// interpret their textual form as a `V`.
 pub trait LexicalFormOf<V>: Lexical {
+    /// Error raised when the lexical form cannot be interpreted as a `V`.
+    ///
+    /// This is [`Infallible`](std::convert::Infallible) when every string in
+    /// the lexical space denotes a value, which is the common case.
     type ValueError;
 
+    /// Interprets this lexical form as a value.
+    ///
+    /// Returns [`Self::ValueError`] if the lexical form denotes no value of
+    /// `V` — for instance a numeric literal that overflows the target type.
     fn try_as_value(&self) -> Result<V, Self::ValueError>;
 
+    /// Interprets this lexical form as a value, without failure.
+    ///
+    /// Available only when [`Self::ValueError`] is uninhabited, so the
+    /// interpretation cannot fail.
     fn as_value(&self) -> V
     where
         Self: LexicalFormOf<V, ValueError = std::convert::Infallible>,
@@ -87,6 +110,7 @@ macro_rules! lexical_form {
 		as_ref: $as_ref:ident,
 		parent_forms: { $( $as_parent_form:ident: $parent_form:ty, $parent_buf_form:ty ),* }
 	} => {
+		#[doc = concat!("Error raised when a string is not in the lexical space of [`", stringify!($ty), "`].")]
 		#[derive(Debug)]
 		pub struct $error_ty;
 
@@ -120,11 +144,13 @@ macro_rules! lexical_form {
 				std::mem::transmute(s)
 			}}
 
+			/// Returns this lexical form as a string slice.
 			#[inline(always)]
 			pub fn as_str(&self) -> &str {
 				unsafe { core::str::from_utf8_unchecked(&self.0) }
 			}
 
+			/// Returns this lexical form as a byte slice.
 			#[inline(always)]
 			pub fn as_bytes(&self) -> &[u8] {
 				&self.0
@@ -210,16 +236,19 @@ macro_rules! lexical_form {
 				std::mem::transmute(s.into())
 			}}
 
+			#[doc = concat!("Borrows this buffer as a [`", stringify!($ty), "`].")]
 			#[inline(always)]
 			pub fn $as_ref(&self) -> &$ty {
 				unsafe { <$ty>::new_unchecked(&self.0) }
 			}
 
+			/// Consumes this buffer, returning the underlying bytes.
 			#[inline(always)]
 			pub fn into_bytes(self) -> Vec<u8> {
 				self.0
 			}
 
+			/// Consumes this buffer, returning the underlying string.
 			#[inline(always)]
 			pub fn into_string(mut self) -> String {
 				let buf = self.0.as_mut_ptr();
@@ -229,6 +258,7 @@ macro_rules! lexical_form {
 				unsafe { String::from_raw_parts(buf, len, capacity) }
 			}
 
+			/// Consumes this buffer, returning the value it denotes.
 			#[inline(always)]
 			pub fn into_value(self) -> $value_ty {
 				self.value()
@@ -325,6 +355,7 @@ macro_rules! lexical_form {
 
 		$(
 			impl $ty {
+				#[doc = concat!("Borrows this lexical form as a [`", stringify!($parent_form), "`], the lexical form it derives from.")]
 				#[inline(always)]
 				pub fn $as_parent_form(&self) -> &$parent_form {
 					self.into()

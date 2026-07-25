@@ -96,6 +96,7 @@ impl Integer {
         self.0[0] != b'-'
     }
 
+    /// Returns the sign of this integer.
     pub fn sign(&self) -> Sign {
         let mut sign_positive = true;
         for c in &self.0 {
@@ -155,6 +156,7 @@ impl Integer {
     }
 
     #[inline(always)]
+    /// Interprets this lexical form as an [`Integer`](crate::Integer) value.
     pub fn value(&self) -> crate::Integer {
         crate::Integer::from_str(self.as_str()).unwrap()
     }
@@ -212,10 +214,12 @@ impl PartialOrd for Integer {
 }
 
 impl IntegerBuf {
+    /// Returns the owned `0` lexical form.
     pub fn zero() -> Self {
         unsafe { Self::new_unchecked("0".to_string()) }
     }
 
+    /// Returns the owned `1` lexical form.
     pub fn one() -> Self {
         unsafe { Self::new_unchecked("1".to_string()) }
     }

@@ -1,3 +1,5 @@
+//! Lexical space of the `xsd:gMonth` datatype.
+
 use static_regular_grammar::RegularGrammar;
 
 use crate::lexical::parse_timezone;
@@ -24,6 +26,7 @@ use super::{Lexical, LexicalFormOf};
 pub struct GMonth(str);
 
 impl GMonth {
+    /// Splits this lexical form into its month and timezone parts.
     pub fn parts(&self) -> Parts<'_> {
         Parts {
             month: &self.0[2..4],
@@ -49,12 +52,16 @@ impl LexicalFormOf<crate::GMonth> for GMonth {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:gMonth` lexical representation.
 pub struct Parts<'a> {
+    /// Month, two digits.
     pub month: &'a str,
+    /// Timezone offset, if present.
     pub timezone: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:gMonth` lexical representation.
     pub fn new(month: &'a str, timezone: Option<&'a str>) -> Self {
         Self { month, timezone }
     }

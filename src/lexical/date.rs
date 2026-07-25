@@ -1,3 +1,5 @@
+//! Lexical space of the `xsd:date` datatype.
+
 use static_regular_grammar::RegularGrammar;
 
 use crate::{lexical::parse_timezone, utils::byte_index_of};
@@ -35,6 +37,7 @@ use super::{Lexical, LexicalFormOf};
 pub struct Date(str);
 
 impl Date {
+    /// Splits this lexical form into its date and timezone parts.
     pub fn parts(&self) -> Parts<'_> {
         let year_end = byte_index_of(self.0.as_bytes(), 4, b'-').unwrap();
         let month_end = year_end + 3;
@@ -66,6 +69,7 @@ impl LexicalFormOf<crate::Date> for Date {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:date` lexical representation.
 pub struct Parts<'a> {
     year: &'a str,
     month: &'a str,
@@ -74,6 +78,7 @@ pub struct Parts<'a> {
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:date` lexical representation.
     pub fn new(year: &'a str, month: &'a str, day: &'a str, timezone: Option<&'a str>) -> Self {
         Self { year, month, day, timezone }
     }

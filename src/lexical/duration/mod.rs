@@ -1,9 +1,13 @@
+//! Lexical space of the `xsd:duration` datatype and its restrictions.
+
 use super::{Lexical, LexicalFormOf, date_time::parse_seconds_decimal};
 use static_regular_grammar::RegularGrammar;
 
+/// Lexical space of the `xsd:dayTimeDuration` datatype.
 pub mod day_time_duration;
 pub use day_time_duration::{DayTimeDuration, DayTimeDurationBuf, InvalidDayTimeDuration};
 
+/// Lexical space of the `xsd:yearMonthDuration` datatype.
 pub mod year_month_duration;
 pub use year_month_duration::{InvalidYearMonthDuration, YearMonthDuration, YearMonthDurationBuf};
 
@@ -35,6 +39,7 @@ pub use year_month_duration::{InvalidYearMonthDuration, YearMonthDuration, YearM
 pub struct Duration(str);
 
 impl Duration {
+    /// Splits this lexical form into its date and time components.
     pub fn parts(&self) -> Parts<'_> {
         enum State {
             Sign,
@@ -132,17 +137,26 @@ impl LexicalFormOf<crate::Duration> for Duration {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:duration` lexical representation.
 pub struct Parts<'a> {
+    /// Whether the duration is negative.
     pub is_negative: bool,
+    /// Number of years, if present.
     pub year: Option<&'a str>,
+    /// Number of months, if present.
     pub month: Option<&'a str>,
+    /// Number of days, if present.
     pub day: Option<&'a str>,
+    /// Number of hours, if present.
     pub hour: Option<&'a str>,
+    /// Number of minutes, if present.
     pub minute: Option<&'a str>,
+    /// Number of seconds, with an optional fractional part, if present.
     pub second: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:duration` lexical representation.
     pub fn new(
         is_negative: bool,
         year: Option<&'a str>,

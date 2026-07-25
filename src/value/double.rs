@@ -15,16 +15,24 @@ use crate::{
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Value space of the `xsd:double` datatype: an IEEE 754 double precision
+/// number with a total order, `NaN` included.
 pub struct Double(OrderedFloat<f64>);
 
 impl Double {
+    /// Negative infinity.
     pub const NEG_INFINITY: Self = Self(OrderedFloat(f64::NEG_INFINITY));
+    /// Positive infinity.
     pub const INFINITY: Self = Self(OrderedFloat(f64::INFINITY));
+    /// Smallest finite value.
     pub const MIN: Self = Self(OrderedFloat(f64::MIN));
+    /// Largest finite value.
     pub const MAX: Self = Self(OrderedFloat(f64::MAX));
+    /// Not a number.
     pub const NAN: Self = Self(OrderedFloat(f64::NAN));
 
     #[inline(always)]
+    /// Creates a value from an [`f64`].
     pub fn new(f: f64) -> Self {
         Self(OrderedFloat(f))
     }

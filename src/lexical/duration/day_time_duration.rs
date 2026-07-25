@@ -25,6 +25,7 @@ use static_regular_grammar::RegularGrammar;
 pub struct DayTimeDuration(str);
 
 impl DayTimeDuration {
+    /// Splits this lexical form into its day and time components.
     pub fn parts(&self) -> Parts<'_> {
         enum State {
             Sign,
@@ -110,15 +111,22 @@ impl LexicalFormOf<crate::DayTimeDuration> for DayTimeDuration {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:dayTimeDuration` lexical representation.
 pub struct Parts<'a> {
+    /// Whether the duration is negative.
     pub is_negative: bool,
+    /// Number of days, if present.
     pub day: Option<&'a str>,
+    /// Number of hours, if present.
     pub hour: Option<&'a str>,
+    /// Number of minutes, if present.
     pub minute: Option<&'a str>,
+    /// Number of seconds, with an optional fractional part, if present.
     pub second: Option<&'a str>,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:dayTimeDuration` lexical representation.
     pub fn new(is_negative: bool, day: Option<&'a str>, hour: Option<&'a str>, minute: Option<&'a str>, second: Option<&'a str>) -> Self {
         Self {
             is_negative,

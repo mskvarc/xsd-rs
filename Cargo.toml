@@ -1,6 +1,6 @@
 [package]
 name = "xsd-rs"
-description = "XSD data types."
+description = "XSD built-in datatypes: lexical and value spaces for decimal, integer, double, dateTime, duration, base64Binary, hexBinary and the rest"
 version = "0.10.0"
 edition = "2024"
 rust-version = "1.85.0"
@@ -11,10 +11,15 @@ authors = [
 license = "MIT OR Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/mskvarc/xsd-rs/"
-keywords = ["xsd", "w3c", "datatype"]
-categories = ["data-structures"]
+keywords = ["xsd", "w3c", "datatype", "xml-schema", "parser"]
+categories = ["data-structures", "parser-implementations", "encoding", "web-programming"]
+autobenches = false
+
+[package.metadata.docs.rs]
+all-features = true
 
 [features]
+default = []
 serde = ["dep:serde"]
 time = ["dep:time"]
 

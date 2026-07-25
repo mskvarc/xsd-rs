@@ -46,6 +46,7 @@ use super::{Lexical, LexicalFormOf};
 pub struct DateTimeStamp(str);
 
 impl DateTimeStamp {
+    /// Splits this lexical form into its date, time and timezone parts.
     pub fn parts(&self) -> Parts<'_> {
         let year_end = byte_index_of(self.0.as_bytes(), 4, b'-').unwrap();
         let month_end = year_end + 3;
@@ -83,17 +84,26 @@ impl LexicalFormOf<crate::DateTimeStamp> for DateTimeStamp {
 }
 
 #[derive(Debug, PartialEq, Eq)]
+/// Parts of an `xsd:dateTimeStamp` lexical representation.
 pub struct Parts<'a> {
+    /// Year, four digits or more.
     pub year: &'a str,
+    /// Month, two digits.
     pub month: &'a str,
+    /// Day of the month, two digits.
     pub day: &'a str,
+    /// Hours, two digits.
     pub hours: &'a str,
+    /// Minutes, two digits.
     pub minutes: &'a str,
+    /// Seconds, with an optional fractional part.
     pub seconds: &'a str,
+    /// Timezone offset, always present.
     pub timezone: &'a str,
 }
 
 impl<'a> Parts<'a> {
+    /// Assembles the parts of an `xsd:dateTimeStamp` lexical representation.
     pub fn new(year: &'a str, month: &'a str, day: &'a str, hours: &'a str, minutes: &'a str, seconds: &'a str, timezone: &'a str) -> Self {
         Self {
             year,
