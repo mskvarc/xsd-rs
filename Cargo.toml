@@ -1,7 +1,7 @@
 [package]
 name = "xsd-rs"
 description = "XSD built-in datatypes: lexical and value spaces for decimal, integer, double, dateTime, duration, base64Binary, hexBinary and the rest"
-version = "0.10.0"
+version = "0.11.0"
 edition = "2024"
 rust-version = "1.85.0"
 authors = [
