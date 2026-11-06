@@ -32,7 +32,7 @@ let value_repr: xsd_rs::Decimal = "3.141592653589793".parse().unwrap();
 
 Fork of [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée Haudebourg](https://github.com/timothee-haudebourg/xsd-types). Public API and XSD behavior unchanged — drop-in replacement. This fork adds:
 
-- Rust 2024 edition, MSRV 1.85.
+- Rust 2024 edition, MSRV 1.96.
 - Renamed crate: `xsd-types` → `xsd-rs`. Depends on [`iri-rs`](https://crates.io/crates/iri-rs) (fork of `iref`) instead of `iref`, which is the point of the fork.
 - `build.rs`-driven generation of the `Datatype` / `Value` enums and IRI constants — single source of truth.
 - SIMD-accelerated `base64Binary` (via [`base64-simd`](https://crates.io/crates/base64-simd)) and `hexBinary` (via [`faster-hex`](https://crates.io/crates/faster-hex)) encode/decode.
@@ -74,7 +74,7 @@ Criterion output: `target/criterion/`.
 
 ## MSRV
 
-Rust 1.85 (edition 2024).
+Rust 1.96 (edition 2024).
 
 ## Attribution
 

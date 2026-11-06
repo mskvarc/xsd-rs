@@ -3,7 +3,7 @@ name = "xsd-rs"
 description = "XSD built-in datatypes: lexical and value spaces for decimal, integer, double, dateTime, duration, base64Binary, hexBinary and the rest"
 version = "0.11.0"
 edition = "2024"
-rust-version = "1.85.0"
+rust-version = "1.96.0"
 authors = [
     "Timothée Haudebourg <author@haudebourg.net>",
     "Matej Škvarč <matej.skvarc@senlab.io>",
@@ -25,20 +25,20 @@ time = ["dep:time"]
 
 [dependencies]
 base64-simd = "0.8.0"
-chrono = "0.4.44"
-faster-hex = "0.10.0"
+chrono = "0.4.45"
+faster-hex = "1.0.0"
 iri-rs = { version = "4.0.0", features = ["static"] }
-lazy_static = "1.5.0"
-num-bigint = "0.4.6"
+lazy_static = "1.5.1"
+num-bigint = "0.4.8"
 num-rational = "0.4.2"
 num-traits = "0.2.19"
 once_cell = "1.21.4"
-ordered-float = "5.3.0"
+ordered-float = "5.5.1"
 pretty_dtoa = "0.3.0"
-serde = { version = "1.0.228", optional = true }
+serde = { version = "1.0.229", optional = true }
 static-regular-grammar = "2.0.2"
-thiserror = "2.0.18"
-time = { version = "0.3.47", optional = true }
+thiserror = "2.0.21"
+time = { version = "0.3.55", optional = true }
 
 [dev-dependencies]
 criterion = "0.8.2"
