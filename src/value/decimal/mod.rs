@@ -151,7 +151,7 @@ pub fn decimal_lexical_representation(r: &BigRational) -> Option<lexical::Decima
 
     if rem.is_zero() {
         if !fraction.is_empty() {
-            write!(output, ".{}", &fraction).unwrap();
+            write!(output, ".{}", fraction).unwrap();
         }
 
         Some(unsafe { lexical::DecimalBuf::new_unchecked(output) })

@@ -32,7 +32,7 @@ pub struct GYear(str);
 impl GYear {
     /// Splits this lexical form into its year and timezone parts.
     pub fn parts(&self) -> Parts<'_> {
-        let year_end = byte_index_of(self.0.as_bytes(), 4, [b'+', b'-', b'Z']).unwrap_or(self.0.len());
+        let year_end = byte_index_of(self.0.as_bytes(), 4, *b"+-Z").unwrap_or(self.0.len());
 
         Parts {
             year: &self.0[..year_end],
