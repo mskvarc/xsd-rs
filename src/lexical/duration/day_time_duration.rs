@@ -1,28 +1,46 @@
-use crate::lexical::date_time::parse_seconds_decimal;
+use super::LexicalFormOf;
+use crate::{
+    lexical::{
+        date_time::parse_seconds_decimal,
+        grammar::{all, duration},
+    },
+    macros::str_newtype,
+};
 
-use super::{Lexical, LexicalFormOf};
-use static_regular_grammar::RegularGrammar;
+str_newtype! {
+    /// Day Time Duration.
+    ///
+    /// ```abnf
+    /// duration = [ "-" ] %s"P" day-time
+    ///
+    /// day-time = (day [ time ]) / time
+    ///
+    /// day = 1*DIGIT %s"D"
+    ///
+    /// time = %s"T" ((hour [ minute ] [ second ]) / (minute [ second ]) / second)
+    ///
+    /// hour = 1*DIGIT %s"H"
+    ///
+    /// minute = 1*DIGIT %s"M"
+    ///
+    /// second = ((1*DIGIT ["." *DIGIT] ) / "." 1*DIGIT) %s"S"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct DayTimeDuration(str);
 
-/// Day Time Duration.
-///
-/// ```abnf
-/// duration = [ "-" ] %s"P" day-time
-///
-/// day-time = (day [ time ]) / time
-///
-/// day = 1*DIGIT %s"D"
-///
-/// time = %s"T" ((hour [ minute ] [ second ]) / (minute [ second ]) / second)
-///
-/// hour = 1*DIGIT %s"H"
-///
-/// minute = 1*DIGIT %s"M"
-///
-/// second = ((1*DIGIT ["." *DIGIT] ) / "." 1*DIGIT) %s"S"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(DayTimeDurationBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct DayTimeDuration(str);
+    /// Owned DayTimeDuration.
+    pub struct DayTimeDurationBuf(String);
+
+    pub struct InvalidDayTimeDuration;
+
+    name: "DayTimeDuration",
+    as_ref: as_day_time_duration,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| duration(s, b"D", true))
+}
 
 impl DayTimeDuration {
     /// Splits this lexical form into its day and time components.
@@ -91,14 +109,6 @@ impl DayTimeDuration {
         }
 
         result
-    }
-}
-
-impl Lexical for DayTimeDuration {
-    type Error = InvalidDayTimeDuration<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidDayTimeDuration(value.to_owned()))
     }
 }
 

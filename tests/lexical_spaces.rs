@@ -224,3 +224,60 @@ mod calendar {
         );
     }
 }
+
+mod duration {
+    use super::{assert_lexical_space, structured};
+
+    const SECOND: &str = r"([0-9]+(\.[0-9]*)?|\.[0-9]+)S";
+
+    fn time() -> String {
+        format!("T([0-9]+H([0-9]+M)?({SECOND})?|[0-9]+M({SECOND})?|{SECOND})")
+    }
+
+    fn day_time() -> String {
+        format!("([0-9]+D({time})?|{time})", time = time())
+    }
+
+    const YEAR_MONTH: &str = "([0-9]+Y([0-9]+M)?|[0-9]+M)";
+
+    const SIGNS: &[&str] = &["", "-", "+"];
+    const DESIGNATORS: &[&str] = &["P", "p", ""];
+    const YEARS: &[&str] = &["", "1Y", "12Y", "Y", "0Y"];
+    const MONTHS: &[&str] = &["", "2M", "M"];
+    const DAYS: &[&str] = &["", "3D", "D", "3.5D"];
+    const TIMES: &[&str] = &[
+        "", "T", "T1H", "T1H2M", "T1H2M3S", "T2M", "T3S", "T3.S", "T.5S", "T.S", "T3.25S", "TH", "T1H3S", "T1M1H", "T1.5H", "T2M.5S", "t1H",
+    ];
+    const ALPHABET: &str = "0123456789-+.PYMDTHS ";
+
+    fn check(accepts: impl Fn(&str) -> bool, pattern: &str, slots: &[&[&str]]) {
+        assert_lexical_space(&accepts, pattern, &structured(slots, &accepts, ALPHABET));
+    }
+
+    #[test]
+    fn duration() {
+        check(
+            |s| xsd_rs::lexical::Duration::new(s).is_ok(),
+            &format!("-?P({YEAR_MONTH}({day_time})?|{day_time})", day_time = day_time()),
+            &[SIGNS, DESIGNATORS, YEARS, MONTHS, DAYS, TIMES],
+        );
+    }
+
+    #[test]
+    fn day_time_duration() {
+        check(
+            |s| xsd_rs::lexical::DayTimeDuration::new(s).is_ok(),
+            &format!("-?P{day_time}", day_time = day_time()),
+            &[SIGNS, DESIGNATORS, &["", "1Y"], &["", "2M"], DAYS, TIMES],
+        );
+    }
+
+    #[test]
+    fn year_month_duration() {
+        check(
+            |s| xsd_rs::lexical::YearMonthDuration::new(s).is_ok(),
+            &format!("-?P{YEAR_MONTH}"),
+            &[SIGNS, DESIGNATORS, YEARS, MONTHS, &["", "3D"], &["", "T1H", "T"]],
+        );
+    }
+}

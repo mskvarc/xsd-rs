@@ -1,8 +1,11 @@
 //! Lexical space of the `xsd:duration` datatype and its restrictions.
 
-use super::{Lexical, LexicalFormOf, date_time::parse_seconds_decimal};
-use static_regular_grammar::RegularGrammar;
-
+use super::{
+    LexicalFormOf,
+    date_time::parse_seconds_decimal,
+    grammar::{all, duration},
+};
+use crate::macros::str_newtype;
 /// Lexical space of the `xsd:dayTimeDuration` datatype.
 pub mod day_time_duration;
 pub use day_time_duration::{DayTimeDuration, DayTimeDurationBuf, InvalidDayTimeDuration};
@@ -11,32 +14,46 @@ pub use day_time_duration::{DayTimeDuration, DayTimeDurationBuf, InvalidDayTimeD
 pub mod year_month_duration;
 pub use year_month_duration::{InvalidYearMonthDuration, YearMonthDuration, YearMonthDurationBuf};
 
-/// Duration.
-///
-/// ```abnf
-/// duration = [ "-" ] %s"P" ((year-month [ day-time ]) / day-time)
-///
-/// year-month = (year [ month ]) / month
-///
-/// year = 1*DIGIT %s"Y"
-///
-/// month = 1*DIGIT %s"M"
-///
-/// day-time = (day [ time ]) / time
-///
-/// day = 1*DIGIT %s"D"
-///
-/// time = %s"T" ((hour [ minute ] [ second ]) / (minute [ second ]) / second)
-///
-/// hour = 1*DIGIT %s"H"
-///
-/// minute = 1*DIGIT %s"M"
-///
-/// second = ((1*DIGIT ["." *DIGIT] ) / "." 1*DIGIT) %s"S"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(DurationBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct Duration(str);
+str_newtype! {
+    /// Duration.
+    ///
+    /// ```abnf
+    /// duration = [ "-" ] %s"P" ((year-month [ day-time ]) / day-time)
+    ///
+    /// year-month = (year [ month ]) / month
+    ///
+    /// year = 1*DIGIT %s"Y"
+    ///
+    /// month = 1*DIGIT %s"M"
+    ///
+    /// day-time = (day [ time ]) / time
+    ///
+    /// day = 1*DIGIT %s"D"
+    ///
+    /// time = %s"T" ((hour [ minute ] [ second ]) / (minute [ second ]) / second)
+    ///
+    /// hour = 1*DIGIT %s"H"
+    ///
+    /// minute = 1*DIGIT %s"M"
+    ///
+    /// second = ((1*DIGIT ["." *DIGIT] ) / "." 1*DIGIT) %s"S"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct Duration(str);
+
+    /// Owned Duration.
+    pub struct DurationBuf(String);
+
+    pub struct InvalidDuration;
+
+    name: "Duration",
+    as_ref: as_duration,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| duration(s, b"YMD", true))
+}
 
 impl Duration {
     /// Splits this lexical form into its date and time components.
@@ -117,14 +134,6 @@ impl Duration {
         }
 
         result
-    }
-}
-
-impl Lexical for Duration {
-    type Error = InvalidDuration<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidDuration(value.to_owned()))
     }
 }
 

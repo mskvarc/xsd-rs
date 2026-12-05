@@ -1,20 +1,37 @@
-use super::{Lexical, LexicalFormOf};
-use static_regular_grammar::RegularGrammar;
+use super::LexicalFormOf;
+use crate::{
+    lexical::grammar::{all, duration},
+    macros::str_newtype,
+};
 
-/// Year Month Duration.
-///
-/// ```abnf
-/// duration = [ "-" ] %s"P" year-month
-///
-/// year-month = (year [ month ]) / month
-///
-/// year = 1*DIGIT %s"Y"
-///
-/// month = 1*DIGIT %s"M"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(YearMonthDurationBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct YearMonthDuration(str);
+str_newtype! {
+    /// Year Month Duration.
+    ///
+    /// ```abnf
+    /// duration = [ "-" ] %s"P" year-month
+    ///
+    /// year-month = (year [ month ]) / month
+    ///
+    /// year = 1*DIGIT %s"Y"
+    ///
+    /// month = 1*DIGIT %s"M"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct YearMonthDuration(str);
+
+    /// Owned YearMonthDuration.
+    pub struct YearMonthDurationBuf(String);
+
+    pub struct InvalidYearMonthDuration;
+
+    name: "YearMonthDuration",
+    as_ref: as_year_month_duration,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| duration(s, b"YM", false))
+}
 
 impl YearMonthDuration {
     /// Splits this lexical form into its year and month components.
@@ -63,14 +80,6 @@ impl YearMonthDuration {
         }
 
         result
-    }
-}
-
-impl Lexical for YearMonthDuration {
-    type Error = InvalidYearMonthDuration<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidYearMonthDuration(value.to_owned()))
     }
 }
 
