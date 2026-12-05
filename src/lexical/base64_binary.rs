@@ -1,40 +1,27 @@
-use crate::lexical::lexical_form;
+use crate::macros::str_newtype;
 
 use std::{
-    borrow::{Borrow, ToOwned},
+    borrow::ToOwned,
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
 };
 
-lexical_form! {
+str_newtype! {
     /// Base 64 string.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#base64Binary>
-    ty: Base64Binary,
+    pub struct Base64Binary(str);
 
     /// Owned base 64 string.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#base64Binary>
-    buffer: Base64BinaryBuf,
+    pub struct Base64BinaryBuf(String);
 
-    /// Creates a new base 64 string from a string.
-    ///
-    /// If the input string is ot a [valid XSD base 64 string](https://www.w3.org/TR/xmlschema-2/#base64Binary),
-    /// an [`InvalidBase64Binary`] error is returned.
-    new,
+    pub struct InvalidBase64Binary;
 
-    /// Creates a new base 64 string from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD base 64 string](https://www.w3.org/TR/xmlschema-2/#base64Binary).
-    new_unchecked,
-
-    value: crate::Base64BinaryBuf,
-    error: InvalidBase64Binary,
-    as_ref: as_base_64_binary,
-    parent_forms: {}
+    datatype: "base64Binary",
+    as_ref: as_base64_binary,
+    validate: validate,
 }
 
 impl Base64Binary {
@@ -78,24 +65,12 @@ impl PartialOrd for Base64Binary {
 
 impl Default for Base64BinaryBuf {
     fn default() -> Self {
-        unsafe { Self::new_unchecked(Vec::new()) }
+        unsafe { Self::new_unchecked(String::new()) }
     }
 }
 
-impl PartialOrd for Base64BinaryBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for Base64BinaryBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_base_64_binary().cmp(other.as_base_64_binary())
-    }
-}
-
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

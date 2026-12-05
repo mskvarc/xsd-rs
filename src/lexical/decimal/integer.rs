@@ -1,10 +1,8 @@
-use crate::lexical::lexical_form;
+use crate::macros::str_newtype;
 
 use super::{Decimal, DecimalBuf, Overflow, Sign};
 use std::{
-    borrow::{Borrow, ToOwned},
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
     str::FromStr,
 };
@@ -15,36 +13,25 @@ mod non_positive_integer;
 pub use non_negative_integer::*;
 pub use non_positive_integer::*;
 
-lexical_form! {
+str_newtype! {
     /// Integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#integer>
-    ty: Integer,
+    pub struct Integer(str);
 
     /// Owned integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#integer>
-    buffer: IntegerBuf,
+    pub struct IntegerBuf(String);
 
-    /// Creates a new integer from a string.
-    ///
-    /// If the input string is ot a [valid XSD integer](https://www.w3.org/TR/xmlschema-2/#integer),
-    /// an [`InvalidInteger`] error is returned.
-    new,
+    pub struct InvalidInteger;
 
-    /// Creates a new integer from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD integer](https://www.w3.org/TR/xmlschema-2/#integer).
-    new_unchecked,
-
-    value: crate::Integer,
-    error: InvalidInteger,
+    datatype: "integer",
     as_ref: as_integer,
+    validate: validate,
     parent_forms: {
-        as_decimal: Decimal, DecimalBuf
-    }
+        as_decimal: Decimal, DecimalBuf,
+    },
 }
 
 impl Integer {
@@ -52,7 +39,7 @@ impl Integer {
     /// and `false` is the number is zero or negative.
     pub fn is_positive(&self) -> bool {
         let mut sign_positive = true;
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'+' | b'0' => (),
                 b'-' => sign_positive = false,
@@ -67,7 +54,7 @@ impl Integer {
     /// and `false` is the number is zero or positive.
     pub fn is_negative(&self) -> bool {
         let mut sign_negative = true;
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'-' | b'0' => (),
                 b'+' => sign_negative = false,
@@ -81,7 +68,7 @@ impl Integer {
     /// Returns `true` if `self` is zero
     /// and `false` otherwise.
     pub fn is_zero(&self) -> bool {
-        for c in &self.0 {
+        for c in self.0.bytes() {
             if !matches!(c, b'+' | b'-' | b'0') {
                 return false;
             }
@@ -93,13 +80,13 @@ impl Integer {
     /// Returns `true` if `self` is positive or zero
     /// and `false` is negative.
     pub fn is_non_negative(&self) -> bool {
-        self.0[0] != b'-'
+        self.0.as_bytes()[0] != b'-'
     }
 
     /// Returns the sign of this integer.
     pub fn sign(&self) -> Sign {
         let mut sign_positive = true;
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'+' | b'0' => (),
                 b'-' => sign_positive = false,
@@ -121,7 +108,7 @@ impl Integer {
     /// The returned integer is in canonical form (without leading zeros).
     pub fn abs(&self) -> &NonNegativeInteger {
         let mut last_zero = 0;
-        for (i, c) in self.0.iter().enumerate() {
+        for (i, c) in self.0.bytes().enumerate() {
             match c {
                 b'+' | b'-' => (),
                 b'0' => last_zero = i,
@@ -138,7 +125,7 @@ impl Integer {
             unsafe { Self::new_unchecked(&self.0[self.0.len() - 1..]) }
         } else {
             let mut last_zero = 0;
-            for (i, c) in self.0.iter().enumerate() {
+            for (i, c) in self.0.bytes().enumerate() {
                 match c {
                     b'+' => (),
                     b'0' => last_zero = i,
@@ -231,18 +218,6 @@ impl Default for IntegerBuf {
     }
 }
 
-impl PartialOrd for IntegerBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for IntegerBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_integer().cmp(other.as_integer())
-    }
-}
-
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
@@ -286,8 +261,8 @@ number_conversion! {
     isize
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

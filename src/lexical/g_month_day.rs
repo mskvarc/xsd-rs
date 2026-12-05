@@ -36,7 +36,7 @@ str_newtype! {
 
     pub struct InvalidGMonthDay;
 
-    name: "GMonthDay",
+    datatype: "gMonthDay",
     as_ref: as_g_month_day,
     validate: validate,
 }

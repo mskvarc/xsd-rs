@@ -185,7 +185,7 @@ impl FromStr for NonPositiveInteger {
 
     #[inline(always)]
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let l = lexical::NonPositiveInteger::new(s)?;
+        let l = lexical::NonPositiveInteger::new(s).map_err(lexical::InvalidNonPositiveInteger::into_owned)?;
         Ok(l.into())
     }
 }

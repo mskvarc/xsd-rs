@@ -14,7 +14,7 @@ str_newtype! {
 
     pub struct InvalidLanguage;
 
-    name: "Language",
+    datatype: "language",
     as_ref: as_language,
     validate: validate,
 }

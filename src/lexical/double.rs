@@ -1,67 +1,53 @@
 //! Lexical space of the `xsd:double` datatype.
 
-use super::{Decimal, Float, FloatBuf, Integer, Overflow, lexical_form};
-use std::{
-    borrow::{Borrow, ToOwned},
-    fmt,
-    hash::Hash,
-};
+use super::{Decimal, Float, FloatBuf, Integer, Overflow};
+use crate::macros::str_newtype;
+use std::hash::Hash;
 
-lexical_form! {
+str_newtype! {
     /// Double number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#double>
-    ty: Double,
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct Double(str);
 
     /// Owned double number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#double>
-    buffer: DoubleBuf,
+    pub struct DoubleBuf(String);
 
-    /// Creates a new double from a string.
-    ///
-    /// If the input string is ot a [valid XSD double](https://www.w3.org/TR/xmlschema-2/#double),
-    /// an [`InvalidDouble`] error is returned.
-    new,
+    pub struct InvalidDouble;
 
-    /// Creates a new double from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD double](https://www.w3.org/TR/xmlschema-2/#double).
-    new_unchecked,
-
-    value: crate::Double,
-    error: InvalidDouble,
+    datatype: "double",
     as_ref: as_double,
-    parent_forms: {}
+    validate: validate,
 }
 
 /// The `NaN` lexical form.
-pub const NAN: &Double = unsafe { Double::new_unchecked_from_slice(b"NaN") };
+pub const NAN: &Double = unsafe { Double::new_unchecked("NaN") };
 /// The `INF` lexical form.
-pub const POSITIVE_INFINITY: &Double = unsafe { Double::new_unchecked_from_slice(b"INF") };
+pub const POSITIVE_INFINITY: &Double = unsafe { Double::new_unchecked("INF") };
 /// The `-INF` lexical form.
-pub const NEGATIVE_INFINITY: &Double = unsafe { Double::new_unchecked_from_slice(b"-INF") };
+pub const NEGATIVE_INFINITY: &Double = unsafe { Double::new_unchecked("-INF") };
 
 impl Double {
     /// Checks whether this lexical form denotes an infinity.
     pub fn is_infinite(&self) -> bool {
-        matches!(&self.0, b"INF" | b"-INF")
+        matches!(&self.0, "INF" | "-INF")
     }
 
     /// Checks whether this lexical form denotes a finite number.
     pub fn is_finite(&self) -> bool {
-        !matches!(&self.0, b"INF" | b"-INF" | b"NaN")
+        !matches!(&self.0, "INF" | "-INF" | "NaN")
     }
 
     /// Checks whether this lexical form denotes `NaN`.
     pub fn is_nan(&self) -> bool {
-        &self.0 == b"NaN"
+        &self.0 == "NaN"
     }
 
     fn exponent_separator_index(&self) -> Option<usize> {
-        for (i, c) in self.0.iter().enumerate() {
+        for (i, c) in self.0.bytes().enumerate() {
             if matches!(c, b'e' | b'E') {
                 return Some(i);
             }
@@ -95,20 +81,6 @@ impl Double {
     /// Interprets this lexical form as a [`Double`](crate::Double) value.
     pub fn value(&self) -> crate::Double {
         self.into()
-    }
-}
-
-impl PartialEq for Double {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
-}
-
-impl Eq for Double {}
-
-impl Hash for Double {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state)
     }
 }
 
@@ -234,8 +206,8 @@ impl DoubleBuf {
     }
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    s == b"INF" || s == b"-INF" || s == b"NaN" || check_normal(s.iter().cloned())
+fn validate(s: &str) -> bool {
+    matches!(s, "INF" | "-INF" | "NaN") || check_normal(s.bytes())
 }
 
 fn check_normal<C: Iterator<Item = u8>>(mut chars: C) -> bool {

@@ -199,7 +199,7 @@ impl FromStr for NonNegativeInteger {
 
     #[inline(always)]
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let l = lexical::NonNegativeInteger::new(s)?;
+        let l = lexical::NonNegativeInteger::new(s).map_err(lexical::InvalidNonNegativeInteger::into_owned)?;
         Ok(l.into())
     }
 }

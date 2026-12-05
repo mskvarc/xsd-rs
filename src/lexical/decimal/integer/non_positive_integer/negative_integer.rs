@@ -1,53 +1,43 @@
-use crate::lexical::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger, NonNegativeIntegerBuf, lexical_form};
+use crate::{
+    lexical::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger, NonNegativeIntegerBuf},
+    macros::str_newtype,
+};
 
 use super::Overflow;
 use std::{
-    borrow::{Borrow, ToOwned},
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
     str::FromStr,
 };
 
-lexical_form! {
+str_newtype! {
     /// Negative integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#negativeInteger>
-    ty: NegativeInteger,
+    pub struct NegativeInteger(str);
 
     /// Owned negative integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#negativeInteger>
-    buffer: NegativeIntegerBuf,
+    pub struct NegativeIntegerBuf(String);
 
-    /// Creates a new negative integer from a string.
-    ///
-    /// If the input string is ot a [valid XSD negative integer](https://www.w3.org/TR/xmlschema-2/#negativeInteger),
-    /// an [`InvalidNegativeInteger`] error is returned.
-    new,
+    pub struct InvalidNegativeInteger;
 
-    /// Creates a new positive integer from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD negative integer](https://www.w3.org/TR/xmlschema-2/#negativeInteger).
-    new_unchecked,
-
-    value: crate::NegativeInteger,
-    error: InvalidNegativeInteger,
+    datatype: "negativeInteger",
     as_ref: as_negative_integer,
+    validate: validate,
     parent_forms: {
         as_non_positive_integer: NonNegativeInteger, NonNegativeIntegerBuf,
         as_integer: Integer, IntegerBuf,
-        as_decimal: Decimal, DecimalBuf
-    }
+        as_decimal: Decimal, DecimalBuf,
+    },
 }
 
 impl NegativeInteger {
     /// Returns the canonical form of the absolute value of `self` (without leading zeros).
     pub fn abs(&self) -> &NonNegativeInteger {
         let mut last_zero = 0;
-        for (i, c) in self.0.iter().enumerate() {
+        for (i, c) in self.0.bytes().enumerate() {
             match c {
                 b'-' => (),
                 b'0' => last_zero = i,
@@ -104,18 +94,6 @@ impl NegativeIntegerBuf {
     }
 }
 
-impl PartialOrd for NegativeIntegerBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for NegativeIntegerBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_integer().cmp(other.as_integer())
-    }
-}
-
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
@@ -159,8 +137,8 @@ number_conversion! {
     isize
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

@@ -1,8 +1,6 @@
-use super::lexical_form;
+use crate::macros::str_newtype;
 use std::{
-    borrow::{Borrow, ToOwned},
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
 };
 
@@ -41,34 +39,22 @@ mod integer;
 
 pub use integer::*;
 
-lexical_form! {
+str_newtype! {
     /// Decimal number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#decimal>
-    ty: Decimal,
+    pub struct Decimal(str);
 
     /// Owned decimal number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#decimal>
-    buffer: DecimalBuf,
+    pub struct DecimalBuf(String);
 
-    /// Creates a new decimal from a string.
-    ///
-    /// If the input string is ot a [valid XSD decimal](https://www.w3.org/TR/xmlschema-2/#decimal),
-    /// an [`InvalidDecimal`] error is returned.
-    new,
+    pub struct InvalidDecimal;
 
-    /// Creates a new decimal from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD decimal](https://www.w3.org/TR/xmlschema-2/#decimal).
-    new_unchecked,
-
-    value: crate::Decimal,
-    error: InvalidDecimal,
+    datatype: "decimal",
     as_ref: as_decimal,
-    parent_forms: {}
+    validate: validate,
 }
 
 impl Decimal {
@@ -76,7 +62,7 @@ impl Decimal {
     /// and `false` is the number is zero or negative.
     pub fn is_positive(&self) -> bool {
         let mut sign_positive = true;
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'+' | b'0' | b'.' => (),
                 b'-' => sign_positive = false,
@@ -91,7 +77,7 @@ impl Decimal {
     /// and `false` is the number is zero or positive.
     pub fn is_negative(&self) -> bool {
         let mut sign_negative = true;
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'-' | b'0' | b'.' => (),
                 b'+' => sign_negative = false,
@@ -105,7 +91,7 @@ impl Decimal {
     /// Returns `true` if `self` is zero
     /// and `false` otherwise.
     pub fn is_zero(&self) -> bool {
-        for c in &self.0 {
+        for c in self.0.bytes() {
             if !matches!(c, b'+' | b'-' | b'0' | b'.') {
                 return false;
             }
@@ -117,7 +103,7 @@ impl Decimal {
     /// Returns the sign of this decimal.
     pub fn sign(&self) -> Sign {
         let mut sign_positive = true;
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'+' | b'0' | b'.' => (),
                 b'-' => sign_positive = false,
@@ -409,8 +395,8 @@ impl AsRef<str> for FractionalPart {
     }
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

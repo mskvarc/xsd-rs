@@ -212,7 +212,7 @@ impl FromStr for Integer {
 
     #[inline(always)]
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let l = lexical::Integer::new(s)?;
+        let l = lexical::Integer::new(s).map_err(lexical::InvalidInteger::into_owned)?;
         Ok(l.into())
     }
 }

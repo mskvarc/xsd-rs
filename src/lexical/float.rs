@@ -1,67 +1,53 @@
 //! Lexical space of the `xsd:float` datatype.
 
-use super::{Decimal, Integer, NonNegativeInteger, NonPositiveInteger, Overflow, lexical_form};
-use std::{
-    borrow::{Borrow, ToOwned},
-    fmt,
-    hash::Hash,
-};
+use super::{Decimal, Integer, NonNegativeInteger, NonPositiveInteger, Overflow};
+use crate::macros::str_newtype;
+use std::hash::Hash;
 
-lexical_form! {
+str_newtype! {
     /// Float number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#float>
-    ty: Float,
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct Float(str);
 
     /// Owned float number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#float>
-    buffer: FloatBuf,
+    pub struct FloatBuf(String);
 
-    /// Creates a new float from a string.
-    ///
-    /// If the input string is ot a [valid XSD float](https://www.w3.org/TR/xmlschema-2/#float),
-    /// an [`InvalidFloat`] error is returned.
-    new,
+    pub struct InvalidFloat;
 
-    /// Creates a new float from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD float](https://www.w3.org/TR/xmlschema-2/#float).
-    new_unchecked,
-
-    value: crate::Float,
-    error: InvalidFloat,
+    datatype: "float",
     as_ref: as_float,
-    parent_forms: {}
+    validate: validate,
 }
 
 /// The `NaN` lexical form.
-pub const NAN: &Float = unsafe { Float::new_unchecked_from_slice(b"NaN") };
+pub const NAN: &Float = unsafe { Float::new_unchecked("NaN") };
 /// The `INF` lexical form.
-pub const POSITIVE_INFINITY: &Float = unsafe { Float::new_unchecked_from_slice(b"INF") };
+pub const POSITIVE_INFINITY: &Float = unsafe { Float::new_unchecked("INF") };
 /// The `-INF` lexical form.
-pub const NEGATIVE_INFINITY: &Float = unsafe { Float::new_unchecked_from_slice(b"-INF") };
+pub const NEGATIVE_INFINITY: &Float = unsafe { Float::new_unchecked("-INF") };
 
 impl Float {
     /// Checks whether this lexical form denotes an infinity.
     pub fn is_infinite(&self) -> bool {
-        matches!(&self.0, b"INF" | b"-INF")
+        matches!(&self.0, "INF" | "-INF")
     }
 
     /// Checks whether this lexical form denotes a finite number.
     pub fn is_finite(&self) -> bool {
-        !matches!(&self.0, b"INF" | b"-INF" | b"NaN")
+        !matches!(&self.0, "INF" | "-INF" | "NaN")
     }
 
     /// Checks whether this lexical form denotes `NaN`.
     pub fn is_nan(&self) -> bool {
-        &self.0 == b"NaN"
+        &self.0 == "NaN"
     }
 
     fn exponent_separator_index(&self) -> Option<usize> {
-        for (i, c) in self.0.iter().enumerate() {
+        for (i, c) in self.0.bytes().enumerate() {
             if matches!(c, b'e' | b'E') {
                 return Some(i);
             }
@@ -95,20 +81,6 @@ impl Float {
     /// Interprets this lexical form as a [`Float`](crate::Float) value.
     pub fn value(&self) -> crate::Float {
         self.into()
-    }
-}
-
-impl PartialEq for Float {
-    fn eq(&self, other: &Self) -> bool {
-        self.as_bytes() == other.as_bytes()
-    }
-}
-
-impl Eq for Float {}
-
-impl Hash for Float {
-    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.as_bytes().hash(state)
     }
 }
 
@@ -236,8 +208,8 @@ impl FloatBuf {
     }
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    s == b"INF" || s == b"-INF" || s == b"NaN" || check_normal(s.iter().cloned())
+fn validate(s: &str) -> bool {
+    matches!(s, "INF" | "-INF" | "NaN") || check_normal(s.bytes())
 }
 
 fn check_normal<C: Iterator<Item = u8>>(mut chars: C) -> bool {

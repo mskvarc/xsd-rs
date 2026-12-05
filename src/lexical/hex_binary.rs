@@ -1,40 +1,27 @@
-use crate::lexical::lexical_form;
+use crate::macros::str_newtype;
 
 use std::{
-    borrow::{Borrow, ToOwned},
+    borrow::ToOwned,
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
 };
 
-lexical_form! {
+str_newtype! {
     /// Hexadecimal string.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#hexBinary>
-    ty: HexBinary,
+    pub struct HexBinary(str);
 
     /// Owned hexadecimal string.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#hexBinary>
-    buffer: HexBinaryBuf,
+    pub struct HexBinaryBuf(String);
 
-    /// Creates a new hexadecimal string from a string.
-    ///
-    /// If the input string is ot a [valid XSD hexadecimal string](https://www.w3.org/TR/xmlschema-2/#hexBinary),
-    /// an [`InvalidHexBinary`] error is returned.
-    new,
+    pub struct InvalidHexBinary;
 
-    /// Creates a new hexadecimal string from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD hexadecimal string](https://www.w3.org/TR/xmlschema-2/#hexBinary).
-    new_unchecked,
-
-    value: crate::HexBinaryBuf,
-    error: InvalidHexBinary,
+    datatype: "hexBinary",
     as_ref: as_hex_binary,
-    parent_forms: {}
+    validate: validate,
 }
 
 impl HexBinary {
@@ -78,24 +65,12 @@ impl PartialOrd for HexBinary {
 
 impl Default for HexBinaryBuf {
     fn default() -> Self {
-        unsafe { Self::new_unchecked(Vec::new()) }
+        unsafe { Self::new_unchecked(String::new()) }
     }
 }
 
-impl PartialOrd for HexBinaryBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for HexBinaryBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_hex_binary().cmp(other.as_hex_binary())
-    }
-}
-
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

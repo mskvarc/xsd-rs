@@ -137,7 +137,7 @@ impl FromStr for Float {
     type Err = lexical::InvalidFloat;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let l = lexical::Float::new(s)?;
+        let l = lexical::Float::new(s).map_err(lexical::InvalidFloat::into_owned)?;
         Ok(l.into())
     }
 }

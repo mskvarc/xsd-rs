@@ -19,7 +19,7 @@ str_newtype! {
 
     pub struct InvalidId;
 
-    name: "Id",
+    datatype: "ID",
     as_ref: as_id,
     validate: xml_name::is_nc_name,
 }

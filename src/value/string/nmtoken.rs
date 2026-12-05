@@ -19,8 +19,8 @@ str_newtype! {
 
     pub struct InvalidNMToken;
 
-    name: "NMToken",
-    as_ref: as_n_m_token,
+    datatype: "NMTOKEN",
+    as_ref: as_nmtoken,
     validate: xml_name::is_nmtoken,
 }
 

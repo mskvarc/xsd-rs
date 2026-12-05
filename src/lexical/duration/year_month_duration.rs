@@ -24,7 +24,7 @@ str_newtype! {
 
     pub struct InvalidYearMonthDuration;
 
-    name: "YearMonthDuration",
+    datatype: "yearMonthDuration",
     as_ref: as_year_month_duration,
     validate: validate,
 }

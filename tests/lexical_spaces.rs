@@ -342,3 +342,23 @@ mod names {
         );
     }
 }
+
+mod strings {
+    use super::{assert_lexical_space, inputs};
+
+    const FRAGMENTS: &[&str] = &["a", "é", " ", "  ", "\t", "\n", "\r", "\u{a0}", "b c"];
+
+    #[test]
+    fn normalized_string() {
+        assert_lexical_space(|s| xsd_rs::NormalizedStr::new(s).is_ok(), r"[^\t\n\r]*", &inputs(FRAGMENTS, 4, 20_000, 8));
+    }
+
+    #[test]
+    fn token() {
+        assert_lexical_space(
+            |s| xsd_rs::Token::new(s).is_ok(),
+            r"([^\t\n\r ]+( [^\t\n\r ]+)*)?",
+            &inputs(FRAGMENTS, 4, 20_000, 8),
+        );
+    }
+}

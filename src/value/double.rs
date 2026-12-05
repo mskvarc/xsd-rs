@@ -135,7 +135,7 @@ impl FromStr for Double {
     type Err = lexical::InvalidDouble;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let l = lexical::Double::new(s)?;
+        let l = lexical::Double::new(s).map_err(lexical::InvalidDouble::into_owned)?;
         Ok(l.into())
     }
 }

@@ -1,10 +1,8 @@
-use crate::lexical::lexical_form;
+use crate::macros::str_newtype;
 
 use super::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger, Overflow, Sign};
 use std::{
-    borrow::{Borrow, ToOwned},
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
     str::FromStr,
 };
@@ -13,44 +11,33 @@ mod negative_integer;
 
 pub use negative_integer::*;
 
-lexical_form! {
+str_newtype! {
     /// Non positive integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#nonPositiveInteger>
-    ty: NonPositiveInteger,
+    pub struct NonPositiveInteger(str);
 
     /// Owned non positive integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#nonPositiveInteger>
-    buffer: NonPositiveIntegerBuf,
+    pub struct NonPositiveIntegerBuf(String);
 
-    /// Creates a new non positive integer from a string.
-    ///
-    /// If the input string is ot a [valid XSD non positive integer](https://www.w3.org/TR/xmlschema-2/#nonPositiveInteger),
-    /// an [`InvalidNonPositiveInteger`] error is returned.
-    new,
+    pub struct InvalidNonPositiveInteger;
 
-    /// Creates a new non positive integer from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD non positive integer](https://www.w3.org/TR/xmlschema-2/#nonPositiveInteger).
-    new_unchecked,
-
-    value: crate::NonPositiveInteger,
-    error: InvalidNonPositiveInteger,
+    datatype: "nonPositiveInteger",
     as_ref: as_non_positive_integer,
+    validate: validate,
     parent_forms: {
         as_integer: Integer, IntegerBuf,
-        as_decimal: Decimal, DecimalBuf
-    }
+        as_decimal: Decimal, DecimalBuf,
+    },
 }
 
 impl NonPositiveInteger {
     /// Returns `true` if `self` is negative
     /// and `false` is the number is zero.
     pub fn is_negative(&self) -> bool {
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'-' | b'0' => (),
                 _ => return true,
@@ -63,7 +50,7 @@ impl NonPositiveInteger {
     /// Returns `true` if `self` is zero
     /// and `false` otherwise.
     pub fn is_zero(&self) -> bool {
-        for c in &self.0 {
+        for c in self.0.bytes() {
             if !matches!(c, b'-' | b'0') {
                 return false;
             }
@@ -74,7 +61,7 @@ impl NonPositiveInteger {
 
     /// Returns the sign of this integer.
     pub fn sign(&self) -> Sign {
-        for c in &self.0 {
+        for c in self.0.bytes() {
             match c {
                 b'-' | b'0' => (),
                 _ => return Sign::Negative,
@@ -89,7 +76,7 @@ impl NonPositiveInteger {
     /// The returned integer is in canonical form (without leading zeros).
     pub fn abs(&self) -> &NonNegativeInteger {
         let mut last_zero = 0;
-        for (i, c) in self.0.iter().enumerate() {
+        for (i, c) in self.0.bytes().enumerate() {
             match c {
                 b'+' | b'-' => (),
                 b'0' => last_zero = i,
@@ -184,18 +171,6 @@ impl Default for NonPositiveIntegerBuf {
     }
 }
 
-impl PartialOrd for NonPositiveIntegerBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for NonPositiveIntegerBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_integer().cmp(other.as_integer())
-    }
-}
-
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
@@ -239,8 +214,8 @@ number_conversion! {
     isize
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

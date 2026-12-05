@@ -1,11 +1,17 @@
-/// Defines a validated string type.
+/// Defines a validated string type: the lexical form of an XSD datatype.
 ///
 /// Expands to an unsized `str` newtype, its owned `String` buffer, and the
 /// error raised when a string fails `validate`, a `fn(&str) -> bool` that
-/// decides membership in the type's lexical space. The newtype implements
-/// [`Lexical`](crate::lexical::Lexical); every other trait, comparisons
-/// included, is the caller's to derive or implement on it, and the buffer
-/// delegates its own comparisons and hashing to the newtype.
+/// decides membership in the lexical space of `xsd:{datatype}`.
+///
+/// The newtype implements [`Lexical`](crate::lexical::Lexical), conversions
+/// and formatting. Comparisons and hashing are the caller's to derive or
+/// implement on the newtype, as they may follow the value rather than the
+/// spelling; the buffer delegates its own to the newtype.
+///
+/// Each entry of `parent_forms`, `as_parent: Parent, ParentBuf`, declares
+/// that the lexical space is a subset of that of `Parent`, and adds the
+/// conversions between the two.
 macro_rules! str_newtype {
     {
         $(#[$ty_meta:meta])*
@@ -16,30 +22,41 @@ macro_rules! str_newtype {
 
         pub struct $error:ident;
 
-        name: $name:literal,
+        datatype: $datatype:literal,
         as_ref: $as_ref:ident,
-        validate: $validate:expr $(,)?
+        validate: $validate:expr
+        $(, parent_forms: { $($as_parent:ident: $parent:ty, $parent_buf:ty),* $(,)? })?
+        $(,)?
     } => {
         $(#[$ty_meta])*
         #[repr(transparent)]
         pub struct $ty(str);
 
-        #[doc = concat!("Error raised when a string is not a valid ", $name, ".")]
+        #[doc = concat!("Error raised when a string is not an `xsd:", $datatype, "` lexical form.")]
+        ///
+        /// It holds the rejected input.
         #[derive(Debug)]
         pub struct $error<T = String>(pub T);
 
+        impl<T: ?Sized + ToOwned> $error<&T> {
+            /// Takes ownership of the rejected input.
+            pub fn into_owned(self) -> $error<T::Owned> {
+                $error(self.0.to_owned())
+            }
+        }
+
         impl<T: ::core::fmt::Display> ::core::fmt::Display for $error<T> {
             fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
-                write!(f, concat!("Invalid ", $name, " `{}`"), self.0)
+                write!(f, concat!("invalid xsd:", $datatype, " `{}`"), self.0)
             }
         }
 
         impl<T: ::core::fmt::Debug + ::core::fmt::Display> ::std::error::Error for $error<T> {}
 
         impl $ty {
-            #[doc = concat!("Borrows `input` as a ", $name, ".")]
+            #[doc = concat!("Borrows `input` as an `xsd:", $datatype, "` lexical form.")]
             ///
-            #[doc = concat!("Returns [`", stringify!($error), "`] if `input` is not a valid ", $name, ".")]
+            #[doc = concat!("Returns [`", stringify!($error), "`] if it is not one.")]
             pub fn new<T: ?Sized + AsRef<str>>(input: &T) -> Result<&Self, $error<&T>> {
                 let s = input.as_ref();
                 if ($validate)(s) {
@@ -49,28 +66,23 @@ macro_rules! str_newtype {
                 }
             }
 
-            #[doc = concat!("Borrows `input` as a ", $name, " without validation.")]
+            #[doc = concat!("Borrows `input` as an `xsd:", $datatype, "` lexical form without validation.")]
             ///
             /// # Safety
             ///
-            #[doc = concat!("`input` must be a valid ", $name, ".")]
+            #[doc = concat!("`input` must be an `xsd:", $datatype, "` lexical form.")]
             pub const unsafe fn new_unchecked(input: &str) -> &Self {
                 // SAFETY: `Self` is a `repr(transparent)` wrapper of `str`.
                 unsafe { &*(input as *const str as *const Self) }
             }
 
-            #[doc = concat!("Checks that the characters of `input` form a valid ", $name, ".")]
-            pub fn validate(input: impl Iterator<Item = char>) -> bool {
-                ($validate)(&input.collect::<String>())
-            }
-
-            /// Returns this value as a string slice.
-            pub fn as_str(&self) -> &str {
+            /// Returns this lexical form as a string slice.
+            pub const fn as_str(&self) -> &str {
                 &self.0
             }
 
-            /// Returns this value as a byte slice.
-            pub fn as_bytes(&self) -> &[u8] {
+            /// Returns this lexical form as a byte slice.
+            pub const fn as_bytes(&self) -> &[u8] {
                 self.0.as_bytes()
             }
         }
@@ -79,7 +91,7 @@ macro_rules! str_newtype {
             type Error = $error;
 
             fn parse(value: &str) -> Result<&Self, $error> {
-                Self::new(value).map_err(|_| $error(value.to_owned()))
+                Self::new(value).map_err($error::into_owned)
             }
         }
 
@@ -154,9 +166,9 @@ macro_rules! str_newtype {
         pub struct $buf(String);
 
         impl $buf {
-            #[doc = concat!("Creates a ", $name, " from `input`.")]
+            #[doc = concat!("Creates an owned `xsd:", $datatype, "` lexical form from `input`.")]
             ///
-            #[doc = concat!("Returns [`", stringify!($error), "`] if `input` is not a valid ", $name, ".")]
+            #[doc = concat!("Returns [`", stringify!($error), "`] if it is not one.")]
             pub fn new(input: String) -> Result<Self, $error> {
                 if ($validate)(&input) {
                     Ok(Self(input))
@@ -165,36 +177,36 @@ macro_rules! str_newtype {
                 }
             }
 
-            #[doc = concat!("Creates a ", $name, " from `input` without validation.")]
+            #[doc = concat!("Creates an owned `xsd:", $datatype, "` lexical form from `input` without validation.")]
             ///
             /// # Safety
             ///
-            #[doc = concat!("`input` must be a valid ", $name, ".")]
+            #[doc = concat!("`input` must be an `xsd:", $datatype, "` lexical form.")]
             pub const unsafe fn new_unchecked(input: String) -> Self {
                 Self(input)
             }
 
-            #[doc = concat!("Borrows this value as a [`", stringify!($ty), "`].")]
+            #[doc = concat!("Borrows this lexical form as a [`", stringify!($ty), "`].")]
             pub fn $as_ref(&self) -> &$ty {
                 unsafe { $ty::new_unchecked(&self.0) }
             }
 
-            /// Returns this value as a string slice.
+            /// Returns this lexical form as a string slice.
             pub fn as_str(&self) -> &str {
                 &self.0
             }
 
-            /// Returns this value as a byte slice.
+            /// Returns this lexical form as a byte slice.
             pub fn as_bytes(&self) -> &[u8] {
                 self.0.as_bytes()
             }
 
-            /// Consumes this value, returning the underlying string.
+            /// Consumes this lexical form, returning the underlying string.
             pub fn into_string(self) -> String {
                 self.0
             }
 
-            /// Consumes this value, returning the underlying bytes.
+            /// Consumes this lexical form, returning the underlying bytes.
             pub fn into_bytes(self) -> Vec<u8> {
                 self.0.into_bytes()
             }
@@ -235,6 +247,12 @@ macro_rules! str_newtype {
         impl AsRef<[u8]> for $buf {
             fn as_ref(&self) -> &[u8] {
                 self.0.as_bytes()
+            }
+        }
+
+        impl<'a> From<&'a $buf> for &'a $ty {
+            fn from(value: &'a $buf) -> Self {
+                value.$as_ref()
             }
         }
 
@@ -290,6 +308,12 @@ macro_rules! str_newtype {
             }
         }
 
+        impl PartialEq<$buf> for $ty {
+            fn eq(&self, other: &$buf) -> bool {
+                self == other.$as_ref()
+            }
+        }
+
         impl Eq for $buf {}
 
         impl PartialOrd for $buf {
@@ -321,6 +345,60 @@ macro_rules! str_newtype {
                 self.$as_ref().hash(state)
             }
         }
+
+        $($(
+            impl $ty {
+                #[doc = concat!("Borrows this lexical form as a [`", stringify!($parent), "`], the lexical form it restricts.")]
+                pub fn $as_parent(&self) -> &$parent {
+                    self.into()
+                }
+            }
+
+            impl<'a> From<&'a $ty> for &'a $parent {
+                fn from(value: &'a $ty) -> Self {
+                    // SAFETY: the lexical space of `$ty` is a subset of that of `$parent`.
+                    unsafe { <$parent>::new_unchecked(&value.0) }
+                }
+            }
+
+            impl<'a> TryFrom<&'a $parent> for &'a $ty {
+                type Error = $error<&'a $parent>;
+
+                fn try_from(value: &'a $parent) -> Result<Self, Self::Error> {
+                    <$ty>::new(value)
+                }
+            }
+
+            impl TryFrom<$parent_buf> for $buf {
+                type Error = $error<$parent_buf>;
+
+                fn try_from(value: $parent_buf) -> Result<Self, Self::Error> {
+                    if ($validate)(value.as_str()) {
+                        Ok(Self(value.into_string()))
+                    } else {
+                        Err($error(value))
+                    }
+                }
+            }
+
+            impl AsRef<$parent> for $ty {
+                fn as_ref(&self) -> &$parent {
+                    self.into()
+                }
+            }
+
+            impl AsRef<$parent> for $buf {
+                fn as_ref(&self) -> &$parent {
+                    self.$as_ref().into()
+                }
+            }
+
+            impl PartialEq<$parent> for $ty {
+                fn eq(&self, other: &$parent) -> bool {
+                    self.as_str() == other.as_str()
+                }
+            }
+        )*)?
     };
 }
 

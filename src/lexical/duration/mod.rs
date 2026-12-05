@@ -46,7 +46,7 @@ str_newtype! {
 
     pub struct InvalidDuration;
 
-    name: "Duration",
+    datatype: "duration",
     as_ref: as_duration,
     validate: validate,
 }

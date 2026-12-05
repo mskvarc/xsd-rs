@@ -1,130 +1,23 @@
-use core::fmt;
-use std::{borrow::Borrow, ops::Deref, str::FromStr};
+use crate::{ParseXsd, macros::str_newtype};
 
-use crate::ParseXsd;
+str_newtype! {
+    /// Borrowed value space of the `xsd:normalizedString` datatype: strings
+    /// without carriage return, line feed or tab.
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct NormalizedStr(str);
 
-#[derive(Debug, thiserror::Error)]
-#[error("invalid normalized string `{0}`")]
-/// Error raised when a string is not in the `xsd:normalizedString`
-/// lexical space: it carries a carriage return, line feed or tab.
-pub struct InvalidNormalizedStr<T = String>(pub T);
+    /// Owned value space of the `xsd:normalizedString` datatype.
+    pub struct NormalizedString(String);
 
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[repr(transparent)]
-/// Borrowed value space of the `xsd:normalizedString` datatype.
-pub struct NormalizedStr(str);
+    pub struct InvalidNormalizedStr;
 
-impl NormalizedStr {
-    /// Borrows a string as a normalized string.
-    ///
-    /// Returns [`InvalidNormalizedStr`] if it carries a carriage return,
-    /// line feed or tab.
-    pub fn new(value: &str) -> Result<&Self, InvalidNormalizedStr<&str>> {
-        if Self::validate(value) {
-            Ok(unsafe { Self::new_unchecked(value) })
-        } else {
-            Err(InvalidNormalizedStr(value))
-        }
-    }
-
-    fn validate(value: &str) -> bool {
-        value.chars().all(|c| !matches!(c, '\t' | '\n' | '\r'))
-    }
-
-    /// Creates a new normalized string from the input `value` without
-    /// validation.
-    ///
-    /// # Safety
-    ///
-    /// The input `value` must be an XSD normalized string.
-    pub unsafe fn new_unchecked(value: &str) -> &Self {
-        unsafe { std::mem::transmute(value) }
-    }
-
-    /// Returns this value as a string slice.
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
+    datatype: "normalizedString",
+    as_ref: as_normalized_str,
+    validate: validate,
 }
 
-impl fmt::Display for NormalizedStr {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
-}
-
-impl ToOwned for NormalizedStr {
-    type Owned = NormalizedString;
-
-    fn to_owned(&self) -> Self::Owned {
-        NormalizedString(self.0.to_owned())
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-/// Owned value space of the `xsd:normalizedString` datatype.
-pub struct NormalizedString(String);
-
-impl NormalizedString {
-    /// Creates a normalized string from an owned string.
-    ///
-    /// Returns [`InvalidNormalizedStr`] if it carries a carriage return,
-    /// line feed or tab.
-    pub fn new(value: String) -> Result<Self, InvalidNormalizedStr> {
-        if NormalizedStr::validate(&value) {
-            Ok(Self(value))
-        } else {
-            Err(InvalidNormalizedStr(value))
-        }
-    }
-
-    /// Creates a new normalized string from the input `value` without
-    /// validation.
-    ///
-    /// # Safety
-    ///
-    /// The input `value` must be an XSD normalized string.
-    pub unsafe fn new_unchecked(value: String) -> Self {
-        Self(value)
-    }
-
-    /// Borrows this value as a [`NormalizedStr`].
-    pub fn as_normalized_str(&self) -> &NormalizedStr {
-        unsafe { NormalizedStr::new_unchecked(self.0.as_str()) }
-    }
-
-    /// Consumes this value, returning the underlying string.
-    pub fn into_string(self) -> String {
-        self.0
-    }
-}
-
-impl fmt::Display for NormalizedString {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
-    }
-}
-
-impl Borrow<NormalizedStr> for NormalizedString {
-    fn borrow(&self) -> &NormalizedStr {
-        self.as_normalized_str()
-    }
-}
-
-impl Deref for NormalizedString {
-    type Target = NormalizedStr;
-
-    fn deref(&self) -> &Self::Target {
-        self.as_normalized_str()
-    }
-}
-
-impl FromStr for NormalizedString {
-    type Err = InvalidNormalizedStr<String>;
-
-    fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Self::new(s.to_owned())
-    }
+fn validate(s: &str) -> bool {
+    !s.contains(['\t', '\n', '\r'])
 }
 
 impl ParseXsd for NormalizedString {

@@ -337,7 +337,7 @@ impl FromStr for Decimal {
 
     #[inline(always)]
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let l = lexical::DecimalBuf::new(s.to_owned()).map_err(|(e, _)| e)?;
+        let l = lexical::DecimalBuf::new(s.to_owned())?;
         Ok(l.into())
     }
 }

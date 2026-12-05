@@ -29,7 +29,7 @@ str_newtype! {
 
     pub struct InvalidQName;
 
-    name: "QName",
+    datatype: "QName",
     as_ref: as_q_name,
     validate: xml_name::is_q_name,
 }

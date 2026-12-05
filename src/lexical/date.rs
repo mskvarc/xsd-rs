@@ -42,7 +42,7 @@ str_newtype! {
 
     pub struct InvalidDate;
 
-    name: "Date",
+    datatype: "date",
     as_ref: as_date,
     validate: validate,
 }

@@ -19,8 +19,8 @@ str_newtype! {
 
     pub struct InvalidNCName;
 
-    name: "NCName",
-    as_ref: as_n_c_name,
+    datatype: "NCName",
+    as_ref: as_nc_name,
     validate: xml_name::is_nc_name,
 }
 

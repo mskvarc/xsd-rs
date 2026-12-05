@@ -1,44 +1,31 @@
 use super::LexicalFormOf;
-use crate::lexical::lexical_form;
+use crate::macros::str_newtype;
 use std::{
-    borrow::{Borrow, ToOwned},
+    borrow::ToOwned,
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
 };
 
-fn check_bytes(s: &[u8]) -> bool {
-    match std::str::from_utf8(s) {
-        Ok(s) => iri_rs::Uri::parse(s).is_ok(),
-        Err(_) => false,
-    }
+fn validate(s: &str) -> bool {
+    iri_rs::Uri::parse(s).is_ok()
 }
 
-lexical_form! {
+str_newtype! {
     /// XSD `anyURI` lexical form.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#anyURI>
-    ty: AnyUri,
+    pub struct AnyUri(str);
 
     /// Owned XSD `anyURI` lexical form.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#anyURI>
-    buffer: AnyUriBuf,
+    pub struct AnyUriBuf(String);
 
-    /// Creates a new `anyURI` from a string.
-    new,
+    pub struct InvalidAnyUri;
 
-    /// Creates a new `anyURI` from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a valid XSD `anyURI`.
-    new_unchecked,
-
-    value: crate::AnyUriBuf,
-    error: InvalidAnyUri,
+    datatype: "anyURI",
     as_ref: as_any_uri,
-    parent_forms: {}
+    validate: validate,
 }
 
 impl AnyUri {
@@ -86,18 +73,6 @@ impl Ord for AnyUri {
 impl PartialOrd for AnyUri {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
         Some(self.cmp(other))
-    }
-}
-
-impl PartialOrd for AnyUriBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for AnyUriBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_any_uri().cmp(other.as_any_uri())
     }
 }
 

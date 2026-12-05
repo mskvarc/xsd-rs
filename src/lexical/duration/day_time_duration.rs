@@ -33,7 +33,7 @@ str_newtype! {
 
     pub struct InvalidDayTimeDuration;
 
-    name: "DayTimeDuration",
+    datatype: "dayTimeDuration",
     as_ref: as_day_time_duration,
     validate: validate,
 }

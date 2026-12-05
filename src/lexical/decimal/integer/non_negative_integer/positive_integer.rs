@@ -1,53 +1,43 @@
-use crate::lexical::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger, lexical_form};
+use crate::{
+    lexical::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger},
+    macros::str_newtype,
+};
 
 use super::{NonNegativeIntegerBuf, Overflow};
 use std::{
-    borrow::{Borrow, ToOwned},
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
     str::FromStr,
 };
 
-lexical_form! {
+str_newtype! {
     /// Positive integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#positiveInteger>
-    ty: PositiveInteger,
+    pub struct PositiveInteger(str);
 
     /// Owned positive integer number.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#positiveInteger>
-    buffer: PositiveIntegerBuf,
+    pub struct PositiveIntegerBuf(String);
 
-    /// Creates a new positive integer from a string.
-    ///
-    /// If the input string is ot a [valid XSD positive integer](https://www.w3.org/TR/xmlschema-2/#positiveInteger),
-    /// an [`InvalidPositiveInteger`] error is returned.
-    new,
+    pub struct InvalidPositiveInteger;
 
-    /// Creates a new positive integer from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD positive integer](https://www.w3.org/TR/xmlschema-2/#positiveInteger).
-    new_unchecked,
-
-    value: crate::PositiveInteger,
-    error: InvalidPositiveInteger,
+    datatype: "positiveInteger",
     as_ref: as_positive_integer,
+    validate: validate,
     parent_forms: {
         as_non_negative_integer: NonNegativeInteger, NonNegativeIntegerBuf,
         as_integer: Integer, IntegerBuf,
-        as_decimal: Decimal, DecimalBuf
-    }
+        as_decimal: Decimal, DecimalBuf,
+    },
 }
 
 impl PositiveInteger {
     /// Returns the canonical form of `self` (without leading zeros).
     pub fn canonical(&self) -> &Self {
         let mut last_zero = 0;
-        for (i, c) in self.0.iter().enumerate() {
+        for (i, c) in self.0.bytes().enumerate() {
             match c {
                 b'+' => (),
                 b'0' => last_zero = i,
@@ -104,18 +94,6 @@ impl PositiveIntegerBuf {
     }
 }
 
-impl PartialOrd for PositiveIntegerBuf {
-    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        Some(self.cmp(other))
-    }
-}
-
-impl Ord for PositiveIntegerBuf {
-    fn cmp(&self, other: &Self) -> Ordering {
-        self.as_integer().cmp(other.as_integer())
-    }
-}
-
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
@@ -159,8 +137,8 @@ number_conversion! {
     isize
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    check(s.iter().copied())
+fn validate(s: &str) -> bool {
+    check(s.bytes())
 }
 
 fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {

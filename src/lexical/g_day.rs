@@ -33,7 +33,7 @@ str_newtype! {
 
     pub struct InvalidGDay;
 
-    name: "GDay",
+    datatype: "gDay",
     as_ref: as_g_day,
     validate: validate,
 }

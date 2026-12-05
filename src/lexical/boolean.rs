@@ -1,45 +1,32 @@
-use super::lexical_form;
+use crate::macros::str_newtype;
 use std::{
-    borrow::{Borrow, ToOwned},
+    borrow::ToOwned,
     cmp::Ordering,
-    fmt,
     hash::{Hash, Hasher},
 };
 
-lexical_form! {
+str_newtype! {
     /// Boolean.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#boolean>
-    ty: Boolean,
+    pub struct Boolean(str);
 
     /// Owned boolean.
     ///
     /// See: <https://www.w3.org/TR/xmlschema-2/#boolean>
-    buffer: BooleanBuf,
+    pub struct BooleanBuf(String);
 
-    /// Creates a new boolean from a string.
-    ///
-    /// If the input string is ot a [valid XSD boolean](https://www.w3.org/TR/xmlschema-2/#boolean),
-    /// an [`InvalidBoolean`] error is returned.
-    new,
+    pub struct InvalidBoolean;
 
-    /// Creates a new boolean from a string without checking it.
-    ///
-    /// # Safety
-    ///
-    /// The input string must be a [valid XSD boolean](https://www.w3.org/TR/xmlschema-2/#boolean).
-    new_unchecked,
-
-    value: crate::Boolean,
-    error: InvalidBoolean,
+    datatype: "boolean",
     as_ref: as_boolean,
-    parent_forms: {}
+    validate: validate,
 }
 
 impl Boolean {
     /// Interprets this lexical form as a boolean value.
     pub fn value(&self) -> crate::Boolean {
-        crate::Boolean(matches!(&self.0, b"true" | b"1"))
+        crate::Boolean(matches!(&self.0, "true" | "1"))
     }
 }
 
@@ -72,9 +59,9 @@ impl PartialOrd for Boolean {
 impl From<bool> for BooleanBuf {
     fn from(b: bool) -> Self {
         if b {
-            unsafe { BooleanBuf::new_unchecked(vec![b't', b'r', b'u', b'e']) }
+            unsafe { BooleanBuf::new_unchecked("true".to_owned()) }
         } else {
-            unsafe { BooleanBuf::new_unchecked(vec![b'f', b'a', b'l', b's', b'e']) }
+            unsafe { BooleanBuf::new_unchecked("false".to_owned()) }
         }
     }
 }
@@ -103,6 +90,6 @@ impl From<BooleanBuf> for bool {
     }
 }
 
-fn check_bytes(s: &[u8]) -> bool {
-    matches!(s, b"true" | b"false" | b"0" | b"1")
+fn validate(s: &str) -> bool {
+    matches!(s, "true" | "false" | "0" | "1")
 }

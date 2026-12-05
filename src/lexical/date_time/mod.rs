@@ -57,7 +57,7 @@ str_newtype! {
 
     pub struct InvalidDateTime;
 
-    name: "DateTime",
+    datatype: "dateTime",
     as_ref: as_date_time,
     validate: validate,
 }
