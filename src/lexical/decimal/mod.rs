@@ -442,7 +442,7 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
             },
             State::NonEmptyInteger => match chars.next() {
                 Some(b'0'..=b'9') => State::Integer,
-                Some(b'.') => State::Decimal,
+                Some(b'.') => State::NonEmptyDecimal,
                 _ => break false,
             },
             State::Integer => match chars.next() {
@@ -520,6 +520,13 @@ mod tests {
     #[test]
     fn parse_10() {
         Decimal::new("42.0").unwrap();
+    }
+
+    #[test]
+    fn parse_11() {
+        for s in ["+.", "-.", "+..5", "-.."] {
+            assert!(Decimal::new(s).is_err(), "{s}")
+        }
     }
 
     #[test]

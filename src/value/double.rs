@@ -97,7 +97,13 @@ const XSD_CANONICAL_DOUBLE: pretty_dtoa::FmtFloatConfig = pretty_dtoa::FmtFloatC
 
 impl fmt::Display for Double {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        pretty_dtoa::dtoa(self.0.0, XSD_CANONICAL_DOUBLE).fmt(f)
+        // `pretty_dtoa` spells the infinities `inf` and `-inf`, which are not
+        // lexical forms.
+        if self.0.0.is_infinite() {
+            if self.0.0.is_sign_positive() { "INF" } else { "-INF" }.fmt(f)
+        } else {
+            pretty_dtoa::dtoa(self.0.0, XSD_CANONICAL_DOUBLE).fmt(f)
+        }
     }
 }
 

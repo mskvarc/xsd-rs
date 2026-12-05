@@ -32,13 +32,20 @@ pub const NEGATIVE_INFINITY: &Double = unsafe { Double::new_unchecked("-INF") };
 
 impl Double {
     /// Checks whether this lexical form denotes an infinity.
+    ///
+    /// Only `INF`, `+INF` and `-INF` count. A number too large for the type,
+    /// such as `1E309` for a double, also maps to an infinity, but it is
+    /// written as a number, and has a mantissa and an exponent.
     pub fn is_infinite(&self) -> bool {
-        matches!(&self.0, "INF" | "-INF")
+        matches!(&self.0, "INF" | "+INF" | "-INF")
     }
 
     /// Checks whether this lexical form denotes a finite number.
+    ///
+    /// That is, whether it is written as a number rather than as `INF`,
+    /// `+INF`, `-INF` or `NaN`.
     pub fn is_finite(&self) -> bool {
-        !matches!(&self.0, "INF" | "-INF" | "NaN")
+        !matches!(&self.0, "INF" | "+INF" | "-INF" | "NaN")
     }
 
     /// Checks whether this lexical form denotes `NaN`.
@@ -143,25 +150,25 @@ impl From<f32> for DoubleBuf {
 
 impl<'a> From<&'a Double> for f64 {
     fn from(i: &'a Double) -> Self {
-        i.as_str().parse().unwrap()
+        to_f64(i.as_str())
     }
 }
 
 impl From<DoubleBuf> for f64 {
     fn from(i: DoubleBuf) -> Self {
-        i.as_str().parse().unwrap()
+        to_f64(i.as_str())
     }
 }
 
 impl<'a> From<&'a Float> for f64 {
     fn from(i: &'a Float) -> Self {
-        i.as_str().parse().unwrap()
+        to_f64(i.as_str())
     }
 }
 
 impl From<FloatBuf> for f64 {
     fn from(i: FloatBuf) -> Self {
-        i.as_str().parse().unwrap()
+        to_f64(i.as_str())
     }
 }
 
@@ -206,8 +213,19 @@ impl DoubleBuf {
     }
 }
 
+/// Reads a lexical form as an [`f64`].
+///
+/// Rust's float parser accepts every `xsd:float` and `xsd:double` lexical
+/// form: `+INF`, `1.`, `.5`, `1.e5`, an `E` in either case, and an exponent
+/// of any length. It rounds to the nearest value, ties to even, and reads a
+/// number too large for the type as an infinity and one too small as a zero
+/// of the same sign, as the XSD 1.1 lexical mappings do.
+fn to_f64(s: &str) -> f64 {
+    s.parse().expect("every xsd:float and xsd:double lexical form is a Rust float literal")
+}
+
 fn validate(s: &str) -> bool {
-    matches!(s, "INF" | "-INF" | "NaN") || check_normal(s.bytes())
+    matches!(s, "INF" | "+INF" | "-INF" | "NaN") || check_normal(s.bytes())
 }
 
 fn check_normal<C: Iterator<Item = u8>>(mut chars: C) -> bool {
@@ -235,7 +253,7 @@ fn check_normal<C: Iterator<Item = u8>>(mut chars: C) -> bool {
             },
             State::NonEmptyInteger => match chars.next() {
                 Some(b'0'..=b'9') => State::Integer,
-                Some(b'.') => State::Decimal,
+                Some(b'.') => State::NonEmptyDecimal,
                 _ => break false,
             },
             State::Integer => match chars.next() {
@@ -394,6 +412,37 @@ mod tests {
         let a = DoubleBuf::new("+01234E-56789".to_string()).unwrap();
         let b = Double::new("+01234E-56789").unwrap();
         assert_eq!(a, b)
+    }
+
+    #[test]
+    fn parse_23() {
+        for s in ["+.", "-.", "-.E6", "+.e1", "+INF ", "inf", "+NaN", "-NaN"] {
+            assert!(Double::new(s).is_err(), "{s}")
+        }
+    }
+
+    #[test]
+    fn infinity_01() {
+        let f = Double::new("+INF").unwrap();
+        assert!(f.is_infinite() && !f.is_finite() && !f.is_nan());
+        assert_eq!(f.mantissa(), None);
+        assert_eq!(f.exponent(), None);
+        assert_eq!(f64::from(f), f64::INFINITY);
+    }
+
+    #[test]
+    fn infinity_02() {
+        assert_eq!(Double::new("INF").unwrap().value().to_string(), "INF");
+        assert_eq!(Double::new("+INF").unwrap().value().to_string(), "INF");
+        assert_eq!(Double::new("-INF").unwrap().value().to_string(), "-INF");
+    }
+
+    #[test]
+    fn infinity_03() {
+        let f = Double::new("-1E309").unwrap();
+        assert!(f.is_finite());
+        assert_eq!(f64::from(f), f64::NEG_INFINITY);
+        assert_eq!(f.value().to_string(), "-INF");
     }
 
     #[test]

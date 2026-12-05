@@ -1,6 +1,10 @@
 //! Checks every hand-written lexical space against a regular expression of
 //! its XSD pattern, on inputs built from fragments near its boundaries, and
 //! that duration values print as lexical forms denoting themselves.
+//!
+//! It also checks that every decimal, float and double lexical form converts
+//! to a value without panicking, and that the value prints as a lexical form
+//! denoting itself.
 
 use regex::Regex;
 
@@ -344,6 +348,239 @@ mod duration {
             |s| xsd_rs::lexical::YearMonthDuration::new(s).ok().map(|l| l.try_as_value()),
             &[&["", "-"], &["P"], VALUE_YEARS, VALUE_MONTHS],
         );
+    }
+}
+
+mod numbers {
+    use super::{assert_lexical_space, structured};
+    use std::panic::{AssertUnwindSafe, catch_unwind};
+    use xsd_rs::lexical::{Decimal, Double, Float, Integer};
+
+    /// XSD 1.1 Part 2, `decimalLexicalRep`.
+    const DECIMAL: &str = r"(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)";
+
+    /// XSD 1.1 Part 2, `floatRep`, which `doubleRep` repeats.
+    const FLOAT: &str = r"(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)([Ee](\+|-)?[0-9]+)?|(\+|-)?INF|NaN";
+
+    const SIGNS: &[&str] = &["", "+", "-", "--", "+-"];
+    const MANTISSAS: &[&str] = &[
+        "", "0", "7", "42", "007", "1.", "0.", ".5", ".05", "1.5", "12.50", ".", "..5", "1..5", "1.5.", "a", "1a", " 1", "1 ", "INF", "+INF", "-INF", "NaN",
+        "+NaN", "-NaN", "inf", "Inf", "INFINITY", "nan", "NAN", "+.", "-.", "-.E6", "1.e5", ".5E-1", "E5", "1E", "1E+",
+    ];
+    const EXPONENTS: &[&str] = &[
+        "",
+        "E6",
+        "e5",
+        "E+5",
+        "e-5",
+        "E-1",
+        "E0",
+        "E",
+        "e",
+        "E+",
+        "e-",
+        "E5.",
+        "E.5",
+        "E1.5",
+        "EE5",
+        "E+-5",
+        "E99999999999999999999",
+        "e-99999999999999999999",
+        "E 5",
+        "x",
+    ];
+    const ALPHABET: &str = "0123456789+-.EeINFaf ";
+
+    fn check(accepts: impl Fn(&str) -> bool, pattern: &str) {
+        assert_lexical_space(&accepts, pattern, &structured(&[SIGNS, MANTISSAS, EXPONENTS], &accepts, ALPHABET));
+    }
+
+    #[test]
+    fn decimal() {
+        check(|s| Decimal::new(s).is_ok(), DECIMAL);
+    }
+
+    #[test]
+    fn float() {
+        check(|s| Float::new(s).is_ok(), FLOAT);
+    }
+
+    #[test]
+    fn double() {
+        check(|s| Double::new(s).is_ok(), FLOAT);
+    }
+
+    // Mantissas and exponents near the limits of `f32` and `f64`: the
+    // largest finite values, the smallest subnormals and half of them, and
+    // exponents too long for any integer type.
+    const VALUE_SIGNS: &[&str] = &["", "+", "-"];
+    const VALUE_MANTISSAS: &[&str] = &[
+        "0",
+        "1",
+        "1.",
+        ".5",
+        "1.4",
+        "7",
+        "2.4",
+        "4.9",
+        "3.4028235",
+        "3.40282357",
+        "1.7976931348623157",
+        "1.8",
+        "123456789012345678901234567890",
+        "0.000000000000000000000000000001",
+        "INF",
+        "NaN",
+    ];
+    const VALUE_EXPONENTS: &[&str] = &[
+        "",
+        "E0",
+        "e5",
+        "E-1",
+        "E38",
+        "E39",
+        "E-45",
+        "E-46",
+        "E308",
+        "E309",
+        "E-324",
+        "E-325",
+        "E99999999999999999999",
+        "E-99999999999999999999",
+    ];
+
+    /// What a float or double lexical form and its value say about it.
+    struct Reading {
+        nan: bool,
+        infinite: bool,
+        finite: bool,
+        mantissa: Option<String>,
+        exponent: Option<String>,
+        bits: u64,
+        value_nan: bool,
+        value_infinite: bool,
+        value_negative: bool,
+        printed: String,
+    }
+
+    fn read_float(s: &str) -> Option<Reading> {
+        let l = Float::new(s).ok()?;
+        let v = l.value();
+        assert_eq!(v.into_f32().to_bits(), xsd_rs::Float::from(l.to_owned()).into_f32().to_bits(), "{s}");
+        assert_eq!(f64::from(l).to_bits(), f64::from(l.to_owned()).to_bits(), "{s}");
+        Some(Reading {
+            nan: l.is_nan(),
+            infinite: l.is_infinite(),
+            finite: l.is_finite(),
+            mantissa: l.mantissa().map(|m| m.as_str().to_owned()),
+            exponent: l.exponent().map(|e| e.as_str().to_owned()),
+            bits: v.into_f32().to_bits().into(),
+            value_nan: v.is_nan(),
+            value_infinite: v.is_infinite(),
+            value_negative: v.is_negative(),
+            printed: v.to_string(),
+        })
+    }
+
+    fn read_double(s: &str) -> Option<Reading> {
+        let l = Double::new(s).ok()?;
+        let v = l.value();
+        assert_eq!(v.into_f64().to_bits(), xsd_rs::Double::from(l.to_owned()).into_f64().to_bits(), "{s}");
+        Some(Reading {
+            nan: l.is_nan(),
+            infinite: l.is_infinite(),
+            finite: l.is_finite(),
+            mantissa: l.mantissa().map(|m| m.as_str().to_owned()),
+            exponent: l.exponent().map(|e| e.as_str().to_owned()),
+            bits: v.into_f64().to_bits(),
+            value_nan: v.is_nan(),
+            value_infinite: v.is_infinite(),
+            value_negative: v.is_negative(),
+            printed: v.to_string(),
+        })
+    }
+
+    /// Reads `s`, naming it if reading panics.
+    fn read_or_name(read: &impl Fn(&str) -> Option<Reading>, s: &str) -> Option<Reading> {
+        catch_unwind(AssertUnwindSafe(|| read(s))).unwrap_or_else(|_| panic!("reading {s:?} panics"))
+    }
+
+    /// Asserts, for every accepted input, that the lexical form splits into
+    /// a decimal mantissa and an integer exponent exactly when it is
+    /// numeric, that its special forms agree with its value, that its value
+    /// keeps the sign it was written with, and that the value prints as a
+    /// canonical lexical form that reads back to the same bits.
+    fn assert_values(read: impl Fn(&str) -> Option<Reading>) {
+        let inputs = structured(&[VALUE_SIGNS, VALUE_MANTISSAS, VALUE_EXPONENTS], |s| read_or_name(&read, s).is_some(), ALPHABET);
+        let mut values = 0;
+
+        for s in &inputs {
+            let Some(r) = read_or_name(&read, s) else { continue };
+            values += 1;
+
+            assert_eq!(r.finite, !r.nan && !r.infinite, "{s}");
+            assert_eq!(r.nan, r.value_nan, "{s}");
+            assert!(!r.infinite || r.value_infinite, "{s}");
+            if !r.nan {
+                assert_eq!(r.value_negative, s.starts_with('-'), "{s}");
+            }
+
+            assert_eq!(r.mantissa.is_some(), r.finite, "{s}");
+            if let Some(m) = &r.mantissa {
+                assert!(Decimal::new(m).is_ok(), "{s} has mantissa {m}");
+                match &r.exponent {
+                    Some(e) => {
+                        assert!(Integer::new(e).is_ok(), "{s} has exponent {e}");
+                        assert!(s.len() == m.len() + 1 + e.len() && s.starts_with(m.as_str()) && s.ends_with(e.as_str()), "{s}");
+                    }
+                    None => assert_eq!(s, m),
+                }
+            }
+
+            match read_or_name(&read, &r.printed) {
+                Some(p) => {
+                    assert_eq!(p.bits, r.bits, "{s} prints as {}", r.printed);
+                    assert_eq!(p.printed, r.printed, "{s} prints as {}", r.printed);
+                }
+                None => panic!("{s} prints as {}, which does not parse back", r.printed),
+            }
+        }
+
+        assert!(values > 0 && values < inputs.len());
+    }
+
+    #[test]
+    fn float_values() {
+        assert_values(read_float);
+    }
+
+    #[test]
+    fn double_values() {
+        assert_values(read_double);
+    }
+
+    /// Asserts that every decimal lexical form is also a double lexical form,
+    /// converts to a value without panicking, and prints as written, and
+    /// that the printed form reads back to the same value.
+    #[test]
+    fn decimal_values() {
+        let accepts = |s: &str| Decimal::new(s).is_ok();
+        let inputs = structured(&[VALUE_SIGNS, VALUE_MANTISSAS, VALUE_EXPONENTS], accepts, ALPHABET);
+        let mut values = 0;
+
+        for s in inputs.iter().filter(|s| accepts(s)) {
+            values += 1;
+            let l = Decimal::new(s).unwrap();
+            assert!(Double::new(s).is_ok(), "{s}");
+            assert!(f64::try_from(l).is_ok(), "{s}");
+
+            let value = catch_unwind(|| l.value()).unwrap_or_else(|_| panic!("reading {s:?} panics"));
+            let printed = value.to_string();
+            assert_eq!(&printed, s);
+            assert_eq!(printed.parse::<xsd_rs::Decimal>().unwrap(), value, "{s}");
+        }
+
+        assert!(values > 0 && values < inputs.len());
     }
 }
 

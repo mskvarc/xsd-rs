@@ -32,13 +32,20 @@ pub const NEGATIVE_INFINITY: &Float = unsafe { Float::new_unchecked("-INF") };
 
 impl Float {
     /// Checks whether this lexical form denotes an infinity.
+    ///
+    /// Only `INF`, `+INF` and `-INF` count. A number too large for the type,
+    /// such as `1E39` for a float, also maps to an infinity, but it is
+    /// written as a number, and has a mantissa and an exponent.
     pub fn is_infinite(&self) -> bool {
-        matches!(&self.0, "INF" | "-INF")
+        matches!(&self.0, "INF" | "+INF" | "-INF")
     }
 
     /// Checks whether this lexical form denotes a finite number.
+    ///
+    /// That is, whether it is written as a number rather than as `INF`,
+    /// `+INF`, `-INF` or `NaN`.
     pub fn is_finite(&self) -> bool {
-        !matches!(&self.0, "INF" | "-INF" | "NaN")
+        !matches!(&self.0, "INF" | "+INF" | "-INF" | "NaN")
     }
 
     /// Checks whether this lexical form denotes `NaN`.
@@ -143,13 +150,13 @@ impl From<f32> for FloatBuf {
 
 impl<'a> From<&'a Float> for f32 {
     fn from(i: &'a Float) -> Self {
-        i.as_str().parse().unwrap()
+        to_f32(i.as_str())
     }
 }
 
 impl From<FloatBuf> for f32 {
     fn from(i: FloatBuf) -> Self {
-        i.as_str().parse().unwrap()
+        to_f32(i.as_str())
     }
 }
 
@@ -208,8 +215,19 @@ impl FloatBuf {
     }
 }
 
+/// Reads a lexical form as an [`f32`].
+///
+/// Rust's float parser accepts every `xsd:float` and `xsd:double` lexical
+/// form: `+INF`, `1.`, `.5`, `1.e5`, an `E` in either case, and an exponent
+/// of any length. It rounds to the nearest value, ties to even, and reads a
+/// number too large for the type as an infinity and one too small as a zero
+/// of the same sign, as the XSD 1.1 lexical mappings do.
+fn to_f32(s: &str) -> f32 {
+    s.parse().expect("every xsd:float and xsd:double lexical form is a Rust float literal")
+}
+
 fn validate(s: &str) -> bool {
-    matches!(s, "INF" | "-INF" | "NaN") || check_normal(s.bytes())
+    matches!(s, "INF" | "+INF" | "-INF" | "NaN") || check_normal(s.bytes())
 }
 
 fn check_normal<C: Iterator<Item = u8>>(mut chars: C) -> bool {
@@ -237,7 +255,7 @@ fn check_normal<C: Iterator<Item = u8>>(mut chars: C) -> bool {
             },
             State::NonEmptyInteger => match chars.next() {
                 Some(b'0'..=b'9') => State::Integer,
-                Some(b'.') => State::Decimal,
+                Some(b'.') => State::NonEmptyDecimal,
                 _ => break false,
             },
             State::Integer => match chars.next() {
@@ -396,6 +414,37 @@ mod tests {
         let a = FloatBuf::new("+01234E-56789".to_string()).unwrap();
         let b = Float::new("+01234E-56789").unwrap();
         assert_eq!(a, b)
+    }
+
+    #[test]
+    fn parse_23() {
+        for s in ["+.", "-.", "-.E6", "+.e1", "+INF ", "inf", "+NaN", "-NaN"] {
+            assert!(Float::new(s).is_err(), "{s}")
+        }
+    }
+
+    #[test]
+    fn infinity_01() {
+        let f = Float::new("+INF").unwrap();
+        assert!(f.is_infinite() && !f.is_finite() && !f.is_nan());
+        assert_eq!(f.mantissa(), None);
+        assert_eq!(f.exponent(), None);
+        assert_eq!(f32::from(f), f32::INFINITY);
+    }
+
+    #[test]
+    fn infinity_02() {
+        assert_eq!(Float::new("INF").unwrap().value().to_string(), "INF");
+        assert_eq!(Float::new("+INF").unwrap().value().to_string(), "INF");
+        assert_eq!(Float::new("-INF").unwrap().value().to_string(), "-INF");
+    }
+
+    #[test]
+    fn infinity_03() {
+        let f = Float::new("-1E39").unwrap();
+        assert!(f.is_finite());
+        assert_eq!(f32::from(f), f32::NEG_INFINITY);
+        assert_eq!(f.value().to_string(), "-INF");
     }
 
     #[test]
