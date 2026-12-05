@@ -1,4 +1,4 @@
-use chrono::{FixedOffset, NaiveTime, Timelike};
+use jiff::{civil, tz::Offset};
 
 use crate::{Datatype, ParseXsd, XsdValue, format_nanoseconds, format_timezone};
 use core::fmt;
@@ -13,14 +13,14 @@ pub struct InvalidTimeValue;
 /// timezone offset.
 pub struct Time {
     /// Time of day.
-    pub time: NaiveTime,
+    pub time: civil::Time,
     /// Timezone offset, if the lexical form carried one.
-    pub offset: Option<FixedOffset>,
+    pub offset: Option<Offset>,
 }
 
 impl Time {
     /// Creates a time from a naive time and an optional offset.
-    pub fn new(time: NaiveTime, offset: Option<FixedOffset>) -> Self {
+    pub fn new(time: civil::Time, offset: Option<Offset>) -> Self {
         Self { time, offset }
     }
 }
@@ -39,7 +39,7 @@ impl fmt::Display for Time {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "{:02}:{:02}:{:02}", self.time.hour(), self.time.minute(), self.time.second())?;
 
-        format_nanoseconds(self.time.nanosecond(), f)?;
+        format_nanoseconds(self.time.subsec_nanosecond().unsigned_abs(), f)?;
         format_timezone(self.offset, f)
     }
 }

@@ -1,4 +1,4 @@
-use chrono::FixedOffset;
+use jiff::tz::Offset;
 
 use crate::{Datatype, ParseXsd, XsdValue, format_timezone};
 use core::fmt;
@@ -11,12 +11,12 @@ const MONTH_MAX_LEN: [u8; 12] = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
 pub struct GMonthDay {
     month: u8,
     day: u8,
-    offset: Option<FixedOffset>,
+    offset: Option<Offset>,
 }
 
 impl GMonthDay {
     /// Creates a month and day, or `None` if either is out of range.
-    pub fn new(month: u8, day: u8, offset: Option<FixedOffset>) -> Option<Self> {
+    pub fn new(month: u8, day: u8, offset: Option<Offset>) -> Option<Self> {
         if month > 0 {
             let max_day = *MONTH_MAX_LEN.get(month as usize - 1)?;
             if (1..=max_day).contains(&day) {

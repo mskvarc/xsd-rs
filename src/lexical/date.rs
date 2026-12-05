@@ -2,9 +2,9 @@
 
 use static_regular_grammar::RegularGrammar;
 
-use crate::{lexical::parse_timezone, utils::byte_index_of};
+use crate::{DateValueError, InvalidDateValue, lexical::parse_timezone, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf};
+use super::{Lexical, LexicalFormOf, date_time::parse_date};
 
 /// Date.
 ///
@@ -61,7 +61,7 @@ impl Lexical for Date {
 }
 
 impl LexicalFormOf<crate::Date> for Date {
-    type ValueError = crate::InvalidDateValue;
+    type ValueError = DateValueError;
 
     fn try_as_value(&self) -> Result<crate::Date, Self::ValueError> {
         self.parts().to_date()
@@ -83,9 +83,8 @@ impl<'a> Parts<'a> {
         Self { year, month, day, timezone }
     }
 
-    fn to_date(&self) -> Result<crate::Date, crate::InvalidDateValue> {
-        let date = chrono::NaiveDate::from_ymd_opt(self.year.parse().unwrap(), self.month.parse().unwrap(), self.day.parse().unwrap())
-            .ok_or(crate::InvalidDateValue)?;
+    fn to_date(&self) -> Result<crate::Date, DateValueError> {
+        let date = parse_date(self.year, self.month, self.day)?.ok_or(InvalidDateValue)?;
 
         Ok(crate::Date::new(date, self.timezone.map(parse_timezone)))
     }
@@ -100,7 +99,6 @@ mod tests {
         let vectors = [
             ("2002-05-31+01:00", Parts::new("2002", "05", "31", Some("+01:00"))),
             ("2002-10-10-05:00", Parts::new("2002", "10", "10", Some("-05:00"))),
-            ("202002-10-10-05:00", Parts::new("202002", "10", "10", Some("-05:00"))),
         ];
 
         for (input, parts) in vectors {
@@ -110,5 +108,10 @@ mod tests {
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
         }
+    }
+    #[test]
+    fn unsupported_year() {
+        let lexical_repr = Date::new("202002-10-10-05:00").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(DateValueError::UnsupportedYear(_))));
     }
 }

@@ -2,7 +2,9 @@
 
 use static_regular_grammar::RegularGrammar;
 
-use crate::{InvalidDateTimeValue, utils::byte_index_of};
+use jiff::{civil, tz::Offset};
+
+use crate::{DateTimeValueError, InvalidDateTimeValue, UnsupportedYear, utils::byte_index_of};
 
 use super::{Lexical, LexicalFormOf};
 
@@ -82,7 +84,7 @@ impl Lexical for DateTime {
 }
 
 impl LexicalFormOf<crate::DateTime> for DateTime {
-    type ValueError = InvalidDateTimeValue;
+    type ValueError = DateTimeValueError;
 
     fn try_as_value(&self) -> Result<crate::DateTime, Self::ValueError> {
         self.parts().to_datetime()
@@ -122,18 +124,11 @@ impl<'a> Parts<'a> {
         }
     }
 
-    fn to_datetime(&self) -> Result<crate::DateTime, crate::InvalidDateTimeValue> {
-        let date = chrono::NaiveDate::from_ymd_opt(self.year.parse().unwrap(), self.month.parse().unwrap(), self.day.parse().unwrap())
-            .ok_or(crate::InvalidDateTimeValue)?;
+    fn to_datetime(&self) -> Result<crate::DateTime, DateTimeValueError> {
+        let date = parse_date(self.year, self.month, self.day)?.ok_or(InvalidDateTimeValue)?;
+        let time = parse_time(self.hours, self.minutes, self.seconds).ok_or(InvalidDateTimeValue)?;
 
-        let (seconds, nanoseconds) = parse_seconds_decimal(self.seconds);
-
-        let time = chrono::NaiveTime::from_hms_nano_opt(self.hours.parse().unwrap(), self.minutes.parse().unwrap(), seconds, nanoseconds)
-            .ok_or(crate::InvalidDateTimeValue)?;
-
-        let datetime = chrono::NaiveDateTime::new(date, time);
-
-        Ok(crate::DateTime::new(datetime, self.timezone.map(parse_timezone)))
+        Ok(crate::DateTime::new(civil::DateTime::from_parts(date, time), self.timezone.map(parse_timezone)))
     }
 }
 
@@ -152,18 +147,44 @@ pub(crate) fn parse_seconds_decimal(decimal: &str) -> (u32, u32) {
     }
 }
 
-pub(crate) fn parse_timezone(tz: &str) -> chrono::FixedOffset {
-    const HOUR: i32 = 3600;
-    const MINUTE: i32 = 60;
+/// Parses the year, month and day of a lexical form into a date.
+///
+/// Returns `Ok(None)` if they denote no calendar date, such as February 30.
+pub(crate) fn parse_date(year: &str, month: &str, day: &str) -> Result<Option<civil::Date>, UnsupportedYear> {
+    let year = year
+        .parse::<i16>()
+        .ok()
+        .filter(|year| (civil::Date::MIN.year()..=civil::Date::MAX.year()).contains(year))
+        .ok_or(UnsupportedYear)?;
 
-    match tz {
-        "Z" => chrono::FixedOffset::east_opt(0).unwrap(),
-        "14:00" => chrono::FixedOffset::east_opt(14 * HOUR).unwrap(),
-        n => {
-            let (h, m) = n.split_once(':').unwrap();
-            chrono::FixedOffset::east_opt(h.parse::<i32>().unwrap() * HOUR + m.parse::<i32>().unwrap() * MINUTE).unwrap()
-        }
+    Ok(civil::Date::new(year, month.parse().unwrap(), day.parse().unwrap()).ok())
+}
+
+/// Parses the hours, minutes and seconds of a lexical form into a time of
+/// day.
+///
+/// Returns `None` if they denote no time of day, such as `24:00:00`.
+pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Option<civil::Time> {
+    let (seconds, nanoseconds) = parse_seconds_decimal(seconds);
+    civil::Time::new(
+        hours.parse().unwrap(),
+        minutes.parse().unwrap(),
+        seconds.try_into().ok()?,
+        nanoseconds.try_into().ok()?,
+    )
+    .ok()
+}
+
+/// Parses a timezone, `Z` or `(+|-)hh:mm`, into an offset.
+pub(crate) fn parse_timezone(tz: &str) -> Offset {
+    if tz == "Z" {
+        return Offset::UTC;
     }
+
+    let (sign, hh_mm) = tz.split_at(1);
+    let (h, m) = hh_mm.split_once(':').unwrap();
+    let seconds = h.parse::<i32>().unwrap() * 3600 + m.parse::<i32>().unwrap() * 60;
+    Offset::from_seconds(if sign == "-" { -seconds } else { seconds }).unwrap()
 }
 
 #[cfg(test)]
@@ -177,14 +198,7 @@ mod tests {
             ("2002-05-31T13:07:12", Parts::new("2002", "05", "31", "13", "07", "12", None)),
             ("-2002-05-31T13:07:12+01:00", Parts::new("-2002", "05", "31", "13", "07", "12", Some("+01:00"))),
             ("2002-10-10T12:00:00-05:00", Parts::new("2002", "10", "10", "12", "00", "00", Some("-05:00"))),
-            (
-                "202002-10-10T12:00:00.00001-05:00",
-                Parts::new("202002", "10", "10", "12", "00", "00.00001", Some("-05:00")),
-            ),
-            (
-                "-202002-10-10T12:00:00.00001-05:00",
-                Parts::new("-202002", "10", "10", "12", "00", "00.00001", Some("-05:00")),
-            ),
+            ("2002-10-10T12:00:00-05:30", Parts::new("2002", "10", "10", "12", "00", "00", Some("-05:30"))),
         ];
 
         for (input, parts) in vectors {
@@ -193,6 +207,31 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
+        }
+    }
+    #[test]
+    fn date_range() {
+        assert!(matches!(parse_date("9999", "12", "31"), Ok(Some(_))));
+        assert!(matches!(parse_date("-9999", "01", "01"), Ok(Some(_))));
+        assert!(matches!(parse_date("2002", "02", "30"), Ok(None)));
+        assert!(parse_date("10000", "01", "01").is_err());
+        assert!(parse_date("-10000", "01", "01").is_err());
+        assert!(parse_date("40000", "01", "01").is_err());
+    }
+
+    #[test]
+    fn unsupported_year() {
+        for input in ["202002-10-10T12:00:00.00001-05:00", "-202002-10-10T12:00:00.00001-05:00"] {
+            let lexical_repr = DateTime::new(input).unwrap();
+            assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::UnsupportedYear(_))));
+        }
+    }
+
+    #[test]
+    fn invalid_value() {
+        for input in ["2002-02-30T12:00:00", "2002-10-10T24:00:00Z"] {
+            let lexical_repr = DateTime::new(input).unwrap();
+            assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::Invalid(_))));
         }
     }
 }

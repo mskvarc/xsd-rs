@@ -1,4 +1,4 @@
-use chrono::{Datelike, FixedOffset, NaiveDate};
+use jiff::{civil, tz::Offset};
 
 use crate::{
     Datatype,
@@ -16,19 +16,42 @@ use std::str::FromStr;
 /// Error raised when a lexical form denotes no valid date value.
 pub struct InvalidDateValue;
 
+#[derive(Debug, thiserror::Error)]
+#[error("year outside the supported range -9999..=9999")]
+/// Error raised when a lexical form has a year this crate cannot represent.
+///
+/// XSD sets no bound on years. This crate supports the years of
+/// `jiff::civil::Date`, -9999 to 9999, which include the 0 to 9999 that
+/// XSD 1.1 Part 2 §5.4 requires of every processor. A year outside this
+/// range is not invalid: it is beyond what this crate can process.
+pub struct UnsupportedYear;
+
+#[derive(Debug, thiserror::Error)]
+/// Error raised when a lexical form cannot be turned into an `xsd:date`
+/// value.
+pub enum DateValueError {
+    #[error(transparent)]
+    /// The lexical form denotes no date value.
+    Invalid(#[from] InvalidDateValue),
+
+    #[error(transparent)]
+    /// The year is outside the range this crate supports.
+    UnsupportedYear(#[from] UnsupportedYear),
+}
+
 #[derive(Debug, Clone, Copy)]
 /// Value space of the `xsd:date` datatype: a calendar date with an
 /// optional timezone offset.
 pub struct Date {
     /// Calendar date.
-    pub date: NaiveDate,
+    pub date: civil::Date,
     /// Timezone offset, if the lexical form carried one.
-    pub offset: Option<FixedOffset>,
+    pub offset: Option<Offset>,
 }
 
 impl Date {
     /// Creates a date from a naive date and an optional offset.
-    pub fn new(date: NaiveDate, offset: Option<FixedOffset>) -> Self {
+    pub fn new(date: civil::Date, offset: Option<Offset>) -> Self {
         Self { date, offset }
     }
 }
@@ -41,8 +64,9 @@ pub enum DateFromStrError {
     Syntax(#[from] InvalidDate<String>),
 
     #[error(transparent)]
-    /// The string is a valid lexical form but denotes no date value.
-    Value(#[from] InvalidDateValue),
+    /// The string is a valid lexical form but denotes no date value this
+    /// crate supports.
+    Value(#[from] DateValueError),
 }
 
 impl FromStr for Date {
@@ -66,7 +90,7 @@ impl ParseXsd for Date {
 
 impl fmt::Display for Date {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}-{:02}-{:02}", DisplayYear(self.date.year()), self.date.month(), self.date.day())?;
+        write!(f, "{}-{:02}-{:02}", DisplayYear(self.date.year().into()), self.date.month(), self.date.day())?;
 
         format_timezone(self.offset, f)
     }

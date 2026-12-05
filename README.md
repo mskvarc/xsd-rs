@@ -30,11 +30,12 @@ let value_repr: xsd_rs::Decimal = "3.141592653589793".parse().unwrap();
 
 ## Why this fork
 
-Fork of [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée Haudebourg](https://github.com/timothee-haudebourg/xsd-types). Public API and XSD behavior unchanged — drop-in replacement. This fork adds:
+Fork of [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée Haudebourg](https://github.com/timothee-haudebourg/xsd-types). Same datatypes and XSD behavior, except for dates and times: they use `jiff` in place of `chrono`, so this is not a drop-in replacement. This fork adds:
 
 - Rust 2024 edition, MSRV 1.96.
 - Renamed crate: `xsd-types` → `xsd-rs`. Depends on [`iri-rs`](https://crates.io/crates/iri-rs) (fork of `iref`) instead of `iref`, which is the point of the fork.
 - `build.rs`-driven generation of the `Datatype` / `Value` enums and IRI constants — single source of truth.
+- Date and time values built on [`jiff`](https://crates.io/crates/jiff) in place of `chrono`. Years in `date`, `dateTime` and `dateTimeStamp` values must lie in -9999..=9999, the range of `jiff`. XSD sets no bound on years, and XSD 1.1 Part 2 §5.4 requires every processor to support 0 to 9999. A year outside the range is a valid lexical form, but turning it into a value fails with `UnsupportedYear`.
 - SIMD-accelerated `base64Binary` (via [`base64-simd`](https://crates.io/crates/base64-simd)) and `hexBinary` (via [`faster-hex`](https://crates.io/crates/faster-hex)) encode/decode.
 - Criterion bench suite (`parse`, `binary`).
 

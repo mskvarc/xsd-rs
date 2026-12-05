@@ -1,4 +1,4 @@
-use chrono::FixedOffset;
+use jiff::tz::Offset;
 
 use crate::{Datatype, DisplayYear, ParseXsd, XsdValue, format_timezone};
 use core::fmt;
@@ -8,12 +8,12 @@ use core::fmt;
 /// timezone offset.
 pub struct GYear {
     year: i32,
-    offset: Option<FixedOffset>,
+    offset: Option<Offset>,
 }
 
 impl GYear {
     /// Creates a year.
-    pub fn new(year: i32, offset: Option<FixedOffset>) -> Self {
+    pub fn new(year: i32, offset: Option<Offset>) -> Self {
         Self { year, offset }
     }
 }

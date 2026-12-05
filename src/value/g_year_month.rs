@@ -1,4 +1,4 @@
-use chrono::FixedOffset;
+use jiff::tz::Offset;
 
 use crate::{Datatype, DisplayYear, ParseXsd, XsdValue, format_timezone};
 use core::fmt;
@@ -9,12 +9,12 @@ use core::fmt;
 pub struct GYearMonth {
     year: i32,
     month: u8,
-    offset: Option<FixedOffset>,
+    offset: Option<Offset>,
 }
 
 impl GYearMonth {
     /// Creates a year and month, or `None` if `month` is out of range.
-    pub fn new(year: i32, month: u8, offset: Option<FixedOffset>) -> Option<Self> {
+    pub fn new(year: i32, month: u8, offset: Option<Offset>) -> Option<Self> {
         if (1..=12).contains(&month) {
             Some(Self { year, month, offset })
         } else {

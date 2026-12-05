@@ -4,7 +4,7 @@ use static_regular_grammar::RegularGrammar;
 
 use crate::{InvalidTimeValue, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf, date_time::parse_seconds_decimal, parse_timezone};
+use super::{Lexical, LexicalFormOf, date_time::parse_time, parse_timezone};
 
 /// Time.
 ///
@@ -83,10 +83,7 @@ impl<'a> Parts<'a> {
     }
 
     fn to_time(&self) -> Result<crate::Time, crate::InvalidTimeValue> {
-        let (seconds, nanoseconds) = parse_seconds_decimal(self.seconds);
-
-        let time = chrono::NaiveTime::from_hms_nano_opt(self.hours.parse().unwrap(), self.minutes.parse().unwrap(), seconds, nanoseconds)
-            .ok_or(crate::InvalidTimeValue)?;
+        let time = parse_time(self.hours, self.minutes, self.seconds).ok_or(crate::InvalidTimeValue)?;
 
         Ok(crate::Time::new(time, self.timezone.map(parse_timezone)))
     }

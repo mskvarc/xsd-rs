@@ -1,10 +1,17 @@
-use chrono::{Datelike, FixedOffset, Timelike, Utc};
+use jiff::{
+    SignedDuration,
+    Timestamp,
+    ZonedDateTime,
+    civil,
+    tz::{Offset, TimeZone},
+};
 use std::{cmp::Ordering, fmt, hash::Hash, str::FromStr};
 
 use crate::{
     Datatype,
     DateTimeDatatype,
     ParseXsd,
+    UnsupportedYear,
     XsdValue,
     lexical::{InvalidDateTime, LexicalFormOf},
     utils::div_rem,
@@ -19,9 +26,11 @@ pub use date_time_stamp::*;
 pub struct MissingTimezone;
 
 #[derive(Debug, thiserror::Error)]
-#[error("invalid timezone")]
-/// Error raised when a date-time cannot be expressed in the given timezone.
-pub struct InvalidTimezone(chrono::NaiveDateTime, FixedOffset);
+#[error("{0} at offset {1} is outside the range of `jiff::Timestamp`")]
+/// Error raised when a date-time cannot be expressed in the given timezone:
+/// the instant it denotes is outside the range of `jiff::Timestamp`, which
+/// stops short of the ends of the civil range by up to 26 hours.
+pub struct InvalidTimezone(civil::DateTime, Offset);
 
 #[derive(Debug, thiserror::Error)]
 /// Error raised while resolving the timezone of a date-time.
@@ -40,34 +49,76 @@ pub enum TimezoneError {
 /// Error raised when a lexical form denotes no valid date-time value.
 pub struct InvalidDateTimeValue;
 
+#[derive(Debug, thiserror::Error)]
+/// Error raised when a lexical form cannot be turned into an `xsd:dateTime`
+/// value.
+pub enum DateTimeValueError {
+    #[error(transparent)]
+    /// The lexical form denotes no date-time value.
+    Invalid(#[from] InvalidDateTimeValue),
+
+    #[error(transparent)]
+    /// The year is outside the range this crate supports.
+    UnsupportedYear(#[from] UnsupportedYear),
+}
+
+/// Timezone offset of the earliest instant an `xsd:dateTime` without
+/// timezone may denote.
+const EARLIEST_OFFSET: Offset = Offset::constant(14);
+
+/// Timezone offset of the latest instant an `xsd:dateTime` without timezone
+/// may denote.
+const LATEST_OFFSET: Offset = Offset::constant(-14);
+
+/// Origin of the instants returned by [`instant`].
+const UNIX_EPOCH: civil::DateTime = civil::date(1970, 1, 1).at(0, 0, 0, 0);
+
+/// Returns the instant `date_time` denotes at `offset`, as a duration since
+/// the Unix epoch.
+///
+/// Unlike `Offset::to_timestamp`, it never fails, so it can order and hash
+/// every value.
+pub(crate) fn instant(date_time: civil::DateTime, offset: Offset) -> SignedDuration {
+    date_time.duration_since(UNIX_EPOCH) - SignedDuration::from_secs(offset.seconds().into())
+}
+
+/// Returns the instant `date_time` denotes at `offset`.
+pub(crate) fn to_timestamp(date_time: civil::DateTime, offset: Offset) -> Result<Timestamp, InvalidTimezone> {
+    offset.to_timestamp(date_time).map_err(|_| InvalidTimezone(date_time, offset))
+}
+
+/// Returns the current instant, truncated to milliseconds.
+pub(crate) fn now_ms() -> Timestamp {
+    let now = Timestamp::now();
+    let ns = now.subsec_nanosecond();
+    Timestamp::new(now.as_second(), ns - ns % 1_000_000).unwrap_or(now)
+}
+
 #[derive(Debug, Clone, Copy)]
 /// Value space of the `xsd:dateTime` datatype: a date and a time of day,
 /// with an optional timezone offset.
 pub struct DateTime {
     /// Date and time of day, in the timezone given by `offset`.
-    pub date_time: chrono::NaiveDateTime,
+    pub date_time: civil::DateTime,
     /// Timezone offset, if the lexical form carried one.
-    pub offset: Option<FixedOffset>,
+    pub offset: Option<Offset>,
 }
 
 impl DateTime {
     /// Creates a date-time from a naive date-time and an optional offset.
-    pub fn new(date_time: chrono::NaiveDateTime, offset: Option<FixedOffset>) -> Self {
+    pub fn new(date_time: civil::DateTime, offset: Option<Offset>) -> Self {
         Self { date_time, offset }
     }
 
     /// Returns a `DateTime` which corresponds to the current time and date.
     pub fn now() -> Self {
-        Utc::now().into()
+        Timestamp::now().into()
     }
 
     /// Returns a `DateTime` which corresponds to the current time and date,
     /// with millisecond precision (at most).
     pub fn now_ms() -> Self {
-        let now = Utc::now();
-        let ms = now.timestamp_subsec_millis();
-        let ns = ms * 1_000_000;
-        now.with_nanosecond(ns).unwrap_or(now).into()
+        now_ms().into()
     }
 
     /// Consumes this value, returning its lexical representation.
@@ -75,28 +126,35 @@ impl DateTime {
         self.to_string()
     }
 
-    /// Returns the earliest date/time with offset represented by this
-    /// date/time.
-    pub fn earliest(&self) -> chrono::DateTime<FixedOffset> {
-        match self.offset {
-            Some(offset) => self.date_time.and_local_timezone(offset).unwrap(),
-            None => self.date_time.and_local_timezone(FixedOffset::west_opt(14 * 60 * 60).unwrap()).unwrap(),
-        }
+    /// Returns the earliest instant represented by this date/time: the
+    /// instant itself if it has a timezone, otherwise the instant at
+    /// `+14:00`.
+    pub fn earliest(&self) -> Result<Timestamp, InvalidTimezone> {
+        to_timestamp(self.date_time, self.offset.unwrap_or(EARLIEST_OFFSET))
     }
 
-    /// Returns the latest date/time with offset represented by this
-    /// date/time.
-    pub fn latest(&self) -> chrono::DateTime<FixedOffset> {
+    /// Returns the latest instant represented by this date/time: the instant
+    /// itself if it has a timezone, otherwise the instant at `-14:00`.
+    pub fn latest(&self) -> Result<Timestamp, InvalidTimezone> {
+        to_timestamp(self.date_time, self.offset.unwrap_or(LATEST_OFFSET))
+    }
+
+    /// Returns the earliest and latest instants represented by this
+    /// date/time, as durations since the Unix epoch.
+    fn bounds(&self) -> (SignedDuration, SignedDuration) {
         match self.offset {
-            Some(offset) => self.date_time.and_local_timezone(offset).unwrap(),
-            None => self.date_time.and_local_timezone(FixedOffset::east_opt(14 * 60 * 60).unwrap()).unwrap(),
+            Some(offset) => {
+                let instant = instant(self.date_time, offset);
+                (instant, instant)
+            }
+            None => (instant(self.date_time, EARLIEST_OFFSET), instant(self.date_time, LATEST_OFFSET)),
         }
     }
 }
 
 impl PartialEq for DateTime {
     fn eq(&self, other: &Self) -> bool {
-        self.earliest() == other.earliest() && self.latest() == other.latest()
+        self.bounds() == other.bounds()
     }
 }
 
@@ -104,14 +162,19 @@ impl Eq for DateTime {}
 
 impl Hash for DateTime {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        self.date_time.hash(state);
-        self.offset.hash(state)
+        self.bounds().hash(state)
     }
 }
 
 impl PartialOrd for DateTime {
     fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
-        match (self.earliest().cmp(&other.latest()), self.latest().cmp(&other.earliest())) {
+        if self.offset.is_none() && other.offset.is_none() {
+            return Some(self.date_time.cmp(&other.date_time));
+        }
+
+        let (self_earliest, self_latest) = self.bounds();
+        let (other_earliest, other_latest) = other.bounds();
+        match (self_latest.cmp(&other_earliest), self_earliest.cmp(&other_latest)) {
             (Ordering::Equal, Ordering::Equal) => Some(Ordering::Equal),
             (Ordering::Less, Ordering::Less) => Some(Ordering::Less),
             (Ordering::Greater, Ordering::Greater) => Some(Ordering::Greater),
@@ -135,7 +198,7 @@ impl fmt::Display for DateTime {
         write!(
             f,
             "{}-{:02}-{:02}T{:02}:{:02}:{:02}",
-            DisplayYear(self.date_time.year()),
+            DisplayYear(self.date_time.year().into()),
             self.date_time.month(),
             self.date_time.day(),
             self.date_time.hour(),
@@ -143,7 +206,7 @@ impl fmt::Display for DateTime {
             self.date_time.second()
         )?;
 
-        format_nanoseconds(self.date_time.nanosecond(), f)?;
+        format_nanoseconds(self.date_time.subsec_nanosecond().unsigned_abs(), f)?;
         format_timezone(self.offset, f)
     }
 }
@@ -181,18 +244,18 @@ pub(crate) fn format_nanoseconds(ns: u32, f: &mut fmt::Formatter) -> fmt::Result
     }
 }
 
-pub(crate) fn format_timezone(tz: Option<FixedOffset>, f: &mut fmt::Formatter) -> fmt::Result {
+pub(crate) fn format_timezone(tz: Option<Offset>, f: &mut fmt::Formatter) -> fmt::Result {
     match tz {
         Some(tz) => {
-            if tz.local_minus_utc() == 0 {
+            if tz.seconds() == 0 {
                 write!(f, "Z")
             } else {
-                let tz = if tz.local_minus_utc() > 0 {
+                let tz = if tz.seconds() > 0 {
                     write!(f, "+")?;
-                    tz.local_minus_utc() as u32
+                    tz.seconds() as u32
                 } else {
                     write!(f, "-")?;
-                    -tz.local_minus_utc() as u32
+                    -tz.seconds() as u32
                 };
 
                 let tz_minutes = tz / 60;
@@ -225,8 +288,9 @@ pub enum DateTimeFromStrError {
     Syntax(#[from] InvalidDateTime<String>),
 
     #[error(transparent)]
-    /// The string is a valid lexical form but denotes no date-time value.
-    Value(#[from] InvalidDateTimeValue),
+    /// The string is a valid lexical form but denotes no date-time value
+    /// this crate supports.
+    Value(#[from] DateTimeValueError),
 }
 
 impl FromStr for DateTime {
@@ -238,50 +302,43 @@ impl FromStr for DateTime {
     }
 }
 
-impl From<chrono::DateTime<FixedOffset>> for DateTime {
-    fn from(value: chrono::DateTime<FixedOffset>) -> Self {
-        let naive_date_time = value.naive_utc();
-        let offset = *value.offset();
-        Self::new(naive_date_time, Some(offset))
+impl From<Timestamp> for DateTime {
+    fn from(value: Timestamp) -> Self {
+        Self::new(Offset::UTC.to_datetime(value), Some(Offset::UTC))
     }
 }
 
-impl From<chrono::DateTime<Utc>> for DateTime {
-    fn from(value: chrono::DateTime<Utc>) -> Self {
-        let naive_date_time = value.naive_utc();
-        let offset = FixedOffset::east_opt(0).unwrap();
-        Self::new(naive_date_time, Some(offset))
+impl From<ZonedDateTime> for DateTime {
+    fn from(value: ZonedDateTime) -> Self {
+        Self::new(value.datetime(), Some(value.offset()))
     }
 }
 
 #[cfg(feature = "time")]
-impl From<time::OffsetDateTime> for DateTime {
-    fn from(value: time::OffsetDateTime) -> Self {
-        use chrono::TimeZone;
-        FixedOffset::east_opt(value.offset().whole_seconds())
-            .unwrap()
-            .timestamp_nanos(value.unix_timestamp_nanos() as i64)
-            .into()
+impl TryFrom<time::OffsetDateTime> for DateTime {
+    type Error = UnsupportedYear;
+
+    fn try_from(value: time::OffsetDateTime) -> Result<Self, UnsupportedYear> {
+        let (date_time, offset) = from_time(value)?;
+        Ok(Self::new(date_time, Some(offset)))
     }
 }
 
-impl TryFrom<DateTime> for chrono::DateTime<FixedOffset> {
-    type Error = MissingTimezone;
-
-    fn try_from(value: DateTime) -> Result<Self, MissingTimezone> {
-        match value.offset {
-            Some(offset) => Ok(value.date_time.and_local_timezone(offset).unwrap()),
-            None => Err(MissingTimezone),
-        }
-    }
-}
-
-impl TryFrom<DateTime> for chrono::DateTime<Utc> {
+impl TryFrom<DateTime> for Timestamp {
     type Error = TimezoneError;
 
     fn try_from(value: DateTime) -> Result<Self, TimezoneError> {
-        let fixed: chrono::DateTime<FixedOffset> = value.try_into()?;
-        Ok(fixed.into())
+        let offset = value.offset.ok_or(MissingTimezone)?;
+        Ok(to_timestamp(value.date_time, offset)?)
+    }
+}
+
+impl TryFrom<DateTime> for ZonedDateTime {
+    type Error = TimezoneError;
+
+    fn try_from(value: DateTime) -> Result<Self, TimezoneError> {
+        let offset = value.offset.ok_or(MissingTimezone)?;
+        Ok(to_timestamp(value.date_time, offset)?.to_zoned_datetime(TimeZone::fixed(offset)))
     }
 }
 
@@ -290,18 +347,39 @@ impl TryFrom<DateTime> for time::OffsetDateTime {
     type Error = MissingTimezone;
 
     fn try_from(value: DateTime) -> Result<Self, MissingTimezone> {
-        match value.offset {
-            Some(offset) => {
-                let date_time = match value.date_time.and_utc().timestamp_nanos_opt() {
-                    Some(t) => time::OffsetDateTime::from_unix_timestamp_nanos(t as i128).unwrap(),
-                    None => time::OffsetDateTime::from_unix_timestamp_nanos(value.date_time.and_utc().timestamp_micros() as i128 * 1000).unwrap(),
-                };
-
-                Ok(date_time.to_offset(time::UtcOffset::from_whole_seconds(offset.local_minus_utc()).unwrap()))
-            }
-            None => Err(MissingTimezone),
-        }
+        let offset = value.offset.ok_or(MissingTimezone)?;
+        Ok(to_time(value.date_time, offset))
     }
+}
+
+/// Splits a `time::OffsetDateTime` into its local date-time and offset.
+#[cfg(feature = "time")]
+pub(crate) fn from_time(value: time::OffsetDateTime) -> Result<(civil::DateTime, Offset), UnsupportedYear> {
+    // Fails only for years `time` supports with its `large-dates` feature.
+    let year = i16::try_from(value.year()).map_err(|_| UnsupportedYear)?;
+    let date = civil::Date::new(year, u8::from(value.month()) as i8, value.day() as i8).map_err(|_| UnsupportedYear)?;
+    let time = civil::Time::new(value.hour() as i8, value.minute() as i8, value.second() as i8, value.nanosecond() as i32)
+        .expect("`time::Time` is a valid time of day");
+    let offset = Offset::from_seconds(value.offset().whole_seconds()).expect("`time::UtcOffset` is within -25:59:59..=25:59:59");
+
+    Ok((civil::DateTime::from_parts(date, time), offset))
+}
+
+/// Joins a local date-time and an offset into a `time::OffsetDateTime`.
+#[cfg(feature = "time")]
+pub(crate) fn to_time(date_time: civil::DateTime, offset: Offset) -> time::OffsetDateTime {
+    let month = time::Month::try_from(date_time.month().unsigned_abs()).expect("`jiff` months are 1..=12");
+    let date = time::Date::from_calendar_date(date_time.year().into(), month, date_time.day().unsigned_abs()).expect("`time` supports years -9999..=9999");
+    let time = time::Time::from_hms_nano(
+        date_time.hour().unsigned_abs(),
+        date_time.minute().unsigned_abs(),
+        date_time.second().unsigned_abs(),
+        date_time.subsec_nanosecond().unsigned_abs(),
+    )
+    .expect("`jiff` times are valid times of day");
+    let offset = time::UtcOffset::from_whole_seconds(offset.seconds()).expect("`jiff` offsets are within -25:59:59..=25:59:59");
+
+    time::PrimitiveDateTime::new(date, time).assume_offset(offset)
 }
 
 #[cfg(feature = "serde")]
@@ -343,19 +421,58 @@ impl<'de> serde::Deserialize<'de> for DateTime {
 
 #[cfg(test)]
 mod tests {
+    use super::DateTime;
+
+    #[test]
+    fn jiff_roundtrip_keeps_local_time() {
+        let xsd: DateTime = "2002-05-31T13:07:12.5+01:00".parse().unwrap();
+
+        let timestamp = jiff::Timestamp::try_from(xsd).unwrap();
+        assert_eq!(timestamp.to_string(), "2002-05-31T12:07:12.5Z");
+
+        let zoned = jiff::ZonedDateTime::try_from(xsd).unwrap();
+        assert_eq!(DateTime::from(zoned).to_string(), "2002-05-31T13:07:12.5+01:00");
+        assert_eq!(DateTime::from(timestamp), xsd);
+    }
+
+    #[test]
+    fn instants_beyond_timestamp_range() {
+        use jiff::{civil::date, tz::Offset};
+
+        let xsd = DateTime::new(date(9999, 12, 31).at(23, 0, 0, 0), Some(Offset::constant(-5)));
+        let earlier = DateTime::new(date(9999, 12, 31).at(23, 0, 0, 0), Some(Offset::UTC));
+
+        assert!(jiff::Timestamp::try_from(xsd).is_err());
+        assert!(earlier < xsd);
+    }
+
+    #[test]
+    fn ordering_without_timezone() {
+        let a: DateTime = "2002-05-31T13:07:12".parse().unwrap();
+        let b: DateTime = "2002-05-31T13:07:13".parse().unwrap();
+        let near: DateTime = "2002-05-31T13:07:12Z".parse().unwrap();
+        let far: DateTime = "2002-06-02T13:07:12Z".parse().unwrap();
+
+        assert_eq!(a.partial_cmp(&a), Some(std::cmp::Ordering::Equal));
+        assert!(a < b);
+        assert_eq!(a.partial_cmp(&near), None);
+        assert!(a < far);
+    }
+
     #[cfg(feature = "time")]
     #[test]
-    fn chrono_time_roundtrip() {
-        use super::DateTime;
+    fn jiff_time_roundtrip() {
+        let expected_time = time::OffsetDateTime::from_unix_timestamp_nanos(1726661641326000001)
+            .unwrap()
+            .to_offset(time::UtcOffset::from_hms(2, 0, 0).unwrap());
+        let xsd = DateTime::try_from(expected_time).unwrap();
+        assert_eq!(xsd.to_string(), "2024-09-18T14:14:01.326000001+02:00");
 
-        let expected_time = time::OffsetDateTime::from_unix_timestamp_nanos(1726661641326000001).unwrap();
-        let xsd: DateTime = expected_time.into();
-        let chrono: chrono::DateTime<chrono::Utc> = xsd.try_into().unwrap();
-        let expected_chrono = chrono::DateTime::from_timestamp_millis(1726661641326).unwrap() + std::time::Duration::from_nanos(1);
-        assert_eq!(chrono, expected_chrono);
+        let timestamp = jiff::Timestamp::try_from(xsd).unwrap();
+        assert_eq!(timestamp, jiff::Timestamp::from_nanosecond(1726661641326000001).unwrap());
 
-        let xsd: DateTime = chrono.into();
-        let time: time::OffsetDateTime = xsd.try_into().unwrap();
+        let time = time::OffsetDateTime::try_from(xsd).unwrap();
         assert_eq!(time, expected_time);
+        assert_eq!(time.offset(), expected_time.offset());
     }
 }

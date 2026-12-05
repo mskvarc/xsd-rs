@@ -25,9 +25,9 @@ time = ["dep:time"]
 
 [dependencies]
 base64-simd = "0.8.0"
-chrono = "0.4.45"
 faster-hex = "1.0.0"
 iri-rs = { version = "4.0.0", features = ["static"] }
+jiff = { version = "1.1.0", default-features = false, features = ["std"] }
 lazy_static = "1.5.1"
 num-bigint = "0.4.8"
 num-rational = "0.4.2"
