@@ -3,7 +3,8 @@ use jiff::tz::Offset;
 use crate::{Datatype, ParseXsd, XsdValue, format_timezone};
 use core::fmt;
 
-const MONTH_MAX_LEN: [u8; 12] = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+/// Number of days of each month, February 29 included.
+pub(crate) const MONTH_MAX_LEN: [u8; 12] = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 #[derive(Debug, Clone, Copy)]
 /// Value space of the `xsd:gMonthDay` datatype: a month and a day of the

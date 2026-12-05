@@ -6,7 +6,7 @@ use super::{
     LexicalFormOf,
     grammar::{all, byte, day, month, opt, tag, timezone},
 };
-use crate::macros::str_newtype;
+use crate::{MONTH_MAX_LEN, macros::str_newtype};
 
 str_newtype! {
     /// GMonthDay.
@@ -41,11 +41,17 @@ str_newtype! {
     validate: validate,
 }
 
+/// Checks the lexical form, including the XSD 1.1 constraint "Day-of-month
+/// Representations": the day exists in the month, February 29 included.
 fn validate(s: &str) -> bool {
     all(s, |s| {
-        let s = month(tag(s, b"--")?)?;
-        let s = byte(s, b'-')?;
-        Some(opt(day(s)?, timezone))
+        let month_digits = tag(s, b"--")?;
+        let day_digits = byte(month(month_digits)?, b'-')?;
+        let rest = day(day_digits)?;
+
+        let number = |d: &[u8]| (d[0] - b'0') * 10 + (d[1] - b'0');
+        let max_day = MONTH_MAX_LEN[usize::from(number(month_digits)) - 1];
+        (number(day_digits) <= max_day).then(|| opt(rest, timezone))
     })
 }
 
@@ -108,6 +114,19 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
+        }
+    }
+    #[test]
+    fn day_of_month() {
+        for (input, valid) in [
+            ("--02-29", true),
+            ("--02-30", false),
+            ("--04-30", true),
+            ("--04-31", false),
+            ("--12-31Z", true),
+            ("--11-31Z", false),
+        ] {
+            assert_eq!(GMonthDay::new(input).is_ok(), valid, "{input}");
         }
     }
 }
