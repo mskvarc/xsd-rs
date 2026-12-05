@@ -91,6 +91,67 @@ pub(crate) fn to_timestamp(date_time: civil::DateTime, offset: Offset) -> Result
     offset.to_timestamp(date_time).map_err(|_| InvalidTimezone(date_time, offset))
 }
 
+/// Date whose properties fill in the absent ones of a date/time value placed
+/// on the timeline: that of `1972-12-31T00:00:00`, XSD 1.1 Part 2 §D.2.1.
+///
+/// 1972 is a leap year, so `--02-29` has a place on the timeline.
+const TIMELINE_REFERENCE: civil::Date = civil::date(1972, 12, 31);
+
+/// Returns the `xsd:dateTime` whose place on the timeline is that of the
+/// date/time value with the given properties, absent ones as `None`.
+///
+/// XSD 1.1 Part 2 §D.2.1 orders the values of every date/time datatype but
+/// `xsd:duration` by their `·timeOnTimeline·` (§E.3.4), which fills in each
+/// absent property from `1972-12-31T00:00:00`, except that an absent day of a
+/// present month is the last day of that month. When only one of two values
+/// has a timezone, §D.2.1 imputes `+14:00` and `-14:00` to the other, as for
+/// `xsd:dateTime`. The value returned keeps the offset, absent or not, so the
+/// date/time types share the equality, hashing and order of [`DateTime`].
+///
+/// `year`, `month` and `day` must denote a date that exists, as every
+/// date/time value type guarantees: an absent year is 1972, a leap year.
+pub(crate) fn on_timeline(year: Option<i16>, month: Option<i8>, day: Option<i8>, time: Option<civil::Time>, offset: Option<Offset>) -> DateTime {
+    let year = year.unwrap_or(TIMELINE_REFERENCE.year());
+    let date = match (month, day) {
+        (Some(month), None) => civil::Date::new(year, month, 1).map(civil::Date::last_of_month),
+        (month, day) => civil::Date::new(year, month.unwrap_or(TIMELINE_REFERENCE.month()), day.unwrap_or(TIMELINE_REFERENCE.day())),
+    }
+    .expect("date/time values hold only dates that exist");
+
+    DateTime::new(date.to_datetime(time.unwrap_or(civil::Time::midnight())), offset)
+}
+
+/// Checks, for every pair of `values`, that `PartialEq` holds exactly when
+/// `PartialOrd` returns `Some(Equal)`, that `PartialOrd` is antisymmetric,
+/// and that equal values hash alike.
+#[cfg(test)]
+pub(crate) fn assert_consistent_order<T: PartialOrd + Hash + fmt::Debug>(values: &[T]) {
+    use std::hash::BuildHasher;
+
+    let state = std::hash::RandomState::new();
+    for a in values {
+        for b in values {
+            let order = a.partial_cmp(b);
+            assert_eq!(a == b, order == Some(Ordering::Equal), "{a:?} == {b:?}");
+            assert_eq!(b.partial_cmp(a), order.map(Ordering::reverse), "{a:?} <=> {b:?}");
+            if a == b {
+                assert_eq!(state.hash_one(a), state.hash_one(b), "hash {a:?} == hash {b:?}");
+            }
+        }
+    }
+}
+
+/// Offsets that test the ends of the timeline: those XSD allows furthest
+/// from UTC, those `jiff` allows furthest from UTC, and none.
+#[cfg(test)]
+pub(crate) const EXTREME_OFFSETS: [Option<Offset>; 5] = [
+    None,
+    Some(Offset::constant(14)),
+    Some(Offset::constant(-14)),
+    Some(Offset::MAX),
+    Some(Offset::MIN),
+];
+
 /// Returns the current instant, truncated to milliseconds.
 pub(crate) fn now_ms() -> Timestamp {
     let now = Timestamp::now();

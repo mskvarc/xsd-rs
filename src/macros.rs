@@ -403,3 +403,36 @@ macro_rules! str_newtype {
 }
 
 pub(crate) use str_newtype;
+
+/// Implements `PartialEq`, `Eq`, `Hash` and `PartialOrd` for a date/time
+/// value type, as those of the [`DateTime`](crate::DateTime) its
+/// `on_timeline` method returns (see [`on_timeline`](crate::on_timeline)).
+///
+/// `Ord` is left out: XSD 1.1 orders date/time values only partially, as a
+/// value without timezone is incomparable with the timezoned values within 14
+/// hours of it.
+macro_rules! timeline_order {
+    ($ty:ty) => {
+        impl PartialEq for $ty {
+            fn eq(&self, other: &Self) -> bool {
+                self.on_timeline() == other.on_timeline()
+            }
+        }
+
+        impl Eq for $ty {}
+
+        impl ::core::hash::Hash for $ty {
+            fn hash<H: ::core::hash::Hasher>(&self, state: &mut H) {
+                ::core::hash::Hash::hash(&self.on_timeline(), state)
+            }
+        }
+
+        impl PartialOrd for $ty {
+            fn partial_cmp(&self, other: &Self) -> Option<::core::cmp::Ordering> {
+                self.on_timeline().partial_cmp(&other.on_timeline())
+            }
+        }
+    };
+}
+
+pub(crate) use timeline_order;

@@ -2,11 +2,14 @@ use jiff::{civil, tz::Offset};
 
 use crate::{
     Datatype,
+    DateTime,
     DisplayYear,
     ParseXsd,
     XsdValue,
     format_timezone,
     lexical::{InvalidDate, LexicalFormOf},
+    macros::timeline_order,
+    on_timeline,
 };
 use core::fmt;
 use std::str::FromStr;
@@ -48,6 +51,9 @@ pub enum DateValueError {
 #[derive(Debug, Clone, Copy)]
 /// Value space of the `xsd:date` datatype: a calendar date with an
 /// optional timezone offset.
+///
+/// Equality and order are those of the [`DateTime`] at `00:00:00` of the
+/// date, with the same timezone offset (XSD 1.1 Part 2 §D.2.1).
 pub struct Date {
     /// Calendar date.
     pub date: civil::Date,
@@ -60,7 +66,15 @@ impl Date {
     pub fn new(date: civil::Date, offset: Option<Offset>) -> Self {
         Self { date, offset }
     }
+
+    /// Returns the date-time at which this date starts, the place XSD 1.1
+    /// gives it on the timeline.
+    fn on_timeline(&self) -> DateTime {
+        on_timeline(Some(self.date.year()), Some(self.date.month()), Some(self.date.day()), None, self.offset)
+    }
 }
+
+timeline_order!(Date);
 
 #[derive(Debug, thiserror::Error)]
 /// Error raised when parsing a string as an `xsd:date` value.
@@ -105,6 +119,16 @@ impl fmt::Display for Date {
 #[cfg(test)]
 mod tests {
     use super::{Date, DateFromStrError};
+    use crate::{EXTREME_OFFSETS, assert_consistent_order};
+    use jiff::{civil, tz::Offset};
+    use std::{
+        cmp::Ordering,
+        hash::{BuildHasher, RandomState},
+    };
+
+    fn date(s: &str) -> Date {
+        s.parse().unwrap()
+    }
 
     #[test]
     fn syntax_error_names_datatype_and_input() {
@@ -112,5 +136,54 @@ mod tests {
 
         assert!(matches!(error, DateFromStrError::Syntax(_)));
         assert_eq!(error.to_string(), "invalid xsd:date `2000-13-01`");
+    }
+
+    #[test]
+    fn timeline_reference() {
+        let on_timeline = date("2002-10-10+13:00").on_timeline();
+
+        assert_eq!(on_timeline.date_time, civil::date(2002, 10, 10).at(0, 0, 0, 0));
+        assert_eq!(on_timeline.offset, Some(Offset::constant(13)));
+    }
+
+    #[test]
+    fn equality() {
+        // XSD 1.1 Part 2 §3.3.9.1: both start at 1999-12-31T11:00:00Z.
+        let (a, b) = (date("2000-01-01+13:00"), date("1999-12-31-11:00"));
+        assert_eq!(a, b);
+        assert_eq!(a.partial_cmp(&b), Some(Ordering::Equal));
+
+        let state = RandomState::new();
+        assert_eq!(state.hash_one(a), state.hash_one(b));
+
+        assert_ne!(date("2000-01-01+13:00"), date("2000-01-01-11:00"));
+        assert_ne!(date("2000-01-01"), date("2000-01-01Z"));
+    }
+
+    #[test]
+    fn order() {
+        assert_eq!(date("2000-01-01Z").partial_cmp(&date("2000-01-02Z")), Some(Ordering::Less));
+        assert_eq!(date("2000-01-02").partial_cmp(&date("2000-01-01")), Some(Ordering::Greater));
+        // 2000-01-01T14:00:00Z against 2000-01-01T10:00:00Z.
+        assert_eq!(date("2000-01-01-14:00").partial_cmp(&date("2000-01-02+14:00")), Some(Ordering::Greater));
+    }
+
+    #[test]
+    fn order_without_timezone() {
+        // Without timezone, 2000-01-01 starts between 1999-12-31T10:00:00Z
+        // and 2000-01-01T14:00:00Z.
+        assert_eq!(date("2000-01-01").partial_cmp(&date("2000-01-01Z")), None);
+        assert_eq!(date("2000-01-01").partial_cmp(&date("2000-01-01-13:59")), None);
+        assert_eq!(date("2000-01-01").partial_cmp(&date("2000-01-02Z")), Some(Ordering::Less));
+        assert_eq!(date("2000-01-01").partial_cmp(&date("1999-12-31Z")), Some(Ordering::Greater));
+    }
+
+    #[test]
+    fn extremes() {
+        let days = [civil::Date::MIN, civil::date(-9999, 1, 2), civil::date(9999, 12, 30), civil::Date::MAX];
+        let values: Vec<_> = days.iter().flat_map(|&day| EXTREME_OFFSETS.map(|offset| Date::new(day, offset))).collect();
+
+        assert_consistent_order(&values);
+        assert!(date("-9999-01-01+14:00") < date("9999-12-31-14:00"));
     }
 }
