@@ -1,5 +1,5 @@
 use crate::{
-    lexical::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger, NonNegativeIntegerBuf},
+    lexical::{Decimal, DecimalBuf, Integer, IntegerBuf, NonNegativeInteger, NonPositiveInteger, NonPositiveIntegerBuf},
     macros::str_newtype,
 };
 
@@ -27,7 +27,7 @@ str_newtype! {
     as_ref: as_negative_integer,
     validate: validate,
     parent_forms: {
-        as_non_positive_integer: NonNegativeInteger, NonNegativeIntegerBuf,
+        as_non_positive_integer: NonPositiveInteger, NonPositiveIntegerBuf,
         as_integer: Integer, IntegerBuf,
         as_decimal: Decimal, DecimalBuf,
     },
@@ -166,5 +166,17 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
                 None => break true,
             },
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn non_positive_parent() {
+        let n = NegativeInteger::new("-5").unwrap();
+        let parent: &NonPositiveInteger = n.as_non_positive_integer();
+        assert_eq!(parent.as_str(), "-5");
     }
 }
