@@ -65,7 +65,7 @@ impl Date {
 #[derive(Debug, thiserror::Error)]
 /// Error raised when parsing a string as an `xsd:date` value.
 pub enum DateFromStrError {
-    #[error("invalid date syntax")]
+    #[error(transparent)]
     /// The string is not in the `xsd:date` lexical space.
     Syntax(#[from] InvalidDate<String>),
 
@@ -99,5 +99,18 @@ impl fmt::Display for Date {
         write!(f, "{}-{:02}-{:02}", DisplayYear(self.date.year().into()), self.date.month(), self.date.day())?;
 
         format_timezone(self.offset, f)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Date, DateFromStrError};
+
+    #[test]
+    fn syntax_error_names_datatype_and_input() {
+        let error = "2000-13-01".parse::<Date>().unwrap_err();
+
+        assert!(matches!(error, DateFromStrError::Syntax(_)));
+        assert_eq!(error.to_string(), "invalid xsd:date `2000-13-01`");
     }
 }

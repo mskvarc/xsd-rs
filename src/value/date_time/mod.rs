@@ -287,7 +287,7 @@ impl fmt::Display for DisplayYear {
 #[derive(Debug, thiserror::Error)]
 /// Error raised when parsing a string as an `xsd:dateTime` value.
 pub enum DateTimeFromStrError {
-    #[error("invalid date syntax")]
+    #[error(transparent)]
     /// The string is not in the `xsd:dateTime` lexical space.
     Syntax(#[from] InvalidDateTime<String>),
 
@@ -425,7 +425,15 @@ impl<'de> serde::Deserialize<'de> for DateTime {
 
 #[cfg(test)]
 mod tests {
-    use super::DateTime;
+    use super::{DateTime, DateTimeFromStrError};
+
+    #[test]
+    fn syntax_error_names_datatype_and_input() {
+        let error = "2000-13-01T00:00:00".parse::<DateTime>().unwrap_err();
+
+        assert!(matches!(error, DateTimeFromStrError::Syntax(_)));
+        assert_eq!(error.to_string(), "invalid xsd:dateTime `2000-13-01T00:00:00`");
+    }
 
     #[test]
     fn jiff_roundtrip_keeps_local_time() {
