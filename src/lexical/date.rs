@@ -17,10 +17,8 @@ str_newtype! {
     ///
     /// year = [ "-" ] year-number
     ///
-    /// year-number = *3DIGIT NZDIGIT
-    ///             / *2DIGIT NZDIGIT DIGIT
-    ///             / *1DIGIT NZDIGIT 2DIGIT
-    ///             / NZDIGIT 3*DIGIT
+    /// year-number = NZDIGIT 3*DIGIT
+    ///             / "0" 3DIGIT
     ///
     /// month = "0" NZDIGIT
     ///       / "1" ( "0" / "1" / "2" )
@@ -129,5 +127,15 @@ mod tests {
     fn unsupported_year() {
         let lexical_repr = Date::new("202002-10-10-05:00").unwrap();
         assert!(matches!(lexical_repr.try_as_value(), Err(DateValueError::UnsupportedYear(_))));
+    }
+    #[test]
+    fn year_syntax() {
+        for input in ["1-03-01", "-05-03-01", "123-03-01", "00123-03-01"] {
+            assert!(Date::new(input).is_err(), "{input}");
+        }
+
+        let value = Date::new("0000-03-01").unwrap().try_as_value().unwrap();
+        assert_eq!(value.date.year(), 0);
+        assert_eq!(value.to_string(), "0000-03-01");
     }
 }

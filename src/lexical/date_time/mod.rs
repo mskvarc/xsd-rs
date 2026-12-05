@@ -25,10 +25,8 @@ str_newtype! {
     ///
     /// year = [ "-" ] year-number
     ///
-    /// year-number = *3DIGIT NZDIGIT
-    ///             / *2DIGIT NZDIGIT DIGIT
-    ///             / *1DIGIT NZDIGIT 2DIGIT
-    ///             / NZDIGIT 3*DIGIT
+    /// year-number = NZDIGIT 3*DIGIT
+    ///             / "0" 3DIGIT
     ///
     /// month = "0" NZDIGIT
     ///       / "1" ( "0" / "1" / "2" )

@@ -43,23 +43,17 @@ pub(crate) fn opt<'a>(s: &'a [u8], matcher: impl FnOnce(&'a [u8]) -> Option<&'a 
     matcher(s).unwrap_or(s)
 }
 
+/// XSD 1.1 year: at least four digits, and no leading zero beyond four.
+///
 /// ```abnf
 /// year = [ "-" ] year-number
 ///
-/// year-number = *3DIGIT NZDIGIT
-///             / *2DIGIT NZDIGIT DIGIT
-///             / *1DIGIT NZDIGIT 2DIGIT
-///             / NZDIGIT 3*DIGIT
+/// year-number = NZDIGIT 3*DIGIT
+///             / "0" 3DIGIT
 /// ```
 pub(crate) fn year(s: &[u8]) -> Option<&[u8]> {
-    let (number, rest) = digits(opt(s, |s| byte(s, b'-')), 1)?;
-    let valid = if number.len() <= 4 {
-        number.iter().any(|&b| b != b'0')
-    } else {
-        number[0] != b'0'
-    };
-
-    valid.then_some(rest)
+    let (number, rest) = digits(opt(s, |s| byte(s, b'-')), 4)?;
+    (number.len() == 4 || number[0] != b'0').then_some(rest)
 }
 
 /// ```abnf

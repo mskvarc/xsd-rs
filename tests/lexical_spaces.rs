@@ -109,8 +109,8 @@ fn language() {
 mod calendar {
     use super::{assert_lexical_space, structured};
 
-    /// The year of the ABNF of the lexical forms.
-    const YEAR: &str = "-?([0-9]{0,3}[1-9]|[0-9]{0,2}[1-9][0-9]|[0-9]?[1-9][0-9]{2}|[1-9][0-9]{3,})";
+    /// XSD 1.1 Part 2, `yearFrag`.
+    const YEAR: &str = "-?([1-9][0-9]{3,}|0[0-9]{3})";
     const MONTH: &str = "(0[1-9]|1[0-2])";
     const DAY: &str = "(0[1-9]|[12][0-9]|3[01])";
     const TIME: &str = r"(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?|24:00:00(\.0+)?)";
