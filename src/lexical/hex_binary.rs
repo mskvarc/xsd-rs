@@ -69,31 +69,11 @@ impl Default for HexBinaryBuf {
     }
 }
 
+/// XSD 1.1 `hexBinary`: pairs of hexadecimal digits.
+///
+/// ```abnf
+/// hexBinary = *(HEXDIG HEXDIG)
+/// ```
 fn validate(s: &str) -> bool {
-    check(s.bytes())
-}
-
-fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
-    enum State {
-        Data,
-        Padding,
-    }
-
-    let mut state = State::Data;
-
-    loop {
-        state = match state {
-            State::Data => match chars.next() {
-                Some(b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'+' | b'/') => State::Data,
-                Some(b'=') => State::Padding,
-                None => break true,
-                _ => break false,
-            },
-            State::Padding => match chars.next() {
-                Some(b'=') => State::Padding,
-                None => break true,
-                _ => break false,
-            },
-        }
-    }
+    s.len().is_multiple_of(2) && s.bytes().all(|b| b.is_ascii_hexdigit())
 }

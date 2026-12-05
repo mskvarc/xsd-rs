@@ -362,3 +362,33 @@ mod strings {
         );
     }
 }
+
+mod binary {
+    use super::{assert_lexical_space, inputs};
+    use xsd_rs::lexical::{Base64Binary, HexBinary};
+
+    #[test]
+    fn hex_binary() {
+        let inputs = inputs(&["0", "a", "F", "g", "00", " ", "ff", "-"], 5, 20_000, 10);
+        assert_lexical_space(|s| HexBinary::new(s).is_ok(), "([0-9a-fA-F]{2})*", &inputs);
+
+        for s in inputs.iter().filter(|s| HexBinary::new(s).is_ok()) {
+            assert_eq!(HexBinary::new(s).unwrap().value(), xsd_rs::HexBinaryBuf::decode(s).unwrap(), "{s}");
+        }
+    }
+
+    #[test]
+    fn base64_binary() {
+        let inputs = inputs(&["A", "Q", "B", "w", "x", "0", "+", "/", "=", "==", " ", "Zm9v", "-", "é"], 4, 100_000, 12);
+        assert_lexical_space(
+            |s| Base64Binary::new(s).is_ok(),
+            "((([A-Za-z0-9+/] ?){4})*(([A-Za-z0-9+/] ?){3}[A-Za-z0-9+/]|([A-Za-z0-9+/] ?){2}[AEIMQUYcgkosw048] ?=|[A-Za-z0-9+/] ?[AQgw] ?= ?=))?",
+            &inputs,
+        );
+
+        for s in inputs.iter().filter(|s| Base64Binary::new(s).is_ok()) {
+            let expected = xsd_rs::Base64BinaryBuf::decode(s.replace(' ', "")).unwrap();
+            assert_eq!(Base64Binary::new(s).unwrap().value(), expected, "{s}");
+        }
+    }
+}
