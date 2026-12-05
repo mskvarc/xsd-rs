@@ -314,19 +314,18 @@ impl<'a> From<&'a lexical::Decimal> for Decimal {
 impl From<lexical::DecimalBuf> for Decimal {
     #[inline(always)]
     fn from(value: lexical::DecimalBuf) -> Self {
-        let integer_part: BigInt = value.integer_part().as_str().parse().unwrap();
-        let data = match value.fractional_part() {
-            Some(fract) => {
-                let numer = fract.as_str().parse().unwrap();
-                let mut denom = BigInt::new(Sign::Plus, vec![1u32]);
-                for _ in 0..fract.as_str().len() {
-                    denom *= 10
-                }
-
-                BigRational::from(integer_part) + BigRational::new(numer, denom)
-            }
-            None => integer_part.into(),
-        };
+        // Either part may have no digits (`.5`, `1.`), and the sign applies to
+        // the whole number (`-1.5` is not `-1 + 0.5`). So the integer part,
+        // sign included, and the fraction digits are read as one integer,
+        // scaled down by the number of fraction digits.
+        let (integer_part, fractional_part) = value.parts();
+        let fraction = fractional_part.map_or("", lexical::FractionalPart::as_str);
+        let mut digits = String::with_capacity(integer_part.as_str().len() + fraction.len());
+        digits.push_str(integer_part.as_str());
+        digits.push_str(fraction);
+        let numer: BigInt = digits.parse().expect("an integer lexical form followed by digits is an integer lexical form");
+        let denom = num_traits::pow(TEN.clone(), fraction.len());
+        let data = BigRational::new(numer, denom);
 
         Self { data, lexical: value.into() }
     }

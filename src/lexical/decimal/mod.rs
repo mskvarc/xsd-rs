@@ -122,9 +122,12 @@ impl Decimal {
 
     #[inline(always)]
     /// Returns the integer part of this decimal, sign included.
+    ///
+    /// A decimal without integer digits, such as `.5` or `-.5`, has a zero
+    /// integer part that keeps the written sign: `0` and `-0` here.
     pub fn integer_part(&self) -> &Integer {
         match self.split_once('.') {
-            Some((integer_part, _)) => unsafe { Integer::new_unchecked(integer_part) },
+            Some((integer_part, _)) => integer_part_of(integer_part),
             None => unsafe { Integer::new_unchecked(self) },
         }
     }
@@ -148,9 +151,11 @@ impl Decimal {
 
     #[inline(always)]
     /// Splits this decimal into its integer and fractional parts.
+    ///
+    /// The integer part is the one [`Self::integer_part`] returns.
     pub fn parts(&self) -> (&Integer, Option<&FractionalPart>) {
         match self.split_once('.') {
-            Some((i, f)) => unsafe { (Integer::new_unchecked(i), Some(FractionalPart::new_unchecked(f))) },
+            Some((i, f)) => (integer_part_of(i), Some(unsafe { FractionalPart::new_unchecked(f) })),
             None => unsafe { (Integer::new_unchecked(self), None) },
         }
     }
@@ -159,6 +164,22 @@ impl Decimal {
     pub fn value(&self) -> crate::Decimal {
         self.to_owned().into()
     }
+}
+
+/// Turns the text before a decimal point into an [`Integer`].
+///
+/// The decimal lexical space lets that text hold a sign and no digit (`.5`,
+/// `-.5`). It is not an integer lexical form then, so it reads as a zero with
+/// the same sign.
+fn integer_part_of(s: &str) -> &Integer {
+    let s = match s {
+        "" => "0",
+        "+" => "+0",
+        "-" => "-0",
+        s => s,
+    };
+
+    unsafe { Integer::new_unchecked(s) }
 }
 
 impl PartialEq for Decimal {
@@ -524,5 +545,93 @@ mod tests {
     #[test]
     fn cmp_04() {
         assert!(Decimal::new("-0.123").unwrap() > Decimal::new("-0.1234").unwrap())
+    }
+
+    #[test]
+    fn cmp_05() {
+        assert_eq!(Decimal::new("-.5").unwrap().cmp(Decimal::new("-0.5").unwrap()), Ordering::Equal)
+    }
+
+    #[test]
+    fn eq_01() {
+        assert_eq!(Decimal::new(".5").unwrap(), Decimal::new("0.5").unwrap())
+    }
+
+    #[test]
+    fn eq_02() {
+        assert_eq!(Decimal::new("-.5").unwrap(), Decimal::new("-0.5").unwrap())
+    }
+
+    #[test]
+    fn integer_part_01() {
+        assert_eq!(Decimal::new(".5").unwrap().integer_part().as_str(), "0")
+    }
+
+    #[test]
+    fn integer_part_02() {
+        assert_eq!(Decimal::new("-.5").unwrap().integer_part().as_str(), "-0")
+    }
+
+    #[test]
+    fn integer_part_03() {
+        assert_eq!(Decimal::new("+.0").unwrap().parts().0.as_str(), "+0")
+    }
+
+    /// Checks that `s` converts to the value `numer / denom`, and that the
+    /// value displays as `s` was written, as it does for any other input.
+    fn check_value(s: &str, numer: i64, denom: i64) {
+        let value = Decimal::new(s).unwrap().value();
+        assert_eq!(*value.as_big_rational(), num_rational::BigRational::new(numer.into(), denom.into()));
+        assert_eq!(value.to_string(), s);
+    }
+
+    #[test]
+    fn value_01() {
+        check_value(".5", 1, 2)
+    }
+
+    #[test]
+    fn value_02() {
+        check_value("1.", 1, 1)
+    }
+
+    #[test]
+    fn value_03() {
+        check_value("-.5", -1, 2)
+    }
+
+    #[test]
+    fn value_04() {
+        check_value("+.0", 0, 1)
+    }
+
+    #[test]
+    fn value_05() {
+        check_value("-0.", 0, 1)
+    }
+
+    #[test]
+    fn value_06() {
+        check_value("0.", 0, 1)
+    }
+
+    #[test]
+    fn value_07() {
+        check_value("-1.5", -3, 2)
+    }
+
+    #[test]
+    fn value_08() {
+        check_value("-0.5", -1, 2)
+    }
+
+    #[test]
+    fn value_09() {
+        check_value("001.20", 6, 5)
+    }
+
+    #[test]
+    fn value_10() {
+        check_value("+3.0", 3, 1)
     }
 }
