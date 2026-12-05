@@ -285,10 +285,10 @@ mod duration {
 mod names {
     use super::assert_lexical_space;
 
-    /// Namespaces in XML 1.0, `NCNameStartChar`.
+    /// XML 1.0 (Fifth Edition), `NameStartChar` minus `:`.
     const NC_NAME_START_CHAR: &str = r"A-Za-z_\x{C0}-\x{D6}\x{D8}-\x{F6}\x{F8}-\x{2FF}\x{370}-\x{37D}\x{37F}-\x{1FFF}\x{200C}-\x{200D}\x{2070}-\x{218F}\x{2C00}-\x{2FEF}\x{3001}-\x{D7FF}\x{F900}-\x{FDCF}\x{FDF0}-\x{FFFD}\x{10000}-\x{EFFFF}";
 
-    /// Namespaces in XML 1.0, `NCNameChar`, minus `NCNameStartChar`.
+    /// XML 1.0 (Fifth Edition), `NameChar` minus `NameStartChar`.
     const NC_NAME_CHAR: &str = r"\-.0-9\x{B7}\x{300}-\x{36F}\x{203F}-\x{2040}";
 
     fn nc_name() -> String {
@@ -310,12 +310,35 @@ mod names {
         result
     }
 
+    fn check(accepts: impl Fn(&str) -> bool, pattern: &str) {
+        assert_lexical_space(accepts, pattern, &inputs());
+    }
+
+    #[test]
+    fn name() {
+        check(
+            |s| xsd_rs::Name::new(s).is_ok(),
+            &format!("[:{NC_NAME_START_CHAR}][:{NC_NAME_START_CHAR}{NC_NAME_CHAR}]*"),
+        );
+    }
+
+    #[test]
+    fn nc_name_id_idref() {
+        check(|s| xsd_rs::NCName::new(s).is_ok(), &nc_name());
+        check(|s| xsd_rs::Id::new(s).is_ok(), &nc_name());
+        check(|s| xsd_rs::IdRef::new(s).is_ok(), &nc_name());
+    }
+
+    #[test]
+    fn nmtoken() {
+        check(|s| xsd_rs::NMToken::new(s).is_ok(), &format!("[:{NC_NAME_START_CHAR}{NC_NAME_CHAR}]+"));
+    }
+
     #[test]
     fn q_name() {
-        assert_lexical_space(
+        check(
             |s| xsd_rs::lexical::QName::new(s).is_ok(),
             &format!("({nc_name}:)?{nc_name}", nc_name = nc_name()),
-            &inputs(),
         );
     }
 }
