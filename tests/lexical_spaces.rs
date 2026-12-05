@@ -281,3 +281,41 @@ mod duration {
         );
     }
 }
+
+mod names {
+    use super::assert_lexical_space;
+
+    /// Namespaces in XML 1.0, `NCNameStartChar`.
+    const NC_NAME_START_CHAR: &str = r"A-Za-z_\x{C0}-\x{D6}\x{D8}-\x{F6}\x{F8}-\x{2FF}\x{370}-\x{37D}\x{37F}-\x{1FFF}\x{200C}-\x{200D}\x{2070}-\x{218F}\x{2C00}-\x{2FEF}\x{3001}-\x{D7FF}\x{F900}-\x{FDCF}\x{FDF0}-\x{FFFD}\x{10000}-\x{EFFFF}";
+
+    /// Namespaces in XML 1.0, `NCNameChar`, minus `NCNameStartChar`.
+    const NC_NAME_CHAR: &str = r"\-.0-9\x{B7}\x{300}-\x{36F}\x{203F}-\x{2040}";
+
+    fn nc_name() -> String {
+        format!("[{NC_NAME_START_CHAR}][{NC_NAME_START_CHAR}{NC_NAME_CHAR}]*")
+    }
+
+    /// Strings of one or two characters, and prefixed ones, over every code
+    /// point up to U+3100 and a sample of the rest.
+    fn inputs() -> Vec<String> {
+        let chars = (0..=0x3100)
+            .chain((0x3100..=0x10ffff).step_by(61))
+            .chain([0xd7ff, 0xe000, 0xf8ff, 0xf900, 0xfffd, 0xfffe, 0xeffff, 0xf0000]);
+        let mut result: Vec<String> = ["", "a", "a:b", ":a", "a:", "a::b", "a:b:c", "_:_", "a b", "-a", ".a", "1a", "a1", "a-b.c_d"]
+            .map(String::from)
+            .to_vec();
+        for c in chars.filter_map(char::from_u32) {
+            result.extend([format!("{c}"), format!("a{c}"), format!("p:{c}"), format!("{c}:a")]);
+        }
+        result
+    }
+
+    #[test]
+    fn q_name() {
+        assert_lexical_space(
+            |s| xsd_rs::lexical::QName::new(s).is_ok(),
+            &format!("({nc_name}:)?{nc_name}", nc_name = nc_name()),
+            &inputs(),
+        );
+    }
+}

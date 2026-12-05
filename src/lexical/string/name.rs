@@ -1,16 +1,5 @@
-use crate::{
-    InvalidName,
-    lexical::{Lexical, LexicalFormOf},
-};
+use crate::{InvalidName, lexical::LexicalFormOf};
 pub use crate::{Name, NameBuf};
-
-impl Lexical for Name {
-    type Error = InvalidName<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidName(value.to_owned()))
-    }
-}
 
 impl LexicalFormOf<crate::NameBuf> for Name {
     type ValueError = InvalidName<String>;

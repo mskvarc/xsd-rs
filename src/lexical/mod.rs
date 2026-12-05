@@ -18,6 +18,7 @@ mod hex_binary;
 mod q_name;
 mod string;
 pub mod time;
+pub(crate) mod xml_name;
 
 pub use base64_binary::*;
 pub use boolean::*;

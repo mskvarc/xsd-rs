@@ -1,16 +1,5 @@
 pub use crate::{IdRef, IdRefBuf};
-use crate::{
-    InvalidIdRef,
-    lexical::{Lexical, LexicalFormOf},
-};
-
-impl Lexical for IdRef {
-    type Error = InvalidIdRef<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidIdRef(value.to_owned()))
-    }
-}
+use crate::{InvalidIdRef, lexical::LexicalFormOf};
 
 impl LexicalFormOf<crate::IdRefBuf> for IdRef {
     type ValueError = InvalidIdRef<String>;
