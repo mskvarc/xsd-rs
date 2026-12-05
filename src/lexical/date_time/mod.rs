@@ -143,9 +143,9 @@ impl<'a> Parts<'a> {
 
     fn to_datetime(&self) -> Result<crate::DateTime, DateTimeValueError> {
         let date = parse_date(self.year, self.month, self.day)?.ok_or(InvalidDateTimeValue)?;
-        let time = parse_time(self.hours, self.minutes, self.seconds)?.ok_or(InvalidDateTimeValue)?;
+        let time = parse_time(self.hours, self.minutes, self.seconds)?;
 
-        Ok(crate::DateTime::new(civil::DateTime::from_parts(date, time), self.timezone.map(parse_timezone)))
+        Ok(crate::DateTime::new(join_date_time(date, time)?, self.timezone.map(parse_timezone)))
     }
 }
 
@@ -182,19 +182,37 @@ pub(crate) fn parse_date(year: &str, month: &str, day: &str) -> Result<Option<ci
 }
 
 /// Parses the hours, minutes and seconds of a lexical form into a time of
-/// day.
+/// day, and whether the day rolls over.
 ///
-/// Returns `Ok(None)` if they denote no time of day, such as `24:00:00`, and
-/// [`UnsupportedPrecision`] if the seconds are finer than nanoseconds.
-pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Result<Option<civil::Time>, UnsupportedPrecision> {
+/// XSD 1.1 maps `24:00:00` to midnight: for `xsd:time` it is `00:00:00`, and
+/// for `xsd:dateTime` and `xsd:dateTimeStamp` it is the first instant of the
+/// next day. For `24:00:00` this returns `00:00:00` and `true`, and for every
+/// other time `false`.
+///
+/// Returns [`UnsupportedPrecision`] if the seconds are finer than
+/// nanoseconds.
+pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Result<(civil::Time, bool), UnsupportedPrecision> {
     // The grammar admits two-digit seconds, which cannot overflow.
     let (seconds, nanoseconds) = parse_seconds_decimal(seconds)?.unwrap();
-    let time = seconds
-        .try_into()
-        .ok()
-        .and_then(|seconds| civil::Time::new(hours.parse().unwrap(), minutes.parse().unwrap(), seconds, nanoseconds).ok());
+    let hours: i8 = hours.parse().unwrap();
+    let rolls_over = hours == 24;
 
-    Ok(time)
+    // The grammar admits hours up to 23, apart from `24:00:00`, and minutes
+    // and seconds up to 59. The nanoseconds are below one second.
+    let time = civil::Time::new(if rolls_over { 0 } else { hours }, minutes.parse().unwrap(), seconds as i8, nanoseconds).unwrap();
+
+    Ok((time, rolls_over))
+}
+
+/// Joins a date and a time of day parsed by [`parse_time`] into a date-time.
+///
+/// If the day rolls over, the date-time is the first instant of the day
+/// after `date`, still in local time: the offset applies after.
+///
+/// Returns [`UnsupportedYear`] if the day after `date` is past `9999-12-31`.
+pub(crate) fn join_date_time(date: civil::Date, (time, rolls_over): (civil::Time, bool)) -> Result<civil::DateTime, UnsupportedYear> {
+    let date = if rolls_over { date.tomorrow().map_err(|_| UnsupportedYear)? } else { date };
+    Ok(civil::DateTime::from_parts(date, time))
 }
 
 /// Parses a timezone, `Z` or `(+|-)hh:mm`, into an offset.
@@ -251,10 +269,29 @@ mod tests {
 
     #[test]
     fn invalid_value() {
-        for input in ["2002-02-30T12:00:00", "2002-10-10T24:00:00Z"] {
-            let lexical_repr = DateTime::new(input).unwrap();
-            assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::Invalid(_))));
+        let lexical_repr = DateTime::new("2002-02-30T12:00:00").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::Invalid(_))));
+    }
+
+    #[test]
+    fn end_of_day() {
+        let vectors = [
+            ("2000-12-31T24:00:00-05:00", "2001-01-01T00:00:00-05:00"),
+            ("2000-02-28T24:00:00", "2000-02-29T00:00:00"),
+            ("2000-01-01T24:00:00.000Z", "2000-01-02T00:00:00Z"),
+        ];
+
+        for (input, expected) in vectors {
+            let value = DateTime::new(input).unwrap().try_as_value().unwrap();
+            assert_eq!(value.to_string(), expected, "{input}");
         }
+
+        let end_of_day = DateTime::new("2000-01-01T24:00:00Z").unwrap().try_as_value().unwrap();
+        let next_day = DateTime::new("2000-01-02T00:00:00Z").unwrap().try_as_value().unwrap();
+        assert_eq!(end_of_day, next_day);
+
+        let lexical_repr = DateTime::new("9999-12-31T24:00:00Z").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::UnsupportedYear(_))));
     }
 
     #[test]

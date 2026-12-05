@@ -4,11 +4,6 @@ use crate::{Datatype, ParseXsd, XsdValue, format_nanoseconds, format_timezone};
 use core::fmt;
 
 #[derive(Debug, thiserror::Error)]
-#[error("invalid time value")]
-/// Error raised when a lexical form denotes no valid time value.
-pub struct InvalidTimeValue;
-
-#[derive(Debug, thiserror::Error)]
 #[error("seconds finer than nanoseconds")]
 /// Error raised when a lexical form has seconds finer than this crate can
 /// represent.
@@ -24,10 +19,6 @@ pub struct UnsupportedPrecision;
 /// Error raised when a lexical form cannot be turned into an `xsd:time`
 /// value.
 pub enum TimeValueError {
-    #[error(transparent)]
-    /// The lexical form denotes no time value.
-    Invalid(#[from] InvalidTimeValue),
-
     #[error(transparent)]
     /// The seconds are finer than this crate supports.
     UnsupportedPrecision(#[from] UnsupportedPrecision),

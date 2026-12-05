@@ -1,6 +1,6 @@
 //! Lexical space of the `xsd:time` datatype.
 
-use crate::{InvalidTimeValue, TimeValueError, utils::byte_index_of};
+use crate::{TimeValueError, utils::byte_index_of};
 
 use super::{
     LexicalFormOf,
@@ -93,7 +93,9 @@ impl<'a> Parts<'a> {
     }
 
     fn to_time(&self) -> Result<crate::Time, TimeValueError> {
-        let time = parse_time(self.hours, self.minutes, self.seconds)?.ok_or(InvalidTimeValue)?;
+        // XSD 1.1 maps `24:00:00` to `00:00:00`: a time has no day to roll
+        // over.
+        let (time, _) = parse_time(self.hours, self.minutes, self.seconds)?;
 
         Ok(crate::Time::new(time, self.timezone.map(parse_timezone)))
     }
@@ -117,6 +119,16 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
+        }
+    }
+
+    #[test]
+    fn end_of_day() {
+        let vectors = [("24:00:00", "00:00:00"), ("24:00:00.000+05:00", "00:00:00+05:00")];
+
+        for (input, expected) in vectors {
+            let value = Time::new(input).unwrap().try_as_value().unwrap();
+            assert_eq!(value.to_string(), expected, "{input}");
         }
     }
 

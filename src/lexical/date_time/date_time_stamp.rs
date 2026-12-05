@@ -1,8 +1,6 @@
-use jiff::civil;
-
 use crate::{DateTimeStampValueError, InvalidDateTimeStampValue, utils::byte_index_of};
 
-use super::{LexicalFormOf, date_time, parse_date, parse_time, parse_timezone};
+use super::{LexicalFormOf, date_time, join_date_time, parse_date, parse_time, parse_timezone};
 use crate::{
     lexical::grammar::{all, timezone},
     macros::str_newtype,
@@ -125,12 +123,9 @@ impl<'a> Parts<'a> {
 
     fn to_datetime(&self) -> Result<crate::DateTimeStamp, DateTimeStampValueError> {
         let date = parse_date(self.year, self.month, self.day)?.ok_or(InvalidDateTimeStampValue)?;
-        let time = parse_time(self.hours, self.minutes, self.seconds)?.ok_or(InvalidDateTimeStampValue)?;
+        let time = parse_time(self.hours, self.minutes, self.seconds)?;
 
-        Ok(crate::DateTimeStamp::new(
-            civil::DateTime::from_parts(date, time),
-            parse_timezone(self.timezone),
-        ))
+        Ok(crate::DateTimeStamp::new(join_date_time(date, time)?, parse_timezone(self.timezone)))
     }
 }
 
@@ -161,6 +156,27 @@ mod tests {
             let lexical_repr = DateTimeStamp::new(input).unwrap();
             assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeStampValueError::UnsupportedYear(_))));
         }
+    }
+
+    #[test]
+    fn end_of_day() {
+        let vectors = [
+            ("2000-12-31T24:00:00-05:00", "2001-01-01T00:00:00-05:00"),
+            ("2000-02-28T24:00:00+14:00", "2000-02-29T00:00:00+14:00"),
+            ("2000-01-01T24:00:00.000Z", "2000-01-02T00:00:00Z"),
+        ];
+
+        for (input, expected) in vectors {
+            let value = DateTimeStamp::new(input).unwrap().try_as_value().unwrap();
+            assert_eq!(value.to_string(), expected, "{input}");
+        }
+
+        let end_of_day = DateTimeStamp::new("2000-01-01T24:00:00Z").unwrap().try_as_value().unwrap();
+        let next_day = DateTimeStamp::new("2000-01-02T00:00:00Z").unwrap().try_as_value().unwrap();
+        assert_eq!(end_of_day, next_day);
+
+        let lexical_repr = DateTimeStamp::new("9999-12-31T24:00:00Z").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeStampValueError::UnsupportedYear(_))));
     }
 
     #[test]
