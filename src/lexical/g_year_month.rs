@@ -1,6 +1,10 @@
 //! Lexical space of the `xsd:gYearMonth` datatype.
 
-use crate::{lexical::parse_timezone, utils::byte_index_of};
+use crate::{
+    UnsupportedYear,
+    lexical::{parse_timezone, parse_year},
+    utils::byte_index_of,
+};
 
 use super::{
     LexicalFormOf,
@@ -65,10 +69,10 @@ impl GYearMonth {
 }
 
 impl LexicalFormOf<crate::GYearMonth> for GYearMonth {
-    type ValueError = std::convert::Infallible;
+    type ValueError = UnsupportedYear;
 
-    fn try_as_value(&self) -> Result<crate::GYearMonth, Self::ValueError> {
-        Ok(self.parts().to_g_year_month())
+    fn try_as_value(&self) -> Result<crate::GYearMonth, UnsupportedYear> {
+        self.parts().to_g_year_month()
     }
 }
 
@@ -89,8 +93,9 @@ impl<'a> Parts<'a> {
         Self { year, month, timezone }
     }
 
-    fn to_g_year_month(&self) -> crate::GYearMonth {
-        crate::GYearMonth::new(self.year.parse().unwrap(), self.month.parse().unwrap(), self.timezone.map(parse_timezone)).unwrap()
+    fn to_g_year_month(&self) -> Result<crate::GYearMonth, UnsupportedYear> {
+        // The grammar admits only months 01 to 12, so only the year can fail.
+        crate::GYearMonth::new(parse_year(self.year)?, self.month.parse().unwrap(), self.timezone.map(parse_timezone)).ok_or(UnsupportedYear)
     }
 }
 
@@ -103,7 +108,8 @@ mod tests {
         let vectors = [
             ("2014-01", Parts::new("2014", "01", None)),
             ("-0001-02Z", Parts::new("-0001", "02", Some("Z"))),
-            ("10000-03+05:00", Parts::new("10000", "03", Some("+05:00"))),
+            ("9999-03+05:00", Parts::new("9999", "03", Some("+05:00"))),
+            ("-9999-12", Parts::new("-9999", "12", None)),
         ];
 
         for (input, parts) in vectors {
@@ -112,6 +118,14 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
+        }
+    }
+
+    #[test]
+    fn unsupported_years() {
+        for input in ["10000-03+05:00", "-10000-01", "99999999999-01", "-99999999999999999999-12Z"] {
+            let lexical_repr = GYearMonth::new(input).unwrap();
+            assert!(matches!(lexical_repr.try_as_value(), Err(UnsupportedYear)), "{input}");
         }
     }
 }

@@ -1,6 +1,10 @@
 //! Lexical space of the `xsd:gYear` datatype.
 
-use crate::{lexical::parse_timezone, utils::byte_index_of};
+use crate::{
+    UnsupportedYear,
+    lexical::{parse_timezone, parse_year},
+    utils::byte_index_of,
+};
 
 use super::{
     LexicalFormOf,
@@ -56,10 +60,10 @@ impl GYear {
 }
 
 impl LexicalFormOf<crate::GYear> for GYear {
-    type ValueError = std::convert::Infallible;
+    type ValueError = UnsupportedYear;
 
-    fn try_as_value(&self) -> Result<crate::GYear, Self::ValueError> {
-        Ok(self.parts().to_g_year_month())
+    fn try_as_value(&self) -> Result<crate::GYear, UnsupportedYear> {
+        self.parts().to_g_year()
     }
 }
 
@@ -78,8 +82,8 @@ impl<'a> Parts<'a> {
         Self { year, timezone }
     }
 
-    fn to_g_year_month(&self) -> crate::GYear {
-        crate::GYear::new(self.year.parse().unwrap(), self.timezone.map(parse_timezone))
+    fn to_g_year(&self) -> Result<crate::GYear, UnsupportedYear> {
+        crate::GYear::new(parse_year(self.year)?, self.timezone.map(parse_timezone)).ok_or(UnsupportedYear)
     }
 }
 
@@ -92,7 +96,8 @@ mod tests {
         let vectors = [
             ("2014", Parts::new("2014", None)),
             ("-0001Z", Parts::new("-0001", Some("Z"))),
-            ("10000+05:00", Parts::new("10000", Some("+05:00"))),
+            ("9999+05:00", Parts::new("9999", Some("+05:00"))),
+            ("-9999", Parts::new("-9999", None)),
         ];
 
         for (input, parts) in vectors {
@@ -101,6 +106,14 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
+        }
+    }
+
+    #[test]
+    fn unsupported_years() {
+        for input in ["10000+05:00", "-10000", "99999999999", "-99999999999999999999Z"] {
+            let lexical_repr = GYear::new(input).unwrap();
+            assert!(matches!(lexical_repr.try_as_value(), Err(UnsupportedYear)), "{input}");
         }
     }
 }

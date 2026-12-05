@@ -1,5 +1,6 @@
-use super::LexicalFormOf;
+use super::{LexicalFormOf, months};
 use crate::{
+    UnsupportedDuration,
     lexical::grammar::{all, duration},
     macros::str_newtype,
 };
@@ -84,10 +85,10 @@ impl YearMonthDuration {
 }
 
 impl LexicalFormOf<crate::YearMonthDuration> for YearMonthDuration {
-    type ValueError = std::convert::Infallible;
+    type ValueError = UnsupportedDuration;
 
-    fn try_as_value(&self) -> Result<crate::YearMonthDuration, Self::ValueError> {
-        Ok(self.parts().to_duration())
+    fn try_as_value(&self) -> Result<crate::YearMonthDuration, UnsupportedDuration> {
+        self.parts().to_duration().ok_or(UnsupportedDuration)
     }
 }
 
@@ -108,20 +109,10 @@ impl<'a> Parts<'a> {
     pub fn new(is_negative: bool, year: Option<&'a str>, month: Option<&'a str>) -> Self {
         Self { is_negative, year, month }
     }
-    fn to_duration(&self) -> crate::YearMonthDuration {
-        let mut months = 0u32;
 
-        if let Some(y) = self.year {
-            let y: u32 = y.parse().unwrap();
-            months += y * 12;
-        }
-
-        if let Some(m) = self.month {
-            let m: u32 = m.parse().unwrap();
-            months += m;
-        }
-
-        crate::YearMonthDuration::new(self.is_negative, months)
+    fn to_duration(&self) -> Option<crate::YearMonthDuration> {
+        let months = months(self.year, self.month)?;
+        crate::YearMonthDuration::new(if self.is_negative { -months } else { months })
     }
 }
 
@@ -143,6 +134,24 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), normalized)
+        }
+    }
+
+    #[test]
+    fn values() {
+        let vectors = [("P0M", "P0M"), ("-P0Y", "P0M"), ("P19998Y", "P19998Y"), ("-P1Y12M", "-P2Y")];
+
+        for (input, canonical) in vectors {
+            let value = YearMonthDuration::new(input).unwrap().try_as_value().unwrap();
+            assert_eq!(value.to_string(), canonical, "{input}");
+        }
+    }
+
+    #[test]
+    fn unsupported_values() {
+        for input in ["P19998Y1M", "P99999999999Y", "-P99999999999999999999M"] {
+            let lexical_repr = YearMonthDuration::new(input).unwrap();
+            assert!(lexical_repr.try_as_value().is_err(), "{input}");
         }
     }
 }

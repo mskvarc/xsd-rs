@@ -26,6 +26,12 @@ pub struct InvalidDateValue;
 /// range is not invalid: it is beyond what this crate can process.
 pub struct UnsupportedYear;
 
+/// Checks whether this crate supports `year`: whether it lies in
+/// -9999..=9999, the years of `jiff::civil::Date`.
+pub(crate) fn is_supported_year(year: i16) -> bool {
+    (civil::Date::MIN.year()..=civil::Date::MAX.year()).contains(&year)
+}
+
 #[derive(Debug, thiserror::Error)]
 /// Error raised when a lexical form cannot be turned into an `xsd:date`
 /// value.

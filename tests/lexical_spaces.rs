@@ -1,5 +1,6 @@
 //! Checks every hand-written lexical space against a regular expression of
-//! its XSD pattern, on inputs built from fragments near its boundaries.
+//! its XSD pattern, on inputs built from fragments near its boundaries, and
+//! that duration values print as lexical forms denoting themselves.
 
 use regex::Regex;
 
@@ -228,6 +229,8 @@ mod calendar {
 
 mod duration {
     use super::{assert_lexical_space, structured};
+    use std::fmt::{Debug, Display};
+    use xsd_rs::lexical::LexicalFormOf;
 
     const SECOND: &str = r"([0-9]+(\.[0-9]*)?|\.[0-9]+)S";
 
@@ -279,6 +282,66 @@ mod duration {
             |s| xsd_rs::lexical::YearMonthDuration::new(s).is_ok(),
             &format!("-?P{YEAR_MONTH}"),
             &[SIGNS, DESIGNATORS, YEARS, MONTHS, &["", "3D"], &["", "T1H", "T"]],
+        );
+    }
+
+    const VALUE_YEARS: &[&str] = &["", "0Y", "1Y", "19998Y", "19999Y", "99999999999999999999Y"];
+    const VALUE_MONTHS: &[&str] = &["", "0M", "11M", "12M", "25M"];
+    const VALUE_DAYS: &[&str] = &["", "0D", "1D", "7304484D", "7304485D", "106751991167301D"];
+    const VALUE_TIMES: &[&str] = &[
+        "",
+        "T0S",
+        "T.5S",
+        "T3.S",
+        "T0.000000001S",
+        "T1.1234567891S",
+        "T23H59M59.999999999S",
+        "T24H60M60S",
+        "T9223372036854775807S",
+        "T99999999999999999999H",
+    ];
+
+    /// Asserts that every value parsed from the inputs prints as a lexical
+    /// form that parses back to it, and that parsing never panics.
+    fn assert_round_trip<V: Display + PartialEq + Debug, E>(parse: impl Fn(&str) -> Option<Result<V, E>>, slots: &[&[&str]]) {
+        let inputs = structured(slots, |s| parse(s).is_some(), ALPHABET);
+        let mut values = 0;
+
+        for input in &inputs {
+            if let Some(Ok(value)) = parse(input) {
+                let printed = value.to_string();
+                match parse(&printed) {
+                    Some(Ok(reparsed)) => assert_eq!(reparsed, value, "{input} prints as {printed}"),
+                    _ => panic!("{input} prints as {printed}, which does not parse back"),
+                }
+                values += 1;
+            }
+        }
+
+        assert!(values > 0 && values < inputs.len());
+    }
+
+    #[test]
+    fn duration_values() {
+        assert_round_trip(
+            |s| xsd_rs::lexical::Duration::new(s).ok().map(|l| l.try_as_value()),
+            &[&["", "-"], &["P"], VALUE_YEARS, VALUE_MONTHS, VALUE_DAYS, VALUE_TIMES],
+        );
+    }
+
+    #[test]
+    fn day_time_duration_values() {
+        assert_round_trip(
+            |s| xsd_rs::lexical::DayTimeDuration::new(s).ok().map(|l| l.try_as_value()),
+            &[&["", "-"], &["P"], VALUE_DAYS, VALUE_TIMES],
+        );
+    }
+
+    #[test]
+    fn year_month_duration_values() {
+        assert_round_trip(
+            |s| xsd_rs::lexical::YearMonthDuration::new(s).ok().map(|l| l.try_as_value()),
+            &[&["", "-"], &["P"], VALUE_YEARS, VALUE_MONTHS],
         );
     }
 }

@@ -1,40 +1,29 @@
+use super::{UnsupportedDuration, format_duration};
 use crate::{
     Datatype,
     DurationDatatype,
     ParseXsd,
     XsdValue,
-    format_nanoseconds,
     lexical::{LexicalFormOf, duration::InvalidDayTimeDuration},
 };
 use core::fmt;
+use jiff::SignedDuration;
 use std::str::FromStr;
 
-#[derive(Debug, Clone, Copy)]
-/// Value space of the `xsd:dayTimeDuration` datatype: a duration with no
-/// months component.
-pub struct DayTimeDuration {
-    is_negative: bool,
-    seconds: u32,
-    nano_seconds: u32,
-}
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+/// Value space of the `xsd:dayTimeDuration` datatype: an exact number of
+/// seconds, a duration with no months.
+pub struct DayTimeDuration(SignedDuration);
 
 impl DayTimeDuration {
-    /// Creates a duration from its sign, seconds and nanoseconds.
-    ///
-    /// Nanoseconds beyond a full second are carried into `seconds`.
-    pub fn new(is_negative: bool, mut seconds: u32, mut nano_seconds: u32) -> Self {
-        // Normalize nanoseconds.
-        let s = nano_seconds / 1_000_000_000;
-        if s > 0 {
-            seconds += s;
-            nano_seconds -= s * 1_000_000_000;
-        }
+    /// Creates a duration of `seconds`.
+    pub const fn new(seconds: SignedDuration) -> Self {
+        Self(seconds)
+    }
 
-        Self {
-            is_negative,
-            seconds,
-            nano_seconds,
-        }
+    /// Returns the seconds of this duration.
+    pub const fn seconds(&self) -> SignedDuration {
+        self.0
     }
 
     /// Consumes this value, returning its lexical representation.
@@ -43,9 +32,21 @@ impl DayTimeDuration {
     }
 }
 
+impl From<SignedDuration> for DayTimeDuration {
+    fn from(value: SignedDuration) -> Self {
+        Self(value)
+    }
+}
+
+impl From<DayTimeDuration> for SignedDuration {
+    fn from(value: DayTimeDuration) -> Self {
+        value.0
+    }
+}
+
 impl XsdValue for DayTimeDuration {
     fn datatype(&self) -> Datatype {
-        Datatype::Duration(DurationDatatype::Duration)
+        Datatype::Duration(DurationDatatype::DayTimeDuration)
     }
 }
 
@@ -53,58 +54,31 @@ impl ParseXsd for DayTimeDuration {
     type LexicalForm = crate::lexical::DayTimeDuration;
 }
 
+#[derive(Debug, thiserror::Error)]
+/// Error raised when parsing a string as an `xsd:dayTimeDuration` value.
+pub enum DayTimeDurationFromStrError {
+    #[error(transparent)]
+    /// The string is not in the `xsd:dayTimeDuration` lexical space.
+    Syntax(#[from] InvalidDayTimeDuration<String>),
+
+    #[error(transparent)]
+    /// The string is a valid lexical form but denotes a duration this crate
+    /// does not support.
+    Value(#[from] UnsupportedDuration),
+}
+
 impl FromStr for DayTimeDuration {
-    type Err = InvalidDayTimeDuration<String>;
+    type Err = DayTimeDurationFromStrError;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let lexical_value = crate::lexical::DayTimeDuration::new(s).map_err(|InvalidDayTimeDuration(s)| InvalidDayTimeDuration(s.to_owned()))?;
-        Ok(lexical_value.as_value())
+        let lexical_value = crate::lexical::DayTimeDuration::new(s).map_err(InvalidDayTimeDuration::into_owned)?;
+        lexical_value.try_as_value().map_err(Into::into)
     }
 }
 
 impl fmt::Display for DayTimeDuration {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let mut minute = self.seconds / 60;
-        let second = self.seconds - minute * 60;
-
-        let mut hour = minute / 60;
-        minute -= hour * 60;
-
-        let day = hour / 24;
-        hour -= day * 24;
-
-        if self.is_negative {
-            write!(f, "-")?;
-        }
-
-        write!(f, "P")?;
-
-        if day > 0 {
-            write!(f, "{day}D")?;
-        }
-
-        if hour > 0 || minute > 0 || second > 0 || self.nano_seconds > 0 {
-            write!(f, "T")?;
-
-            if hour > 0 {
-                write!(f, "{hour}H")?;
-            }
-
-            if minute > 0 {
-                write!(f, "{minute}M")?;
-            }
-
-            if second > 0 || self.nano_seconds > 0 {
-                if second > 0 {
-                    second.fmt(f)?;
-                }
-
-                format_nanoseconds(self.nano_seconds, f)?;
-                write!(f, "S")?;
-            }
-        }
-
-        Ok(())
+        format_duration(0, self.0, f)
     }
 }
 

@@ -1,9 +1,7 @@
-use super::LexicalFormOf;
+use super::{LexicalFormOf, seconds};
 use crate::{
-    lexical::{
-        date_time::parse_seconds_decimal,
-        grammar::{all, duration},
-    },
+    UnsupportedDuration,
+    lexical::grammar::{all, duration},
     macros::str_newtype,
 };
 
@@ -113,10 +111,10 @@ impl DayTimeDuration {
 }
 
 impl LexicalFormOf<crate::DayTimeDuration> for DayTimeDuration {
-    type ValueError = std::convert::Infallible;
+    type ValueError = UnsupportedDuration;
 
-    fn try_as_value(&self) -> Result<crate::DayTimeDuration, Self::ValueError> {
-        Ok(self.parts().to_duration())
+    fn try_as_value(&self) -> Result<crate::DayTimeDuration, UnsupportedDuration> {
+        self.parts().to_duration().ok_or(UnsupportedDuration)
     }
 }
 
@@ -146,33 +144,10 @@ impl<'a> Parts<'a> {
             second,
         }
     }
-    fn to_duration(&self) -> crate::DayTimeDuration {
-        let mut seconds = 0u32;
 
-        if let Some(d) = self.day {
-            let d: u32 = d.parse().unwrap();
-            seconds += d * 24 * 60 * 60;
-        }
-
-        if let Some(h) = self.hour {
-            let h: u32 = h.parse().unwrap();
-            seconds += h * 60 * 60;
-        }
-
-        if let Some(m) = self.minute {
-            let m: u32 = m.parse().unwrap();
-            seconds += m * 60;
-        }
-
-        let mut nano_seconds = 0u32;
-
-        if let Some(s) = self.second {
-            let (s, ns) = parse_seconds_decimal(s);
-            seconds += s;
-            nano_seconds = ns;
-        }
-
-        crate::DayTimeDuration::new(self.is_negative, seconds, nano_seconds)
+    fn to_duration(&self) -> Option<crate::DayTimeDuration> {
+        let seconds = seconds(self.day, self.hour, self.minute, self.second)?;
+        Some(crate::DayTimeDuration::new(if self.is_negative { -seconds } else { seconds }))
     }
 }
 
@@ -194,6 +169,31 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), normalized)
+        }
+    }
+
+    #[test]
+    fn values() {
+        let vectors = [
+            ("PT0S", "PT0S"),
+            ("-PT0S", "PT0S"),
+            ("PT.5S", "PT0.5S"),
+            ("P7304485D", "P7304485D"),
+            ("PT9223372036854775807S", "P106751991167300DT15H30M7S"),
+            ("-PT9223372036854775807.999999999S", "-P106751991167300DT15H30M7.999999999S"),
+        ];
+
+        for (input, canonical) in vectors {
+            let value = DayTimeDuration::new(input).unwrap().try_as_value().unwrap();
+            assert_eq!(value.to_string(), canonical, "{input}");
+        }
+    }
+
+    #[test]
+    fn unsupported_values() {
+        for input in ["PT9223372036854775808S", "P106751991167301D", "PT99999999999999999999H"] {
+            let lexical_repr = DayTimeDuration::new(input).unwrap();
+            assert!(lexical_repr.try_as_value().is_err(), "{input}");
         }
     }
 }

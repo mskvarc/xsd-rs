@@ -2,7 +2,7 @@
 
 use jiff::{civil, tz::Offset};
 
-use crate::{DateTimeValueError, InvalidDateTimeValue, UnsupportedYear, utils::byte_index_of};
+use crate::{DateTimeValueError, InvalidDateTimeValue, UnsupportedYear, is_supported_year, utils::byte_index_of};
 
 use super::LexicalFormOf;
 use crate::{
@@ -149,32 +149,32 @@ impl<'a> Parts<'a> {
     }
 }
 
-/// Parses a decimal number representing seconds and returns the represented
-/// number of seconds and nanoseconds.
-pub(crate) fn parse_seconds_decimal(decimal: &str) -> (u32, u32) {
-    match decimal.split_once('.') {
-        Some((integer, fract)) => {
-            let seconds = integer.parse().unwrap();
-            let fract = if fract.len() > 9 { &fract[..9] } else { fract };
-            let nano_seconds = fract.parse::<u32>().unwrap() * 10u32.pow(9 - fract.len() as u32);
+/// Parses an unsigned decimal number of seconds, such as `1.5`, `1.` or
+/// `.5`, into whole seconds and nanoseconds.
+///
+/// Digits past nanoseconds are dropped. Returns `None` if the whole seconds
+/// overflow an `i64`.
+pub(crate) fn parse_seconds_decimal(decimal: &str) -> Option<(i64, i32)> {
+    let (integer, fraction) = decimal.split_once('.').unwrap_or((decimal, ""));
+    let seconds = if integer.is_empty() { 0 } else { integer.parse().ok()? };
+    let fraction = &fraction.as_bytes()[..fraction.len().min(9)];
+    let nanoseconds = fraction.iter().fold(0, |n, digit| n * 10 + i32::from(digit - b'0')) * 10i32.pow(9 - fraction.len() as u32);
 
-            (seconds, nano_seconds)
-        }
-        None => (decimal.parse().unwrap(), 0),
-    }
+    Some((seconds, nanoseconds))
+}
+
+/// Parses the year of a lexical form.
+///
+/// Returns [`UnsupportedYear`] if it is outside -9999..=9999.
+pub(crate) fn parse_year(year: &str) -> Result<i16, UnsupportedYear> {
+    year.parse().ok().filter(|&year| is_supported_year(year)).ok_or(UnsupportedYear)
 }
 
 /// Parses the year, month and day of a lexical form into a date.
 ///
 /// Returns `Ok(None)` if they denote no calendar date, such as February 30.
 pub(crate) fn parse_date(year: &str, month: &str, day: &str) -> Result<Option<civil::Date>, UnsupportedYear> {
-    let year = year
-        .parse::<i16>()
-        .ok()
-        .filter(|year| (civil::Date::MIN.year()..=civil::Date::MAX.year()).contains(year))
-        .ok_or(UnsupportedYear)?;
-
-    Ok(civil::Date::new(year, month.parse().unwrap(), day.parse().unwrap()).ok())
+    Ok(civil::Date::new(parse_year(year)?, month.parse().unwrap(), day.parse().unwrap()).ok())
 }
 
 /// Parses the hours, minutes and seconds of a lexical form into a time of
@@ -182,14 +182,8 @@ pub(crate) fn parse_date(year: &str, month: &str, day: &str) -> Result<Option<ci
 ///
 /// Returns `None` if they denote no time of day, such as `24:00:00`.
 pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Option<civil::Time> {
-    let (seconds, nanoseconds) = parse_seconds_decimal(seconds);
-    civil::Time::new(
-        hours.parse().unwrap(),
-        minutes.parse().unwrap(),
-        seconds.try_into().ok()?,
-        nanoseconds.try_into().ok()?,
-    )
-    .ok()
+    let (seconds, nanoseconds) = parse_seconds_decimal(seconds)?;
+    civil::Time::new(hours.parse().unwrap(), minutes.parse().unwrap(), seconds.try_into().ok()?, nanoseconds).ok()
 }
 
 /// Parses a timezone, `Z` or `(+|-)hh:mm`, into an offset.

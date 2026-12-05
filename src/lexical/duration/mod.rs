@@ -5,7 +5,8 @@ use super::{
     date_time::parse_seconds_decimal,
     grammar::{all, duration},
 };
-use crate::macros::str_newtype;
+use crate::{UnsupportedDuration, macros::str_newtype};
+use jiff::SignedDuration;
 /// Lexical space of the `xsd:dayTimeDuration` datatype.
 pub mod day_time_duration;
 pub use day_time_duration::{DayTimeDuration, DayTimeDurationBuf, InvalidDayTimeDuration};
@@ -138,10 +139,10 @@ impl Duration {
 }
 
 impl LexicalFormOf<crate::Duration> for Duration {
-    type ValueError = std::convert::Infallible;
+    type ValueError = UnsupportedDuration;
 
-    fn try_as_value(&self) -> Result<crate::Duration, Self::ValueError> {
-        Ok(self.parts().to_duration())
+    fn try_as_value(&self) -> Result<crate::Duration, UnsupportedDuration> {
+        self.parts().to_duration().ok_or(UnsupportedDuration)
     }
 }
 
@@ -185,46 +186,43 @@ impl<'a> Parts<'a> {
             second,
         }
     }
-    fn to_duration(&self) -> crate::Duration {
-        let mut months = 0u32;
 
-        if let Some(y) = self.year {
-            let y: u32 = y.parse().unwrap();
-            months += y * 12;
+    fn to_duration(&self) -> Option<crate::Duration> {
+        let months = months(self.year, self.month)?;
+        let seconds = seconds(self.day, self.hour, self.minute, self.second)?;
+
+        if self.is_negative {
+            crate::Duration::new(-months, -seconds)
+        } else {
+            crate::Duration::new(months, seconds)
         }
-
-        if let Some(m) = self.month {
-            let m: u32 = m.parse().unwrap();
-            months += m;
-        }
-
-        let mut seconds = 0u32;
-
-        if let Some(d) = self.day {
-            let d: u32 = d.parse().unwrap();
-            seconds += d * 24 * 60 * 60;
-        }
-
-        if let Some(h) = self.hour {
-            let h: u32 = h.parse().unwrap();
-            seconds += h * 60 * 60;
-        }
-
-        if let Some(m) = self.minute {
-            let m: u32 = m.parse().unwrap();
-            seconds += m * 60;
-        }
-
-        let mut nano_seconds = 0u32;
-
-        if let Some(s) = self.second {
-            let (s, ns) = parse_seconds_decimal(s);
-            seconds += s;
-            nano_seconds = ns;
-        }
-
-        crate::Duration::new(self.is_negative, months, seconds, nano_seconds)
     }
+}
+
+/// Returns the number of months in the year and month components of a
+/// duration lexical form, or `None` if it overflows an `i32`.
+fn months(year: Option<&str>, month: Option<&str>) -> Option<i32> {
+    let months = number(year)?.checked_mul(12)?.checked_add(number(month)?)?;
+    months.try_into().ok()
+}
+
+/// Returns the exact duration of the day, hour, minute and second
+/// components of a duration lexical form, or `None` if it overflows a
+/// [`SignedDuration`].
+fn seconds(day: Option<&str>, hour: Option<&str>, minute: Option<&str>, second: Option<&str>) -> Option<SignedDuration> {
+    let (second, nanoseconds) = second.map_or(Some((0, 0)), parse_seconds_decimal)?;
+    let seconds = number(day)?
+        .checked_mul(86_400)?
+        .checked_add(number(hour)?.checked_mul(3_600)?)?
+        .checked_add(number(minute)?.checked_mul(60)?)?
+        .checked_add(second)?;
+
+    Some(SignedDuration::new(seconds, nanoseconds))
+}
+
+/// Parses an optional component of digits, absent meaning zero.
+fn number(digits: Option<&str>) -> Option<i64> {
+    digits.map_or(Some(0), |digits| digits.parse().ok())
 }
 
 #[cfg(test)]
@@ -249,6 +247,42 @@ mod tests {
 
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), normalized)
+        }
+    }
+
+    #[test]
+    fn values() {
+        let vectors = [
+            ("PT.5S", "PT0.5S"),
+            ("PT5.S", "PT5S"),
+            ("P0D", "PT0S"),
+            ("-P0Y", "PT0S"),
+            ("P1MT0S", "P1M"),
+            ("P0Y1M0DT24H", "P1M1D"),
+            ("-PT0.000000001S", "-PT0.000000001S"),
+            ("PT1.1234567891S", "PT1.123456789S"),
+            ("P19998Y", "P19998Y"),
+            ("P7304484D", "P7304484D"),
+        ];
+
+        for (input, canonical) in vectors {
+            let value = Duration::new(input).unwrap().try_as_value().unwrap();
+            assert_eq!(value.to_string(), canonical, "{input}");
+        }
+    }
+
+    #[test]
+    fn unsupported_values() {
+        for input in [
+            "P19998Y1M",
+            "P7304485D",
+            "PT631107417601S",
+            "P99999999999999999999Y",
+            "PT99999999999999999999H",
+            "PT9223372036854775808S",
+        ] {
+            let lexical_repr = Duration::new(input).unwrap();
+            assert!(lexical_repr.try_as_value().is_err(), "{input}");
         }
     }
 }
