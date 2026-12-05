@@ -52,6 +52,7 @@ use iri_rs::{Iri, iri};
 
 /// Lexical domain types.
 pub mod lexical;
+mod macros;
 pub(crate) mod utils;
 
 /// Value domain types.

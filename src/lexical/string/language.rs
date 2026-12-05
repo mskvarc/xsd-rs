@@ -1,16 +1,5 @@
-use crate::{
-    InvalidLanguage,
-    lexical::{Lexical, LexicalFormOf},
-};
+use crate::{InvalidLanguage, lexical::LexicalFormOf};
 pub use crate::{Language, LanguageBuf};
-
-impl Lexical for Language {
-    type Error = InvalidLanguage<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidLanguage(value.to_owned()))
-    }
-}
 
 impl LexicalFormOf<crate::LanguageBuf> for Language {
     type ValueError = InvalidLanguage<String>;
