@@ -37,6 +37,7 @@ Fork of [`xsd-types`](https://crates.io/crates/xsd-types) by [Timothée Haudebou
 - `build.rs`-driven generation of the `Datatype` / `Value` enums and IRI constants — single source of truth.
 - Date and time values built on [`jiff`](https://crates.io/crates/jiff) in place of `chrono`. Years in `date`, `dateTime`, `dateTimeStamp`, `gYear` and `gYearMonth` values must lie in -9999..=9999, the range of `jiff`. XSD sets no bound on years, and XSD 1.1 Part 2 §5.4 requires every processor to support 0 to 9999. A year outside the range is a valid lexical form, but turning it into a value fails with `UnsupportedYear`.
 - Duration values built on `jiff` too: `duration` and `yearMonthDuration` on `jiff::Span`, `dayTimeDuration` on `jiff::SignedDuration`. They support up to 239,976 months and 631,107,417,600 seconds (`dayTimeDuration`: `i64::MAX` seconds) either way, past the 119,999 months and 31,622,400 seconds XSD 1.1 Part 2 §5.4 requires. A longer duration is a valid lexical form, but turning it into a value fails with `UnsupportedDuration`.
+- Seconds held in nanoseconds, as in `jiff`, past the milliseconds XSD 1.1 Part 2 §5.4 requires. A `time`, `dateTime`, `dateTimeStamp`, `duration` or `dayTimeDuration` with a nonzero digit past the ninth fraction digit fails with `UnsupportedPrecision` instead of being cut off.
 - SIMD-accelerated `base64Binary` (via [`base64-simd`](https://crates.io/crates/base64-simd)) and `hexBinary` (via [`faster-hex`](https://crates.io/crates/faster-hex)) encode/decode.
 - Criterion bench suite (`parse`, `binary`).
 

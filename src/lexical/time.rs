@@ -1,6 +1,6 @@
 //! Lexical space of the `xsd:time` datatype.
 
-use crate::{InvalidTimeValue, utils::byte_index_of};
+use crate::{InvalidTimeValue, TimeValueError, utils::byte_index_of};
 
 use super::{
     LexicalFormOf,
@@ -61,9 +61,9 @@ impl Time {
 }
 
 impl LexicalFormOf<crate::Time> for Time {
-    type ValueError = InvalidTimeValue;
+    type ValueError = TimeValueError;
 
-    fn try_as_value(&self) -> Result<crate::Time, Self::ValueError> {
+    fn try_as_value(&self) -> Result<crate::Time, TimeValueError> {
         self.parts().to_time()
     }
 }
@@ -92,8 +92,8 @@ impl<'a> Parts<'a> {
         }
     }
 
-    fn to_time(&self) -> Result<crate::Time, crate::InvalidTimeValue> {
-        let time = parse_time(self.hours, self.minutes, self.seconds).ok_or(crate::InvalidTimeValue)?;
+    fn to_time(&self) -> Result<crate::Time, TimeValueError> {
+        let time = parse_time(self.hours, self.minutes, self.seconds)?.ok_or(InvalidTimeValue)?;
 
         Ok(crate::Time::new(time, self.timezone.map(parse_timezone)))
     }
@@ -118,5 +118,14 @@ mod tests {
             let value = lexical_repr.try_as_value().unwrap();
             assert_eq!(value.to_string().as_str(), input)
         }
+    }
+
+    #[test]
+    fn precision() {
+        let value = Time::new("00:00:00.1234567890").unwrap().try_as_value().unwrap();
+        assert_eq!(value.to_string(), "00:00:00.123456789");
+
+        let lexical_repr = Time::new("00:00:00.0000000001Z").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(crate::TimeValueError::UnsupportedPrecision(_))));
     }
 }

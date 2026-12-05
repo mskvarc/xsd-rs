@@ -2,7 +2,7 @@
 
 use jiff::{civil, tz::Offset};
 
-use crate::{DateTimeValueError, InvalidDateTimeValue, UnsupportedYear, is_supported_year, utils::byte_index_of};
+use crate::{DateTimeValueError, InvalidDateTimeValue, UnsupportedPrecision, UnsupportedYear, is_supported_year, utils::byte_index_of};
 
 use super::LexicalFormOf;
 use crate::{
@@ -143,7 +143,7 @@ impl<'a> Parts<'a> {
 
     fn to_datetime(&self) -> Result<crate::DateTime, DateTimeValueError> {
         let date = parse_date(self.year, self.month, self.day)?.ok_or(InvalidDateTimeValue)?;
-        let time = parse_time(self.hours, self.minutes, self.seconds).ok_or(InvalidDateTimeValue)?;
+        let time = parse_time(self.hours, self.minutes, self.seconds)?.ok_or(InvalidDateTimeValue)?;
 
         Ok(crate::DateTime::new(civil::DateTime::from_parts(date, time), self.timezone.map(parse_timezone)))
     }
@@ -152,15 +152,19 @@ impl<'a> Parts<'a> {
 /// Parses an unsigned decimal number of seconds, such as `1.5`, `1.` or
 /// `.5`, into whole seconds and nanoseconds.
 ///
-/// Digits past nanoseconds are dropped. Returns `None` if the whole seconds
-/// overflow an `i64`.
-pub(crate) fn parse_seconds_decimal(decimal: &str) -> Option<(i64, i32)> {
+/// Returns [`UnsupportedPrecision`] if a digit past nanoseconds is not zero,
+/// and `Ok(None)` if the whole seconds overflow an `i64`.
+pub(crate) fn parse_seconds_decimal(decimal: &str) -> Result<Option<(i64, i32)>, UnsupportedPrecision> {
     let (integer, fraction) = decimal.split_once('.').unwrap_or((decimal, ""));
-    let seconds = if integer.is_empty() { 0 } else { integer.parse().ok()? };
-    let fraction = &fraction.as_bytes()[..fraction.len().min(9)];
-    let nanoseconds = fraction.iter().fold(0, |n, digit| n * 10 + i32::from(digit - b'0')) * 10i32.pow(9 - fraction.len() as u32);
+    let (fraction, finer) = fraction.split_at(fraction.len().min(9));
+    if finer.bytes().any(|digit| digit != b'0') {
+        return Err(UnsupportedPrecision);
+    }
 
-    Some((seconds, nanoseconds))
+    let nanoseconds = fraction.bytes().fold(0, |n, digit| n * 10 + i32::from(digit - b'0')) * 10i32.pow(9 - fraction.len() as u32);
+    let seconds = if integer.is_empty() { Some(0) } else { integer.parse().ok() };
+
+    Ok(seconds.map(|seconds| (seconds, nanoseconds)))
 }
 
 /// Parses the year of a lexical form.
@@ -180,10 +184,17 @@ pub(crate) fn parse_date(year: &str, month: &str, day: &str) -> Result<Option<ci
 /// Parses the hours, minutes and seconds of a lexical form into a time of
 /// day.
 ///
-/// Returns `None` if they denote no time of day, such as `24:00:00`.
-pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Option<civil::Time> {
-    let (seconds, nanoseconds) = parse_seconds_decimal(seconds)?;
-    civil::Time::new(hours.parse().unwrap(), minutes.parse().unwrap(), seconds.try_into().ok()?, nanoseconds).ok()
+/// Returns `Ok(None)` if they denote no time of day, such as `24:00:00`, and
+/// [`UnsupportedPrecision`] if the seconds are finer than nanoseconds.
+pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Result<Option<civil::Time>, UnsupportedPrecision> {
+    // The grammar admits two-digit seconds, which cannot overflow.
+    let (seconds, nanoseconds) = parse_seconds_decimal(seconds)?.unwrap();
+    let time = seconds
+        .try_into()
+        .ok()
+        .and_then(|seconds| civil::Time::new(hours.parse().unwrap(), minutes.parse().unwrap(), seconds, nanoseconds).ok());
+
+    Ok(time)
 }
 
 /// Parses a timezone, `Z` or `(+|-)hh:mm`, into an offset.
@@ -244,5 +255,14 @@ mod tests {
             let lexical_repr = DateTime::new(input).unwrap();
             assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::Invalid(_))));
         }
+    }
+
+    #[test]
+    fn precision() {
+        let value = DateTime::new("2000-01-01T00:00:00.1234567890").unwrap().try_as_value().unwrap();
+        assert_eq!(value.to_string(), "2000-01-01T00:00:00.123456789");
+
+        let lexical_repr = DateTime::new("2000-01-01T00:00:00.0000000001Z").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeValueError::UnsupportedPrecision(_))));
     }
 }

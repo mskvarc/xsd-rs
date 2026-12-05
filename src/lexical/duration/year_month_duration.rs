@@ -88,7 +88,7 @@ impl LexicalFormOf<crate::YearMonthDuration> for YearMonthDuration {
     type ValueError = UnsupportedDuration;
 
     fn try_as_value(&self) -> Result<crate::YearMonthDuration, UnsupportedDuration> {
-        self.parts().to_duration().ok_or(UnsupportedDuration)
+        self.parts().to_duration()
     }
 }
 
@@ -110,9 +110,9 @@ impl<'a> Parts<'a> {
         Self { is_negative, year, month }
     }
 
-    fn to_duration(&self) -> Option<crate::YearMonthDuration> {
+    fn to_duration(&self) -> Result<crate::YearMonthDuration, UnsupportedDuration> {
         let months = months(self.year, self.month)?;
-        crate::YearMonthDuration::new(if self.is_negative { -months } else { months })
+        crate::YearMonthDuration::new(if self.is_negative { -months } else { months }).ok_or(UnsupportedDuration)
     }
 }
 
@@ -151,7 +151,7 @@ mod tests {
     fn unsupported_values() {
         for input in ["P19998Y1M", "P99999999999Y", "-P99999999999999999999M"] {
             let lexical_repr = YearMonthDuration::new(input).unwrap();
-            assert!(lexical_repr.try_as_value().is_err(), "{input}");
+            assert!(matches!(lexical_repr.try_as_value(), Err(UnsupportedDuration)), "{input}");
         }
     }
 }

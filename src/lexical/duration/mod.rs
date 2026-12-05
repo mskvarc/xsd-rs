@@ -5,7 +5,7 @@ use super::{
     date_time::parse_seconds_decimal,
     grammar::{all, duration},
 };
-use crate::{UnsupportedDuration, macros::str_newtype};
+use crate::{DurationValueError, UnsupportedDuration, macros::str_newtype};
 use jiff::SignedDuration;
 /// Lexical space of the `xsd:dayTimeDuration` datatype.
 pub mod day_time_duration;
@@ -139,10 +139,10 @@ impl Duration {
 }
 
 impl LexicalFormOf<crate::Duration> for Duration {
-    type ValueError = UnsupportedDuration;
+    type ValueError = DurationValueError;
 
-    fn try_as_value(&self) -> Result<crate::Duration, UnsupportedDuration> {
-        self.parts().to_duration().ok_or(UnsupportedDuration)
+    fn try_as_value(&self) -> Result<crate::Duration, DurationValueError> {
+        self.parts().to_duration()
     }
 }
 
@@ -187,37 +187,45 @@ impl<'a> Parts<'a> {
         }
     }
 
-    fn to_duration(&self) -> Option<crate::Duration> {
+    fn to_duration(&self) -> Result<crate::Duration, DurationValueError> {
         let months = months(self.year, self.month)?;
         let seconds = seconds(self.day, self.hour, self.minute, self.second)?;
+        let (months, seconds) = if self.is_negative { (-months, -seconds) } else { (months, seconds) };
 
-        if self.is_negative {
-            crate::Duration::new(-months, -seconds)
-        } else {
-            crate::Duration::new(months, seconds)
-        }
+        Ok(crate::Duration::new(months, seconds).ok_or(UnsupportedDuration)?)
     }
 }
 
 /// Returns the number of months in the year and month components of a
-/// duration lexical form, or `None` if it overflows an `i32`.
-fn months(year: Option<&str>, month: Option<&str>) -> Option<i32> {
-    let months = number(year)?.checked_mul(12)?.checked_add(number(month)?)?;
-    months.try_into().ok()
+/// duration lexical form.
+///
+/// Returns [`UnsupportedDuration`] if it overflows an `i32`.
+fn months(year: Option<&str>, month: Option<&str>) -> Result<i32, UnsupportedDuration> {
+    let months = || number(year)?.checked_mul(12)?.checked_add(number(month)?)?.try_into().ok();
+    months().ok_or(UnsupportedDuration)
 }
 
 /// Returns the exact duration of the day, hour, minute and second
-/// components of a duration lexical form, or `None` if it overflows a
-/// [`SignedDuration`].
-fn seconds(day: Option<&str>, hour: Option<&str>, minute: Option<&str>, second: Option<&str>) -> Option<SignedDuration> {
-    let (second, nanoseconds) = second.map_or(Some((0, 0)), parse_seconds_decimal)?;
-    let seconds = number(day)?
-        .checked_mul(86_400)?
-        .checked_add(number(hour)?.checked_mul(3_600)?)?
-        .checked_add(number(minute)?.checked_mul(60)?)?
-        .checked_add(second)?;
+/// components of a duration lexical form.
+///
+/// Returns [`UnsupportedDuration`] if it overflows a [`SignedDuration`], and
+/// [`UnsupportedPrecision`](crate::UnsupportedPrecision) if the seconds are
+/// finer than nanoseconds.
+fn seconds(day: Option<&str>, hour: Option<&str>, minute: Option<&str>, second: Option<&str>) -> Result<SignedDuration, DurationValueError> {
+    let (second, nanoseconds) = match second {
+        Some(second) => parse_seconds_decimal(second)?.ok_or(UnsupportedDuration)?,
+        None => (0, 0),
+    };
 
-    Some(SignedDuration::new(seconds, nanoseconds))
+    let seconds = || {
+        number(day)?
+            .checked_mul(86_400)?
+            .checked_add(number(hour)?.checked_mul(3_600)?)?
+            .checked_add(number(minute)?.checked_mul(60)?)?
+            .checked_add(second)
+    };
+
+    Ok(SignedDuration::new(seconds().ok_or(UnsupportedDuration)?, nanoseconds))
 }
 
 /// Parses an optional component of digits, absent meaning zero.
@@ -260,7 +268,8 @@ mod tests {
             ("P1MT0S", "P1M"),
             ("P0Y1M0DT24H", "P1M1D"),
             ("-PT0.000000001S", "-PT0.000000001S"),
-            ("PT1.1234567891S", "PT1.123456789S"),
+            ("PT1.1234567890S", "PT1.123456789S"),
+            ("PT1.0000000000000S", "PT1S"),
             ("P19998Y", "P19998Y"),
             ("P7304484D", "P7304484D"),
         ];
@@ -282,7 +291,18 @@ mod tests {
             "PT9223372036854775808S",
         ] {
             let lexical_repr = Duration::new(input).unwrap();
-            assert!(lexical_repr.try_as_value().is_err(), "{input}");
+            assert!(
+                matches!(lexical_repr.try_as_value(), Err(DurationValueError::UnsupportedDuration(_))),
+                "{input}"
+            );
+        }
+
+        for input in ["PT1.1234567891S", "PT.0000000000001S", "P1YT99999999999999999999.0000000001S"] {
+            let lexical_repr = Duration::new(input).unwrap();
+            assert!(
+                matches!(lexical_repr.try_as_value(), Err(DurationValueError::UnsupportedPrecision(_))),
+                "{input}"
+            );
         }
     }
 }

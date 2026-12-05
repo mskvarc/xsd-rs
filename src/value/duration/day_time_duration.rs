@@ -1,4 +1,4 @@
-use super::{UnsupportedDuration, format_duration};
+use super::{DurationValueError, format_duration};
 use crate::{
     Datatype,
     DurationDatatype,
@@ -64,7 +64,7 @@ pub enum DayTimeDurationFromStrError {
     #[error(transparent)]
     /// The string is a valid lexical form but denotes a duration this crate
     /// does not support.
-    Value(#[from] UnsupportedDuration),
+    Value(#[from] DurationValueError),
 }
 
 impl FromStr for DayTimeDuration {

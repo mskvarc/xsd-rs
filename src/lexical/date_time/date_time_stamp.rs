@@ -125,7 +125,7 @@ impl<'a> Parts<'a> {
 
     fn to_datetime(&self) -> Result<crate::DateTimeStamp, DateTimeStampValueError> {
         let date = parse_date(self.year, self.month, self.day)?.ok_or(InvalidDateTimeStampValue)?;
-        let time = parse_time(self.hours, self.minutes, self.seconds).ok_or(InvalidDateTimeStampValue)?;
+        let time = parse_time(self.hours, self.minutes, self.seconds)?.ok_or(InvalidDateTimeStampValue)?;
 
         Ok(crate::DateTimeStamp::new(
             civil::DateTime::from_parts(date, time),
@@ -161,5 +161,17 @@ mod tests {
             let lexical_repr = DateTimeStamp::new(input).unwrap();
             assert!(matches!(lexical_repr.try_as_value(), Err(crate::DateTimeStampValueError::UnsupportedYear(_))));
         }
+    }
+
+    #[test]
+    fn precision() {
+        let value = DateTimeStamp::new("2000-01-01T00:00:00.1234567890Z").unwrap().try_as_value().unwrap();
+        assert_eq!(value.to_string(), "2000-01-01T00:00:00.123456789Z");
+
+        let lexical_repr = DateTimeStamp::new("2000-01-01T00:00:00.0000000001Z").unwrap();
+        assert!(matches!(
+            lexical_repr.try_as_value(),
+            Err(crate::DateTimeStampValueError::UnsupportedPrecision(_))
+        ));
     }
 }

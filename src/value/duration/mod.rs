@@ -36,6 +36,19 @@ pub use year_month_duration::*;
 /// not invalid: it is beyond what this crate can process.
 pub struct UnsupportedDuration;
 
+#[derive(Debug, thiserror::Error)]
+/// Error raised when a lexical form cannot be turned into an `xsd:duration`
+/// or `xsd:dayTimeDuration` value.
+pub enum DurationValueError {
+    #[error(transparent)]
+    /// The duration is outside the range this crate supports.
+    UnsupportedDuration(#[from] UnsupportedDuration),
+
+    #[error(transparent)]
+    /// The seconds are finer than this crate supports.
+    UnsupportedPrecision(#[from] crate::UnsupportedPrecision),
+}
+
 #[derive(Debug, Clone, Copy)]
 /// Value space of the `xsd:duration` datatype: a number of months and an
 /// exact number of seconds, both non-negative or both non-positive.
@@ -126,7 +139,7 @@ pub enum DurationFromStrError {
     #[error(transparent)]
     /// The string is a valid lexical form but denotes a duration this crate
     /// does not support.
-    Value(#[from] UnsupportedDuration),
+    Value(#[from] DurationValueError),
 }
 
 impl FromStr for Duration {

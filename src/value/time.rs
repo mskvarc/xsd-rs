@@ -8,6 +8,31 @@ use core::fmt;
 /// Error raised when a lexical form denotes no valid time value.
 pub struct InvalidTimeValue;
 
+#[derive(Debug, thiserror::Error)]
+#[error("seconds finer than nanoseconds")]
+/// Error raised when a lexical form has seconds finer than this crate can
+/// represent.
+///
+/// XSD sets no bound on the precision of seconds. This crate holds them in
+/// nanoseconds, as `jiff` does, past the milliseconds that XSD 1.1 Part 2
+/// §5.4 requires of every processor. A lexical form with a nonzero digit
+/// past the ninth fraction digit is not invalid: it is beyond what this crate
+/// can process, and dropping the digit would change the value.
+pub struct UnsupportedPrecision;
+
+#[derive(Debug, thiserror::Error)]
+/// Error raised when a lexical form cannot be turned into an `xsd:time`
+/// value.
+pub enum TimeValueError {
+    #[error(transparent)]
+    /// The lexical form denotes no time value.
+    Invalid(#[from] InvalidTimeValue),
+
+    #[error(transparent)]
+    /// The seconds are finer than this crate supports.
+    UnsupportedPrecision(#[from] UnsupportedPrecision),
+}
+
 #[derive(Debug, Clone, Copy)]
 /// Value space of the `xsd:time` datatype: a time of day with an optional
 /// timezone offset.

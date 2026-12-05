@@ -36,6 +36,10 @@ pub enum DateTimeStampValueError {
     #[error(transparent)]
     /// The year is outside the range this crate supports.
     UnsupportedYear(#[from] UnsupportedYear),
+
+    #[error(transparent)]
+    /// The seconds are finer than this crate supports.
+    UnsupportedPrecision(#[from] crate::UnsupportedPrecision),
 }
 
 #[derive(Debug, Clone, Copy)]

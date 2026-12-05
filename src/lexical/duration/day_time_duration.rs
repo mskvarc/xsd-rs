@@ -1,6 +1,6 @@
 use super::{LexicalFormOf, seconds};
 use crate::{
-    UnsupportedDuration,
+    DurationValueError,
     lexical::grammar::{all, duration},
     macros::str_newtype,
 };
@@ -111,10 +111,10 @@ impl DayTimeDuration {
 }
 
 impl LexicalFormOf<crate::DayTimeDuration> for DayTimeDuration {
-    type ValueError = UnsupportedDuration;
+    type ValueError = DurationValueError;
 
-    fn try_as_value(&self) -> Result<crate::DayTimeDuration, UnsupportedDuration> {
-        self.parts().to_duration().ok_or(UnsupportedDuration)
+    fn try_as_value(&self) -> Result<crate::DayTimeDuration, DurationValueError> {
+        self.parts().to_duration()
     }
 }
 
@@ -145,9 +145,9 @@ impl<'a> Parts<'a> {
         }
     }
 
-    fn to_duration(&self) -> Option<crate::DayTimeDuration> {
+    fn to_duration(&self) -> Result<crate::DayTimeDuration, DurationValueError> {
         let seconds = seconds(self.day, self.hour, self.minute, self.second)?;
-        Some(crate::DayTimeDuration::new(if self.is_negative { -seconds } else { seconds }))
+        Ok(crate::DayTimeDuration::new(if self.is_negative { -seconds } else { seconds }))
     }
 }
 
@@ -193,7 +193,13 @@ mod tests {
     fn unsupported_values() {
         for input in ["PT9223372036854775808S", "P106751991167301D", "PT99999999999999999999H"] {
             let lexical_repr = DayTimeDuration::new(input).unwrap();
-            assert!(lexical_repr.try_as_value().is_err(), "{input}");
+            assert!(
+                matches!(lexical_repr.try_as_value(), Err(DurationValueError::UnsupportedDuration(_))),
+                "{input}"
+            );
         }
+
+        let lexical_repr = DayTimeDuration::new("-PT1.1234567891S").unwrap();
+        assert!(matches!(lexical_repr.try_as_value(), Err(DurationValueError::UnsupportedPrecision(_))));
     }
 }

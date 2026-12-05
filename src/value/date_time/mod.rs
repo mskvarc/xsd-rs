@@ -60,6 +60,10 @@ pub enum DateTimeValueError {
     #[error(transparent)]
     /// The year is outside the range this crate supports.
     UnsupportedYear(#[from] UnsupportedYear),
+
+    #[error(transparent)]
+    /// The seconds are finer than this crate supports.
+    UnsupportedPrecision(#[from] crate::UnsupportedPrecision),
 }
 
 /// Timezone offset of the earliest instant an `xsd:dateTime` without
