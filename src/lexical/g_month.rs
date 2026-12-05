@@ -1,29 +1,45 @@
 //! Lexical space of the `xsd:gMonth` datatype.
 
-use static_regular_grammar::RegularGrammar;
-
 use crate::lexical::parse_timezone;
 
-use super::{Lexical, LexicalFormOf};
+use super::{
+    LexicalFormOf,
+    grammar::{all, month, opt, tag, timezone},
+};
+use crate::macros::str_newtype;
 
-/// GMonth.
-///
-/// ```abnf
-/// g-month = "--" month [timezone]
-///
-/// month = "0" NZDIGIT
-///       / "1" ( "0" / "1" / "2" )
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(GMonthBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct GMonth(str);
+str_newtype! {
+    /// GMonth.
+    ///
+    /// ```abnf
+    /// g-month = "--" month [timezone]
+    ///
+    /// month = "0" NZDIGIT
+    ///       / "1" ( "0" / "1" / "2" )
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct GMonth(str);
+
+    /// Owned GMonth.
+    pub struct GMonthBuf(String);
+
+    pub struct InvalidGMonth;
+
+    name: "GMonth",
+    as_ref: as_g_month,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| Some(opt(month(tag(s, b"--")?)?, timezone)))
+}
 
 impl GMonth {
     /// Splits this lexical form into its month and timezone parts.
@@ -32,14 +48,6 @@ impl GMonth {
             month: &self.0[2..4],
             timezone: if self.0.len() > 4 { Some(&self.0[4..]) } else { None },
         }
-    }
-}
-
-impl Lexical for GMonth {
-    type Error = InvalidGMonth<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidGMonth(value.to_owned()))
     }
 }
 

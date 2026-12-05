@@ -1,36 +1,56 @@
 //! Lexical space of the `xsd:gYearMonth` datatype.
 
-use static_regular_grammar::RegularGrammar;
-
 use crate::{lexical::parse_timezone, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf};
+use super::{
+    LexicalFormOf,
+    grammar::{all, byte, month, opt, timezone, year},
+};
+use crate::macros::str_newtype;
 
-/// GYearMonth.
-///
-/// ```abnf
-/// g-year-month = year "-" month [timezone]
-///
-/// year = [ "-" ] year-number
-///
-/// year-number = *3DIGIT NZDIGIT
-///             / *2DIGIT NZDIGIT DIGIT
-///             / *1DIGIT NZDIGIT 2DIGIT
-///             / NZDIGIT 3*DIGIT
-///
-/// month = "0" NZDIGIT
-///       / "1" ( "0" / "1" / "2" )
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(GYearMonthBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct GYearMonth(str);
+str_newtype! {
+    /// GYearMonth.
+    ///
+    /// ```abnf
+    /// g-year-month = year "-" month [timezone]
+    ///
+    /// year = [ "-" ] year-number
+    ///
+    /// year-number = *3DIGIT NZDIGIT
+    ///             / *2DIGIT NZDIGIT DIGIT
+    ///             / *1DIGIT NZDIGIT 2DIGIT
+    ///             / NZDIGIT 3*DIGIT
+    ///
+    /// month = "0" NZDIGIT
+    ///       / "1" ( "0" / "1" / "2" )
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct GYearMonth(str);
+
+    /// Owned GYearMonth.
+    pub struct GYearMonthBuf(String);
+
+    pub struct InvalidGYearMonth;
+
+    name: "GYearMonth",
+    as_ref: as_g_year_month,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| {
+        let s = year(s)?;
+        let s = byte(s, b'-')?;
+        Some(opt(month(s)?, timezone))
+    })
+}
 
 impl GYearMonth {
     /// Splits this lexical form into its year, month and timezone parts.
@@ -43,14 +63,6 @@ impl GYearMonth {
             month: &self.0[(year_end + 1)..month_end],
             timezone: if self.0.len() > month_end { Some(&self.0[month_end..]) } else { None },
         }
-    }
-}
-
-impl Lexical for GYearMonth {
-    type Error = InvalidGYearMonth<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidGYearMonth(value.to_owned()))
     }
 }
 

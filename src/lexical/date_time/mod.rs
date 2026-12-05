@@ -1,57 +1,84 @@
 //! Lexical space of the `xsd:dateTime` and `xsd:dateTimeStamp` datatypes.
 
-use static_regular_grammar::RegularGrammar;
-
 use jiff::{civil, tz::Offset};
 
 use crate::{DateTimeValueError, InvalidDateTimeValue, UnsupportedYear, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf};
+use super::LexicalFormOf;
+use crate::{
+    lexical::grammar::{all, byte, day, month, opt, time, timezone, year},
+    macros::str_newtype,
+};
 
 /// Lexical space of the `xsd:dateTimeStamp` datatype.
 pub mod date_time_stamp;
 pub use date_time_stamp::{DateTimeStamp, DateTimeStampBuf, InvalidDateTimeStamp};
 
-/// Date and time.
-///
+str_newtype! {
+    /// Date and time.
+    ///
+    /// ```abnf
+    /// date-time = year "-" month "-" day %s"T" time [timezone]
+    ///
+    /// time = hour ":" minute ":" second ["." fraction]
+    ///      / "24:00:00" ["." 1*"0"]
+    ///
+    /// year = [ "-" ] year-number
+    ///
+    /// year-number = *3DIGIT NZDIGIT
+    ///             / *2DIGIT NZDIGIT DIGIT
+    ///             / *1DIGIT NZDIGIT 2DIGIT
+    ///             / NZDIGIT 3*DIGIT
+    ///
+    /// month = "0" NZDIGIT
+    ///       / "1" ( "0" / "1" / "2" )
+    ///
+    /// day = "0" NZDIGIT
+    ///     / ("1" / "2") DIGIT
+    ///     / "3" ("0" / "1")
+    ///
+    /// hour = ("0" / "1") DIGIT
+    ///      / "2" ("0" / "1" / "2" / "3")
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// second = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// fraction = 1*DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct DateTime(str);
+
+    /// Owned DateTime.
+    pub struct DateTimeBuf(String);
+
+    pub struct InvalidDateTime;
+
+    name: "DateTime",
+    as_ref: as_date_time,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| Some(opt(date_time(s)?, timezone)))
+}
+
 /// ```abnf
-/// date-time = year "-" month "-" day %s"T" time [timezone]
-///
-/// time = hour ":" minute ":" second ["." fraction]
-///      / "24:00:00" ["." 1*"0"]
-///
-/// year = [ "-" ] year-number
-///
-/// year-number = *3DIGIT NZDIGIT
-///             / *2DIGIT NZDIGIT DIGIT
-///             / *1DIGIT NZDIGIT 2DIGIT
-///             / NZDIGIT 3*DIGIT
-///
-/// month = "0" NZDIGIT
-///       / "1" ( "0" / "1" / "2" )
-///
-/// day = "0" NZDIGIT
-///     / ("1" / "2") DIGIT
-///     / "3" ("0" / "1")
-///
-/// hour = ("0" / "1") DIGIT
-///      / "2" ("0" / "1" / "2" / "3")
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// second = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// fraction = 1*DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+/// date-time = year "-" month "-" day %s"T" time
 /// ```
-///
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(DateTimeBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct DateTime(str);
+pub(crate) fn date_time(s: &[u8]) -> Option<&[u8]> {
+    let s = year(s)?;
+    let s = byte(s, b'-')?;
+    let s = month(s)?;
+    let s = byte(s, b'-')?;
+    let s = day(s)?;
+    time(byte(s, b'T')?)
+}
 
 impl DateTime {
     /// Splits this lexical form into its date, time and timezone parts.
@@ -72,14 +99,6 @@ impl DateTime {
             seconds: &self.0[(minute_end + 1)..second_end],
             timezone: if second_end == self.0.len() { None } else { Some(&self.0[second_end..]) },
         }
-    }
-}
-
-impl Lexical for DateTime {
-    type Error = InvalidDateTime<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidDateTime(value.to_owned()))
     }
 }
 

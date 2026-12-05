@@ -1,51 +1,66 @@
-use static_regular_grammar::RegularGrammar;
-
 use jiff::civil;
 
 use crate::{DateTimeStampValueError, InvalidDateTimeStampValue, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf, parse_date, parse_time, parse_timezone};
+use super::{LexicalFormOf, date_time, parse_date, parse_time, parse_timezone};
+use crate::{
+    lexical::grammar::{all, timezone},
+    macros::str_newtype,
+};
 
-/// Date and time with required timezone offset.
-///
-/// ```abnf
-/// date-time = year "-" month "-" day %s"T" time timezone
-///
-/// time = hour ":" minute ":" second ["." fraction]
-///      / "24:00:00" ["." 1*"0"]
-///
-/// year = [ "-" ] year-number
-///
-/// year-number = *3DIGIT NZDIGIT
-///             / *2DIGIT NZDIGIT DIGIT
-///             / *1DIGIT NZDIGIT 2DIGIT
-///             / NZDIGIT 3*DIGIT
-///
-/// month = "0" NZDIGIT
-///       / "1" ( "0" / "1" / "2" )
-///
-/// day = "0" NZDIGIT
-///     / ("1" / "2") DIGIT
-///     / "3" ("0" / "1")
-///
-/// hour = ("0" / "1") DIGIT
-///      / "2" ("0" / "1" / "2" / "3")
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// second = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// fraction = 1*DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-/// ```
-///
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(DateTimeStampBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct DateTimeStamp(str);
+str_newtype! {
+    /// Date and time with required timezone offset.
+    ///
+    /// ```abnf
+    /// date-time = year "-" month "-" day %s"T" time timezone
+    ///
+    /// time = hour ":" minute ":" second ["." fraction]
+    ///      / "24:00:00" ["." 1*"0"]
+    ///
+    /// year = [ "-" ] year-number
+    ///
+    /// year-number = *3DIGIT NZDIGIT
+    ///             / *2DIGIT NZDIGIT DIGIT
+    ///             / *1DIGIT NZDIGIT 2DIGIT
+    ///             / NZDIGIT 3*DIGIT
+    ///
+    /// month = "0" NZDIGIT
+    ///       / "1" ( "0" / "1" / "2" )
+    ///
+    /// day = "0" NZDIGIT
+    ///     / ("1" / "2") DIGIT
+    ///     / "3" ("0" / "1")
+    ///
+    /// hour = ("0" / "1") DIGIT
+    ///      / "2" ("0" / "1" / "2" / "3")
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// second = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// fraction = 1*DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct DateTimeStamp(str);
+
+    /// Owned DateTimeStamp.
+    pub struct DateTimeStampBuf(String);
+
+    pub struct InvalidDateTimeStamp;
+
+    name: "DateTimeStamp",
+    as_ref: as_date_time_stamp,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| timezone(date_time(s)?))
+}
 
 impl DateTimeStamp {
     /// Splits this lexical form into its date, time and timezone parts.
@@ -66,14 +81,6 @@ impl DateTimeStamp {
             seconds: &self.0[(minute_end + 1)..second_end],
             timezone: &self.0[second_end..],
         }
-    }
-}
-
-impl Lexical for DateTimeStamp {
-    type Error = InvalidDateTimeStamp<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidDateTimeStamp(value.to_owned()))
     }
 }
 

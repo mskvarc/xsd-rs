@@ -1,40 +1,64 @@
 //! Lexical space of the `xsd:date` datatype.
 
-use static_regular_grammar::RegularGrammar;
-
 use crate::{DateValueError, InvalidDateValue, lexical::parse_timezone, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf, date_time::parse_date};
+use super::{
+    LexicalFormOf,
+    date_time::parse_date,
+    grammar::{all, byte, day, month, opt, timezone, year},
+};
+use crate::macros::str_newtype;
 
-/// Date.
-///
-/// ```abnf
-/// date = year "-" month "-" day [timezone]
-///
-/// year = [ "-" ] year-number
-///
-/// year-number = *3DIGIT NZDIGIT
-///             / *2DIGIT NZDIGIT DIGIT
-///             / *1DIGIT NZDIGIT 2DIGIT
-///             / NZDIGIT 3*DIGIT
-///
-/// month = "0" NZDIGIT
-///       / "1" ( "0" / "1" / "2" )
-///
-/// day = "0" NZDIGIT
-///     / ("1" / "2") DIGIT
-///     / "3" ("0" / "1")
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(DateBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct Date(str);
+str_newtype! {
+    /// Date.
+    ///
+    /// ```abnf
+    /// date = year "-" month "-" day [timezone]
+    ///
+    /// year = [ "-" ] year-number
+    ///
+    /// year-number = *3DIGIT NZDIGIT
+    ///             / *2DIGIT NZDIGIT DIGIT
+    ///             / *1DIGIT NZDIGIT 2DIGIT
+    ///             / NZDIGIT 3*DIGIT
+    ///
+    /// month = "0" NZDIGIT
+    ///       / "1" ( "0" / "1" / "2" )
+    ///
+    /// day = "0" NZDIGIT
+    ///     / ("1" / "2") DIGIT
+    ///     / "3" ("0" / "1")
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct Date(str);
+
+    /// Owned Date.
+    pub struct DateBuf(String);
+
+    pub struct InvalidDate;
+
+    name: "Date",
+    as_ref: as_date,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| {
+        let s = year(s)?;
+        let s = byte(s, b'-')?;
+        let s = month(s)?;
+        let s = byte(s, b'-')?;
+        let s = day(s)?;
+        Some(opt(s, timezone))
+    })
+}
 
 impl Date {
     /// Splits this lexical form into its date and timezone parts.
@@ -49,14 +73,6 @@ impl Date {
             day: &self.0[(month_end + 1)..day_end],
             timezone: if day_end == self.0.len() { None } else { Some(&self.0[day_end..]) },
         }
-    }
-}
-
-impl Lexical for Date {
-    type Error = InvalidDate<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidDate(value.to_owned()))
     }
 }
 

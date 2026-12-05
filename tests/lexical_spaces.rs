@@ -34,6 +34,47 @@ fn inputs(fragments: &[&str], exhaustive: usize, random: usize, max: usize) -> V
     result
 }
 
+/// Every string made of one candidate per slot.
+fn product(slots: &[&[&str]]) -> Vec<String> {
+    slots.iter().fold(vec![String::new()], |prefixes, candidates| {
+        prefixes
+            .iter()
+            .flat_map(|prefix| candidates.iter().map(move |c| format!("{prefix}{c}")))
+            .collect()
+    })
+}
+
+/// `count` random single-character edits of `seeds`: deletions, insertions,
+/// replacements and swaps, with characters drawn from `alphabet`.
+fn mutations(seeds: &[String], alphabet: &str, count: usize) -> Vec<String> {
+    let alphabet: Vec<char> = alphabet.chars().collect();
+    let mut rng = Rng(0x2545_f491_4f6c_dd1d);
+    (0..count)
+        .map(|_| {
+            let mut chars: Vec<char> = seeds[rng.below(seeds.len())].chars().collect();
+            let i = rng.below(chars.len() + 1);
+            let c = alphabet[rng.below(alphabet.len())];
+            match rng.below(4) {
+                0 if i < chars.len() => {
+                    chars.remove(i);
+                }
+                1 if i + 1 < chars.len() => chars.swap(i, i + 1),
+                2 if i < chars.len() => chars[i] = c,
+                _ => chars.insert(i, c),
+            }
+            chars.into_iter().collect()
+        })
+        .collect()
+}
+
+/// Structured inputs from `slots`, and mutations of the accepted ones.
+fn structured(slots: &[&[&str]], accepts: impl Fn(&str) -> bool, alphabet: &str) -> Vec<String> {
+    let mut inputs = product(slots);
+    let seeds: Vec<String> = inputs.iter().filter(|s| accepts(s)).cloned().collect();
+    inputs.extend(mutations(&seeds, alphabet, 50_000));
+    inputs
+}
+
 /// Asserts that `accepts` agrees with `pattern` on every input, and that the
 /// inputs exercise both sides of it.
 fn assert_lexical_space(accepts: impl Fn(&str) -> bool, pattern: &str, inputs: &[String]) {
@@ -63,4 +104,123 @@ fn language() {
         "[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*",
         &inputs(&fragments, 4, 50_000, 8),
     );
+}
+
+mod calendar {
+    use super::{assert_lexical_space, structured};
+
+    /// The year of the ABNF of the lexical forms.
+    const YEAR: &str = "-?([0-9]{0,3}[1-9]|[0-9]{0,2}[1-9][0-9]|[0-9]?[1-9][0-9]{2}|[1-9][0-9]{3,})";
+    const MONTH: &str = "(0[1-9]|1[0-2])";
+    const DAY: &str = "(0[1-9]|[12][0-9]|3[01])";
+    const TIME: &str = r"(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?|24:00:00(\.0+)?)";
+    const TIMEZONE: &str = "([+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00)|Z)";
+
+    const YEARS: &[&str] = &[
+        "2002", "-2002", "0002", "0000", "-0000", "1", "12", "123", "0", "00", "000", "01", "001", "10000", "02002", "-1", "+2002", "20a2", "99999", "-0001",
+        "",
+    ];
+    const FEW_YEARS: &[&str] = &["2002", "-2002", "0000", "1", "012", "10000", "02002", ""];
+    const MONTHS: &[&str] = &["01", "09", "10", "12", "00", "13", "1", "001", "1a"];
+    const DAYS: &[&str] = &["01", "09", "10", "29", "31", "00", "32", "1", "3"];
+    const TIMES: &[&str] = &[
+        "13:07:12",
+        "00:00:00",
+        "23:59:59",
+        "24:00:00",
+        "24:00:00.0",
+        "24:00:00.000",
+        "24:00:00.1",
+        "24:00:01",
+        "25:00:00",
+        "12:60:00",
+        "12:00:60",
+        "12:00:00.",
+        "12:00:00.5",
+        "12:00:00.123456789012",
+        "1:00:00",
+        "12:0:00",
+        "12:00",
+    ];
+    const TIMEZONES: &[&str] = &[
+        "", "Z", "z", "+01:00", "-05:30", "+13:59", "+14:00", "-14:00", "+14:01", "+15:00", "+1:00", "+01:60", "01:00", "+0100", "-00:00",
+    ];
+    const ALPHABET: &str = "0123456789-:+.TZz ";
+
+    fn check(accepts: impl Fn(&str) -> bool, pattern: &str, slots: &[&[&str]]) {
+        assert_lexical_space(&accepts, pattern, &structured(slots, &accepts, ALPHABET));
+    }
+
+    #[test]
+    fn date() {
+        check(
+            |s| xsd_rs::lexical::Date::new(s).is_ok(),
+            &format!("{YEAR}-{MONTH}-{DAY}{TIMEZONE}?"),
+            &[YEARS, &["-"], MONTHS, &["-"], DAYS, TIMEZONES],
+        );
+    }
+
+    #[test]
+    fn time() {
+        check(|s| xsd_rs::lexical::Time::new(s).is_ok(), &format!("{TIME}{TIMEZONE}?"), &[TIMES, TIMEZONES]);
+    }
+
+    #[test]
+    fn date_time() {
+        check(
+            |s| xsd_rs::lexical::DateTime::new(s).is_ok(),
+            &format!("{YEAR}-{MONTH}-{DAY}T{TIME}{TIMEZONE}?"),
+            &[FEW_YEARS, &["-"], MONTHS, &["-"], DAYS, &["T", "t", " "], TIMES, TIMEZONES],
+        );
+    }
+
+    #[test]
+    fn date_time_stamp() {
+        check(
+            |s| xsd_rs::lexical::DateTimeStamp::new(s).is_ok(),
+            &format!("{YEAR}-{MONTH}-{DAY}T{TIME}{TIMEZONE}"),
+            &[FEW_YEARS, &["-"], MONTHS, &["-"], DAYS, &["T", "t", " "], TIMES, TIMEZONES],
+        );
+    }
+
+    #[test]
+    fn g_year() {
+        check(|s| xsd_rs::lexical::GYear::new(s).is_ok(), &format!("{YEAR}{TIMEZONE}?"), &[YEARS, TIMEZONES]);
+    }
+
+    #[test]
+    fn g_year_month() {
+        check(
+            |s| xsd_rs::lexical::GYearMonth::new(s).is_ok(),
+            &format!("{YEAR}-{MONTH}{TIMEZONE}?"),
+            &[YEARS, &["-"], MONTHS, TIMEZONES],
+        );
+    }
+
+    #[test]
+    fn g_month() {
+        check(
+            |s| xsd_rs::lexical::GMonth::new(s).is_ok(),
+            &format!("--{MONTH}{TIMEZONE}?"),
+            &[&["--", "-", "---", ""], MONTHS, TIMEZONES],
+        );
+    }
+
+    #[test]
+    fn g_month_day() {
+        check(
+            |s| xsd_rs::lexical::GMonthDay::new(s).is_ok(),
+            &format!("--{MONTH}-{DAY}{TIMEZONE}?"),
+            &[&["--", "-", "---", ""], MONTHS, &["-", ""], DAYS, TIMEZONES],
+        );
+    }
+
+    #[test]
+    fn g_day() {
+        check(
+            |s| xsd_rs::lexical::GDay::new(s).is_ok(),
+            &format!("---{DAY}{TIMEZONE}?"),
+            &[&["---", "--", "----", ""], DAYS, TIMEZONES],
+        );
+    }
 }

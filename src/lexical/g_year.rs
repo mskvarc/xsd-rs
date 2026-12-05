@@ -1,33 +1,49 @@
 //! Lexical space of the `xsd:gYear` datatype.
 
-use static_regular_grammar::RegularGrammar;
-
 use crate::{lexical::parse_timezone, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf};
+use super::{
+    LexicalFormOf,
+    grammar::{all, opt, timezone, year},
+};
+use crate::macros::str_newtype;
 
-/// GYear.
-///
-/// ```abnf
-/// g-year = year [timezone]
-///
-/// year = [ "-" ] year-number
-///
-/// year-number = *3DIGIT NZDIGIT
-///             / *2DIGIT NZDIGIT DIGIT
-///             / *1DIGIT NZDIGIT 2DIGIT
-///             / NZDIGIT 3*DIGIT
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(GYearBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct GYear(str);
+str_newtype! {
+    /// GYear.
+    ///
+    /// ```abnf
+    /// g-year = year [timezone]
+    ///
+    /// year = [ "-" ] year-number
+    ///
+    /// year-number = *3DIGIT NZDIGIT
+    ///             / *2DIGIT NZDIGIT DIGIT
+    ///             / *1DIGIT NZDIGIT 2DIGIT
+    ///             / NZDIGIT 3*DIGIT
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct GYear(str);
+
+    /// Owned GYear.
+    pub struct GYearBuf(String);
+
+    pub struct InvalidGYear;
+
+    name: "GYear",
+    as_ref: as_g_year,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| Some(opt(year(s)?, timezone)))
+}
 
 impl GYear {
     /// Splits this lexical form into its year and timezone parts.
@@ -38,14 +54,6 @@ impl GYear {
             year: &self.0[..year_end],
             timezone: if self.0.len() > year_end { Some(&self.0[year_end..]) } else { None },
         }
-    }
-}
-
-impl Lexical for GYear {
-    type Error = InvalidGYear<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidGYear(value.to_owned()))
     }
 }
 

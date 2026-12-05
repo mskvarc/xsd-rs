@@ -1,34 +1,52 @@
 //! Lexical space of the `xsd:time` datatype.
 
-use static_regular_grammar::RegularGrammar;
-
 use crate::{InvalidTimeValue, utils::byte_index_of};
 
-use super::{Lexical, LexicalFormOf, date_time::parse_time, parse_timezone};
+use super::{
+    LexicalFormOf,
+    date_time::parse_time,
+    grammar::{all, opt, time, timezone},
+    parse_timezone,
+};
+use crate::macros::str_newtype;
 
-/// Time.
-///
-/// ```abnf
-/// xsd-time = time [timezone]
-///
-/// time = hour ":" minute ":" second ["." fraction]
-///      / "24:00:00" ["." 1*"0"]
-///
-/// hour = ("0" / "1") DIGIT
-///      / "2" ("0" / "1" / "2" / "3")
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// second = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// fraction = 1*DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(TimeBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct Time(str);
+str_newtype! {
+    /// Time.
+    ///
+    /// ```abnf
+    /// xsd-time = time [timezone]
+    ///
+    /// time = hour ":" minute ":" second ["." fraction]
+    ///      / "24:00:00" ["." 1*"0"]
+    ///
+    /// hour = ("0" / "1") DIGIT
+    ///      / "2" ("0" / "1" / "2" / "3")
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// second = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// fraction = 1*DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct Time(str);
+
+    /// Owned Time.
+    pub struct TimeBuf(String);
+
+    pub struct InvalidTime;
+
+    name: "Time",
+    as_ref: as_time,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| Some(opt(time(s)?, timezone)))
+}
 
 impl Time {
     fn parts(&self) -> Parts<'_> {
@@ -39,14 +57,6 @@ impl Time {
             seconds: &self.0[6..seconds_end],
             timezone: if seconds_end == self.0.len() { None } else { Some(&self.0[seconds_end..]) },
         }
-    }
-}
-
-impl Lexical for Time {
-    type Error = InvalidTime<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidTime(value.to_owned()))
     }
 }
 

@@ -1,33 +1,53 @@
 //! Lexical space of the `xsd:gMonthDay` datatype.
 
-use static_regular_grammar::RegularGrammar;
-
 use crate::lexical::parse_timezone;
 
-use super::{Lexical, LexicalFormOf};
+use super::{
+    LexicalFormOf,
+    grammar::{all, byte, day, month, opt, tag, timezone},
+};
+use crate::macros::str_newtype;
 
-/// GMonthDay.
-///
-/// ```abnf
-/// g-month-day = "--" month "-" day [timezone]
-///
-/// month = "0" NZDIGIT
-///       / "1" ( "0" / "1" / "2" )
-///
-/// day = "0" NZDIGIT
-///     / ("1" / "2") DIGIT
-///     / "3" ("0" / "1")
-///
-/// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
-///
-/// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
-///          / %s"Z"
-///
-/// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
-/// ```
-#[derive(RegularGrammar, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[grammar(sized(GMonthDayBuf, derive(PartialEq, Eq, PartialOrd, Ord, Hash)))]
-pub struct GMonthDay(str);
+str_newtype! {
+    /// GMonthDay.
+    ///
+    /// ```abnf
+    /// g-month-day = "--" month "-" day [timezone]
+    ///
+    /// month = "0" NZDIGIT
+    ///       / "1" ( "0" / "1" / "2" )
+    ///
+    /// day = "0" NZDIGIT
+    ///     / ("1" / "2") DIGIT
+    ///     / "3" ("0" / "1")
+    ///
+    /// minute = ("0" / "1" / "2" / "3" / "4" / "5") DIGIT
+    ///
+    /// timezone = ("+" / "-") ((("0" DIGIT / "1" ("0" / "1" / "2" / "3")) ":" minute) / "14:00")
+    ///          / %s"Z"
+    ///
+    /// NZDIGIT = "1" / "2" / "3" / "4" / "5" / "6" / "7" / "8" / "9"
+    /// ```
+    #[derive(PartialEq, Eq, PartialOrd, Ord, Hash)]
+    pub struct GMonthDay(str);
+
+    /// Owned GMonthDay.
+    pub struct GMonthDayBuf(String);
+
+    pub struct InvalidGMonthDay;
+
+    name: "GMonthDay",
+    as_ref: as_g_month_day,
+    validate: validate,
+}
+
+fn validate(s: &str) -> bool {
+    all(s, |s| {
+        let s = month(tag(s, b"--")?)?;
+        let s = byte(s, b'-')?;
+        Some(opt(day(s)?, timezone))
+    })
+}
 
 impl GMonthDay {
     /// Splits this lexical form into its month, day and timezone parts.
@@ -37,14 +57,6 @@ impl GMonthDay {
             day: &self.0[5..7],
             timezone: if self.0.len() > 7 { Some(&self.0[7..]) } else { None },
         }
-    }
-}
-
-impl Lexical for GMonthDay {
-    type Error = InvalidGMonthDay<String>;
-
-    fn parse(value: &str) -> Result<&Self, Self::Error> {
-        Self::new(value).map_err(|_| InvalidGMonthDay(value.to_owned()))
     }
 }
 
