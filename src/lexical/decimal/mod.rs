@@ -184,7 +184,10 @@ fn integer_part_of(s: &str) -> &Integer {
 
 impl PartialEq for Decimal {
     fn eq(&self, other: &Self) -> bool {
-        self.integer_part() == other.integer_part() && self.fractional_part() == other.fractional_part()
+        // The integer part does not tell the sign of `-0.5`, as `-0` equals `0`.
+        self.sign() == other.sign()
+            && self.integer_part() == other.integer_part()
+            && self.fractional_part().unwrap_or_else(FractionalPart::empty) == other.fractional_part().unwrap_or_else(FractionalPart::empty)
     }
 }
 
@@ -192,11 +195,9 @@ impl Eq for Decimal {}
 
 impl Hash for Decimal {
     fn hash<H: Hasher>(&self, h: &mut H) {
+        self.sign().hash(h);
         self.integer_part().hash(h);
-        match self.fractional_part() {
-            Some(f) => f.hash(h),
-            None => FractionalPart::empty().hash(h),
-        }
+        self.fractional_part().unwrap_or_else(FractionalPart::empty).hash(h)
     }
 }
 
@@ -462,6 +463,27 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn equality_agrees_with_order() {
+        let hash = |n: &Decimal| {
+            let mut hasher = std::hash::DefaultHasher::new();
+            n.hash(&mut hasher);
+            hasher.finish()
+        };
+
+        let inputs = [
+            "-5.5", "-005.50", "-5", "-5.", "-5.0", "-0.5", "-.5", "-.50", "-0", "-.0", "0", "+0.0", "0.", ".5", "0.5", "+0.50", "5", "5.", "5.0", "+05.00",
+            "5.5",
+        ];
+        for a in inputs.map(|s| Decimal::new(s).unwrap()) {
+            for b in inputs.map(|s| Decimal::new(s).unwrap()) {
+                assert_eq!(a == b, a.cmp(b) == Ordering::Equal, "{a} == {b}");
+                assert_eq!(a == b, a.value() == b.value(), "{a} == {b}");
+                assert!(a != b || hash(a) == hash(b), "{a} and {b} are equal, their hashes are not");
+            }
+        }
+    }
 
     #[test]
     fn order() {
