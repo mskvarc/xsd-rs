@@ -168,7 +168,7 @@ impl Default for NonNegativeIntegerBuf {
     }
 }
 
-macro_rules! number_conversion {
+macro_rules! from_unsigned {
 	{ $($ty:ty),* } => {
 		$(
 			impl From<$ty> for NonNegativeIntegerBuf {
@@ -176,7 +176,45 @@ macro_rules! number_conversion {
 					unsafe { NonNegativeIntegerBuf::new_unchecked(i.to_string()) }
 				}
 			}
+		)*
+	};
+}
 
+from_unsigned! {
+    u8,
+    u16,
+    u32,
+    u64,
+    u128,
+    usize
+}
+
+macro_rules! try_from_signed {
+	{ $($ty:ty),* } => {
+		$(
+			impl TryFrom<$ty> for NonNegativeIntegerBuf {
+				type Error = InvalidNonNegativeInteger<$ty>;
+
+				fn try_from(i: $ty) -> Result<Self, Self::Error> {
+					Self::new(i.to_string()).map_err(|_| InvalidNonNegativeInteger(i))
+				}
+			}
+		)*
+	};
+}
+
+try_from_signed! {
+    i8,
+    i16,
+    i32,
+    i64,
+    i128,
+    isize
+}
+
+macro_rules! number_conversion {
+	{ $($ty:ty),* } => {
+		$(
 			impl<'a> TryFrom<&'a NonNegativeInteger> for $ty {
 				type Error = Overflow;
 
@@ -261,6 +299,20 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn from_number() {
+        assert_eq!(NonNegativeIntegerBuf::from(0u8).as_str(), "0");
+        assert_eq!(NonNegativeIntegerBuf::from(u128::MAX).as_str(), u128::MAX.to_string());
+        assert_eq!(NonNegativeIntegerBuf::try_from(0i32).unwrap().as_str(), "0");
+        assert_eq!(NonNegativeIntegerBuf::try_from(5i32).unwrap().as_str(), "5");
+
+        assert_eq!(NonNegativeIntegerBuf::try_from(-5i32).unwrap_err().0, -5);
+        assert_eq!(
+            NonNegativeIntegerBuf::try_from(-1i8).unwrap_err().to_string(),
+            "invalid xsd:nonNegativeInteger `-1`"
+        );
+    }
 
     #[test]
     fn every_zero_is_zero() {

@@ -97,9 +97,11 @@ impl PositiveIntegerBuf {
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
-			impl From<$ty> for PositiveIntegerBuf {
-				fn from(i: $ty) -> Self {
-					unsafe { PositiveIntegerBuf::new_unchecked(i.to_string()) }
+			impl TryFrom<$ty> for PositiveIntegerBuf {
+				type Error = InvalidPositiveInteger<$ty>;
+
+				fn try_from(i: $ty) -> Result<Self, Self::Error> {
+					Self::new(i.to_string()).map_err(|_| InvalidPositiveInteger(i))
 				}
 			}
 
@@ -168,5 +170,20 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
                 None => break true,
             },
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn from_number() {
+        assert_eq!(PositiveIntegerBuf::try_from(5u8).unwrap().as_str(), "5");
+        assert_eq!(PositiveIntegerBuf::try_from(5i32).unwrap().as_str(), "5");
+        assert_eq!(PositiveIntegerBuf::try_from(u128::MAX).unwrap().as_str(), u128::MAX.to_string());
+
+        assert_eq!(PositiveIntegerBuf::try_from(0u8).unwrap_err().0, 0);
+        assert_eq!(PositiveIntegerBuf::try_from(-5i32).unwrap_err().to_string(), "invalid xsd:positiveInteger `-5`");
     }
 }

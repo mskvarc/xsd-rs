@@ -174,9 +174,11 @@ impl Default for NonPositiveIntegerBuf {
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
-			impl From<$ty> for NonPositiveIntegerBuf {
-				fn from(i: $ty) -> Self {
-					unsafe { NonPositiveIntegerBuf::new_unchecked(i.to_string()) }
+			impl TryFrom<$ty> for NonPositiveIntegerBuf {
+				type Error = InvalidNonPositiveInteger<$ty>;
+
+				fn try_from(i: $ty) -> Result<Self, Self::Error> {
+					Self::new(i.to_string()).map_err(|_| InvalidNonPositiveInteger(i))
 				}
 			}
 
@@ -264,6 +266,19 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn from_number() {
+        assert_eq!(NonPositiveIntegerBuf::try_from(0u8).unwrap().as_str(), "0");
+        assert_eq!(NonPositiveIntegerBuf::try_from(-5i32).unwrap().as_str(), "-5");
+        assert_eq!(NonPositiveIntegerBuf::try_from(i128::MIN).unwrap().as_str(), i128::MIN.to_string());
+
+        assert_eq!(NonPositiveIntegerBuf::try_from(5i32).unwrap_err().0, 5);
+        assert_eq!(
+            NonPositiveIntegerBuf::try_from(5u8).unwrap_err().to_string(),
+            "invalid xsd:nonPositiveInteger `5`"
+        );
+    }
 
     #[test]
     fn every_zero_is_zero() {
