@@ -103,7 +103,7 @@ impl NonPositiveInteger {
 
     #[inline(always)]
     fn non_positive_integer_type(&self) -> NonPositiveIntegerDatatype {
-        if self.0 > BigInt::zero() {
+        if self.0 < BigInt::zero() {
             NonPositiveIntegerDatatype::NegativeInteger
         } else {
             NonPositiveIntegerDatatype::NonPositiveInteger
@@ -407,3 +407,16 @@ impl_integer_arithmetic!(
         usize
     }
 );
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn datatype_is_the_most_specific() {
+        let datatype = |s: &str| s.parse::<NonPositiveInteger>().unwrap().datatype();
+        assert_eq!(datatype("-5"), NonPositiveIntegerDatatype::NegativeInteger.into());
+        assert_eq!(datatype("-99999999999999999999"), NonPositiveIntegerDatatype::NegativeInteger.into());
+        assert_eq!(datatype("0"), NonPositiveIntegerDatatype::NonPositiveInteger.into());
+    }
+}
