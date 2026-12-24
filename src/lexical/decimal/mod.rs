@@ -217,13 +217,8 @@ impl Ord for Decimal {
                             fractional_part.cmp(other_fractional_part)
                         }
                     }
-                    other => {
-                        if sign.is_negative() {
-                            other.reverse()
-                        } else {
-                            other
-                        }
-                    }
+                    // The integer parts hold the sign, unlike the fractional parts.
+                    other => other,
                 }
             }
             other => other,
@@ -467,6 +462,23 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn order() {
+        let ascending = [
+            "-100", "-10.5", "-10", "-9.75", "-9.5", "-9", "-1.5", "-1", "-0.5", "-.25", "0", ".25", "0.5", "1", "1.5", "9", "9.5", "9.75", "10", "10.5", "100",
+        ]
+        .map(|s| Decimal::new(s).unwrap());
+        for (i, a) in ascending.iter().enumerate() {
+            for (j, b) in ascending.iter().enumerate() {
+                assert_eq!(a.cmp(b), i.cmp(&j), "{a} <=> {b}");
+            }
+        }
+
+        for (a, b) in [("-0", "0"), ("-010", "-10.0"), ("+1.50", "1.5"), ("-.5", "-0.50")] {
+            assert_eq!(Decimal::new(a).unwrap().cmp(Decimal::new(b).unwrap()), Ordering::Equal, "{a} <=> {b}");
+        }
+    }
 
     #[test]
     fn parse_01() {
