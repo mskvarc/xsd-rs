@@ -157,7 +157,8 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
                 _ => break false,
             },
             State::NonEmptyInteger => match chars.next() {
-                Some(b'0'..=b'9') => State::Integer,
+                Some(b'0') => State::NonEmptyInteger,
+                Some(b'1'..=b'9') => State::Integer,
                 _ => break false,
             },
             State::Integer => match chars.next() {

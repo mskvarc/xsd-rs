@@ -355,7 +355,7 @@ mod duration {
 mod numbers {
     use super::{assert_lexical_space, structured};
     use std::panic::{AssertUnwindSafe, catch_unwind};
-    use xsd_rs::lexical::{Decimal, Double, Float, Integer};
+    use xsd_rs::lexical::{Decimal, Double, Float, Integer, NegativeInteger};
 
     /// XSD 1.1 Part 2, `decimalLexicalRep`.
     const DECIMAL: &str = r"(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)";
@@ -399,6 +399,15 @@ mod numbers {
     #[test]
     fn decimal() {
         check(|s| Decimal::new(s).is_ok(), DECIMAL);
+    }
+
+    /// `xsd:negativeInteger` holds the integers below zero, so `-0` is not in
+    /// its lexical space.
+    #[test]
+    fn negative_integer() {
+        const DIGITS: &[&str] = &["", "0", "00", "1", "9", "10", "05", "007", "0a", "5.", "5.0", " 5", "99999999999999999999"];
+        let accepts = |s: &str| NegativeInteger::new(s).is_ok();
+        assert_lexical_space(accepts, "-0*[1-9][0-9]*", &structured(&[SIGNS, DIGITS], accepts, "0123456789+-. "));
     }
 
     #[test]
