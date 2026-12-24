@@ -77,7 +77,7 @@ impl Hash for PositiveInteger {
 
 impl Ord for PositiveInteger {
     fn cmp(&self, other: &Self) -> Ordering {
-        self.as_canonical_str().cmp(other.as_canonical_str())
+        self.as_non_negative_integer().cmp(other.as_non_negative_integer())
     }
 }
 
@@ -176,6 +176,19 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn order() {
+        let ascending = ["1", "2", "9", "10", "99", "100"].map(|s| PositiveInteger::new(s).unwrap());
+        for (i, a) in ascending.iter().enumerate() {
+            for (j, b) in ascending.iter().enumerate() {
+                assert_eq!(a.cmp(b), i.cmp(&j), "{a} <=> {b}");
+            }
+        }
+
+        assert_eq!(PositiveInteger::new("+009").unwrap().cmp(PositiveInteger::new("9").unwrap()), Ordering::Equal);
+        assert!(PositiveInteger::new("+010").unwrap() > PositiveInteger::new("9").unwrap());
+    }
 
     #[test]
     fn from_number() {
