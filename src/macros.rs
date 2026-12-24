@@ -11,7 +11,8 @@
 ///
 /// Each entry of `parent_forms`, `as_parent: Parent, ParentBuf`, declares
 /// that the lexical space is a subset of that of `Parent`, and adds the
-/// conversions between the two.
+/// conversions between the two, and a comparison that follows the `PartialEq`
+/// of `Parent`.
 macro_rules! str_newtype {
     {
         $(#[$ty_meta:meta])*
@@ -395,7 +396,7 @@ macro_rules! str_newtype {
 
             impl PartialEq<$parent> for $ty {
                 fn eq(&self, other: &$parent) -> bool {
-                    self.as_str() == other.as_str()
+                    self.$as_parent() == other
                 }
             }
         )*)?

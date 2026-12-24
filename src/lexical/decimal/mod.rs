@@ -465,6 +465,39 @@ mod tests {
     use super::*;
 
     #[test]
+    fn equality_across_types() {
+        let inputs = [
+            "-10", "-05", "-5", "-5.0", "-0.5", "-0", "0", "+0", "0.0", "0.5", "5", "+5", "005", "5.", "5.0", "10",
+        ];
+
+        // Checks each type against those it restricts, on every pair of
+        // inputs that are lexical forms of the two.
+        macro_rules! check {
+            ($($ty:ident: $($parent:ident),*;)*) => {
+                $($(
+                    let mut equal = 0;
+                    for a in inputs.iter().filter_map(|s| $ty::new(*s).ok()) {
+                        for b in inputs.iter().filter_map(|s| $parent::new(*s).ok()) {
+                            let expected = Decimal::new(a.as_str()).unwrap().value() == Decimal::new(b.as_str()).unwrap().value();
+                            assert_eq!(*a == *b, expected, "{} {a} == {} {b}", stringify!($ty), stringify!($parent));
+                            equal += u32::from(expected);
+                        }
+                    }
+                    assert!(equal > 0);
+                )*)*
+            };
+        }
+
+        check! {
+            Integer: Decimal;
+            NonNegativeInteger: Integer, Decimal;
+            PositiveInteger: NonNegativeInteger, Integer, Decimal;
+            NonPositiveInteger: Integer, Decimal;
+            NegativeInteger: NonPositiveInteger, Integer, Decimal;
+        }
+    }
+
+    #[test]
     fn equality_agrees_with_order() {
         let hash = |n: &Decimal| {
             let mut hasher = std::hash::DefaultHasher::new();
