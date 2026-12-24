@@ -231,7 +231,8 @@ macro_rules! number_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: &'a Integer) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					// Unsigned integers do not parse `-0`.
+					i.canonical().as_str().parse().map_err(|_| Overflow)
 				}
 			}
 
@@ -239,7 +240,8 @@ macro_rules! number_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: IntegerBuf) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					// Unsigned integers do not parse `-0`.
+					i.canonical().as_str().parse().map_err(|_| Overflow)
 				}
 			}
 		)*
@@ -370,6 +372,20 @@ mod tests {
     #[test]
     fn eq_03() {
         assert_eq!(Integer::new("-000").unwrap(), Integer::new("+0").unwrap())
+    }
+
+    #[test]
+    fn zero_to_number() {
+        for input in ["0", "00", "+0", "+00", "-0", "-00"] {
+            let zero = Integer::new(input).unwrap();
+            assert!(matches!(u32::try_from(zero), Ok(0)), "{input}");
+            assert!(matches!(i32::try_from(zero), Ok(0)), "{input}");
+            assert!(matches!(u32::try_from(zero.to_owned()), Ok(0)), "{input}");
+        }
+
+        assert!(matches!(i32::try_from(Integer::new("-005").unwrap()), Ok(-5)));
+        assert!(matches!(u32::try_from(Integer::new("+005").unwrap()), Ok(5)));
+        assert!(u32::try_from(Integer::new("-5").unwrap()).is_err());
     }
 
     #[test]
