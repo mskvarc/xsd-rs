@@ -237,7 +237,10 @@ macro_rules! integer_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: &'a Decimal) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					match i.trimmed_fractional_part() {
+						Some(_) => Err(Overflow),
+						None => i.integer_part().try_into(),
+					}
 				}
 			}
 
@@ -245,7 +248,7 @@ macro_rules! integer_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: DecimalBuf) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					i.as_decimal().try_into()
 				}
 			}
 		)*
@@ -485,6 +488,32 @@ mod tests {
             PositiveInteger: NonNegativeInteger, Integer, Decimal;
             NonPositiveInteger: Integer, Decimal;
             NegativeInteger: NonPositiveInteger, Integer, Decimal;
+        }
+    }
+
+    #[test]
+    fn to_integer() {
+        for (input, expected) in [
+            ("5", 5),
+            ("5.", 5),
+            ("5.0", 5),
+            ("+005.00", 5),
+            ("-5.0", -5),
+            ("0", 0),
+            (".0", 0),
+            ("-0", 0),
+            ("-.0", 0),
+            ("127.0", 127),
+            ("-128.0", -128),
+        ] {
+            let decimal = Decimal::new(input).unwrap();
+            assert_eq!(i8::try_from(decimal).ok(), Some(expected), "{input}");
+            assert_eq!(i8::try_from(decimal.to_owned()).ok(), Some(expected), "{input}");
+            assert_eq!(u64::try_from(decimal).ok(), u64::try_from(expected).ok(), "{input}");
+        }
+
+        for input in ["5.5", "-0.5", ".5", "128.0", "-129", "0.00000000000000000001"] {
+            assert!(i8::try_from(Decimal::new(input).unwrap()).is_err(), "{input}");
         }
     }
 
