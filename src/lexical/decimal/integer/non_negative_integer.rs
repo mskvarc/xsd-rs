@@ -39,7 +39,7 @@ impl NonNegativeInteger {
     pub fn is_positive(&self) -> bool {
         for c in self.0.bytes() {
             match c {
-                b'+' | b'0' => (),
+                b'+' | b'-' | b'0' => (),
                 _ => return true,
             }
         }
@@ -51,7 +51,7 @@ impl NonNegativeInteger {
     /// and `false` otherwise.
     pub fn is_zero(&self) -> bool {
         for c in self.0.bytes() {
-            if !matches!(c, b'+' | b'0') {
+            if !matches!(c, b'+' | b'-' | b'0') {
                 return false;
             }
         }
@@ -63,7 +63,7 @@ impl NonNegativeInteger {
     pub fn sign(&self) -> Sign {
         for c in self.0.bytes() {
             match c {
-                b'+' | b'0' => (),
+                b'+' | b'-' | b'0' => (),
                 _ => return Sign::Positive,
             }
         }
@@ -71,12 +71,12 @@ impl NonNegativeInteger {
         Sign::Zero
     }
 
-    /// Returns the canonical form of `self` (without leading zeros).
+    /// Returns the canonical form of `self` (without sign or leading zeros).
     pub fn canonical(&self) -> &Self {
         let mut last_zero = 0;
         for (i, c) in self.0.bytes().enumerate() {
             match c {
-                b'+' => (),
+                b'+' | b'-' => (),
                 b'0' => last_zero = i,
                 _ => return unsafe { Self::new_unchecked(&self.0[i..]) },
             }
@@ -181,7 +181,8 @@ macro_rules! number_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: &'a NonNegativeInteger) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					// Unsigned integers do not parse `-0`.
+					i.canonical().as_str().parse().map_err(|_| Overflow)
 				}
 			}
 
@@ -189,7 +190,8 @@ macro_rules! number_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: NonNegativeIntegerBuf) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					// Unsigned integers do not parse `-0`.
+					i.canonical().as_str().parse().map_err(|_| Overflow)
 				}
 			}
 		)*
@@ -220,6 +222,7 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
         Initial,
         NonEmptyInteger,
         Integer,
+        NonEmptyZero,
         Zero,
     }
 
@@ -229,7 +232,7 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
         state = match state {
             State::Initial => match chars.next() {
                 Some(b'+') => State::NonEmptyInteger,
-                Some(b'-') => State::Zero,
+                Some(b'-') => State::NonEmptyZero,
                 Some(b'0'..=b'9') => State::Integer,
                 _ => break false,
             },
@@ -242,10 +245,37 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
                 Some(_) => break false,
                 None => break true,
             },
-            State::Zero => match chars.next() {
+            State::NonEmptyZero => match chars.next() {
                 Some(b'0') => State::Zero,
                 _ => break false,
             },
+            State::Zero => match chars.next() {
+                Some(b'0') => State::Zero,
+                Some(_) => break false,
+                None => break true,
+            },
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_zero_is_zero() {
+        for input in ["0", "00", "+0", "+00", "-0", "-00"] {
+            let zero = NonNegativeInteger::new(input).unwrap();
+            assert!(zero.is_zero(), "{input}");
+            assert!(!zero.is_positive(), "{input}");
+            assert!(matches!(zero.sign(), Sign::Zero), "{input}");
+            assert_eq!(zero.canonical().as_str(), "0", "{input}");
+            assert_eq!(zero.value(), crate::NonNegativeInteger::zero(), "{input}");
+            assert_eq!(zero, NonNegativeIntegerBuf::zero().as_non_negative_integer(), "{input}");
+            assert_eq!(zero.cmp(NonNegativeInteger::new("1").unwrap()), Ordering::Less, "{input}");
+            assert!(matches!(u32::try_from(zero), Ok(0)), "{input}");
+            assert!(matches!(i32::try_from(zero), Ok(0)), "{input}");
+            assert!(matches!(u32::try_from(zero.to_owned()), Ok(0)), "{input}");
         }
     }
 }

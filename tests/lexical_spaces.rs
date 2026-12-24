@@ -355,7 +355,7 @@ mod duration {
 mod numbers {
     use super::{assert_lexical_space, structured};
     use std::panic::{AssertUnwindSafe, catch_unwind};
-    use xsd_rs::lexical::{Decimal, Double, Float, Integer, NegativeInteger};
+    use xsd_rs::lexical::{Decimal, Double, Float, Integer, NegativeInteger, NonNegativeInteger, NonPositiveInteger};
 
     /// XSD 1.1 Part 2, `decimalLexicalRep`.
     const DECIMAL: &str = r"(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)";
@@ -401,13 +401,28 @@ mod numbers {
         check(|s| Decimal::new(s).is_ok(), DECIMAL);
     }
 
+    fn check_integer(accepts: impl Fn(&str) -> bool, pattern: &str) {
+        const DIGITS: &[&str] = &["", "0", "00", "1", "9", "10", "05", "007", "0a", "5.", "5.0", " 5", "99999999999999999999"];
+        assert_lexical_space(&accepts, pattern, &structured(&[SIGNS, DIGITS], &accepts, "0123456789+-. "));
+    }
+
     /// `xsd:negativeInteger` holds the integers below zero, so `-0` is not in
     /// its lexical space.
     #[test]
     fn negative_integer() {
-        const DIGITS: &[&str] = &["", "0", "00", "1", "9", "10", "05", "007", "0a", "5.", "5.0", " 5", "99999999999999999999"];
-        let accepts = |s: &str| NegativeInteger::new(s).is_ok();
-        assert_lexical_space(accepts, "-0*[1-9][0-9]*", &structured(&[SIGNS, DIGITS], accepts, "0123456789+-. "));
+        check_integer(|s| NegativeInteger::new(s).is_ok(), "-0*[1-9][0-9]*");
+    }
+
+    /// Zero may have either sign or none, other numbers must have a `-`.
+    #[test]
+    fn non_positive_integer() {
+        check_integer(|s| NonPositiveInteger::new(s).is_ok(), r"-[0-9]+|\+?0+");
+    }
+
+    /// Zero may have either sign or none, other numbers a `+` or none.
+    #[test]
+    fn non_negative_integer() {
+        check_integer(|s| NonNegativeInteger::new(s).is_ok(), r"\+?[0-9]+|-0+");
     }
 
     #[test]

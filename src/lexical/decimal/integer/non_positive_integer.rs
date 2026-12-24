@@ -39,7 +39,7 @@ impl NonPositiveInteger {
     pub fn is_negative(&self) -> bool {
         for c in self.0.bytes() {
             match c {
-                b'-' | b'0' => (),
+                b'+' | b'-' | b'0' => (),
                 _ => return true,
             }
         }
@@ -51,7 +51,7 @@ impl NonPositiveInteger {
     /// and `false` otherwise.
     pub fn is_zero(&self) -> bool {
         for c in self.0.bytes() {
-            if !matches!(c, b'-' | b'0') {
+            if !matches!(c, b'+' | b'-' | b'0') {
                 return false;
             }
         }
@@ -63,7 +63,7 @@ impl NonPositiveInteger {
     pub fn sign(&self) -> Sign {
         for c in self.0.bytes() {
             match c {
-                b'-' | b'0' => (),
+                b'+' | b'-' | b'0' => (),
                 _ => return Sign::Negative,
             }
         }
@@ -184,7 +184,9 @@ macro_rules! number_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: &'a NonPositiveInteger) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					// Unsigned integers do not parse `-0`.
+					let digits = if i.is_zero() { "0" } else { i.as_str() };
+					digits.parse().map_err(|_| Overflow)
 				}
 			}
 
@@ -192,7 +194,7 @@ macro_rules! number_conversion {
 				type Error = Overflow;
 
 				fn try_from(i: NonPositiveIntegerBuf) -> Result<Self, Overflow> {
-					i.as_str().parse().map_err(|_| Overflow)
+					i.as_non_positive_integer().try_into()
 				}
 			}
 		)*
@@ -223,6 +225,7 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
         Initial,
         NonEmptyInteger,
         Integer,
+        NonEmptyZero,
         Zero,
     }
 
@@ -232,7 +235,8 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
         state = match state {
             State::Initial => match chars.next() {
                 Some(b'-') => State::NonEmptyInteger,
-                Some(b'+' | b'0') => State::Zero,
+                Some(b'+') => State::NonEmptyZero,
+                Some(b'0') => State::Zero,
                 _ => break false,
             },
             State::NonEmptyInteger => match chars.next() {
@@ -244,10 +248,37 @@ fn check<C: Iterator<Item = u8>>(mut chars: C) -> bool {
                 Some(_) => break false,
                 None => break true,
             },
-            State::Zero => match chars.next() {
+            State::NonEmptyZero => match chars.next() {
                 Some(b'0') => State::Zero,
                 _ => break false,
             },
+            State::Zero => match chars.next() {
+                Some(b'0') => State::Zero,
+                Some(_) => break false,
+                None => break true,
+            },
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_zero_is_zero() {
+        for input in ["0", "00", "+0", "+00", "-0", "-00"] {
+            let zero = NonPositiveInteger::new(input).unwrap();
+            assert!(zero.is_zero(), "{input}");
+            assert!(!zero.is_negative(), "{input}");
+            assert!(matches!(zero.sign(), Sign::Zero), "{input}");
+            assert_eq!(zero.abs().as_str(), "0", "{input}");
+            assert_eq!(zero.value(), crate::NonPositiveInteger::zero(), "{input}");
+            assert_eq!(zero, NonPositiveIntegerBuf::zero().as_non_positive_integer(), "{input}");
+            assert_eq!(zero.cmp(NonPositiveInteger::new("-1").unwrap()), Ordering::Greater, "{input}");
+            assert!(matches!(u32::try_from(zero), Ok(0)), "{input}");
+            assert!(matches!(i32::try_from(zero), Ok(0)), "{input}");
+            assert!(matches!(u32::try_from(zero.to_owned()), Ok(0)), "{input}");
         }
     }
 }
