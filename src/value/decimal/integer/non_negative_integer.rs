@@ -458,14 +458,20 @@ impl PositiveInteger {
 
     /// Creates a positive integer from its unsigned big endian bytes
     /// representation.
-    pub fn from_bytes_be(bytes: &[u8]) -> Self {
-        Self(BigInt::from_bytes_be(Sign::Plus, bytes))
+    ///
+    /// Returns `None` if the represented number is zero.
+    pub fn from_bytes_be(bytes: &[u8]) -> Option<Self> {
+        let n = BigInt::from_bytes_be(Sign::Plus, bytes);
+        n.is_positive().then_some(Self(n))
     }
 
     /// Creates a positive integer from its unsigned little endian bytes
     /// representation.
-    pub fn from_bytes_le(bytes: &[u8]) -> Self {
-        Self(BigInt::from_bytes_le(Sign::Plus, bytes))
+    ///
+    /// Returns `None` if the represented number is zero.
+    pub fn from_bytes_le(bytes: &[u8]) -> Option<Self> {
+        let n = BigInt::from_bytes_le(Sign::Plus, bytes);
+        n.is_positive().then_some(Self(n))
     }
 
     /// Creates a positive integer from its unsigned big endian bytes
@@ -568,3 +574,19 @@ impl_integer_arithmetic!(
         usize
     }
 );
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn positive_integer_from_bytes() {
+        assert_eq!(PositiveInteger::from_bytes_be(&[1, 0]).unwrap().to_string(), "256");
+        assert_eq!(PositiveInteger::from_bytes_le(&[1, 0]).unwrap().to_string(), "1");
+
+        for zero in [&[][..], &[0], &[0, 0]] {
+            assert_eq!(PositiveInteger::from_bytes_be(zero), None);
+            assert_eq!(PositiveInteger::from_bytes_le(zero), None);
+        }
+    }
+}
