@@ -257,7 +257,7 @@ try_into!(u8, u16, u32, u64, usize, i8, i16, i32, i64, isize);
 /// Error raised when converting a positive [`Integer`] into a type whose
 /// value space excludes positive numbers.
 #[derive(Debug, thiserror::Error)]
-#[error("integer {0} is negative")]
+#[error("integer {0} is positive")]
 pub struct IntegerIsPositive(Integer);
 
 impl TryFrom<Integer> for NonPositiveInteger {
@@ -411,6 +411,12 @@ impl_integer_arithmetic!(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn positive_integer_is_refused() {
+        let error = NonPositiveInteger::try_from("5".parse::<Integer>().unwrap()).unwrap_err();
+        assert_eq!(error.to_string(), "integer 5 is positive");
+    }
 
     #[test]
     fn datatype_is_the_most_specific() {
