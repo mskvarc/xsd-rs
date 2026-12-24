@@ -77,7 +77,8 @@ impl Hash for NegativeInteger {
 
 impl Ord for NegativeInteger {
     fn cmp(&self, other: &Self) -> Ordering {
-        self.as_canonical_str().cmp(other.as_canonical_str()).reverse()
+        // The larger the absolute value, the lower the number.
+        other.abs().cmp(self.abs())
     }
 }
 
@@ -181,6 +182,19 @@ mod tests {
         let n = NegativeInteger::new("-5").unwrap();
         let parent: &NonPositiveInteger = n.as_non_positive_integer();
         assert_eq!(parent.as_str(), "-5");
+    }
+
+    #[test]
+    fn order() {
+        let ascending = ["-100", "-99", "-10", "-9", "-2", "-1"].map(|s| NegativeInteger::new(s).unwrap());
+        for (i, a) in ascending.iter().enumerate() {
+            for (j, b) in ascending.iter().enumerate() {
+                assert_eq!(a.cmp(b), i.cmp(&j), "{a} <=> {b}");
+            }
+        }
+
+        assert_eq!(NegativeInteger::new("-009").unwrap().cmp(NegativeInteger::new("-9").unwrap()), Ordering::Equal);
+        assert!(NegativeInteger::new("-010").unwrap() < NegativeInteger::new("-9").unwrap());
     }
 
     #[test]
