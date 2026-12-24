@@ -76,16 +76,7 @@ impl Decimal {
     /// Returns `true` if `self` is negative
     /// and `false` is the number is zero or positive.
     pub fn is_negative(&self) -> bool {
-        let mut sign_negative = true;
-        for c in self.0.bytes() {
-            match c {
-                b'-' | b'0' | b'.' => (),
-                b'+' => sign_negative = false,
-                _ => return sign_negative,
-            }
-        }
-
-        false
+        self.sign().is_negative()
     }
 
     /// Returns `true` if `self` is zero
@@ -494,6 +485,23 @@ mod tests {
             PositiveInteger: NonNegativeInteger, Integer, Decimal;
             NonPositiveInteger: Integer, Decimal;
             NegativeInteger: NonPositiveInteger, Integer, Decimal;
+        }
+    }
+
+    #[test]
+    fn sign_predicates() {
+        for (sign, inputs) in [
+            (Sign::Negative, ["-5", "-05", "-.5", "-5."]),
+            (Sign::Zero, ["0", "+0", "-0", "-.0"]),
+            (Sign::Positive, ["5", "+5", ".5", "5.0"]),
+        ] {
+            for input in inputs {
+                let n = Decimal::new(input).unwrap();
+                assert_eq!(n.sign(), sign, "{input}");
+                assert_eq!(n.is_negative(), sign.is_negative(), "{input}");
+                assert_eq!(n.is_zero(), sign.is_zero(), "{input}");
+                assert_eq!(n.is_positive(), sign.is_positive(), "{input}");
+            }
         }
     }
 

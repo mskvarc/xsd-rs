@@ -53,16 +53,7 @@ impl Integer {
     /// Returns `true` if `self` is negative
     /// and `false` is the number is zero or positive.
     pub fn is_negative(&self) -> bool {
-        let mut sign_negative = true;
-        for c in self.0.bytes() {
-            match c {
-                b'-' | b'0' => (),
-                b'+' => sign_negative = false,
-                _ => return sign_negative,
-            }
-        }
-
-        false
+        self.sign().is_negative()
     }
 
     /// Returns `true` if `self` is zero
@@ -401,6 +392,23 @@ mod tests {
                 assert_eq!(a == b, a.cmp(b) == Ordering::Equal, "{a} == {b}");
                 assert_eq!(a == b, a.value() == b.value(), "{a} == {b}");
                 assert!(a != b || hash(a) == hash(b), "{a} and {b} are equal, their hashes are not");
+            }
+        }
+    }
+
+    #[test]
+    fn sign_predicates() {
+        for (sign, inputs) in [
+            (Sign::Negative, ["-5", "-05", "-10"]),
+            (Sign::Zero, ["0", "+0", "-0"]),
+            (Sign::Positive, ["5", "+5", "005"]),
+        ] {
+            for input in inputs {
+                let n = Integer::new(input).unwrap();
+                assert_eq!(n.sign(), sign, "{input}");
+                assert_eq!(n.is_negative(), sign.is_negative(), "{input}");
+                assert_eq!(n.is_zero(), sign.is_zero(), "{input}");
+                assert_eq!(n.is_positive(), sign.is_positive(), "{input}");
             }
         }
     }
