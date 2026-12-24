@@ -1,9 +1,6 @@
-use super::{LexicalFormOf, months};
-use crate::{
-    UnsupportedDuration,
-    lexical::grammar::{all, duration},
-    macros::str_newtype,
-};
+use super::{LexicalFormOf, component, signed_months};
+use crate::{UnsupportedDuration, macros::str_newtype};
+use tempora::{Sign, Unit, lexical::Lexical, xsd};
 
 str_newtype! {
     /// Year Month Duration.
@@ -31,56 +28,22 @@ str_newtype! {
 }
 
 fn validate(s: &str) -> bool {
-    all(s, |s| duration(s, b"YM", false))
+    xsd::YearMonthDuration::parse_lexical(s).is_ok()
 }
 
 impl YearMonthDuration {
     /// Splits this lexical form into its year and month components.
     pub fn parts(&self) -> Parts<'_> {
-        enum State {
-            Sign,
-            DateNumber,
+        let lexical = self.read();
+        Parts {
+            is_negative: lexical.sign() == Sign::Negative,
+            year: component(&lexical, Unit::Years),
+            month: component(&lexical, Unit::Months),
         }
+    }
 
-        let mut state = State::Sign;
-        let mut result = Parts {
-            is_negative: false,
-            year: None,
-            month: None,
-        };
-
-        let mut start = 0;
-
-        for (i, c) in self.0.char_indices() {
-            state = match state {
-                State::Sign => match c {
-                    '-' => {
-                        result.is_negative = true;
-                        State::Sign
-                    }
-                    'P' => {
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    _ => unreachable!(),
-                },
-                State::DateNumber => match c {
-                    'Y' => {
-                        result.year = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    'M' => {
-                        result.month = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    _ => State::DateNumber,
-                },
-            }
-        }
-
-        result
+    fn read(&self) -> Lexical<'_, xsd::YearMonthDuration> {
+        xsd::YearMonthDuration::parse_lexical(&self.0).expect("a `YearMonthDuration` holds an `xsd:yearMonthDuration` lexical form")
     }
 }
 
@@ -88,7 +51,9 @@ impl LexicalFormOf<crate::YearMonthDuration> for YearMonthDuration {
     type ValueError = UnsupportedDuration;
 
     fn try_as_value(&self) -> Result<crate::YearMonthDuration, UnsupportedDuration> {
-        self.parts().to_duration()
+        let value = xsd::YearMonthDuration::try_from(self.read()).map_err(|_| UnsupportedDuration)?;
+
+        crate::YearMonthDuration::new(signed_months(value.sign(), value.months())?).ok_or(UnsupportedDuration)
     }
 }
 
@@ -108,11 +73,6 @@ impl<'a> Parts<'a> {
     /// representation.
     pub fn new(is_negative: bool, year: Option<&'a str>, month: Option<&'a str>) -> Self {
         Self { is_negative, year, month }
-    }
-
-    fn to_duration(&self) -> Result<crate::YearMonthDuration, UnsupportedDuration> {
-        let months = months(self.year, self.month)?;
-        crate::YearMonthDuration::new(if self.is_negative { -months } else { months }).ok_or(UnsupportedDuration)
     }
 }
 

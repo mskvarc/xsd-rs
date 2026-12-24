@@ -149,12 +149,11 @@ impl<'a> Parts<'a> {
     }
 }
 
-/// Parses an unsigned decimal number of seconds, such as `1.5`, `1.` or
-/// `.5`, into whole seconds and nanoseconds.
+/// Parses the seconds of a lexical form, two digits with an optional
+/// fraction such as `01.5`, into whole seconds and nanoseconds.
 ///
-/// Returns [`UnsupportedPrecision`] if a digit past nanoseconds is not zero,
-/// and `Ok(None)` if the whole seconds overflow an `i64`.
-pub(crate) fn parse_seconds_decimal(decimal: &str) -> Result<Option<(i64, i32)>, UnsupportedPrecision> {
+/// Returns [`UnsupportedPrecision`] if a digit past nanoseconds is not zero.
+fn parse_seconds(decimal: &str) -> Result<(i8, i32), UnsupportedPrecision> {
     let (integer, fraction) = decimal.split_once('.').unwrap_or((decimal, ""));
     let (fraction, finer) = fraction.split_at(fraction.len().min(9));
     if finer.bytes().any(|digit| digit != b'0') {
@@ -162,9 +161,9 @@ pub(crate) fn parse_seconds_decimal(decimal: &str) -> Result<Option<(i64, i32)>,
     }
 
     let nanoseconds = fraction.bytes().fold(0, |n, digit| n * 10 + i32::from(digit - b'0')) * 10i32.pow(9 - fraction.len() as u32);
-    let seconds = if integer.is_empty() { Some(0) } else { integer.parse().ok() };
 
-    Ok(seconds.map(|seconds| (seconds, nanoseconds)))
+    // The grammar admits two-digit seconds, which cannot overflow.
+    Ok((integer.parse().unwrap(), nanoseconds))
 }
 
 /// Parses the year of a lexical form.
@@ -192,14 +191,13 @@ pub(crate) fn parse_date(year: &str, month: &str, day: &str) -> Result<Option<ci
 /// Returns [`UnsupportedPrecision`] if the seconds are finer than
 /// nanoseconds.
 pub(crate) fn parse_time(hours: &str, minutes: &str, seconds: &str) -> Result<(civil::Time, bool), UnsupportedPrecision> {
-    // The grammar admits two-digit seconds, which cannot overflow.
-    let (seconds, nanoseconds) = parse_seconds_decimal(seconds)?.unwrap();
+    let (seconds, nanoseconds) = parse_seconds(seconds)?;
     let hours: i8 = hours.parse().unwrap();
     let rolls_over = hours == 24;
 
     // The grammar admits hours up to 23, apart from `24:00:00`, and minutes
     // and seconds up to 59. The nanoseconds are below one second.
-    let time = civil::Time::new(if rolls_over { 0 } else { hours }, minutes.parse().unwrap(), seconds as i8, nanoseconds).unwrap();
+    let time = civil::Time::new(if rolls_over { 0 } else { hours }, minutes.parse().unwrap(), seconds, nanoseconds).unwrap();
 
     Ok((time, rolls_over))
 }

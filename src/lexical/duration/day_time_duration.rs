@@ -1,9 +1,6 @@
-use super::{LexicalFormOf, seconds};
-use crate::{
-    DurationValueError,
-    lexical::grammar::{all, duration},
-    macros::str_newtype,
-};
+use super::{LexicalFormOf, check_precision, component, signed_seconds};
+use crate::{DurationValueError, UnsupportedDuration, macros::str_newtype};
+use tempora::{Sign, Unit, lexical::Lexical, xsd};
 
 str_newtype! {
     /// Day Time Duration.
@@ -37,76 +34,24 @@ str_newtype! {
 }
 
 fn validate(s: &str) -> bool {
-    all(s, |s| duration(s, b"D", true))
+    xsd::DayTimeDuration::parse_lexical(s).is_ok()
 }
 
 impl DayTimeDuration {
     /// Splits this lexical form into its day and time components.
     pub fn parts(&self) -> Parts<'_> {
-        enum State {
-            Sign,
-            DateNumber,
-            TimeNumber,
+        let lexical = self.read();
+        Parts {
+            is_negative: lexical.sign() == Sign::Negative,
+            day: component(&lexical, Unit::Days),
+            hour: component(&lexical, Unit::Hours),
+            minute: component(&lexical, Unit::Minutes),
+            second: component(&lexical, Unit::Seconds),
         }
+    }
 
-        let mut state = State::Sign;
-        let mut result = Parts {
-            is_negative: false,
-            day: None,
-            hour: None,
-            minute: None,
-            second: None,
-        };
-
-        let mut start = 0;
-
-        for (i, c) in self.0.char_indices() {
-            state = match state {
-                State::Sign => match c {
-                    '-' => {
-                        result.is_negative = true;
-                        State::Sign
-                    }
-                    'P' => {
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    _ => unreachable!(),
-                },
-                State::DateNumber => match c {
-                    'D' => {
-                        result.day = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    'T' => {
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    _ => State::DateNumber,
-                },
-                State::TimeNumber => match c {
-                    'H' => {
-                        result.hour = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    'M' => {
-                        result.minute = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    'S' => {
-                        result.second = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    _ => State::TimeNumber,
-                },
-            }
-        }
-
-        result
+    fn read(&self) -> Lexical<'_, xsd::DayTimeDuration> {
+        xsd::DayTimeDuration::parse_lexical(&self.0).expect("a `DayTimeDuration` holds an `xsd:dayTimeDuration` lexical form")
     }
 }
 
@@ -114,7 +59,11 @@ impl LexicalFormOf<crate::DayTimeDuration> for DayTimeDuration {
     type ValueError = DurationValueError;
 
     fn try_as_value(&self) -> Result<crate::DayTimeDuration, DurationValueError> {
-        self.parts().to_duration()
+        let lexical = self.read();
+        check_precision(&lexical)?;
+        let value = xsd::DayTimeDuration::try_from(lexical).map_err(|_| UnsupportedDuration)?;
+
+        Ok(crate::DayTimeDuration::new(signed_seconds(value.sign(), value.seconds())?))
     }
 }
 
@@ -143,11 +92,6 @@ impl<'a> Parts<'a> {
             minute,
             second,
         }
-    }
-
-    fn to_duration(&self) -> Result<crate::DayTimeDuration, DurationValueError> {
-        let seconds = seconds(self.day, self.hour, self.minute, self.second)?;
-        Ok(crate::DayTimeDuration::new(if self.is_negative { -seconds } else { seconds }))
     }
 }
 

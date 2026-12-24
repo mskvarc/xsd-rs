@@ -1,12 +1,11 @@
 //! Lexical space of the `xsd:duration` datatype and its restrictions.
 
-use super::{
-    LexicalFormOf,
-    date_time::parse_seconds_decimal,
-    grammar::{all, duration},
-};
-use crate::{DurationValueError, UnsupportedDuration, macros::str_newtype};
+use super::LexicalFormOf;
+use crate::{DurationValueError, UnsupportedDuration, UnsupportedPrecision, macros::str_newtype};
+use core::time;
 use jiff::SignedDuration;
+use tempora::{Decimal, Sign, Unit, lexical::Lexical, xsd};
+
 /// Lexical space of the `xsd:dayTimeDuration` datatype.
 pub mod day_time_duration;
 pub use day_time_duration::{DayTimeDuration, DayTimeDurationBuf, InvalidDayTimeDuration};
@@ -53,88 +52,26 @@ str_newtype! {
 }
 
 fn validate(s: &str) -> bool {
-    all(s, |s| duration(s, b"YMD", true))
+    xsd::Duration::parse_lexical(s).is_ok()
 }
 
 impl Duration {
     /// Splits this lexical form into its date and time components.
     pub fn parts(&self) -> Parts<'_> {
-        enum State {
-            Sign,
-            DateNumber,
-            TimeNumber,
+        let lexical = self.read();
+        Parts {
+            is_negative: lexical.sign() == Sign::Negative,
+            year: component(&lexical, Unit::Years),
+            month: component(&lexical, Unit::Months),
+            day: component(&lexical, Unit::Days),
+            hour: component(&lexical, Unit::Hours),
+            minute: component(&lexical, Unit::Minutes),
+            second: component(&lexical, Unit::Seconds),
         }
+    }
 
-        let mut state = State::Sign;
-        let mut result = Parts {
-            is_negative: false,
-            year: None,
-            month: None,
-            day: None,
-            hour: None,
-            minute: None,
-            second: None,
-        };
-
-        let mut start = 0;
-
-        for (i, c) in self.0.char_indices() {
-            state = match state {
-                State::Sign => match c {
-                    '-' => {
-                        result.is_negative = true;
-                        State::Sign
-                    }
-                    'P' => {
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    _ => unreachable!(),
-                },
-                State::DateNumber => match c {
-                    'Y' => {
-                        result.year = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    'M' => {
-                        result.month = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    'D' => {
-                        result.day = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::DateNumber
-                    }
-                    'T' => {
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    _ => State::DateNumber,
-                },
-                State::TimeNumber => match c {
-                    'H' => {
-                        result.hour = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    'M' => {
-                        result.minute = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    'S' => {
-                        result.second = Some(&self.0[start..i]);
-                        start = i + 1;
-                        State::TimeNumber
-                    }
-                    _ => State::TimeNumber,
-                },
-            }
-        }
-
-        result
+    fn read(&self) -> Lexical<'_, xsd::Duration> {
+        xsd::Duration::parse_lexical(&self.0).expect("a `Duration` holds an `xsd:duration` lexical form")
     }
 }
 
@@ -142,7 +79,13 @@ impl LexicalFormOf<crate::Duration> for Duration {
     type ValueError = DurationValueError;
 
     fn try_as_value(&self) -> Result<crate::Duration, DurationValueError> {
-        self.parts().to_duration()
+        let lexical = self.read();
+        check_precision(&lexical)?;
+        let value = xsd::Duration::try_from(lexical).map_err(|_| UnsupportedDuration)?;
+        let months = signed_months(value.sign(), value.months())?;
+        let seconds = signed_seconds(value.sign(), value.seconds())?;
+
+        Ok(crate::Duration::new(months, seconds).ok_or(UnsupportedDuration)?)
     }
 }
 
@@ -186,51 +129,43 @@ impl<'a> Parts<'a> {
             second,
         }
     }
+}
 
-    fn to_duration(&self) -> Result<crate::Duration, DurationValueError> {
-        let months = months(self.year, self.month)?;
-        let seconds = seconds(self.day, self.hour, self.minute, self.second)?;
-        let (months, seconds) = if self.is_negative { (-months, -seconds) } else { (months, seconds) };
+/// Returns the number written for `unit` in `lexical`, if any.
+fn component<'a, V>(lexical: &Lexical<'a, V>, unit: Unit) -> Option<&'a str> {
+    lexical.element(unit).map(|element| element.number().as_str())
+}
 
-        Ok(crate::Duration::new(months, seconds).ok_or(UnsupportedDuration)?)
+/// Checks that the seconds of `lexical` are no finer than nanoseconds:
+/// digits past the ninth of the fraction must be zeros.
+///
+/// `tempora` reports seconds with too many fraction digits and seconds that
+/// are too large as the same error, so this comes before the conversion to a
+/// value. What the conversion then refuses is out of range.
+fn check_precision<V>(lexical: &Lexical<'_, V>) -> Result<(), UnsupportedPrecision> {
+    let fraction = lexical.element(Unit::Seconds).and_then(|element| element.number().fraction());
+    match fraction {
+        Some((_, digits)) if digits.as_str().bytes().skip(9).any(|digit| digit != b'0') => Err(UnsupportedPrecision),
+        _ => Ok(()),
     }
 }
 
-/// Returns the number of months in the year and month components of a
-/// duration lexical form.
+/// Returns `months` with `sign`.
 ///
 /// Returns [`UnsupportedDuration`] if it overflows an `i32`.
-fn months(year: Option<&str>, month: Option<&str>) -> Result<i32, UnsupportedDuration> {
-    let months = || number(year)?.checked_mul(12)?.checked_add(number(month)?)?.try_into().ok();
-    months().ok_or(UnsupportedDuration)
+fn signed_months(sign: Sign, months: u32) -> Result<i32, UnsupportedDuration> {
+    let months = i32::try_from(months).map_err(|_| UnsupportedDuration)?;
+    Ok(if sign == Sign::Negative { -months } else { months })
 }
 
-/// Returns the exact duration of the day, hour, minute and second
-/// components of a duration lexical form.
+/// Returns the exact duration of `seconds`, which are no finer than
+/// nanoseconds, with `sign`.
 ///
-/// Returns [`UnsupportedDuration`] if it overflows a [`SignedDuration`], and
-/// [`UnsupportedPrecision`](crate::UnsupportedPrecision) if the seconds are
-/// finer than nanoseconds.
-fn seconds(day: Option<&str>, hour: Option<&str>, minute: Option<&str>, second: Option<&str>) -> Result<SignedDuration, DurationValueError> {
-    let (second, nanoseconds) = match second {
-        Some(second) => parse_seconds_decimal(second)?.ok_or(UnsupportedDuration)?,
-        None => (0, 0),
-    };
-
-    let seconds = || {
-        number(day)?
-            .checked_mul(86_400)?
-            .checked_add(number(hour)?.checked_mul(3_600)?)?
-            .checked_add(number(minute)?.checked_mul(60)?)?
-            .checked_add(second)
-    };
-
-    Ok(SignedDuration::new(seconds().ok_or(UnsupportedDuration)?, nanoseconds))
-}
-
-/// Parses an optional component of digits, absent meaning zero.
-fn number(digits: Option<&str>) -> Option<i64> {
-    digits.map_or(Some(0), |digits| digits.parse().ok())
+/// Returns [`UnsupportedDuration`] if it overflows a [`SignedDuration`].
+fn signed_seconds(sign: Sign, seconds: Decimal) -> Result<SignedDuration, UnsupportedDuration> {
+    let magnitude = time::Duration::try_from(xsd::DayTimeDuration::new(Sign::Positive, seconds)).map_err(|_| UnsupportedDuration)?;
+    let seconds = SignedDuration::try_from(magnitude).map_err(|_| UnsupportedDuration)?;
+    Ok(if sign == Sign::Negative { -seconds } else { seconds })
 }
 
 #[cfg(test)]
@@ -270,6 +205,8 @@ mod tests {
             ("-PT0.000000001S", "-PT0.000000001S"),
             ("PT1.1234567890S", "PT1.123456789S"),
             ("PT1.0000000000000S", "PT1S"),
+            ("PT1.5000000000000000000000000000000000000000000000S", "PT1.5S"),
+            ("P0000000000000000000000000000000000000000000001Y", "P1Y"),
             ("P19998Y", "P19998Y"),
             ("P7304484D", "P7304484D"),
         ];
@@ -286,8 +223,12 @@ mod tests {
             "P19998Y1M",
             "P7304485D",
             "PT631107417601S",
+            "P2147483648M",
+            "P4294967296M",
             "P99999999999999999999Y",
             "PT99999999999999999999H",
+            "P340282366920938463463374607431768211456D",
+            "PT340282366920938463463374607431768211456.5S",
             "PT9223372036854775808S",
         ] {
             let lexical_repr = Duration::new(input).unwrap();
@@ -297,7 +238,12 @@ mod tests {
             );
         }
 
-        for input in ["PT1.1234567891S", "PT.0000000000001S", "P1YT99999999999999999999.0000000001S"] {
+        for input in [
+            "PT1.1234567891S",
+            "PT.0000000000001S",
+            "P1YT99999999999999999999.0000000001S",
+            "PT0.0000000000000000000000000000000000000000000001S",
+        ] {
             let lexical_repr = Duration::new(input).unwrap();
             assert!(
                 matches!(lexical_repr.try_as_value(), Err(DurationValueError::UnsupportedPrecision(_))),

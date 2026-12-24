@@ -1,6 +1,7 @@
-//! Checks every hand-written lexical space against a regular expression of
-//! its XSD pattern, on inputs built from fragments near its boundaries, and
-//! that duration values print as lexical forms denoting themselves.
+//! Checks every hand-written lexical space, and those of the durations that
+//! `tempora` reads, against a regular expression of its XSD pattern, on inputs
+//! built from fragments near its boundaries, and that duration values print as
+//! lexical forms denoting themselves.
 //!
 //! It also checks that every decimal, float and double lexical form converts
 //! to a value without panicking, and that the value prints as a lexical form
