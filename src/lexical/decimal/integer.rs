@@ -120,6 +120,9 @@ impl Integer {
     }
 
     /// Returns the canonical form of `self` (without leading zeros).
+    ///
+    /// The result borrows from `self`, so a negative integer is returned as
+    /// it is: its leading zeros follow the `-` and cannot be left out.
     pub fn canonical(&self) -> &Self {
         if self.is_zero() {
             unsafe { Self::new_unchecked(&self.0[self.0.len() - 1..]) }
@@ -138,11 +141,6 @@ impl Integer {
     }
 
     #[inline(always)]
-    fn as_canonical_str(&self) -> &str {
-        self.canonical().as_str()
-    }
-
-    #[inline(always)]
     /// Interprets this lexical form as an [`Integer`](crate::Integer) value.
     pub fn value(&self) -> crate::Integer {
         crate::Integer::from_str(self.as_str()).unwrap()
@@ -151,7 +149,7 @@ impl Integer {
 
 impl PartialEq for Integer {
     fn eq(&self, other: &Self) -> bool {
-        self.as_canonical_str() == other.as_canonical_str()
+        self.sign() == other.sign() && self.abs() == other.abs()
     }
 }
 
@@ -159,7 +157,8 @@ impl Eq for Integer {}
 
 impl Hash for Integer {
     fn hash<H: Hasher>(&self, h: &mut H) {
-        self.as_canonical_str().hash(h)
+        self.sign().hash(h);
+        self.abs().hash(h)
     }
 }
 
@@ -386,6 +385,24 @@ mod tests {
         assert!(matches!(i32::try_from(Integer::new("-005").unwrap()), Ok(-5)));
         assert!(matches!(u32::try_from(Integer::new("+005").unwrap()), Ok(5)));
         assert!(u32::try_from(Integer::new("-5").unwrap()).is_err());
+    }
+
+    #[test]
+    fn equality_agrees_with_order() {
+        let hash = |n: &Integer| {
+            let mut hasher = std::hash::DefaultHasher::new();
+            n.hash(&mut hasher);
+            hasher.finish()
+        };
+
+        let inputs = ["-10", "-010", "-5", "-05", "-005", "-0", "0", "+0", "00", "5", "+5", "005", "+005", "10"];
+        for a in inputs.map(|s| Integer::new(s).unwrap()) {
+            for b in inputs.map(|s| Integer::new(s).unwrap()) {
+                assert_eq!(a == b, a.cmp(b) == Ordering::Equal, "{a} == {b}");
+                assert_eq!(a == b, a.value() == b.value(), "{a} == {b}");
+                assert!(a != b || hash(a) == hash(b), "{a} and {b} are equal, their hashes are not");
+            }
+        }
     }
 
     #[test]
