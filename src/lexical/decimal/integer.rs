@@ -78,9 +78,9 @@ impl Integer {
     }
 
     /// Returns `true` if `self` is positive or zero
-    /// and `false` is negative.
+    /// and `false` if it is negative.
     pub fn is_non_negative(&self) -> bool {
-        self.0.as_bytes()[0] != b'-'
+        !self.sign().is_negative()
     }
 
     /// Returns the sign of this integer.
@@ -402,6 +402,17 @@ mod tests {
                 assert_eq!(a == b, a.value() == b.value(), "{a} == {b}");
                 assert!(a != b || hash(a) == hash(b), "{a} and {b} are equal, their hashes are not");
             }
+        }
+    }
+
+    #[test]
+    fn non_negative() {
+        for input in ["0", "+0", "-0", "-00", "5", "+5", "005"] {
+            assert!(Integer::new(input).unwrap().is_non_negative(), "{input}");
+        }
+
+        for input in ["-5", "-05", "-10"] {
+            assert!(!Integer::new(input).unwrap().is_non_negative(), "{input}");
         }
     }
 
