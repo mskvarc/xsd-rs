@@ -54,6 +54,7 @@ All notable changes to this project will be documented in this file.
 - move to jiff ⚠️ **BREAKING**
 
 ### 🧹 Chores
+- `deps` — update dependencies
 - bump version
 
 ## [v0.11.0] - 2026-11-06
