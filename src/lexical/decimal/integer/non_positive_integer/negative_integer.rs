@@ -97,9 +97,11 @@ impl NegativeIntegerBuf {
 macro_rules! number_conversion {
 	{ $($ty:ty),* } => {
 		$(
-			impl From<$ty> for NegativeIntegerBuf {
-				fn from(i: $ty) -> Self {
-					unsafe { NegativeIntegerBuf::new_unchecked(i.to_string()) }
+			impl TryFrom<$ty> for NegativeIntegerBuf {
+				type Error = InvalidNegativeInteger<$ty>;
+
+				fn try_from(i: $ty) -> Result<Self, Self::Error> {
+					Self::new(i.to_string()).map_err(|_| InvalidNegativeInteger(i))
 				}
 			}
 
@@ -179,5 +181,16 @@ mod tests {
         let n = NegativeInteger::new("-5").unwrap();
         let parent: &NonPositiveInteger = n.as_non_positive_integer();
         assert_eq!(parent.as_str(), "-5");
+    }
+
+    #[test]
+    fn from_number() {
+        assert_eq!(NegativeIntegerBuf::try_from(-5i32).unwrap().as_str(), "-5");
+        assert_eq!(NegativeIntegerBuf::try_from(i128::MIN).unwrap().as_str(), i128::MIN.to_string());
+
+        assert_eq!(NegativeIntegerBuf::try_from(0i32).unwrap_err().0, 0);
+        assert_eq!(NegativeIntegerBuf::try_from(5i32).unwrap_err().0, 5);
+        assert_eq!(NegativeIntegerBuf::try_from(0u8).unwrap_err().0, 0);
+        assert_eq!(NegativeIntegerBuf::try_from(5u8).unwrap_err().to_string(), "invalid xsd:negativeInteger `5`");
     }
 }
