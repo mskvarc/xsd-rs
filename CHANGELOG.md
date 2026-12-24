@@ -2,6 +2,60 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.12.0] - 2026-12-24
+
+### 🏗️ Build
+- remove static-regular-grammar
+
+### 🐛 Bug Fixes
+- convert whole decimal lexical forms to integers
+- report unsigned integer and decimal lexical forms as not negative
+- say that a refused positive integer is positive
+- report negative zero integer lexical forms as non-negative
+- refuse zero bytes as a PositiveInteger ⚠️ **BREAKING**
+- compare integer lexical forms with wider types by value
+- compare decimal lexical forms by value for equality
+- compare integer lexical forms by value for equality
+- order negative decimal lexical forms by value
+- order positiveInteger lexical forms by value
+- check numbers converted to bounded integer lexical forms ⚠️ **BREAKING**
+- report negative NonPositiveInteger values as negativeInteger
+- convert negative zero integer lexical forms to unsigned integers
+- order negativeInteger lexical forms by value
+- check numbers converted to a negativeInteger lexical form ⚠️ **BREAKING**
+- accept every zero as nonPositiveInteger and nonNegativeInteger
+- reject negative zero as xsd:negativeInteger
+- name the datatype and input in date, dateTime and dateTimeStamp syntax errors
+- map 24:00:00 to midnight in time, dateTime and dateTimeStamp ⚠️ **BREAKING**
+- follow the XSD 1.1 decimal, float and double lexical spaces
+- convert every xsd:decimal lexical form to its correct value
+- reject seconds finer than nanoseconds ⚠️ **BREAKING**
+- reject gMonthDay days the month does not have
+- validate the base64Binary and hexBinary lexical spaces
+- borrow negative integers as non-positive integers ⚠️ **BREAKING**
+- use XML 1.0 fifth edition name characters
+- follow the XSD 1.1 year syntax
+
+### 📚 Documentation
+- list how the crate departs from xsd-types
+
+### 🔧 Refactor
+- parse durations with tempora
+- define every lexical form with one macro ⚠️ **BREAKING**
+- hand-write name validators
+- hand-write duration validators
+- hand-write date and time validators
+- hand-write the language validator
+
+### 🚀 Features
+- give durations the XSD 1.1 partial order
+- order date, time and the g* types on the XSD 1.1 timeline
+- build duration values on jiff ⚠️ **BREAKING**
+- move to jiff ⚠️ **BREAKING**
+
+### 🧹 Chores
+- bump version
+
 ## [v0.11.0] - 2026-11-06
 
 ### 🚀 Features
