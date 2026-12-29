@@ -1,0 +1,178 @@
+date_time.rs:2597	a constant of the source, or a value that it makes in its own way
+date_time.rs:2598	a constant of the source, or a value that it makes in its own way
+date_time.rs:2604	a constant of the source, or a value that it makes in its own way
+date_time.rs:2608	a constant of the source, or a value that it makes in its own way
+date_time.rs:2612	a constant of the source, or a value that it makes in its own way
+date_time.rs:2616	a constant of the source, or a value that it makes in its own way
+date_time.rs:2617	a constant of the source, or a value that it makes in its own way
+date_time.rs:2618	a constant of the source, or a value that it makes in its own way
+date_time.rs:2622	a constant of the source, or a value that it makes in its own way
+date_time.rs:2623	a constant of the source, or a value that it makes in its own way
+date_time.rs:2624	a constant of the source, or a value that it makes in its own way
+date_time.rs:2628	a constant of the source, or a value that it makes in its own way
+date_time.rs:2632	a constant of the source, or a value that it makes in its own way
+date_time.rs:2636	a constant of the source, or a value that it makes in its own way
+date_time.rs:2640	a constant of the source, or a value that it makes in its own way
+date_time.rs:2641	a constant of the source, or a value that it makes in its own way
+date_time.rs:2754	compares with a value without a time zone, which has none in the source
+date_time.rs:2777	an example of the standard, whose licence allows no copy
+date_time.rs:2781	an example of the standard, whose licence allows no copy
+date_time.rs:2785	an example of the standard, whose licence allows no copy
+date_time.rs:2786	an example of the standard, whose licence allows no copy
+date_time.rs:2789	an example of the standard, whose licence allows no copy
+date_time.rs:2790	an example of the standard, whose licence allows no copy
+date_time.rs:2793	asks for the result of an operation that XPath does not have
+date_time.rs:2794	asks for the result of an operation that XPath does not have
+date_time.rs:2800	an example of the standard, whose licence allows no copy
+date_time.rs:2801	an example of the standard, whose licence allows no copy
+date_time.rs:2803	an example of the standard, whose licence allows no copy
+date_time.rs:2804	an example of the standard, whose licence allows no copy
+date_time.rs:2806	asks for the result of an operation that XPath does not have
+date_time.rs:2807	asks for the result of an operation that XPath does not have
+date_time.rs:2808	asks for the result of an operation that XPath does not have
+date_time.rs:2814	an example of the standard, whose licence allows no copy
+date_time.rs:2815	an example of the standard, whose licence allows no copy
+date_time.rs:2817	an example of the standard, whose licence allows no copy
+date_time.rs:2818	an example of the standard, whose licence allows no copy
+date_time.rs:2820	asks for the result of an operation that XPath does not have
+date_time.rs:2821	asks for the result of an operation that XPath does not have
+date_time.rs:2827	an example of the standard, whose licence allows no copy
+date_time.rs:2828	an example of the standard, whose licence allows no copy
+date_time.rs:2829	an example of the standard, whose licence allows no copy
+date_time.rs:2830	an example of the standard, whose licence allows no copy
+date_time.rs:2834	an example of the standard, whose licence allows no copy
+date_time.rs:2835	an example of the standard, whose licence allows no copy
+date_time.rs:2841	an example of the standard, whose licence allows no copy
+date_time.rs:2845	an example of the standard, whose licence allows no copy
+date_time.rs:2850	an example of the standard, whose licence allows no copy
+date_time.rs:2856	an example of the standard, whose licence allows no copy
+date_time.rs:2861	an example of the standard, whose licence allows no copy
+date_time.rs:2870	an example of the standard, whose licence allows no copy
+date_time.rs:2874	an example of the standard, whose licence allows no copy
+date_time.rs:2878	an example of the standard, whose licence allows no copy
+date_time.rs:2880	an example of the standard, whose licence allows no copy
+date_time.rs:2884	an example of the standard, whose licence allows no copy
+date_time.rs:2889	an example of the standard, whose licence allows no copy
+date_time.rs:2893	an example of the standard, whose licence allows no copy
+date_time.rs:2939	calculates with a duration of months and seconds, for which XPath has no operator
+date_time.rs:3055	an example of the standard, whose licence allows no copy
+date_time.rs:3060	an example of the standard, whose licence allows no copy
+date_time.rs:3065	an example of the standard, whose licence allows no copy
+date_time.rs:3069	an example of the standard, whose licence allows no copy
+date_time.rs:3084	an example of the standard, whose licence allows no copy
+date_time.rs:3088	an example of the standard, whose licence allows no copy
+date_time.rs:3103	an example of the standard, whose licence allows no copy
+date_time.rs:3107	an example of the standard, whose licence allows no copy
+date_time.rs:3111	an example of the standard, whose licence allows no copy
+date_time.rs:3121	a constant of the source, or a value that it makes in its own way
+date_time.rs:3125	a constant of the source, or a value that it makes in its own way
+date_time.rs:3134	a constant of the source, or a value that it makes in its own way
+date_time.rs:3142	a constant of the source, or a value that it makes in its own way
+date_time.rs:3148	a constant of the source, or a value that it makes in its own way
+date_time.rs:3149	a constant of the source, or a value that it makes in its own way
+date_time.rs:3154	a constant of the source, or a value that it makes in its own way
+date_time.rs:3155	a constant of the source, or a value that it makes in its own way
+date_time.rs:3177	a constant of the source, or a value that it makes in its own way
+date_time.rs:3178	a constant of the source, or a value that it makes in its own way
+duration.rs:1017	a constant of the source, or a value that it makes in its own way
+duration.rs:1018	a constant of the source, or a value that it makes in its own way
+duration.rs:1029	a constant of the source, or a value that it makes in its own way
+duration.rs:1040	a constant of the source, or a value that it makes in its own way
+duration.rs:1041	a constant of the source, or a value that it makes in its own way
+duration.rs:1047	a constant of the source, or a value that it makes in its own way
+duration.rs:1051	a constant of the source, or a value that it makes in its own way
+duration.rs:1055	a constant of the source, or a value that it makes in its own way
+duration.rs:1059	a constant of the source, or a value that it makes in its own way
+duration.rs:1063	a constant of the source, or a value that it makes in its own way
+duration.rs:1067	a constant of the source, or a value that it makes in its own way
+duration.rs:1197	calculates with a duration of months and seconds, for which XPath has no operator
+duration.rs:1201	calculates with a duration of months and seconds, for which XPath has no operator
+duration.rs:1218	calculates with a duration of months and seconds, for which XPath has no operator
+duration.rs:1222	calculates with a duration of months and seconds, for which XPath has no operator
+decimal.rs:640	a constant of the source, or a value that it makes in its own way
+decimal.rs:641	a constant of the source, or a value that it makes in its own way
+decimal.rs:642	a constant of the source, or a value that it makes in its own way
+decimal.rs:643	a constant of the source, or a value that it makes in its own way
+decimal.rs:644	a constant of the source, or a value that it makes in its own way
+decimal.rs:673	a constant of the source, or a value that it makes in its own way
+decimal.rs:674	a constant of the source, or a value that it makes in its own way
+decimal.rs:686	a constant of the source, or a value that it makes in its own way
+decimal.rs:687	a constant of the source, or a value that it makes in its own way
+decimal.rs:688	a constant of the source, or a value that it makes in its own way
+decimal.rs:689	a constant of the source, or a value that it makes in its own way
+decimal.rs:690	a constant of the source, or a value that it makes in its own way
+decimal.rs:691	a constant of the source, or a value that it makes in its own way
+decimal.rs:692	a constant of the source, or a value that it makes in its own way
+decimal.rs:696	a constant of the source, or a value that it makes in its own way
+decimal.rs:700	a constant of the source, or a value that it makes in its own way
+decimal.rs:702	a constant of the source, or a value that it makes in its own way
+decimal.rs:703	a constant of the source, or a value that it makes in its own way
+decimal.rs:704	a constant of the source, or a value that it makes in its own way
+decimal.rs:705	a constant of the source, or a value that it makes in its own way
+decimal.rs:706	a constant of the source, or a value that it makes in its own way
+decimal.rs:707	a constant of the source, or a value that it makes in its own way
+decimal.rs:709	a constant of the source, or a value that it makes in its own way
+decimal.rs:713	a constant of the source, or a value that it makes in its own way
+decimal.rs:717	a constant of the source, or a value that it makes in its own way
+decimal.rs:723	a constant of the source, or a value that it makes in its own way
+decimal.rs:724	a constant of the source, or a value that it makes in its own way
+decimal.rs:725	a constant of the source, or a value that it makes in its own way
+decimal.rs:726	a constant of the source, or a value that it makes in its own way
+decimal.rs:727	a constant of the source, or a value that it makes in its own way
+decimal.rs:732	asks for the result of an operation that XPath does not have
+decimal.rs:733	asks for the result of an operation that XPath does not have
+decimal.rs:742	asks for the result of an operation that XPath does not have
+decimal.rs:743	asks for the result of an operation that XPath does not have
+decimal.rs:765	a result that is beyond the range of the source
+decimal.rs:782	a result that is beyond the range of the source
+decimal.rs:809	a result that is beyond the range of the source
+decimal.rs:888	a result that is beyond the range of the source
+decimal.rs:896	a result that is beyond the range of the source
+decimal.rs:927	a result that is beyond the range of the source
+decimal.rs:966	a result that is beyond the range of the source
+decimal.rs:979	a constant of the source, or a value that it makes in its own way
+decimal.rs:983	a constant of the source, or a value that it makes in its own way
+decimal.rs:987	a constant of the source, or a value that it makes in its own way
+decimal.rs:991	a constant of the source, or a value that it makes in its own way
+decimal.rs:995	a constant of the source, or a value that it makes in its own way
+decimal.rs:999	a constant of the source, or a value that it makes in its own way
+decimal.rs:1003	a constant of the source, or a value that it makes in its own way
+decimal.rs:1033	a constant of the source, or a value that it makes in its own way
+decimal.rs:1034	a constant of the source, or a value that it makes in its own way
+decimal.rs:1052	rounds to the 18 fraction digits of the source, or is beyond its range
+decimal.rs:1060	asks for the result of an operation that XPath does not have
+decimal.rs:1064	asks for the result of an operation that XPath does not have
+decimal.rs:1068	rounds to the 18 fraction digits of the source, or is beyond its range
+decimal.rs:1069	a constant of the source, or a value that it makes in its own way
+decimal.rs:1073	a constant of the source, or a value that it makes in its own way
+decimal.rs:1080	a constant of the source, or a value that it makes in its own way
+decimal.rs:1081	a constant of the source, or a value that it makes in its own way
+decimal.rs:1093	a constant of the source, or a value that it makes in its own way
+decimal.rs:1094	a constant of the source, or a value that it makes in its own way
+decimal.rs:1104	asks for the result of an operation that XPath does not have
+decimal.rs:1105	asks for the result of an operation that XPath does not have
+decimal.rs:1114	asks for the result of an operation that XPath does not have
+decimal.rs:1118	asks for the result of an operation that XPath does not have
+decimal.rs:1122	asks for the result of an operation that XPath does not have
+double.rs:341	asks whether two values are identical, for which XPath has no operator
+double.rs:342	asks whether two values are identical, for which XPath has no operator
+double.rs:343	asks for the result of an operation that XPath does not have
+double.rs:391	a constant of the source, or a value that it makes in its own way
+double.rs:392	a constant of the source, or a value that it makes in its own way
+double.rs:396	asks for the result of an operation that XPath does not have
+double.rs:406	asks for the result of an operation that XPath does not have
+double.rs:407	asks for the result of an operation that XPath does not have
+double.rs:408	asks for the result of an operation that XPath does not have
+double.rs:409	a constant of the source, or a value that it makes in its own way
+double.rs:413	a constant of the source, or a value that it makes in its own way
+double.rs:414	a constant of the source, or a value that it makes in its own way
+double.rs:418	a constant of the source, or a value that it makes in its own way
+double.rs:419	asks for a value that the source computes
+double.rs:420	a constant of the source, or a value that it makes in its own way
+double.rs:421	a constant of the source, or a value that it makes in its own way
+double.rs:422	a constant of the source, or a value that it makes in its own way
+double.rs:423	a constant of the source, or a value that it makes in its own way
+double.rs:424	a constant of the source, or a value that it makes in its own way
+double.rs:425	a constant of the source, or a value that it makes in its own way
+double.rs:426	a constant of the source, or a value that it makes in its own way
+double.rs:427	a constant of the source, or a value that it makes in its own way

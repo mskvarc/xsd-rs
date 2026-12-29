@@ -1,0 +1,165 @@
+test_builtins.py:91	the argument is not a fixed text
+test_builtins.py:206	the argument is not a fixed text
+test_builtins.py:265	the argument is not a fixed text
+test_builtins.py:293	the argument is not a fixed text
+test_builtins.py:39	asks for a class of Python
+test_builtins.py:40	asks for a class of Python
+test_builtins.py:42	asks for a class of Python
+test_builtins.py:54	asks for a property of a type or a facet
+test_builtins.py:57	asks for a property of a type or a facet
+test_builtins.py:59	asks for a property of a type or a facet
+test_builtins.py:80	about a value of Python that is no text
+test_builtins.py:81	about a value of Python that is no text
+test_builtins.py:82	about a value of Python that is no text
+test_builtins.py:107	about a value of Python that is no text
+test_builtins.py:131	about a value of Python that is no text
+test_builtins.py:149	about a value of Python that is no text
+test_builtins.py:202	about a value of Python that is no text
+test_builtins.py:204	asks for a class of Python
+test_facets.py:63	the facet whiteSpace changes a text and refuses none
+test_facets.py:68	the facet whiteSpace changes a text and refuses none
+test_facets.py:71	the facet whiteSpace changes a text and refuses none
+test_facets.py:77	the facet whiteSpace changes a text and refuses none
+test_facets.py:80	the facet whiteSpace changes a text and refuses none
+test_facets.py:150	the check of one facet does not look at the base type
+test_facets.py:173	the check of one facet does not look at the base type
+test_facets.py:175	the check of one facet does not look at the base type
+test_facets.py:189	the check of one facet does not look at the base type
+test_facets.py:190	the check of one facet does not look at the base type
+test_facets.py:230	the check of one facet does not look at the base type
+test_facets.py:291	the check of one facet does not look at the base type
+test_facets.py:376	the check of a facet for a value of Python that is no text
+test_facets.py:376	the check of a facet for a value of Python that is no text
+test_facets.py:476	the check of a facet for a value of Python that is no text
+test_facets.py:476	the check of a facet for a value of Python that is no text
+test_facets.py:577	the check of a facet for a value of Python that is no text
+test_facets.py:577	the check of a facet for a value of Python that is no text
+test_facets.py:677	the check of a facet for a value of Python that is no text
+test_facets.py:677	the check of a facet for a value of Python that is no text
+test_facets.py:746	the check of a facet for a value of Python that is no text
+test_facets.py:792	the check of a facet for a value of Python that is no text
+test_facets.py:913	the test has changed the facets of the type
+test_facets.py:915	the test has changed the facets of the type
+test_facets.py:917	the test has changed the facets of the type
+test_facets.py:920	the facet enumeration has no value
+test_facets.py:994	the check of a facet for a value of Python that is no text
+test_facets.py:997	the check of a facet for a value of Python that is no text
+test_facets.py:998	the check of a facet for a value of Python that is no text
+test_facets.py:1001	the check of a facet for a value of Python that is no text
+test_facets.py:1004	the check of a facet for a value of Python that is no text
+test_facets.py:1043	the check of a facet for a value of Python that is no text
+test_facets.py:1044	the check of a facet for a value of Python that is no text
+test_facets.py:1059	the facet pattern has no value
+test_facets.py:1364	the check of a facet for a value of Python that is no text
+test_facets.py:1368	the facet assertion has no value
+test_facets.py:1387	an assertion of XPath 3
+test_facets.py:61	asks for a property of a type or a facet
+test_facets.py:66	asks for a property of a type or a facet
+test_facets.py:72	asks for an error of the function or for its text
+test_facets.py:75	asks for a property of a type or a facet
+test_facets.py:81	asks for an error of the function or for its text
+test_facets.py:93	asks for an error of the function or for its text
+test_facets.py:117	asks for a property of a type or a facet
+test_facets.py:118	asks for a property of a type or a facet
+test_facets.py:155	asks for an error of the function or for its text
+test_facets.py:176	asks whether two types share a facet
+test_facets.py:207	asks for an error of the function or for its text
+test_facets.py:212	about a type of a schema document in another file
+test_facets.py:213	about a type of a schema document in another file
+test_facets.py:215	about a type of a schema document in another file
+test_facets.py:217	asks for an error of the function or for its text
+test_facets.py:247	asks for a property of a type or a facet
+test_facets.py:248	asks for a property of a type or a facet
+test_facets.py:268	about a type of a schema document in another file
+test_facets.py:269	about a type of a schema document in another file
+test_facets.py:270	about a type of a schema document in another file
+test_facets.py:272	about a type of a schema document in another file
+test_facets.py:274	asks for an error of the function or for its text
+test_facets.py:276	about a type of a schema document in another file
+test_facets.py:278	asks for an error of the function or for its text
+test_facets.py:308	asks for a property of a type or a facet
+test_facets.py:309	asks for a property of a type or a facet
+test_facets.py:342	asks for an error of the function or for its text
+test_facets.py:377	asks whether two types share a facet
+test_facets.py:442	asks for an error of the function or for its text
+test_facets.py:477	asks whether two types share a facet
+test_facets.py:543	asks for an error of the function or for its text
+test_facets.py:578	asks whether two types share a facet
+test_facets.py:643	asks for an error of the function or for its text
+test_facets.py:678	asks whether two types share a facet
+test_facets.py:743	asks for an error of the function or for its text
+test_facets.py:757	asks for an error of the function or for its text
+test_facets.py:759	asks for a property of a type or a facet
+test_facets.py:770	asks for an error of the function or for its text
+test_facets.py:772	asks for a property of a type or a facet
+test_facets.py:789	asks for an error of the function or for its text
+test_facets.py:803	asks for an error of the function or for its text
+test_facets.py:805	asks for a property of a type or a facet
+test_facets.py:816	asks for an error of the function or for its text
+test_facets.py:818	asks for a property of a type or a facet
+test_facets.py:830	asks for an error of the function or for its text
+test_facets.py:842	asks for an error of the function or for its text
+test_facets.py:878	asks for an error of the function or for its text
+test_facets.py:909	asks for a class of Python
+test_facets.py:929	asks for an error of the function or for its text
+test_facets.py:941	asks for an error of the function or for its text
+test_facets.py:953	asks for an error of the function or for its text
+test_facets.py:971	asks how Python shows, hashes or stores an object
+test_facets.py:975	asks how Python shows, hashes or stores an object
+test_facets.py:1025	asks for an error of the function or for its text
+test_facets.py:1038	asks for a class of Python
+test_facets.py:1046	asks for a property of a type or a facet
+test_facets.py:1047	asks for a property of a type or a facet
+test_facets.py:1048	asks for a property of a type or a facet
+test_facets.py:1052	asks for a property of a type or a facet
+test_facets.py:1053	asks for a property of a type or a facet
+test_facets.py:1055	asks for a property of a type or a facet
+test_facets.py:1057	asks for a property of a type or a facet
+test_facets.py:1073	asks for a property of a type or a facet
+test_facets.py:1074	asks for an error of the function or for its text
+test_facets.py:1075	asks for an error of the function or for its text
+test_facets.py:1098	asks for a class of Python
+test_facets.py:1099	asks for a property of a type or a facet
+test_facets.py:1100	asks for a property of a type or a facet
+test_facets.py:1101	asks for a property of a type or a facet
+test_facets.py:1102	asks for a property of a type or a facet
+test_facets.py:1104	asks for a property of a type or a facet
+test_facets.py:1122	asks for a class of Python
+test_facets.py:1123	asks for a property of a type or a facet
+test_facets.py:1124	asks for a property of a type or a facet
+test_facets.py:1126	asks for a property of a type or a facet
+test_facets.py:1145	asks for an error of the function or for its text
+test_facets.py:1201	asks for a class of Python
+test_facets.py:1202	about a class whose patterns match a part of the text
+test_facets.py:1203	about a class whose patterns match a part of the text
+test_facets.py:1204	about a class whose patterns match a part of the text
+test_facets.py:1216	asks for a class of Python
+test_facets.py:1261	asks for an error of the function or for its text
+test_facets.py:1348	asks for a class of Python
+test_facets.py:1350	asks for a property of a type or a facet
+test_facets.py:1353	asks for a class of Python
+test_facets.py:1354	asks for a property of a type or a facet
+test_facets.py:1357	asks for an error of the function or for its text
+test_facets.py:1361	asks for an error of the function or for its text
+test_facets.py:1365	asks for a class of Python
+test_facets.py:1366	asks for a property of a type or a facet
+test_facets.py:1382	asks for a property of a type or a facet
+test_facets.py:1383	asks for an error of the function or for its text
+test_facets.py:1384	asks for an error of the function or for its text
+test_facets.py:1397	asks for a property of a type or a facet
+test_facets.py:1410	asks for an error of the function or for its text
+test_simple_types.py:114	the schema has several definitions, and does not say which one is at fault
+test_simple_types.py:36	asks for a property of a type or a facet
+test_simple_types.py:38	asks for a property of a type or a facet
+test_simple_types.py:60	asks for a property of a type or a facet
+test_simple_types.py:61	asks for a property of a type or a facet
+test_simple_types.py:62	asks for a property of a type or a facet
+test_simple_types.py:63	asks for a property of a type or a facet
+test_simple_types.py:64	asks for a property of a type or a facet
+test_simple_types.py:174	asks for a property of a type or a facet
+test_simple_types.py:175	asks for a property of a type or a facet
+test_simple_types.py:176	asks for a property of a type or a facet
+test_simple_types.py:177	asks for a property of a type or a facet
+test_simple_types.py:215	asks for an error of the function or for its text
+test_simple_types.py:220	asks for an error of the function or for its text
+test_simple_types.py:225	asks for an error of the function or for its text

@@ -1,0 +1,98 @@
+datatypes-intensional-xsd-integer-decimal-compatible	no test of one literal against another one
+datatypes-intensional-xsd-integer-string-incompatible	no test of one literal against another one
+datatypes-non-well-formed-literal-1	no test of one literal against another one
+datatypes-range-clash	no test of one literal against another one
+datatypes-test008	no test of one literal against another one
+datatypes-test009	no test of one literal against another one
+datatypes-test010	no test of one literal against another one
+horst-01-subClassOf-intensional	no test of the value of a literal
+horst-01-subPropertyOf-intensional	no test of the value of a literal
+pfps-10-non-well-formed-literal-1	no test of the value of a literal
+rdf-charmod-uris-test003	no test of the value of a literal
+rdf-charmod-uris-test004	no test of the value of a literal
+rdfms-seq-representation-test002	no test of the value of a literal
+rdfms-seq-representation-test003	no test of the value of a literal
+rdfms-seq-representation-test004	no test of the value of a literal
+rdfms-xmllang-test007a	no test of the value of a literal
+rdfms-xmllang-test007b	no test of the value of a literal
+rdfms-xmllang-test007c	no test of the value of a literal
+rdfs-container-membership-superProperty-test001	no test of the value of a literal
+rdfs-domain-and-range-intensionality-range	no test of the value of a literal
+rdfs-domain-and-range-intensionality-domain	no test of the value of a literal
+rdfs-entailment-test001	no test of the value of a literal
+rdfs-entailment-test002	no test of the value of a literal
+rdfs-no-cycles-in-subClassOf-test001	no test of the value of a literal
+rdfs-no-cycles-in-subPropertyOf-test001	no test of the value of a literal
+rdfs-subClassOf-a-Property-test001	no test of the value of a literal
+rdfs-subPropertyOf-semantics-test001	no test of the value of a literal
+statement-entailment-test001	no test of the value of a literal
+statement-entailment-test002	no test of the value of a literal
+statement-entailment-test003	no test of the value of a literal
+statement-entailment-test004	no test of the value of a literal
+tex-01-language-tag-case-1	no test of the value of a literal
+tex-01-language-tag-case-2	no test of the value of a literal
+xmlsch-02-whitespace-facet-1	no test of the value of a literal
+xmlsch-02-whitespace-facet-3	no test of the value of a literal
+xmlsch-02-whitespace-facet-4	no test of the value of a literal
+literal-type	no test of the value of a literal
+expr-equals/query-eq-1	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-2	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-3	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-4	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-5	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-bool	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-dateTime	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-float	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-graph-1	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-graph-2	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-graph-3	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-graph-4	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq-graph-5	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq2-1	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq2-2	a query over several literals, which SPARQL compares after a conversion
+expr-equals/query-eq2-graph-1	a query over several literals, which SPARQL compares after a conversion
+open-world/date-4	a query over several literals, which SPARQL compares after a conversion
+open-world/open-cmp-01	a query over several literals, which SPARQL compares after a conversion
+open-world/open-cmp-02	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-01	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-02	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-03	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-04	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-05	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-06	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-07	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-08	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-09	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-10	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-11	a query over several literals, which SPARQL compares after a conversion
+open-world/open-eq-12	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-byte-short-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-byte-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-decimal-decimal	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-double-decimal-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-double-decimal	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-double-double	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-double-float-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-double-float	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-float-decimal-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-float-decimal	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-float-float	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-int-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-integer-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-long-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-negativeInteger-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-nonNegativeInteger-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-nonPositiveInteger-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-positiveInteger-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-byte-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-decimal	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-double	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-float	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-int-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-long-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-short-fail	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-short-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-unsignedByte-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-unsignedInt-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-unsignedLong-short	a query over several literals, which SPARQL compares after a conversion
+type-promotion/tP-unsignedShort-short	a query over several literals, which SPARQL compares after a conversion

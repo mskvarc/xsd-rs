@@ -1,0 +1,80 @@
+name: fuzz
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: fuzz-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Must match the channel of fuzz/rust-toolchain.toml.
+  NIGHTLY: nightly-2026-09-25
+
+jobs:
+  # A change to the public API can stop a target compiling, so this checks that every target still builds, under the
+  # crate's lints. Dependabot pull requests run it too, since they update fuzz/Cargo.lock.
+  clippy:
+    name: cargo clippy the fuzz targets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal --component clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: fuzz
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo "+$NIGHTLY" clippy --manifest-path fuzz/Cargo.toml --all-targets --locked -- -D warnings
+
+  # The manifest is the one list of the targets, so a new target runs without a change here.
+  targets:
+    name: list the fuzz targets
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      targets: ${{ steps.list.outputs.targets }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - name: Read the targets from the manifest
+        id: list
+        run: |
+          set -euo pipefail
+          targets="$(cargo "+$NIGHTLY" metadata --manifest-path fuzz/Cargo.toml --no-deps --format-version 1 --locked | jq -c '[.packages[].targets[] | select(.kind == ["bin"]) | .name]')"
+          echo "targets=${targets}" >> "$GITHUB_OUTPUT"
+
+  # A Dependabot pull request runs the quick check in check.yaml instead.
+  run:
+    name: cargo fuzz run ${{ matrix.target }}
+    needs: targets
+    # GitHub refuses a matrix without a value.
+    if: needs.targets.outputs.targets != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.targets.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly
+        run: rustup toolchain install "$NIGHTLY" --profile minimal
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2
+        with:
+          tool: cargo-fuzz
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: fuzz
+          key: ${{ matrix.target }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # The prebuilt cargo-fuzz is a musl binary and would build for musl, which the sanitizer does not support.
+      - run: cargo "+$NIGHTLY" fuzz run --target x86_64-unknown-linux-gnu ${{ matrix.target }} -- -max_total_time=120 -max_len=4096

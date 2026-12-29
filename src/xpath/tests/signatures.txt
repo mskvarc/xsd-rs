@@ -1,0 +1,152 @@
+node-name(node()?) as xs:QName?
+nilled(node()?) as xs:boolean?
+string() as xs:string
+string(item()?) as xs:string
+data(item()*) as xs:anyAtomicType*
+base-uri() as xs:anyURI?
+base-uri(node()?) as xs:anyURI?
+document-uri(node()?) as xs:anyURI?
+error() as none
+error(xs:QName) as none
+error(xs:QName?, xs:string) as none
+error(xs:QName?, xs:string, item()*) as none
+trace(item()*, xs:string) as item()*
+dateTime(xs:date?, xs:time?) as xs:dateTime?
+abs(numeric?) as numeric?
+ceiling(numeric?) as numeric?
+floor(numeric?) as numeric?
+round(numeric?) as numeric?
+round-half-to-even(numeric?) as numeric?
+round-half-to-even(numeric?, xs:integer) as numeric?
+codepoints-to-string(xs:integer*) as xs:string
+string-to-codepoints(xs:string?) as xs:integer*
+compare(xs:string?, xs:string?) as xs:integer?
+compare(xs:string?, xs:string?, xs:string) as xs:integer?
+codepoint-equal(xs:string?, xs:string?) as xs:boolean?
+concat(xs:anyAtomicType?, xs:anyAtomicType?, ...) as xs:string
+string-join(xs:string*, xs:string) as xs:string
+substring(xs:string?, xs:double) as xs:string
+substring(xs:string?, xs:double, xs:double) as xs:string
+string-length() as xs:integer
+string-length(xs:string?) as xs:integer
+normalize-space() as xs:string
+normalize-space(xs:string?) as xs:string
+normalize-unicode(xs:string?) as xs:string
+normalize-unicode(xs:string?, xs:string) as xs:string
+upper-case(xs:string?) as xs:string
+lower-case(xs:string?) as xs:string
+translate(xs:string?, xs:string, xs:string) as xs:string
+encode-for-uri(xs:string?) as xs:string
+iri-to-uri(xs:string?) as xs:string
+escape-html-uri(xs:string?) as xs:string
+contains(xs:string?, xs:string?) as xs:boolean
+contains(xs:string?, xs:string?, xs:string) as xs:boolean
+starts-with(xs:string?, xs:string?) as xs:boolean
+starts-with(xs:string?, xs:string?, xs:string) as xs:boolean
+ends-with(xs:string?, xs:string?) as xs:boolean
+ends-with(xs:string?, xs:string?, xs:string) as xs:boolean
+substring-before(xs:string?, xs:string?) as xs:string
+substring-before(xs:string?, xs:string?, xs:string) as xs:string
+substring-after(xs:string?, xs:string?) as xs:string
+substring-after(xs:string?, xs:string?, xs:string) as xs:string
+matches(xs:string?, xs:string) as xs:boolean
+matches(xs:string?, xs:string, xs:string) as xs:boolean
+replace(xs:string?, xs:string, xs:string) as xs:string
+replace(xs:string?, xs:string, xs:string, xs:string) as xs:string
+tokenize(xs:string?, xs:string) as xs:string*
+tokenize(xs:string?, xs:string, xs:string) as xs:string*
+resolve-uri(xs:string?) as xs:anyURI?
+resolve-uri(xs:string?, xs:string) as xs:anyURI?
+true() as xs:boolean
+false() as xs:boolean
+not(item()*) as xs:boolean
+years-from-duration(xs:duration?) as xs:integer?
+months-from-duration(xs:duration?) as xs:integer?
+days-from-duration(xs:duration?) as xs:integer?
+hours-from-duration(xs:duration?) as xs:integer?
+minutes-from-duration(xs:duration?) as xs:integer?
+seconds-from-duration(xs:duration?) as xs:decimal?
+year-from-dateTime(xs:dateTime?) as xs:integer?
+month-from-dateTime(xs:dateTime?) as xs:integer?
+day-from-dateTime(xs:dateTime?) as xs:integer?
+hours-from-dateTime(xs:dateTime?) as xs:integer?
+minutes-from-dateTime(xs:dateTime?) as xs:integer?
+seconds-from-dateTime(xs:dateTime?) as xs:decimal?
+timezone-from-dateTime(xs:dateTime?) as xs:dayTimeDuration?
+year-from-date(xs:date?) as xs:integer?
+month-from-date(xs:date?) as xs:integer?
+day-from-date(xs:date?) as xs:integer?
+timezone-from-date(xs:date?) as xs:dayTimeDuration?
+hours-from-time(xs:time?) as xs:integer?
+minutes-from-time(xs:time?) as xs:integer?
+seconds-from-time(xs:time?) as xs:decimal?
+timezone-from-time(xs:time?) as xs:dayTimeDuration?
+adjust-dateTime-to-timezone(xs:dateTime?) as xs:dateTime?
+adjust-dateTime-to-timezone(xs:dateTime?, xs:dayTimeDuration?) as xs:dateTime?
+adjust-date-to-timezone(xs:date?) as xs:date?
+adjust-date-to-timezone(xs:date?, xs:dayTimeDuration?) as xs:date?
+adjust-time-to-timezone(xs:time?) as xs:time?
+adjust-time-to-timezone(xs:time?, xs:dayTimeDuration?) as xs:time?
+resolve-QName(xs:string?, element()) as xs:QName?
+QName(xs:string?, xs:string) as xs:QName
+prefix-from-QName(xs:QName?) as xs:NCName?
+local-name-from-QName(xs:QName?) as xs:NCName?
+namespace-uri-from-QName(xs:QName?) as xs:anyURI?
+namespace-uri-for-prefix(xs:string?, element()) as xs:anyURI?
+in-scope-prefixes(element()) as xs:string*
+name() as xs:string
+name(node()?) as xs:string
+local-name() as xs:string
+local-name(node()?) as xs:string
+namespace-uri() as xs:anyURI
+namespace-uri(node()?) as xs:anyURI
+number() as xs:double
+number(xs:anyAtomicType?) as xs:double
+lang(xs:string?) as xs:boolean
+lang(xs:string?, node()) as xs:boolean
+root() as node()
+root(node()?) as node()?
+boolean(item()*) as xs:boolean
+index-of(xs:anyAtomicType*, xs:anyAtomicType) as xs:integer*
+index-of(xs:anyAtomicType*, xs:anyAtomicType, xs:string) as xs:integer*
+empty(item()*) as xs:boolean
+exists(item()*) as xs:boolean
+distinct-values(xs:anyAtomicType*) as xs:anyAtomicType*
+distinct-values(xs:anyAtomicType*, xs:string) as xs:anyAtomicType*
+insert-before(item()*, xs:integer, item()*) as item()*
+remove(item()*, xs:integer) as item()*
+reverse(item()*) as item()*
+subsequence(item()*, xs:double) as item()*
+subsequence(item()*, xs:double, xs:double) as item()*
+unordered(item()*) as item()*
+zero-or-one(item()*) as item()?
+one-or-more(item()*) as item()+
+exactly-one(item()*) as item()
+deep-equal(item()*, item()*) as xs:boolean
+deep-equal(item()*, item()*, xs:string) as xs:boolean
+count(item()*) as xs:integer
+avg(xs:anyAtomicType*) as xs:anyAtomicType?
+max(xs:anyAtomicType*) as xs:anyAtomicType?
+max(xs:anyAtomicType*, xs:string) as xs:anyAtomicType?
+min(xs:anyAtomicType*) as xs:anyAtomicType?
+min(xs:anyAtomicType*, xs:string) as xs:anyAtomicType?
+sum(xs:anyAtomicType*) as xs:anyAtomicType
+sum(xs:anyAtomicType*, xs:anyAtomicType?) as xs:anyAtomicType?
+id(xs:string*) as element()*
+id(xs:string*, node()) as element()*
+idref(xs:string*) as node()*
+idref(xs:string*, node()) as node()*
+doc(xs:string?) as document-node()?
+doc-available(xs:string?) as xs:boolean
+collection() as node()*
+collection(xs:string?) as node()*
+element-with-id(xs:string*) as element()*
+element-with-id(xs:string*, node()) as element()*
+position() as xs:integer
+last() as xs:integer
+current-dateTime() as xs:dateTime
+current-date() as xs:date
+current-time() as xs:time
+implicit-timezone() as xs:dayTimeDuration
+default-collation() as xs:string
+static-base-uri() as xs:anyURI?

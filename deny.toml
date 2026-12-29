@@ -1,0 +1,25 @@
+# Permissive licences only, matching the crate's own MIT OR Apache-2.0. A licence is added when a dependency first brings
+# it in, since an allowance that no dependency uses is a warning.
+
+[graph]
+all-features = true
+
+[licenses]
+confidence-threshold = 0.93
+# Unicode-3.0 covers the character tables of `unicode-normalization` and `unicode-ident`.
+allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
+
+[advisories]
+db-urls = ["https://github.com/rustsec/advisory-db"]
+yanked = "deny"
+# The feature `chrono-0_4` converts to the types of chrono for the programs that still hold them, and nothing else uses it.
+ignore = [{ id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, and only the optional feature chrono-0_4 brings it in" }]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

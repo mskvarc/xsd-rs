@@ -1,0 +1,379 @@
+{"datatype":"boolean","literal":"0","valid":true,"tests":{"xmlschema":["test_builtins.py:64"]}}
+{"datatype":"boolean","literal":"00","valid":false,"tests":{"xmlschema":["test_builtins.py:68"]}}
+{"datatype":"boolean","literal":"1","valid":true,"tests":{"xmlschema":["test_builtins.py:65"]}}
+{"datatype":"boolean","literal":"1 1","valid":false,"tests":{"xmlschema":["test_builtins.py:84"]}}
+{"datatype":"boolean","literal":"1.0","valid":false,"tests":{"xmlschema":["test_builtins.py:67"]}}
+{"datatype":"boolean","literal":"alpha","valid":false,"tests":{"xmlschema":["test_builtins.py:70","test_builtins.py:83"]}}
+{"datatype":"boolean","literal":"false","valid":true,"tests":{"xmlschema":["test_builtins.py:66","test_builtins.py:75","test_builtins.py:78"]}}
+{"datatype":"boolean","literal":"true","valid":true,"tests":{"xmlschema":["test_builtins.py:63","test_builtins.py:74","test_builtins.py:77"]}}
+{"datatype":"boolean","literal":"true true","valid":false,"tests":{"xmlschema":["test_builtins.py:69"]}}
+{"datatype":"decimal","literal":"1000.0001","valid":true,"tests":{"xmlschema":["test_builtins.py:88","test_builtins.py:90"]}}
+{"datatype":"float","literal":"-19","valid":true,"tests":{"xmlschema":["test_builtins.py:138"]}}
+{"datatype":"float","literal":"-19.0","valid":true,"tests":{"xmlschema":["test_builtins.py:147","test_builtins.py:154"]}}
+{"datatype":"float","literal":"0.0","valid":true,"tests":{"xmlschema":["test_builtins.py:148","test_builtins.py:155"]}}
+{"datatype":"float","literal":"0.1 9","valid":false,"tests":{"xmlschema":["test_builtins.py:150"]}}
+{"datatype":"float","literal":"1000.0","valid":true,"tests":{"xmlschema":["test_builtins.py:146","test_builtins.py:153"]}}
+{"datatype":"float","literal":"1000.1","valid":true,"tests":{"xmlschema":["test_builtins.py:137"]}}
+{"datatype":"float","literal":"alpha","valid":false,"tests":{"xmlschema":["test_builtins.py:151"]}}
+{"datatype":"float","literal":"true","valid":false,"tests":{"xmlschema":["test_builtins.py:140"]}}
+{"datatype":"double","literal":"0.0001","valid":true,"tests":{"xmlschema":["test_builtins.py:139"]}}
+{"datatype":"double","literal":"alpha","valid":false,"tests":{"xmlschema":["test_builtins.py:141"]}}
+{"datatype":"duration","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:290"]}}
+{"datatype":"duration","literal":"-P10D","valid":true,"tests":{"xmlschema":["test_builtins.py:278"]}}
+{"datatype":"duration","literal":"-P809YT3H5M5S","valid":true,"tests":{"xmlschema":["test_builtins.py:271"]}}
+{"datatype":"duration","literal":"1Y","valid":false,"tests":{"xmlschema":["test_builtins.py:286"]}}
+{"datatype":"duration","literal":"P","valid":false,"tests":{"xmlschema":["test_builtins.py:288"]}}
+{"datatype":"duration","literal":"P-50M","valid":false,"tests":{"xmlschema":["test_builtins.py:281"]}}
+{"datatype":"duration","literal":"P0Y","valid":true,"tests":{"xmlschema":["test_builtins.py:277"]}}
+{"datatype":"duration","literal":"P0Y15M0D","valid":true,"tests":{"xmlschema":["test_builtins.py:276","test_builtins.py:294"]}}
+{"datatype":"duration","literal":"P10.8Y","valid":false,"tests":{"xmlschema":["test_builtins.py:284"]}}
+{"datatype":"duration","literal":"P15M","valid":true,"tests":{"xmlschema":["test_builtins.py:274"]}}
+{"datatype":"duration","literal":"P1DT6H","valid":true,"tests":{"xmlschema":["test_builtins.py:273"]}}
+{"datatype":"duration","literal":"P1YM7D","valid":false,"tests":{"xmlschema":["test_builtins.py:283"]}}
+{"datatype":"duration","literal":"P3D4M","valid":false,"tests":{"xmlschema":["test_builtins.py:287"]}}
+{"datatype":"duration","literal":"P3D5H","valid":false,"tests":{"xmlschema":["test_builtins.py:285"]}}
+{"datatype":"duration","literal":"P50MT","valid":false,"tests":{"xmlschema":["test_builtins.py:282"]}}
+{"datatype":"duration","literal":"P5Y7M20DT3H5M5S","valid":true,"tests":{"xmlschema":["test_builtins.py:272"]}}
+{"datatype":"duration","literal":"PT10.5S","valid":true,"tests":{"xmlschema":["test_builtins.py:280"]}}
+{"datatype":"duration","literal":"PT10.S","valid":false,"tests":{"xmlschema":["test_builtins.py:289"]}}
+{"datatype":"duration","literal":"PT30M","valid":true,"tests":{"xmlschema":["test_builtins.py:275"]}}
+{"datatype":"duration","literal":"PT5M30.5S","valid":true,"tests":{"xmlschema":["test_builtins.py:279"]}}
+{"datatype":"dateTime","literal":"07-05-10T14:35:00","valid":false,"tests":{"xmlschema":["test_builtins.py:179"]}}
+{"datatype":"dateTime","literal":"2007-05-10","valid":false,"tests":{"xmlschema":["test_builtins.py:180"]}}
+{"datatype":"dateTime","literal":"2007-05-1014:35:00","valid":false,"tests":{"xmlschema":["test_builtins.py:178"]}}
+{"datatype":"dateTime","literal":"2007-05-10T14:35","valid":false,"tests":{"xmlschema":["test_builtins.py:176"]}}
+{"datatype":"dateTime","literal":"2007-05-10T14:35:00","valid":true,"tests":{"xmlschema":["test_builtins.py:172"]}}
+{"datatype":"dateTime","literal":"2007-05-10T14:35:00-03:00","valid":true,"tests":{"xmlschema":["test_builtins.py:174"]}}
+{"datatype":"dateTime","literal":"2007-05-10T14:35:00Z","valid":true,"tests":{"xmlschema":["test_builtins.py:175"]}}
+{"datatype":"dateTime","literal":"2007-05-10T14:35:20.6","valid":true,"tests":{"xmlschema":["test_builtins.py:173"]}}
+{"datatype":"dateTime","literal":"2007-05-10t14:35:00","valid":false,"tests":{"xmlschema":["test_builtins.py:177"]}}
+{"datatype":"dateTime","literal":"2018-10-10T13:57:53.0702116-04:00","valid":true,"tests":{"xmlschema":["test_builtins.py:183"]}}
+{"datatype":"time","literal":"00:00:00","valid":true,"tests":{"xmlschema":["test_builtins.py:163"]}}
+{"datatype":"time","literal":"14:35","valid":false,"tests":{"xmlschema":["test_builtins.py:167"]}}
+{"datatype":"time","literal":"14:35.5:00","valid":false,"tests":{"xmlschema":["test_builtins.py:168"]}}
+{"datatype":"time","literal":"14:35:0","valid":false,"tests":{"xmlschema":["test_builtins.py:166"]}}
+{"datatype":"time","literal":"14:35:00","valid":true,"tests":{"xmlschema":["test_builtins.py:159"]}}
+{"datatype":"time","literal":"14:35:00-01:00","valid":true,"tests":{"xmlschema":["test_builtins.py:161"]}}
+{"datatype":"time","literal":"14:35:00Z","valid":true,"tests":{"xmlschema":["test_builtins.py:162"]}}
+{"datatype":"time","literal":"14:35:20.5345","valid":true,"tests":{"xmlschema":["test_builtins.py:160"]}}
+{"datatype":"time","literal":"24:00:00","valid":true,"tests":{"xmlschema":["test_builtins.py:164"]}}
+{"datatype":"time","literal":"4:20:00","valid":false,"tests":{"xmlschema":["test_builtins.py:165"]}}
+{"datatype":"date","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:197"]}}
+{"datatype":"date","literal":"+2012-05-31","valid":false,"tests":{"xmlschema":["test_builtins.py:196"]}}
+{"datatype":"date","literal":"-0065-10-15","valid":true,"tests":{"xmlschema":["test_builtins.py:188"]}}
+{"datatype":"date","literal":"0000-01-01","valid":false,"tests":{"xmlschema":["test_builtins.py:209"]}}
+{"datatype":"date","literal":"0000-01-01","valid":true,"tests":{"xmlschema":["test_builtins.py:309"]}}
+{"datatype":"date","literal":"12-05-31","valid":false,"tests":{"xmlschema":["test_builtins.py:192"]}}
+{"datatype":"date","literal":"12012-05-31","valid":true,"tests":{"xmlschema":["test_builtins.py:189"]}}
+{"datatype":"date","literal":"1999-06-31","valid":false,"tests":{"xmlschema":["test_builtins.py:195"]}}
+{"datatype":"date","literal":"2012-05-3","valid":false,"tests":{"xmlschema":["test_builtins.py:198","test_builtins.py:201"]}}
+{"datatype":"date","literal":"2012-05-31","valid":true,"tests":{"xmlschema":["test_builtins.py:187","test_builtins.py:200"]}}
+{"datatype":"date","literal":"2012-05-31-05:00","valid":true,"tests":{"xmlschema":["test_builtins.py:190"]}}
+{"datatype":"date","literal":"2012-5-31","valid":false,"tests":{"xmlschema":["test_builtins.py:193"]}}
+{"datatype":"date","literal":"2015-06-30Z","valid":true,"tests":{"xmlschema":["test_builtins.py:191"]}}
+{"datatype":"date","literal":"31-05-2012","valid":false,"tests":{"xmlschema":["test_builtins.py:194"]}}
+{"datatype":"gYearMonth","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:232"]}}
+{"datatype":"gYearMonth","literal":"1860-14","valid":false,"tests":{"xmlschema":["test_builtins.py:231"]}}
+{"datatype":"gYearMonth","literal":"1995-3","valid":false,"tests":{"xmlschema":["test_builtins.py:230"]}}
+{"datatype":"gYearMonth","literal":"1999","valid":false,"tests":{"xmlschema":["test_builtins.py:229"]}}
+{"datatype":"gYearMonth","literal":"2010-07","valid":true,"tests":{"xmlschema":["test_builtins.py:226"]}}
+{"datatype":"gYearMonth","literal":"2020-01-05:00","valid":true,"tests":{"xmlschema":["test_builtins.py:227"]}}
+{"datatype":"gYearMonth","literal":"99-02","valid":false,"tests":{"xmlschema":["test_builtins.py:228"]}}
+{"datatype":"gYear","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:222"]}}
+{"datatype":"gYear","literal":"-0044","valid":true,"tests":{"xmlschema":["test_builtins.py:218"]}}
+{"datatype":"gYear","literal":"0014","valid":true,"tests":{"xmlschema":["test_builtins.py:217"]}}
+{"datatype":"gYear","literal":"045","valid":false,"tests":{"xmlschema":["test_builtins.py:220"]}}
+{"datatype":"gYear","literal":"0821","valid":true,"tests":{"xmlschema":["test_builtins.py:216"]}}
+{"datatype":"gYear","literal":"102013-01:00","valid":true,"tests":{"xmlschema":["test_builtins.py:215"]}}
+{"datatype":"gYear","literal":"13999","valid":true,"tests":{"xmlschema":["test_builtins.py:219"]}}
+{"datatype":"gYear","literal":"2007","valid":true,"tests":{"xmlschema":["test_builtins.py:213"]}}
+{"datatype":"gYear","literal":"2013-01:00","valid":true,"tests":{"xmlschema":["test_builtins.py:214"]}}
+{"datatype":"gYear","literal":"800","valid":false,"tests":{"xmlschema":["test_builtins.py:221"]}}
+{"datatype":"gMonthDay","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:252"]}}
+{"datatype":"gMonthDay","literal":"--02-1","valid":false,"tests":{"xmlschema":["test_builtins.py:251"]}}
+{"datatype":"gMonthDay","literal":"--04-25Z","valid":true,"tests":{"xmlschema":["test_builtins.py:247"]}}
+{"datatype":"gMonthDay","literal":"--11-31","valid":false,"tests":{"xmlschema":["test_builtins.py:249"]}}
+{"datatype":"gMonthDay","literal":"--12-24","valid":true,"tests":{"xmlschema":["test_builtins.py:246"]}}
+{"datatype":"gMonthDay","literal":"--2-11","valid":false,"tests":{"xmlschema":["test_builtins.py:250"]}}
+{"datatype":"gMonthDay","literal":"12-24","valid":false,"tests":{"xmlschema":["test_builtins.py:248"]}}
+{"datatype":"gDay","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:262"]}}
+{"datatype":"gDay","literal":"---07","valid":true,"tests":{"xmlschema":["test_builtins.py:257"]}}
+{"datatype":"gDay","literal":"---19","valid":true,"tests":{"xmlschema":["test_builtins.py:256"]}}
+{"datatype":"gDay","literal":"---27","valid":true,"tests":{"xmlschema":["test_builtins.py:266"]}}
+{"datatype":"gDay","literal":"---32","valid":false,"tests":{"xmlschema":["test_builtins.py:258"]}}
+{"datatype":"gDay","literal":"---7","valid":false,"tests":{"xmlschema":["test_builtins.py:261"]}}
+{"datatype":"gDay","literal":"--07","valid":false,"tests":{"xmlschema":["test_builtins.py:260"]}}
+{"datatype":"gDay","literal":"--27","valid":false,"tests":{"xmlschema":["test_builtins.py:267"]}}
+{"datatype":"gDay","literal":"07","valid":false,"tests":{"xmlschema":["test_builtins.py:259"]}}
+{"datatype":"gMonth","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:242"]}}
+{"datatype":"gMonth","literal":"--05-03:00","valid":true,"tests":{"xmlschema":["test_builtins.py:237"]}}
+{"datatype":"gMonth","literal":"--08","valid":true,"tests":{"xmlschema":["test_builtins.py:236"]}}
+{"datatype":"gMonth","literal":"--13","valid":false,"tests":{"xmlschema":["test_builtins.py:240"]}}
+{"datatype":"gMonth","literal":"--3","valid":false,"tests":{"xmlschema":["test_builtins.py:241"]}}
+{"datatype":"gMonth","literal":"03","valid":false,"tests":{"xmlschema":["test_builtins.py:238"]}}
+{"datatype":"gMonth","literal":"3","valid":false,"tests":{"xmlschema":["test_builtins.py:239"]}}
+{"datatype":"integer","literal":"-19","valid":true,"tests":{"xmlschema":["test_builtins.py:112","test_builtins.py:124","test_builtins.py:128"]}}
+{"datatype":"integer","literal":"0","valid":true,"tests":{"xmlschema":["test_builtins.py:113","test_builtins.py:125","test_builtins.py:129"]}}
+{"datatype":"integer","literal":"1 0","valid":false,"tests":{"xmlschema":["test_builtins.py:116","test_builtins.py:133"]}}
+{"datatype":"integer","literal":"1000","valid":true,"tests":{"xmlschema":["test_builtins.py:111","test_builtins.py:123","test_builtins.py:127"]}}
+{"datatype":"integer","literal":"1000.0","valid":false,"tests":{"xmlschema":["test_builtins.py:114"]}}
+{"datatype":"integer","literal":"alpha","valid":false,"tests":{"xmlschema":["test_builtins.py:115","test_builtins.py:132"]}}
+{"datatype":"byte","literal":"257","valid":false,"tests":{"xmlschema":["test_builtins.py:117"]}}
+{"datatype":"unsignedInt","literal":"-1","valid":false,"tests":{"xmlschema":["test_builtins.py:118","test_builtins.py:134"]}}
+{"datatype":"yearMonthDuration","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:351"]}}
+{"datatype":"yearMonthDuration","literal":"-P8Y","valid":true,"tests":{"xmlschema":["test_builtins.py:343"]}}
+{"datatype":"yearMonthDuration","literal":"3Y4M","valid":false,"tests":{"xmlschema":["test_builtins.py:344"]}}
+{"datatype":"yearMonthDuration","literal":"P","valid":false,"tests":{"xmlschema":["test_builtins.py:346"]}}
+{"datatype":"yearMonthDuration","literal":"P-1Y","valid":false,"tests":{"xmlschema":["test_builtins.py:350"]}}
+{"datatype":"yearMonthDuration","literal":"P0Y","valid":true,"tests":{"xmlschema":["test_builtins.py:341"]}}
+{"datatype":"yearMonthDuration","literal":"P0Y23M","valid":true,"tests":{"xmlschema":["test_builtins.py:342"]}}
+{"datatype":"yearMonthDuration","literal":"P1.2Y","valid":false,"tests":{"xmlschema":["test_builtins.py:348"]}}
+{"datatype":"yearMonthDuration","literal":"P15M","valid":true,"tests":{"xmlschema":["test_builtins.py:340"]}}
+{"datatype":"yearMonthDuration","literal":"P1Y6M15D","valid":false,"tests":{"xmlschema":["test_builtins.py:347"]}}
+{"datatype":"yearMonthDuration","literal":"P2YM","valid":false,"tests":{"xmlschema":["test_builtins.py:349"]}}
+{"datatype":"yearMonthDuration","literal":"P3Y4M","valid":true,"tests":{"xmlschema":["test_builtins.py:339"]}}
+{"datatype":"yearMonthDuration","literal":"P6M1Y","valid":false,"tests":{"xmlschema":["test_builtins.py:345"]}}
+{"datatype":"dayTimeDuration","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:335"]}}
+{"datatype":"dayTimeDuration","literal":"-P10D","valid":true,"tests":{"xmlschema":["test_builtins.py:322"]}}
+{"datatype":"dayTimeDuration","literal":"P","valid":false,"tests":{"xmlschema":["test_builtins.py:334"]}}
+{"datatype":"dayTimeDuration","literal":"P-5D","valid":false,"tests":{"xmlschema":["test_builtins.py:331"]}}
+{"datatype":"dayTimeDuration","literal":"P0D","valid":true,"tests":{"xmlschema":["test_builtins.py:323"]}}
+{"datatype":"dayTimeDuration","literal":"P0DT17M","valid":true,"tests":{"xmlschema":["test_builtins.py:325"]}}
+{"datatype":"dayTimeDuration","literal":"P1D5H","valid":false,"tests":{"xmlschema":["test_builtins.py:332"]}}
+{"datatype":"dayTimeDuration","literal":"P7DT","valid":false,"tests":{"xmlschema":["test_builtins.py:329"]}}
+{"datatype":"dayTimeDuration","literal":"P7DT15H40M0S","valid":true,"tests":{"xmlschema":["test_builtins.py:321"]}}
+{"datatype":"dayTimeDuration","literal":"PT10M21.S","valid":false,"tests":{"xmlschema":["test_builtins.py:333"]}}
+{"datatype":"dayTimeDuration","literal":"PT13M","valid":true,"tests":{"xmlschema":["test_builtins.py:324"]}}
+{"datatype":"dayTimeDuration","literal":"PT3H1.4M","valid":false,"tests":{"xmlschema":["test_builtins.py:330"]}}
+{"datatype":"dayTimeDuration","literal":"PT3H20M10.5S","valid":true,"tests":{"xmlschema":["test_builtins.py:326"]}}
+{"datatype":"dayTimeDuration","literal":"PT3HM10S","valid":false,"tests":{"xmlschema":["test_builtins.py:328"]}}
+{"datatype":"dayTimeDuration","literal":"PT5D","valid":false,"tests":{"xmlschema":["test_builtins.py:327"]}}
+{"datatype":"dateTimeStamp","literal":"","valid":false,"tests":{"xmlschema":["test_builtins.py:317"]}}
+{"datatype":"dateTimeStamp","literal":"1980-02-28T17:09:20.1","valid":false,"tests":{"xmlschema":["test_builtins.py:316"]}}
+{"datatype":"dateTimeStamp","literal":"2003-10-20T16:50:08","valid":false,"tests":{"xmlschema":["test_builtins.py:315"]}}
+{"datatype":"dateTimeStamp","literal":"2003-10-20T16:50:08-03:00","valid":true,"tests":{"xmlschema":["test_builtins.py:313"]}}
+{"datatype":"dateTimeStamp","literal":"2003-10-20T16:50:08Z","valid":true,"tests":{"xmlschema":["test_builtins.py:314"]}}
+{"definition":{"base":"NCName","facets":[["length","8"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:140","test_facets.py:158"]}}
+{"definition":{"base":"NCName","facets":[["length","8"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:154"]}}
+{"definition":{"base":"NCName","facets":[["length","8"]]},"literal":"aaaaaaa","valid":false,"tests":{"xmlschema":["test_facets.py:154"]}}
+{"definition":{"base":"NCName","facets":[["length","8"]]},"literal":"aaaaaaaaa","valid":false,"tests":{"xmlschema":["test_facets.py:154"]}}
+{"definition":{"base":"NOTATION","facets":[["enumeration","notation1"]]},"context":{"namespaces":{"xs":"http://www.w3.org/2001/XMLSchema"},"notations":[]},"valid":false,"tests":{"xmlschema":["test_facets.py:944"]}}
+{"definition":{"base":"NOTATION","facets":[["enumeration","unknown:notation1"]]},"context":{"namespaces":{"xs":"http://www.w3.org/2001/XMLSchema"},"notations":[]},"valid":false,"tests":{"xmlschema":["test_facets.py:932"]}}
+{"definition":{"base":"QName","facets":[["length","8"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:179"]}}
+{"definition":{"base":"QName","facets":[["maxLength","8"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:281"]}}
+{"definition":{"base":"QName","facets":[["minLength","8"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:220"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","none"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1252"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","optional"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1227","test_facets.py:1264","test_simple_types.py:244"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","optional"]]},"literal":"2020-03-01","valid":true,"tests":{"xmlschema":["test_facets.py:1246","test_facets.py:1293"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","prohibited"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1227","test_simple_types.py:244"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","prohibited"]]},"literal":"2020-03-01","valid":true,"tests":{"xmlschema":["test_facets.py:1249"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","prohibited"]]},"literal":"2020-03-01Z","valid":false,"tests":{"xmlschema":["test_facets.py:1250"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","required"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1227","test_simple_types.py:244"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","required"]]},"literal":"2002-10-10","valid":false,"tests":{"xmlschema":["test_simple_types.py:263"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","required"]]},"literal":"2002-10-10-05:00","valid":true,"tests":{"xmlschema":["test_simple_types.py:261"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","required"]]},"literal":"2002-10-10Z","valid":true,"tests":{"xmlschema":["test_simple_types.py:262"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","required"]]},"literal":"2020-03-01","valid":false,"tests":{"xmlschema":["test_facets.py:1248"]}}
+{"definition":{"base":"date","facets":[["explicitTimezone","required"]]},"literal":"2020-03-01Z","valid":true,"tests":{"xmlschema":["test_facets.py:1247"]}}
+{"definition":{"base":"date","facets":[["minInclusive","1900-01-01"],["maxInclusive","2030-12-31"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:132"]}}
+{"definition":{"base":"dateTime","facets":[["assertion","$value > '1999-12-31T23:59:59'"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:283"]}}
+{"definition":{"base":"dateTime","facets":[["assertion","$value > '1999-12-31T23:59:59'"]]},"literal":"2000-01-01T12:00:00","valid":false,"tests":{"xmlschema":["test_simple_types.py:289","test_simple_types.py:293"]}}
+{"definition":{"base":"dateTime","facets":[["assertion","$value > xs:dateTime('1999-12-31T23:59:59')"]]},"context":{"namespaces":{"xs":"http://www.w3.org/2001/XMLSchema"},"notations":[]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:295"]}}
+{"definition":{"base":"dateTime","facets":[["assertion","$value > xs:dateTime('1999-12-31T23:59:59')"]]},"context":{"namespaces":{"xs":"http://www.w3.org/2001/XMLSchema"},"notations":[]},"literal":"2000-01-01T12:00:00","valid":true,"tests":{"xmlschema":["test_simple_types.py:301"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","-1"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:807"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","2"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:775"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","2"]]},"literal":"99.99","valid":true,"tests":{"xmlschema":["test_facets.py:785"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","2"]]},"literal":"99.999","valid":false,"tests":{"xmlschema":["test_facets.py:788"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","3"],["totalDigits","20"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:75"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","4"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:846"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","4"]]},"literal":".01","valid":true,"tests":{"xmlschema":["test_facets.py:860"]}}
+{"definition":{"base":"decimal","facets":[["fractionDigits","a"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:794"]}}
+{"definition":{"base":"decimal","facets":[["minInclusive","1000"]]},"valid":true,"tests":{"xmlschema":["test_builtins.py:93"]}}
+{"definition":{"base":"decimal","facets":[["minInclusive","1000"]]},"literal":"1000.0001","valid":true,"tests":{"xmlschema":["test_builtins.py:104","test_builtins.py:106"]}}
+{"definition":{"base":"decimal","facets":[["totalDigits","4"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:846"]}}
+{"definition":{"base":"decimal","facets":[["totalDigits","4"]]},"literal":".01","valid":true,"tests":{"xmlschema":["test_facets.py:860"]}}
+{"definition":{"base":"double","facets":[["enumeration","1.0"],["enumeration","2.0"],["enumeration","INF"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:980"]}}
+{"definition":{"base":"double","facets":[["enumeration","1.0"],["enumeration","2.0"],["enumeration","INF"]]},"literal":"1.0","valid":true,"tests":{"xmlschema":["test_facets.py:992"]}}
+{"definition":{"base":"double","facets":[["enumeration","1.0"],["enumeration","2.0"],["enumeration","INF"]]},"literal":"2.0","valid":true,"tests":{"xmlschema":["test_facets.py:993"]}}
+{"definition":{"base":"double","facets":[["enumeration","1.0"],["enumeration","2.0"],["enumeration","INF"]]},"literal":"3.0","valid":false,"tests":{"xmlschema":["test_facets.py:995","test_facets.py:996"]}}
+{"definition":{"base":"double","facets":[["fractionDigits","2"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:833"]}}
+{"definition":{"base":"gYear","facets":[["minInclusive","1900"],["maxInclusive","2030"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:140"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value > 0"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:273"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value > 0"]]},"literal":"-1.5","valid":false,"tests":{"xmlschema":["test_simple_types.py:280"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value > 0"]]},"literal":"10","valid":true,"tests":{"xmlschema":["test_simple_types.py:279"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:303"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"literal":"-1","valid":false,"tests":{"xmlschema":["test_simple_types.py:313"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"literal":"0","valid":true,"tests":{"xmlschema":["test_simple_types.py:312"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"literal":"10","valid":true,"tests":{"xmlschema":["test_simple_types.py:310"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"literal":"100","valid":true,"tests":{"xmlschema":["test_simple_types.py:311"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"literal":"101","valid":false,"tests":{"xmlschema":["test_simple_types.py:314"]}}
+{"definition":{"base":"integer","facets":[["assertion","$value >= 0"],["assertion","$value <= 100"]]},"literal":"90.1","valid":false,"tests":{"xmlschema":["test_simple_types.py:315"]}}
+{"definition":{"base":"integer","facets":[["assertion","string-length($value) < 2"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:266"]}}
+{"definition":{"base":"integer","facets":[["fractionDigits","2"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:821"]}}
+{"definition":{"base":"integer","facets":[["fractionDigits","3"],["totalDigits","20"]]},"valid":false,"tests":{"xmlschema":["test_simple_types.py:89"]}}
+{"definition":{"base":"integer","facets":[["maxExclusive",""]]},"valid":false,"tests":{"xmlschema":["test_facets.py:649"]}}
+{"definition":{"base":"integer","facets":[["maxExclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:629","test_facets.py:660"]}}
+{"definition":{"base":"integer","facets":[["maxExclusive","0"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:646"]}}
+{"definition":{"base":"integer","facets":[["maxExclusive","0"]]},"literal":"-1","valid":true,"tests":{"xmlschema":["test_facets.py:639","test_facets.py:675"]}}
+{"definition":{"base":"integer","facets":[["maxExclusive","0"]]},"literal":"0","valid":false,"tests":{"xmlschema":["test_facets.py:642"]}}
+{"definition":{"base":"integer","facets":[["maxInclusive",""]]},"valid":false,"tests":{"xmlschema":["test_facets.py:549"]}}
+{"definition":{"base":"integer","facets":[["maxInclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:359","test_facets.py:528","test_facets.py:560","test_facets.py:660"]}}
+{"definition":{"base":"integer","facets":[["maxInclusive","0"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:546"]}}
+{"definition":{"base":"integer","facets":[["maxInclusive","0"]]},"literal":"-1","valid":true,"tests":{"xmlschema":["test_facets.py:538","test_facets.py:675"]}}
+{"definition":{"base":"integer","facets":[["maxInclusive","0"]]},"literal":"0","valid":true,"tests":{"xmlschema":["test_facets.py:374","test_facets.py:539","test_facets.py:575"]}}
+{"definition":{"base":"integer","facets":[["maxInclusive","0"]]},"literal":"1","valid":false,"tests":{"xmlschema":["test_facets.py:542"]}}
+{"definition":{"base":"integer","facets":[["minExclusive",""]]},"valid":false,"tests":{"xmlschema":["test_facets.py:448"]}}
+{"definition":{"base":"integer","facets":[["minExclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:428","test_facets.py:459"]}}
+{"definition":{"base":"integer","facets":[["minExclusive","0"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:445"]}}
+{"definition":{"base":"integer","facets":[["minExclusive","0"]]},"literal":"0","valid":false,"tests":{"xmlschema":["test_facets.py:441"]}}
+{"definition":{"base":"integer","facets":[["minExclusive","0"]]},"literal":"1","valid":true,"tests":{"xmlschema":["test_facets.py:438","test_facets.py:474"]}}
+{"definition":{"base":"integer","facets":[["minInclusive",""]]},"valid":false,"tests":{"xmlschema":["test_facets.py:348"]}}
+{"definition":{"base":"integer","facets":[["minInclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:327","test_facets.py:359","test_facets.py:459","test_facets.py:560"]}}
+{"definition":{"base":"integer","facets":[["minInclusive","0"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:345"]}}
+{"definition":{"base":"integer","facets":[["minInclusive","0"]]},"literal":"-1","valid":false,"tests":{"xmlschema":["test_facets.py:341"]}}
+{"definition":{"base":"integer","facets":[["minInclusive","0"]]},"literal":"0","valid":true,"tests":{"xmlschema":["test_facets.py:337","test_facets.py:374","test_facets.py:575"]}}
+{"definition":{"base":"integer","facets":[["minInclusive","0"]]},"literal":"1","valid":true,"tests":{"xmlschema":["test_facets.py:474"]}}
+{"definition":{"base":"integer","facets":[["minInclusive","0"]]},"literal":"100","valid":true,"tests":{"xmlschema":["test_facets.py:338"]}}
+{"definition":{"base":"integer","facets":[["totalDigits","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:761"]}}
+{"definition":{"base":"integer","facets":[["totalDigits","4"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:729"]}}
+{"definition":{"base":"integer","facets":[["totalDigits","4"]]},"literal":"9999","valid":true,"tests":{"xmlschema":["test_facets.py:739"]}}
+{"definition":{"base":"integer","facets":[["totalDigits","4"]]},"literal":"99999","valid":false,"tests":{"xmlschema":["test_facets.py:742"]}}
+{"definition":{"base":"integer","facets":[["totalDigits","a"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:748"]}}
+{"definition":{"base":"string","facets":[["assertion","last()"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1319"]}}
+{"definition":{"base":"string","facets":[["assertion","last()"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:1356"]}}
+{"definition":{"base":"string","facets":[["assertion","let $foo := 'bar' return $foo"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1400"]}}
+{"definition":{"base":"string","facets":[["assertion","position()"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1319"]}}
+{"definition":{"base":"string","facets":[["assertion","position()"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:1360"]}}
+{"definition":{"base":"string","facets":[["assertion","true()"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1319"]}}
+{"definition":{"base":"string","facets":[["assertion","true()"]]},"literal":"","valid":true,"tests":{"xmlschema":["test_facets.py:1349"]}}
+{"definition":{"base":"string","facets":[["enumeration"," "]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:149"]}}
+{"definition":{"base":"string","facets":[["enumeration",""]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:149"]}}
+{"definition":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"],["enumeration","four"],["enumeration","five"],["enumeration","six"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:956"]}}
+{"definition":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:881","test_facets.py:1078"]}}
+{"definition":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"literal":"four","valid":false,"tests":{"xmlschema":["test_facets.py:901"]}}
+{"definition":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"literal":"one","valid":true,"tests":{"xmlschema":["test_facets.py:898"]}}
+{"definition":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"literal":"three","valid":true,"tests":{"xmlschema":["test_facets.py:900"]}}
+{"definition":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"literal":"two","valid":true,"tests":{"xmlschema":["test_facets.py:899"]}}
+{"definition":{"base":"string","facets":[["length","0"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:149"]}}
+{"definition":{"base":"string","facets":[["maxLength","0"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:149"]}}
+{"definition":{"base":"string","facets":[["maxLength","200"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:99"]}}
+{"definition":{"base":"string","facets":[["maxLength","30"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:294"]}}
+{"definition":{"base":"string","facets":[["minLength","20"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:233"]}}
+{"definition":{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:180"]}}
+{"definition":{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"literal":"${()}","valid":true,"tests":{"xmlschema":["test_simple_types.py:206"]}}
+{"definition":{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"literal":"${1}","valid":true,"tests":{"xmlschema":["test_simple_types.py:207"]}}
+{"definition":{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"literal":"${abc}","valid":true,"tests":{"xmlschema":["test_simple_types.py:205"]}}
+{"definition":{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"literal":"${}","valid":true,"tests":{"xmlschema":["test_simple_types.py:204"]}}
+{"definition":{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"literal":"1","valid":false,"tests":{"xmlschema":["test_simple_types.py:210"]}}
+{"definition":{"base":"string","facets":[["pattern","\\w+"],["pattern",".+"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1107"]}}
+{"definition":{"base":"string","facets":[["pattern","\\w+"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1028"]}}
+{"definition":{"base":"string","facets":[["pattern","\\w+"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:1040"]}}
+{"definition":{"base":"string","facets":[["pattern","\\w+"]]},"literal":"a;","valid":false,"tests":{"xmlschema":["test_facets.py:1041"]}}
+{"definition":{"base":"string","facets":[["pattern","\\w+"]]},"literal":"abc","valid":true,"tests":{"xmlschema":["test_facets.py:1039"]}}
+{"definition":{"base":"string","facets":[["pattern","^\\w+$"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1206"]}}
+{"definition":{"base":"string","facets":[["pattern","^\\w+$"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:1218"]}}
+{"definition":{"base":"string","facets":[["pattern","^\\w+$"]]},"literal":"a;","valid":false,"tests":{"xmlschema":["test_facets.py:1219"]}}
+{"definition":{"base":"string","facets":[["pattern","^\\w+$"]]},"literal":"abc","valid":false,"tests":{"xmlschema":["test_facets.py:1217"]}}
+{"definition":{"base":"string","facets":[["whiteSpace","collapse"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:41","test_facets.py:103"]}}
+{"definition":{"base":"string","facets":[["whiteSpace","invalid"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:84"]}}
+{"definition":{"base":"string","facets":[["whiteSpace","preserve"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:41","test_facets.py:103"]}}
+{"definition":{"base":"string","facets":[["whiteSpace","replace"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:41","test_facets.py:103"]}}
+{"definition":{"base":"string","facets":[]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:41","test_simple_types.py:67"]}}
+{"definition":{"base":{"base":"NCName","facets":[["length","8"]]},"facets":[["length","12"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:193"]}}
+{"definition":{"base":{"base":"NCName","facets":[["length","8"]]},"facets":[["length","8"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:158"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","prohibited"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1264"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","prohibited"]]},"literal":"2020-03-01","valid":true,"tests":{"xmlschema":["test_facets.py:1296"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","prohibited"]]},"literal":"2020-03-01Z","valid":false,"tests":{"xmlschema":["test_facets.py:1297"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","required"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1264"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","required"]]},"literal":"2020-03-01","valid":false,"tests":{"xmlschema":["test_facets.py:1295"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","required"]]},"literal":"2020-03-01Z","valid":true,"tests":{"xmlschema":["test_facets.py:1294"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","prohibited"]]},"facets":[["explicitTimezone","optional"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1304"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","prohibited"]]},"facets":[["explicitTimezone","required"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1304"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","required"]]},"facets":[["explicitTimezone","optional"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1304"]}}
+{"definition":{"base":{"base":"date","facets":[["explicitTimezone","required"]]},"facets":[["explicitTimezone","prohibited"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1304"]}}
+{"definition":{"base":{"base":"decimal","facets":[["fractionDigits","2"]]},"facets":[["fractionDigits","3"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:864"]}}
+{"definition":{"base":{"base":"decimal","facets":[["fractionDigits","3"],["totalDigits","20"]]},"facets":[["totalDigits","3"],["fractionDigits","1"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:75"]}}
+{"definition":{"base":{"base":"decimal","facets":[["fractionDigits","4"]]},"facets":[["fractionDigits","1"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:846"]}}
+{"definition":{"base":{"base":"decimal","facets":[["fractionDigits","4"]]},"facets":[["fractionDigits","1"]]},"literal":".01","valid":false,"tests":{"xmlschema":["test_facets.py:861"]}}
+{"definition":{"base":{"base":"decimal","facets":[["totalDigits","2"]]},"facets":[["totalDigits","3"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:864"]}}
+{"definition":{"base":{"base":"decimal","facets":[["totalDigits","4"]]},"facets":[["totalDigits","1"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:846"]}}
+{"definition":{"base":{"base":"decimal","facets":[["totalDigits","4"]]},"facets":[["totalDigits","1"]]},"literal":".01","valid":false,"tests":{"xmlschema":["test_facets.py:861"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","-1"]]},"facets":[["maxExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:698"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","-1"]]},"facets":[["maxInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:582"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","-1"]]},"facets":[["minExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:513"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","-1"]]},"facets":[["minInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:397"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","0"]]},"facets":[["maxExclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:660"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","0"]]},"facets":[["maxInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:614"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","0"]]},"facets":[["minExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:481"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxExclusive","0"]]},"facets":[["minInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:413"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","-1"]]},"facets":[["maxExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:698"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","-1"]]},"facets":[["maxInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:582"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","-1"]]},"facets":[["minExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:513"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","-1"]]},"facets":[["minInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:397"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","0"]]},"facets":[["maxExclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:660"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","0"]]},"facets":[["maxInclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:560"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","0"]]},"facets":[["minExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:481"]}}
+{"definition":{"base":{"base":"integer","facets":[["maxInclusive","0"]]},"facets":[["minInclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:359"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","0"]]},"facets":[["maxExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:682"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","0"]]},"facets":[["maxInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:614"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","0"]]},"facets":[["minExclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:459"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","0"]]},"facets":[["minInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:413"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","1"]]},"facets":[["maxExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:714"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","1"]]},"facets":[["maxInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:598"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","1"]]},"facets":[["minExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:497"]}}
+{"definition":{"base":{"base":"integer","facets":[["minExclusive","1"]]},"facets":[["minInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:381"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","0"]]},"facets":[["maxExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:682"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","0"]]},"facets":[["maxInclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:560"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","0"]]},"facets":[["minExclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:459"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","0"]]},"facets":[["minInclusive","0"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:359"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","1"]]},"facets":[["maxExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:714"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","1"]]},"facets":[["maxInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:598"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","1"]]},"facets":[["minExclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:497"]}}
+{"definition":{"base":{"base":"integer","facets":[["minInclusive","1"]]},"facets":[["minInclusive","0"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:381"]}}
+{"definition":{"base":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"facets":[["enumeration","one"],["enumeration","two"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:881"]}}
+{"definition":{"base":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"facets":[["enumeration","one"],["enumeration","two"]]},"literal":"four","valid":false,"tests":{"xmlschema":["test_facets.py:906"]}}
+{"definition":{"base":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"facets":[["enumeration","one"],["enumeration","two"]]},"literal":"one","valid":true,"tests":{"xmlschema":["test_facets.py:903"]}}
+{"definition":{"base":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"facets":[["enumeration","one"],["enumeration","two"]]},"literal":"three","valid":false,"tests":{"xmlschema":["test_facets.py:905"]}}
+{"definition":{"base":{"base":"string","facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"facets":[["enumeration","one"],["enumeration","two"]]},"literal":"two","valid":true,"tests":{"xmlschema":["test_facets.py:904"]}}
+{"definition":{"base":{"base":"string","facets":[["enumeration","one"],["enumeration","two"]]},"facets":[["enumeration","one"],["enumeration","two"],["enumeration","three"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1008"]}}
+{"definition":{"base":{"base":"string","facets":[["maxLength","200"]]},"facets":[["maxLength","20"]]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:99"]}}
+{"definition":{"base":{"base":"string","facets":[["maxLength","30","fixed"]]},"facets":[["maxLength","20"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:1131"]}}
+{"definition":{"base":{"base":"string","facets":[["maxLength","30"]]},"facets":[["maxLength","20"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:294"]}}
+{"definition":{"base":{"base":"string","facets":[["maxLength","30"]]},"facets":[["maxLength","40"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:312"]}}
+{"definition":{"base":{"base":"string","facets":[["minLength","20"]]},"facets":[["minLength","30"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:233"]}}
+{"definition":{"base":{"base":"string","facets":[["minLength","40"]]},"facets":[["minLength","30"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:251"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","collapse"]]},"facets":[["whiteSpace","collapse"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:103"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","collapse"]]},"facets":[["whiteSpace","preserve"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:125"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","collapse"]]},"facets":[["whiteSpace","replace"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:125"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","preserve"]]},"facets":[["whiteSpace","collapse"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:103"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","preserve"]]},"facets":[["whiteSpace","preserve"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:103"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","preserve"]]},"facets":[["whiteSpace","replace"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:103"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","replace"]]},"facets":[["whiteSpace","collapse"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:103"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","replace"]]},"facets":[["whiteSpace","preserve"]]},"valid":false,"tests":{"xmlschema":["test_facets.py:125"]}}
+{"definition":{"base":{"base":"string","facets":[["whiteSpace","replace"]]},"facets":[["whiteSpace","replace"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:103"]}}
+{"definition":{"base":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","prohibited"]]},"facets":[["explicitTimezone","prohibited"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1264"]}}
+{"definition":{"base":{"base":{"base":"date","facets":[["explicitTimezone","optional"]]},"facets":[["explicitTimezone","required"]]},"facets":[["explicitTimezone","required"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1264"]}}
+{"definition":{"base":{"item":"integer"},"facets":[["assertion","count($value) eq 3"]]},"valid":true,"tests":{"xmlschema":["test_facets.py:1319"]}}
+{"definition":{"base":{"item":"string"},"facets":[]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:41"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"","valid":false,"tests":{"xmlschema":["test_facets.py:1174"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcd","valid":false,"tests":{"xmlschema":["test_facets.py:1172"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcde","valid":true,"tests":{"xmlschema":["test_facets.py:1170"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcde abcde abcde abcde abcd abcde","valid":false,"tests":{"xmlschema":["test_facets.py:1178"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcde abcde abcde abcde abcde abcde","valid":true,"tests":{"xmlschema":["test_facets.py:1176"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcde abcde abcde abcde abcde abcde abcde","valid":false,"tests":{"xmlschema":["test_facets.py:1180"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcdef","valid":true,"tests":{"xmlschema":["test_facets.py:1171"]}}
+{"definition":{"base":{"item":{"base":"string","facets":[["minLength","5"],["maxLength","6"]]}},"facets":[["minLength","1"],["maxLength","6"]]},"literal":"abcdefg","valid":false,"tests":{"xmlschema":["test_facets.py:1173"]}}
+{"definition":{"base":{"members":["string","integer","boolean"]},"facets":[]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:41"]}}
+{"definition":{"item":"integer"},"valid":true,"tests":{"xmlschema":["test_facets.py:1319"]}}
+{"definition":{"item":"string"},"valid":true,"tests":{"xmlschema":["test_simple_types.py:25","test_simple_types.py:41"]}}
+{"definition":{"members":["QName","time",{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]}]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:180"]}}
+{"definition":{"members":["QName","time",{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]}]},"literal":"${}","valid":true,"tests":{"xmlschema":["test_simple_types.py:212"]}}
+{"definition":{"members":["QName","time",{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]}]},"literal":"1","valid":false,"tests":{"xmlschema":["test_simple_types.py:214"]}}
+{"definition":{"members":["QName",{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"time"]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:180"]}}
+{"definition":{"members":["QName",{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"time"]},"literal":"${}","valid":true,"tests":{"xmlschema":["test_simple_types.py:217"]}}
+{"definition":{"members":["QName",{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"time"]},"literal":"1","valid":false,"tests":{"xmlschema":["test_simple_types.py:219"]}}
+{"definition":{"members":["date","dateTime"]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:228"]}}
+{"definition":{"members":["date","dateTime"]},"literal":"2007-12-31T12:30:40","valid":true,"tests":{"xmlschema":["test_simple_types.py:236"]}}
+{"definition":{"members":["string","integer","boolean"]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:25","test_simple_types.py:41"]}}
+{"definition":{"members":[{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"QName","time"]},"valid":true,"tests":{"xmlschema":["test_simple_types.py:180"]}}
+{"definition":{"members":[{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"QName","time"]},"literal":"${}","valid":true,"tests":{"xmlschema":["test_simple_types.py:222"]}}
+{"definition":{"members":[{"base":"string","facets":[["pattern","[$][{][ A-Za-z0-9_\\+\\-\\*/%$\\(\\)\\.,]*[\\}]"]]},"QName","time"]},"literal":"1","valid":false,"tests":{"xmlschema":["test_simple_types.py:224"]}}

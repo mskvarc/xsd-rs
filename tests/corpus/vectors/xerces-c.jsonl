@@ -1,0 +1,326 @@
+{"datatype":"string","literal":"mystring","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4910 string"]}}
+{"datatype":"boolean","literal":"0","valid":true,"canonical":"false","tests":{"xerces-c":["XSValueTest.cpp:3249 boolean","XSValueTest.cpp:3281 boolean","XSValueTest.cpp:3315 boolean"]}}
+{"datatype":"boolean","literal":"1","valid":true,"canonical":"true","tests":{"xerces-c":["XSValueTest.cpp:3248 boolean","XSValueTest.cpp:3280 boolean","XSValueTest.cpp:3314 boolean"]}}
+{"datatype":"boolean","literal":"2","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3254 boolean"]}}
+{"datatype":"boolean","literal":"false","valid":true,"canonical":"false","tests":{"xerces-c":["XSValueTest.cpp:3251 boolean","XSValueTest.cpp:3283 boolean","XSValueTest.cpp:3317 boolean"]}}
+{"datatype":"boolean","literal":"true","valid":true,"canonical":"true","tests":{"xerces-c":["XSValueTest.cpp:3250 boolean","XSValueTest.cpp:3282 boolean","XSValueTest.cpp:3316 boolean"]}}
+{"datatype":"decimal","literal":"+123.45","valid":true,"canonical":"123.45","tests":{"xerces-c":["XSValueTest.cpp:898 decimal"]}}
+{"datatype":"decimal","literal":"-123.45","valid":true,"canonical":"-123.45","tests":{"xerces-c":["XSValueTest.cpp:897 decimal"]}}
+{"datatype":"decimal","literal":"00.12345","valid":true,"canonical":"0.12345","tests":{"xerces-c":["XSValueTest.cpp:902 decimal"]}}
+{"datatype":"decimal","literal":"000123.45","valid":true,"canonical":"123.45","tests":{"xerces-c":["XSValueTest.cpp:900 decimal"]}}
+{"datatype":"decimal","literal":"123.00","valid":true,"canonical":"123.0","tests":{"xerces-c":["XSValueTest.cpp:903 decimal"]}}
+{"datatype":"decimal","literal":"123.45000","valid":true,"canonical":"123.45","tests":{"xerces-c":["XSValueTest.cpp:901 decimal"]}}
+{"datatype":"decimal","literal":"1234.56.789","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:830 decimal"]}}
+{"datatype":"decimal","literal":"1234.567","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:822 decimal","XSValueTest.cpp:859 decimal"]}}
+{"datatype":"decimal","literal":"12345","valid":true,"canonical":"12345.0","tests":{"xerces-c":["XSValueTest.cpp:899 decimal"]}}
+{"datatype":"decimal","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:829 decimal"]}}
+{"datatype":"decimal","literal":"18446744073709551615.999","valid":true,"canonical":"18446744073709551615.999","tests":{"xerces-c":["XSValueTest.cpp:823 decimal","XSValueTest.cpp:861 decimal","XSValueTest.cpp:905 decimal"]}}
+{"datatype":"decimal","literal":"18446744073709551616.999","valid":true,"canonical":"18446744073709551616.999","tests":{"xerces-c":["XSValueTest.cpp:825 decimal","XSValueTest.cpp:907 decimal"]}}
+{"datatype":"decimal","literal":"999.18446744073709551615","valid":true,"canonical":"999.18446744073709551615","tests":{"xerces-c":["XSValueTest.cpp:824 decimal","XSValueTest.cpp:862 decimal","XSValueTest.cpp:906 decimal"]}}
+{"datatype":"decimal","literal":"999.18446744073709551616","valid":true,"canonical":"999.18446744073709551616","tests":{"xerces-c":["XSValueTest.cpp:826 decimal","XSValueTest.cpp:908 decimal"]}}
+{"datatype":"float","literal":"+1.175494351e-38","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1005 float","XSValueTest.cpp:1049 float"]}}
+{"datatype":"float","literal":"+1.175494351e-46","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:1011 float","XSValueTest.cpp:1055 float","XSValueTest.cpp:1105 float"]}}
+{"datatype":"float","literal":"+100.000e2","valid":true,"canonical":"1.0E4","tests":{"xerces-c":["XSValueTest.cpp:1095 float"]}}
+{"datatype":"float","literal":"+123.45","valid":true,"canonical":"1.2345E2","tests":{"xerces-c":["XSValueTest.cpp:1093 float"]}}
+{"datatype":"float","literal":"+123.45e+0012","valid":true,"canonical":"1.2345E14","tests":{"xerces-c":["XSValueTest.cpp:1094 float"]}}
+{"datatype":"float","literal":"+3.402823466e+38","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1003 float","XSValueTest.cpp:1047 float"]}}
+{"datatype":"float","literal":"+3.402823466e+39","valid":true,"canonical":"INF","tests":{"xerces-c":["XSValueTest.cpp:1009 float","XSValueTest.cpp:1053 float","XSValueTest.cpp:1103 float"]}}
+{"datatype":"float","literal":"-1.175494351e-38","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1006 float","XSValueTest.cpp:1050 float"]}}
+{"datatype":"float","literal":"-1.175494351e-46","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:1012 float","XSValueTest.cpp:1056 float","XSValueTest.cpp:1106 float"]}}
+{"datatype":"float","literal":"-123.45","valid":true,"canonical":"-1.2345E2","tests":{"xerces-c":["XSValueTest.cpp:1092 float"]}}
+{"datatype":"float","literal":"-3.402823466e+38","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1004 float","XSValueTest.cpp:1048 float"]}}
+{"datatype":"float","literal":"-3.402823466e+39","valid":true,"canonical":"-INF","tests":{"xerces-c":["XSValueTest.cpp:1010 float","XSValueTest.cpp:1054 float","XSValueTest.cpp:1104 float"]}}
+{"datatype":"float","literal":"00100.23e2","valid":true,"canonical":"1.0023E4","tests":{"xerces-c":["XSValueTest.cpp:1096 float"]}}
+{"datatype":"float","literal":"12.e+1x","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1016 float"]}}
+{"datatype":"float","literal":"1234.e+10","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1002 float","XSValueTest.cpp:1046 float"]}}
+{"datatype":"float","literal":"12x.e+10","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1015 float"]}}
+{"datatype":"double","literal":"+1.7976931348623158e+308","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1199 double","XSValueTest.cpp:1243 double"]}}
+{"datatype":"double","literal":"+1.7976931348623158e+309","valid":true,"canonical":"INF","tests":{"xerces-c":["XSValueTest.cpp:1205 double","XSValueTest.cpp:1249 double","XSValueTest.cpp:1299 double"]}}
+{"datatype":"double","literal":"+100.000e2","valid":true,"canonical":"1.0E4","tests":{"xerces-c":["XSValueTest.cpp:1291 double"]}}
+{"datatype":"double","literal":"+123.45","valid":true,"canonical":"1.2345E2","tests":{"xerces-c":["XSValueTest.cpp:1289 double"]}}
+{"datatype":"double","literal":"+123.45e+0012","valid":true,"canonical":"1.2345E14","tests":{"xerces-c":["XSValueTest.cpp:1290 double"]}}
+{"datatype":"double","literal":"+2.2250738585072014e-308","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1201 double","XSValueTest.cpp:1245 double"]}}
+{"datatype":"double","literal":"+2.2250738585072014e-329","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:1207 double","XSValueTest.cpp:1251 double","XSValueTest.cpp:1301 double"]}}
+{"datatype":"double","literal":"-1.7976931348623158e+308","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1200 double","XSValueTest.cpp:1244 double"]}}
+{"datatype":"double","literal":"-1.7976931348623158e+309","valid":true,"canonical":"-INF","tests":{"xerces-c":["XSValueTest.cpp:1206 double","XSValueTest.cpp:1250 double","XSValueTest.cpp:1300 double"]}}
+{"datatype":"double","literal":"-123.45","valid":true,"canonical":"-1.2345E2","tests":{"xerces-c":["XSValueTest.cpp:1288 double"]}}
+{"datatype":"double","literal":"-2.2250738585072014e-308","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1202 double","XSValueTest.cpp:1246 double"]}}
+{"datatype":"double","literal":"-2.2250738585072014e-329","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:1208 double","XSValueTest.cpp:1252 double","XSValueTest.cpp:1302 double"]}}
+{"datatype":"double","literal":"00100.23e2","valid":true,"canonical":"1.0023E4","tests":{"xerces-c":["XSValueTest.cpp:1292 double"]}}
+{"datatype":"double","literal":"12.e+1x","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1212 double"]}}
+{"datatype":"double","literal":"1234.e+10","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1198 double","XSValueTest.cpp:1242 double"]}}
+{"datatype":"double","literal":"12x.e+10","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1211 double"]}}
+{"datatype":"duration","literal":"-P1Y1M1DT23H","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3622 duration","XSValueTest.cpp:3655 duration"]}}
+{"datatype":"duration","literal":"P-1Y2M3DT10H30M","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3625 duration"]}}
+{"datatype":"duration","literal":"P1Y1M1DT1H1M1S","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3620 duration","XSValueTest.cpp:3653 duration"]}}
+{"datatype":"duration","literal":"P1Y1M1DT1H1M1X","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3626 duration"]}}
+{"datatype":"duration","literal":"P1Y1M31DT23H119M120S","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3621 duration","XSValueTest.cpp:3654 duration"]}}
+{"datatype":"duration","literal":"P1Z1M1DT23H","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3627 duration"]}}
+{"datatype":"dateTime","literal":"+2000-11-30T23:59:59Z","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4652 dateTime"]}}
+{"datatype":"dateTime","literal":"0000-12-31T23:59:59","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4651 dateTime"]}}
+{"datatype":"dateTime","literal":"2000-02-28T01:01:01Z10:61","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4655 dateTime"]}}
+{"datatype":"dateTime","literal":"2000-02-28T23:59.1:59Z","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4653 dateTime"]}}
+{"datatype":"dateTime","literal":"2000-10-01T11:10:20+13:30","valid":true,"canonical":"2000-09-30T21:40:20Z","tests":{"xerces-c":["XSValueTest.cpp:4647 dateTime","XSValueTest.cpp:4682 dateTime","XSValueTest.cpp:4719 dateTime"]}}
+{"datatype":"dateTime","literal":"2000-10-01T11:10:20-06:00","valid":true,"canonical":"2000-10-01T17:10:20Z","tests":{"xerces-c":["XSValueTest.cpp:4648 dateTime","XSValueTest.cpp:4683 dateTime","XSValueTest.cpp:4720 dateTime"]}}
+{"datatype":"dateTime","literal":"2000-11-30T01:01:01Z99","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4654 dateTime"]}}
+{"datatype":"dateTime","literal":"2000-12-31T23:59:59.00389","valid":true,"canonical":"2000-12-31T23:59:59.00389","tests":{"xerces-c":["XSValueTest.cpp:4646 dateTime","XSValueTest.cpp:4681 dateTime","XSValueTest.cpp:4718 dateTime"]}}
+{"datatype":"time","literal":"01:01:01Z10:61","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4813 time"]}}
+{"datatype":"time","literal":"01:01:01Z99","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4812 time"]}}
+{"datatype":"time","literal":"03:99:59","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4810 time"]}}
+{"datatype":"time","literal":"23:59.1:59","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4811 time"]}}
+{"datatype":"time","literal":"23:59:59+00:01","valid":true,"canonical":"23:58:59Z","tests":{"xerces-c":["XSValueTest.cpp:4806 time","XSValueTest.cpp:4841 time","XSValueTest.cpp:4878 time"]}}
+{"datatype":"time","literal":"23:59:59.38900Z","valid":true,"canonical":"23:59:59.389Z","tests":{"xerces-c":["XSValueTest.cpp:4804 time","XSValueTest.cpp:4839 time","XSValueTest.cpp:4876 time"]}}
+{"datatype":"time","literal":"24:00:00","valid":true,"canonical":"00:00:00","tests":{"xerces-c":["XSValueTest.cpp:4805 time","XSValueTest.cpp:4840 time","XSValueTest.cpp:4877 time"]}}
+{"datatype":"time","literal":"55:59:59","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4809 time"]}}
+{"datatype":"date","literal":"1991-05-31","valid":true,"canonical":"1991-05-31","tests":{"xerces-c":["XSValueTest.cpp:3790 date","XSValueTest.cpp:3823 date","XSValueTest.cpp:3858 date"]}}
+{"datatype":"date","literal":"1993-05-31","valid":true,"canonical":"1993-05-31","tests":{"xerces-c":["XSValueTest.cpp:3862 date"]}}
+{"datatype":"date","literal":"1993-05-31+00:00","valid":true,"canonical":"1993-05-31Z","tests":{"xerces-c":["XSValueTest.cpp:3864 date"]}}
+{"datatype":"date","literal":"1993-05-31+00:01","valid":true,"canonical":"1993-05-31+00:01","tests":{"xerces-c":["XSValueTest.cpp:3865 date"]}}
+{"datatype":"date","literal":"1993-05-31+12:00","valid":true,"canonical":"1993-05-31+12:00","tests":{"xerces-c":["XSValueTest.cpp:3866 date"]}}
+{"datatype":"date","literal":"1993-05-31-12:00","valid":true,"canonical":"1993-06-01+12:00","tests":{"xerces-c":["XSValueTest.cpp:3872 date"]}}
+{"datatype":"date","literal":"1993-05-31-14:00","valid":true,"canonical":"1993-06-01+10:00","tests":{"xerces-c":["XSValueTest.cpp:3873 date"]}}
+{"datatype":"date","literal":"1993-05-31Z","valid":true,"canonical":"1993-05-31Z","tests":{"xerces-c":["XSValueTest.cpp:3863 date"]}}
+{"datatype":"date","literal":"1993-06-01-00:00","valid":true,"canonical":"1993-06-01Z","tests":{"xerces-c":["XSValueTest.cpp:3869 date"]}}
+{"datatype":"date","literal":"1993-06-01-00:01","valid":true,"canonical":"1993-06-01-00:01","tests":{"xerces-c":["XSValueTest.cpp:3870 date"]}}
+{"datatype":"date","literal":"1993-06-01-11:59","valid":true,"canonical":"1993-06-01-11:59","tests":{"xerces-c":["XSValueTest.cpp:3871 date"]}}
+{"datatype":"date","literal":"1994-01-01+12:01","valid":true,"canonical":"1993-12-31-11:59","tests":{"xerces-c":["XSValueTest.cpp:3867 date"]}}
+{"datatype":"date","literal":"1994-01-01+14:00","valid":true,"canonical":"1993-12-31-10:00","tests":{"xerces-c":["XSValueTest.cpp:3868 date"]}}
+{"datatype":"date","literal":"2000-12-32","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3795 date"]}}
+{"datatype":"date","literal":"2001-02-29","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3796 date"]}}
+{"datatype":"date","literal":"2001-06-31","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3797 date"]}}
+{"datatype":"date","literal":"9999-06-30Z","valid":true,"canonical":"9999-06-30Z","tests":{"xerces-c":["XSValueTest.cpp:3791 date","XSValueTest.cpp:3824 date","XSValueTest.cpp:3859 date"]}}
+{"datatype":"date","literal":"99991-07-31+14:00","valid":true,"canonical":"99991-07-30-10:00","tests":{"xerces-c":["XSValueTest.cpp:3792 date","XSValueTest.cpp:3825 date","XSValueTest.cpp:3860 date"]}}
+{"datatype":"gYearMonth","literal":"+2000-11","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3942 gYearMonth"]}}
+{"datatype":"gYearMonth","literal":"0000-12","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3941 gYearMonth"]}}
+{"datatype":"gYearMonth","literal":"0200-11+14:00","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3937 gYearMonth","XSValueTest.cpp:3970 gYearMonth"]}}
+{"datatype":"gYearMonth","literal":"2000-02-14:00","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3938 gYearMonth","XSValueTest.cpp:3971 gYearMonth"]}}
+{"datatype":"gYearMonth","literal":"2000.90-02","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3943 gYearMonth"]}}
+{"datatype":"gYearMonth","literal":"20000-02","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3936 gYearMonth","XSValueTest.cpp:3969 gYearMonth"]}}
+{"datatype":"gYear","literal":"+2000","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4079 gYear"]}}
+{"datatype":"gYear","literal":"-1999","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4075 gYear","XSValueTest.cpp:4108 gYear"]}}
+{"datatype":"gYear","literal":"0000","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4078 gYear"]}}
+{"datatype":"gYear","literal":"0001-14:00","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4073 gYear","XSValueTest.cpp:4106 gYear"]}}
+{"datatype":"gYear","literal":"2000.90","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4080 gYear"]}}
+{"datatype":"gYear","literal":"9999+14:00","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4074 gYear","XSValueTest.cpp:4107 gYear"]}}
+{"datatype":"gMonthDay","literal":"--01-31+00:01","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4209 gMonthDay","XSValueTest.cpp:4242 gMonthDay"]}}
+{"datatype":"gMonthDay","literal":"--02-30","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4216 gMonthDay"]}}
+{"datatype":"gMonthDay","literal":"--03-31-00:01","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4210 gMonthDay","XSValueTest.cpp:4243 gMonthDay"]}}
+{"datatype":"gMonthDay","literal":"--04-01","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4211 gMonthDay","XSValueTest.cpp:4244 gMonthDay"]}}
+{"datatype":"gMonthDay","literal":"--12-32","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4215 gMonthDay"]}}
+{"datatype":"gMonthDay","literal":"--14-31","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4214 gMonthDay"]}}
+{"datatype":"gDay","literal":"---+31","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4351 gDay"]}}
+{"datatype":"gDay","literal":"---01-01:30","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4347 gDay","XSValueTest.cpp:4380 gDay"]}}
+{"datatype":"gDay","literal":"---28","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4348 gDay","XSValueTest.cpp:4381 gDay"]}}
+{"datatype":"gDay","literal":"---28.00","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4352 gDay"]}}
+{"datatype":"gDay","literal":"---31+01:30","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4346 gDay","XSValueTest.cpp:4379 gDay"]}}
+{"datatype":"gDay","literal":"--31","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4353 gDay"]}}
+{"datatype":"gMonth","literal":"--+11","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4488 gMonth"]}}
+{"datatype":"gMonth","literal":"---02.09","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4489 gMonth"]}}
+{"datatype":"gMonth","literal":"--02+10:10","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4483 gMonth","XSValueTest.cpp:4516 gMonth"]}}
+{"datatype":"gMonth","literal":"--10-12:12","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4484 gMonth","XSValueTest.cpp:4517 gMonth"]}}
+{"datatype":"gMonth","literal":"--12","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:4485 gMonth","XSValueTest.cpp:4518 gMonth"]}}
+{"datatype":"gMonth","literal":"--14--","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:4490 gMonth"]}}
+{"datatype":"hexBinary","literal":"0fb7","valid":true,"canonical":"0FB7","tests":{"xerces-c":["XSValueTest.cpp:3369 hexBinary","XSValueTest.cpp:3400 hexBinary","XSValueTest.cpp:3433 hexBinary"]}}
+{"datatype":"hexBinary","literal":"0gb7","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3373 hexBinary"]}}
+{"datatype":"hexBinary","literal":"123","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3374 hexBinary"]}}
+{"datatype":"hexBinary","literal":"1234","valid":true,"canonical":"1234","tests":{"xerces-c":["XSValueTest.cpp:3370 hexBinary","XSValueTest.cpp:3401 hexBinary","XSValueTest.cpp:3434 hexBinary"]}}
+{"datatype":"base64Binary","literal":"134x cv56 gui0","valid":true,"canonical":"134xcv56gui0","tests":{"xerces-c":["XSValueTest.cpp:3495 base64Binary","XSValueTest.cpp:3526 base64Binary","XSValueTest.cpp:3559 base64Binary"]}}
+{"datatype":"base64Binary","literal":"134xcv56gui","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3500 base64Binary"]}}
+{"datatype":"base64Binary","literal":"wxtz 8e4k","valid":true,"canonical":"wxtz8e4k","tests":{"xerces-c":["XSValueTest.cpp:3496 base64Binary","XSValueTest.cpp:3527 base64Binary","XSValueTest.cpp:3560 base64Binary"]}}
+{"datatype":"base64Binary","literal":"wxtz8e4","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3499 base64Binary"]}}
+{"datatype":"anyURI","literal":"+htp://peiyongz@:90","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5010 anyURI"]}}
+{"datatype":"anyURI","literal":"<///www.ibm.9om","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5012 anyURI"]}}
+{"datatype":"anyURI","literal":">////1.2.3.4.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5011 anyURI"]}}
+{"datatype":"anyURI","literal":"ftp://www.noNamespace.edu","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5007 anyURI"]}}
+{"datatype":"anyURI","literal":"gopher://spinaltap.micro.umn.edu/00/Weather/California/Los%20Angeles","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5006 anyURI"]}}
+{"datatype":"anyURI","literal":"http://www.schemaTest.org/IBMd3_2_17v01","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5005 anyURI"]}}
+{"datatype":"QName","literal":"+name","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5128 QName"]}}
+{"datatype":"QName","literal":":my","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5127 QName"]}}
+{"datatype":"QName","literal":"Ant:Eater","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5121 QName"]}}
+{"datatype":"QName","literal":"Minimum_Length","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5122 QName"]}}
+{"datatype":"QName","literal":"Three:Two:One","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5126 QName"]}}
+{"datatype":"QName","literal":"abcde:a2345","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5123 QName"]}}
+{"datatype":"NOTATION","literal":"http://www.ibm.com/test:notation1","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5230 NOTATION"]}}
+{"datatype":"normalizedString","literal":"4+4=8","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5327 normalizedString"]}}
+{"datatype":"normalizedString","literal":"a\tb","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5332 normalizedString"]}}
+{"datatype":"normalizedString","literal":"a\nb","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5333 normalizedString"]}}
+{"datatype":"normalizedString","literal":"a  b","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5328 normalizedString"]}}
+{"datatype":"normalizedString","literal":"someChars=*_-","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5329 normalizedString"]}}
+{"datatype":"token","literal":"4+4=8","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5439 token"]}}
+{"datatype":"token","literal":"Number2","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5440 token"]}}
+{"datatype":"token","literal":"a\tb","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5444 token"]}}
+{"datatype":"token","literal":"a\nb","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5445 token"]}}
+{"datatype":"token","literal":"a  b","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5446 token"]}}
+{"datatype":"token","literal":"someChars=*_-","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5441 token"]}}
+{"datatype":"language","literal":"12-en","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5562 language"]}}
+{"datatype":"language","literal":"en+US","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5561 language"]}}
+{"datatype":"language","literal":"en-AT","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5555 language"]}}
+{"datatype":"language","literal":"ja","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5556 language"]}}
+{"datatype":"language","literal":"ja_JP","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5560 language"]}}
+{"datatype":"language","literal":"uk-GB","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5557 language"]}}
+{"datatype":"NMTOKEN","literal":"#board","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5676 NMTOKEN"]}}
+{"datatype":"NMTOKEN","literal":"007","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5673 NMTOKEN"]}}
+{"datatype":"NMTOKEN","literal":";abc","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5678 NMTOKEN"]}}
+{"datatype":"NMTOKEN","literal":"@com","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5677 NMTOKEN"]}}
+{"datatype":"NMTOKEN","literal":"Four:-_.","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5671 NMTOKEN"]}}
+{"datatype":"NMTOKEN","literal":"Zeerochert","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5672 NMTOKEN"]}}
+{"datatype":"NMTOKENS","literal":"#board","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5793 NMTOKENS"]}}
+{"datatype":"NMTOKENS","literal":"007 009 123","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5790 NMTOKENS"]}}
+{"datatype":"NMTOKENS","literal":";abc","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5795 NMTOKENS"]}}
+{"datatype":"NMTOKENS","literal":"@com","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5794 NMTOKENS"]}}
+{"datatype":"NMTOKENS","literal":"Zeerochert total number","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5789 NMTOKENS"]}}
+{"datatype":"NMTOKENS","literal":"name1 name2 name3","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5788 NMTOKENS"]}}
+{"datatype":"Name","literal":"-name","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5911 Name"]}}
+{"datatype":"Name","literal":".name","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5912 Name"]}}
+{"datatype":"Name","literal":"9name","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:5910 Name"]}}
+{"datatype":"Name","literal":":007","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5907 Name"]}}
+{"datatype":"Name","literal":"Four:-_.","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5905 Name"]}}
+{"datatype":"Name","literal":"_Zeerochert","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:5906 Name"]}}
+{"datatype":"NCName","literal":"0:07","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6027 NCName"]}}
+{"datatype":"NCName","literal":":Four-_.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6025 NCName"]}}
+{"datatype":"NCName","literal":"Four-_.","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6020 NCName"]}}
+{"datatype":"NCName","literal":"L007","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6022 NCName"]}}
+{"datatype":"NCName","literal":"_Zeerochert","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6021 NCName"]}}
+{"datatype":"NCName","literal":"_Zeerochert:","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6026 NCName"]}}
+{"datatype":"ID","literal":"0:07","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6027 ID"]}}
+{"datatype":"ID","literal":":Four-_.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6025 ID"]}}
+{"datatype":"ID","literal":"Four-_.","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6020 ID"]}}
+{"datatype":"ID","literal":"L007","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6022 ID"]}}
+{"datatype":"ID","literal":"_Zeerochert","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6021 ID"]}}
+{"datatype":"ID","literal":"_Zeerochert:","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6026 ID"]}}
+{"datatype":"IDREF","literal":"0:07","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6027 IDREF"]}}
+{"datatype":"IDREF","literal":":Four-_.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6025 IDREF"]}}
+{"datatype":"IDREF","literal":"Four-_.","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6020 IDREF"]}}
+{"datatype":"IDREF","literal":"L007","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6022 IDREF"]}}
+{"datatype":"IDREF","literal":"_Zeerochert","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6021 IDREF"]}}
+{"datatype":"IDREF","literal":"_Zeerochert:","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6026 IDREF"]}}
+{"datatype":"IDREFS","literal":"0:07","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6142 IDREFS"]}}
+{"datatype":"IDREFS","literal":":Four-_.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6140 IDREFS"]}}
+{"datatype":"IDREFS","literal":"Four-_. Five Seven","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6135 IDREFS"]}}
+{"datatype":"IDREFS","literal":"L007 L009 L008","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6137 IDREFS"]}}
+{"datatype":"IDREFS","literal":"_Zeerochert _Hundere Bye","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6136 IDREFS"]}}
+{"datatype":"IDREFS","literal":"_Zeerochert:","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6141 IDREFS"]}}
+{"datatype":"ENTITY","literal":"0:07","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6027 ENTITY"]}}
+{"datatype":"ENTITY","literal":":Four-_.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6025 ENTITY"]}}
+{"datatype":"ENTITY","literal":"Four-_.","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6020 ENTITY"]}}
+{"datatype":"ENTITY","literal":"L007","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6022 ENTITY"]}}
+{"datatype":"ENTITY","literal":"_Zeerochert","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6021 ENTITY"]}}
+{"datatype":"ENTITY","literal":"_Zeerochert:","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6026 ENTITY"]}}
+{"datatype":"ENTITIES","literal":"0:07","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6142 ENTITIES"]}}
+{"datatype":"ENTITIES","literal":":Four-_.","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6140 ENTITIES"]}}
+{"datatype":"ENTITIES","literal":"Four-_. Five Seven","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6135 ENTITIES"]}}
+{"datatype":"ENTITIES","literal":"L007 L009 L008","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6137 ENTITIES"]}}
+{"datatype":"ENTITIES","literal":"_Zeerochert _Hundere Bye","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:6136 ENTITIES"]}}
+{"datatype":"ENTITIES","literal":"_Zeerochert:","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:6141 ENTITIES"]}}
+{"datatype":"integer","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:1442 integer"]}}
+{"datatype":"integer","literal":"+9223372036854775807","valid":true,"canonical":"9223372036854775807","tests":{"xerces-c":["XSValueTest.cpp:1368 integer","XSValueTest.cpp:1406 integer","XSValueTest.cpp:1445 integer"]}}
+{"datatype":"integer","literal":"+9223372036854775808","valid":true,"canonical":"9223372036854775808","tests":{"xerces-c":["XSValueTest.cpp:1370 integer","XSValueTest.cpp:1447 integer"]}}
+{"datatype":"integer","literal":"-9223372036854775808","valid":true,"canonical":"-9223372036854775808","tests":{"xerces-c":["XSValueTest.cpp:1369 integer","XSValueTest.cpp:1407 integer","XSValueTest.cpp:1446 integer"]}}
+{"datatype":"integer","literal":"-9223372036854775809","valid":true,"canonical":"-9223372036854775809","tests":{"xerces-c":["XSValueTest.cpp:1371 integer","XSValueTest.cpp:1448 integer"]}}
+{"datatype":"integer","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:1443 integer"]}}
+{"datatype":"integer","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1367 integer","XSValueTest.cpp:1404 integer"]}}
+{"datatype":"integer","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1375 integer"]}}
+{"datatype":"integer","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1374 integer"]}}
+{"datatype":"nonPositiveInteger","literal":"+1","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1508 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"-00012345","valid":true,"canonical":"-12345","tests":{"xerces-c":["XSValueTest.cpp:1581 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"-1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1507 nonPositiveInteger","XSValueTest.cpp:1544 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"-9223372036854775808","valid":true,"canonical":"-9223372036854775808","tests":{"xerces-c":["XSValueTest.cpp:1510 nonPositiveInteger","XSValueTest.cpp:1546 nonPositiveInteger","XSValueTest.cpp:1583 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"-9223372036854775809","valid":true,"canonical":"-9223372036854775809","tests":{"xerces-c":["XSValueTest.cpp:1511 nonPositiveInteger","XSValueTest.cpp:1584 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"0","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:1580 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1515 nonPositiveInteger"]}}
+{"datatype":"nonPositiveInteger","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1514 nonPositiveInteger"]}}
+{"datatype":"negativeInteger","literal":"-00012345","valid":true,"canonical":"-12345","tests":{"xerces-c":["XSValueTest.cpp:1713 negativeInteger"]}}
+{"datatype":"negativeInteger","literal":"-1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1640 negativeInteger","XSValueTest.cpp:1677 negativeInteger"]}}
+{"datatype":"negativeInteger","literal":"-9223372036854775808","valid":true,"canonical":"-9223372036854775808","tests":{"xerces-c":["XSValueTest.cpp:1643 negativeInteger","XSValueTest.cpp:1679 negativeInteger","XSValueTest.cpp:1715 negativeInteger"]}}
+{"datatype":"negativeInteger","literal":"-9223372036854775809","valid":true,"canonical":"-9223372036854775809","tests":{"xerces-c":["XSValueTest.cpp:1644 negativeInteger","XSValueTest.cpp:1716 negativeInteger"]}}
+{"datatype":"negativeInteger","literal":"0","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1641 negativeInteger"]}}
+{"datatype":"negativeInteger","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1648 negativeInteger"]}}
+{"datatype":"negativeInteger","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1647 negativeInteger"]}}
+{"datatype":"long","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:1855 long"]}}
+{"datatype":"long","literal":"+9223372036854775807","valid":true,"canonical":"9223372036854775807","tests":{"xerces-c":["XSValueTest.cpp:1779 long","XSValueTest.cpp:1819 long","XSValueTest.cpp:1858 long"]}}
+{"datatype":"long","literal":"+9223372036854775808","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1783 long"]}}
+{"datatype":"long","literal":"-9223372036854775808","valid":true,"canonical":"-9223372036854775808","tests":{"xerces-c":["XSValueTest.cpp:1780 long","XSValueTest.cpp:1820 long","XSValueTest.cpp:1859 long"]}}
+{"datatype":"long","literal":"-9223372036854775809","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1784 long"]}}
+{"datatype":"long","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:1856 long"]}}
+{"datatype":"long","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1778 long","XSValueTest.cpp:1817 long"]}}
+{"datatype":"long","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1788 long"]}}
+{"datatype":"long","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1787 long"]}}
+{"datatype":"int","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2005 int"]}}
+{"datatype":"int","literal":"+2147483647","valid":true,"canonical":"2147483647","tests":{"xerces-c":["XSValueTest.cpp:1929 int","XSValueTest.cpp:1969 int","XSValueTest.cpp:2008 int"]}}
+{"datatype":"int","literal":"+2147483648","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1933 int"]}}
+{"datatype":"int","literal":"-2147483648","valid":true,"canonical":"-2147483648","tests":{"xerces-c":["XSValueTest.cpp:1930 int","XSValueTest.cpp:1970 int","XSValueTest.cpp:2009 int"]}}
+{"datatype":"int","literal":"-2147483649","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1934 int"]}}
+{"datatype":"int","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2006 int"]}}
+{"datatype":"int","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:1928 int","XSValueTest.cpp:1967 int"]}}
+{"datatype":"int","literal":"1234.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1937 int"]}}
+{"datatype":"int","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:1938 int"]}}
+{"datatype":"short","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2159 short"]}}
+{"datatype":"short","literal":"+32767","valid":true,"canonical":"32767","tests":{"xerces-c":["XSValueTest.cpp:2083 short","XSValueTest.cpp:2123 short","XSValueTest.cpp:2162 short"]}}
+{"datatype":"short","literal":"+32768","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2087 short"]}}
+{"datatype":"short","literal":"-32768","valid":true,"canonical":"-32768","tests":{"xerces-c":["XSValueTest.cpp:2084 short","XSValueTest.cpp:2124 short","XSValueTest.cpp:2163 short"]}}
+{"datatype":"short","literal":"-32769","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2088 short"]}}
+{"datatype":"short","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2160 short"]}}
+{"datatype":"short","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2082 short","XSValueTest.cpp:2121 short"]}}
+{"datatype":"short","literal":"1234.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2091 short"]}}
+{"datatype":"short","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2092 short"]}}
+{"datatype":"byte","literal":"+123","valid":true,"canonical":"123","tests":{"xerces-c":["XSValueTest.cpp:2313 byte"]}}
+{"datatype":"byte","literal":"+127","valid":true,"canonical":"127","tests":{"xerces-c":["XSValueTest.cpp:2237 byte","XSValueTest.cpp:2277 byte","XSValueTest.cpp:2316 byte"]}}
+{"datatype":"byte","literal":"+128","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2241 byte"]}}
+{"datatype":"byte","literal":"-128","valid":true,"canonical":"-128","tests":{"xerces-c":["XSValueTest.cpp:2238 byte","XSValueTest.cpp:2278 byte","XSValueTest.cpp:2317 byte"]}}
+{"datatype":"byte","literal":"-129","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2242 byte"]}}
+{"datatype":"byte","literal":"000123","valid":true,"canonical":"123","tests":{"xerces-c":["XSValueTest.cpp:2314 byte"]}}
+{"datatype":"byte","literal":"12","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2236 byte","XSValueTest.cpp:2275 byte"]}}
+{"datatype":"byte","literal":"1234.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2245 byte"]}}
+{"datatype":"byte","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2246 byte"]}}
+{"datatype":"nonNegativeInteger","literal":"+00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2458 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"+18446744073709551615","valid":true,"canonical":"18446744073709551615","tests":{"xerces-c":["XSValueTest.cpp:2387 nonNegativeInteger","XSValueTest.cpp:2423 nonNegativeInteger","XSValueTest.cpp:2460 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"+18446744073709551616","valid":true,"canonical":"18446744073709551616","tests":{"xerces-c":["XSValueTest.cpp:2388 nonNegativeInteger","XSValueTest.cpp:2461 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"-1","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2385 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"0","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:2457 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2384 nonNegativeInteger","XSValueTest.cpp:2421 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2392 nonNegativeInteger"]}}
+{"datatype":"nonNegativeInteger","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2391 nonNegativeInteger"]}}
+{"datatype":"unsignedLong","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2602 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"+18446744073709551615","valid":true,"canonical":"18446744073709551615","tests":{"xerces-c":["XSValueTest.cpp:2526 unsignedLong","XSValueTest.cpp:2566 unsignedLong","XSValueTest.cpp:2605 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"+18446744073709551616","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2530 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"-1","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2531 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"0","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:2527 unsignedLong","XSValueTest.cpp:2567 unsignedLong","XSValueTest.cpp:2606 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2603 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2525 unsignedLong","XSValueTest.cpp:2564 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2535 unsignedLong"]}}
+{"datatype":"unsignedLong","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2534 unsignedLong"]}}
+{"datatype":"unsignedInt","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2752 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"+4294967295","valid":true,"canonical":"4294967295","tests":{"xerces-c":["XSValueTest.cpp:2676 unsignedInt","XSValueTest.cpp:2716 unsignedInt","XSValueTest.cpp:2755 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"-1","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2681 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"0","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:2677 unsignedInt","XSValueTest.cpp:2717 unsignedInt","XSValueTest.cpp:2756 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2753 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2675 unsignedInt","XSValueTest.cpp:2714 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2685 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2684 unsignedInt"]}}
+{"datatype":"unsignedInt","literal":"4294967296","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2680 unsignedInt"]}}
+{"datatype":"unsignedShort","literal":"+12345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2902 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"+65535","valid":true,"canonical":"65535","tests":{"xerces-c":["XSValueTest.cpp:2826 unsignedShort","XSValueTest.cpp:2866 unsignedShort","XSValueTest.cpp:2905 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"+65536","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2830 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"-1","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2831 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"0","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:2827 unsignedShort","XSValueTest.cpp:2867 unsignedShort","XSValueTest.cpp:2906 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:2903 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2825 unsignedShort","XSValueTest.cpp:2864 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2835 unsignedShort"]}}
+{"datatype":"unsignedShort","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2834 unsignedShort"]}}
+{"datatype":"unsignedByte","literal":"+123","valid":true,"canonical":"123","tests":{"xerces-c":["XSValueTest.cpp:3052 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"+255","valid":true,"canonical":"255","tests":{"xerces-c":["XSValueTest.cpp:2976 unsignedByte","XSValueTest.cpp:3016 unsignedByte","XSValueTest.cpp:3055 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"+256","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2980 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"-1","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2981 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"0","valid":true,"canonical":"0","tests":{"xerces-c":["XSValueTest.cpp:2977 unsignedByte","XSValueTest.cpp:3017 unsignedByte","XSValueTest.cpp:3056 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"000123","valid":true,"canonical":"123","tests":{"xerces-c":["XSValueTest.cpp:3053 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"123","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:2975 unsignedByte","XSValueTest.cpp:3014 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2985 unsignedByte"]}}
+{"datatype":"unsignedByte","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:2984 unsignedByte"]}}
+{"datatype":"positiveInteger","literal":"+00012345","valid":true,"canonical":"12345","tests":{"xerces-c":["XSValueTest.cpp:3196 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"+1","valid":true,"canonical":"1","tests":{"xerces-c":["XSValueTest.cpp:3195 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"+18446744073709551615","valid":true,"canonical":"18446744073709551615","tests":{"xerces-c":["XSValueTest.cpp:3125 positiveInteger","XSValueTest.cpp:3161 positiveInteger","XSValueTest.cpp:3198 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"+18446744073709551616","valid":true,"canonical":"18446744073709551616","tests":{"xerces-c":["XSValueTest.cpp:3126 positiveInteger","XSValueTest.cpp:3199 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"0","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3123 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"1234","valid":true,"tests":{"xerces-c":["XSValueTest.cpp:3122 positiveInteger","XSValueTest.cpp:3159 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"1234b56","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3130 positiveInteger"]}}
+{"datatype":"positiveInteger","literal":"12b34.456","valid":false,"tests":{"xerces-c":["XSValueTest.cpp:3129 positiveInteger"]}}

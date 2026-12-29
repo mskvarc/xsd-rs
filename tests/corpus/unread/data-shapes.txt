@@ -1,0 +1,293 @@
+data-shapes-test-suite/complex/personexample	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/complex/shacl-shacl	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/misc/deactivated-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/misc/deactivated-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/misc/message-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/misc/severity-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/misc/severity-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/and-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/and-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/class-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/class-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/class-003	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/closed-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/closed-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/datatype-002[1]	a datatype that is not one of XSD, or a list of several
+data-shapes-test-suite/node/datatype-002[2]	a datatype that is not one of XSD, or a list of several
+data-shapes-test-suite/node/disjoint-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/equals-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/hasValue-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/in-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/languageIn-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/maxExclusive-001[5]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+data-shapes-test-suite/node/maxInclusive-001[5]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+data-shapes-test-suite/node/maxLength-001[1]	maxLength does not apply to integer, so there is no such datatype
+data-shapes-test-suite/node/maxLength-001[2]	maxLength does not apply to integer, so there is no such datatype
+data-shapes-test-suite/node/maxLength-001[3]	maxLength does not apply to integer, so there is no such datatype
+data-shapes-test-suite/node/maxLength-001[4]	maxLength does not apply to date, so there is no such datatype
+data-shapes-test-suite/node/minExclusive-001[5]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+data-shapes-test-suite/node/minLength-001[1]	minLength does not apply to integer, so there is no such datatype
+data-shapes-test-suite/node/minLength-001[2]	minLength does not apply to integer, so there is no such datatype
+data-shapes-test-suite/node/minLength-001[3]	minLength does not apply to integer, so there is no such datatype
+data-shapes-test-suite/node/minLength-001[4]	minLength does not apply to date, so there is no such datatype
+data-shapes-test-suite/node/node-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/nodeKind-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/not-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/not-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/or-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/pattern-002[1]	a pattern with flags
+data-shapes-test-suite/node/pattern-002[2]	a pattern with flags
+data-shapes-test-suite/node/pattern-002[3]	a pattern with flags
+data-shapes-test-suite/node/qualified-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/xone-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/node/xone-duplicate	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-alternative-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-complex-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-complex-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-inverse-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-oneOrMore-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-sequence-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-sequence-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-sequence-duplicate-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-strange-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-strange-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-unused-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-zeroOrMore-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/path/path-zeroOrOne-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/and-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/class-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/datatype-001[1]	the literal has another datatype than the shape
+data-shapes-test-suite/property/datatype-001[3]	the literal has another datatype than the shape
+data-shapes-test-suite/property/datatype-002[1]	the literal has another datatype than the shape
+data-shapes-test-suite/property/datatype-003[1]	a datatype that is not one of XSD, or a list of several
+data-shapes-test-suite/property/datatype-003[2]	a datatype that is not one of XSD, or a list of several
+data-shapes-test-suite/property/datatype-003[3]	a datatype that is not one of XSD, or a list of several
+data-shapes-test-suite/property/datatype-ill-formed[2]	the literal has another datatype than the shape
+data-shapes-test-suite/property/disjoint-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/equals-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/hasValue-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/in-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/languageIn-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/lessThan-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/lessThan-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/lessThanOrEquals-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/maxCount-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/maxCount-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/maxExclusive-001[3]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+data-shapes-test-suite/property/maxInclusive-001[2]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+data-shapes-test-suite/property/minCount-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/minCount-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/minExclusive-002[1]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+data-shapes-test-suite/property/node-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/node-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/nodeKind-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/not-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/or-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/or-datatypes-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/pattern-001[1]	a pattern that matches a part of the text
+data-shapes-test-suite/property/pattern-001[2]	a pattern that matches a part of the text
+data-shapes-test-suite/property/pattern-001[3]	a pattern that matches a part of the text
+data-shapes-test-suite/property/pattern-001[4]	a pattern that matches a part of the text
+data-shapes-test-suite/property/pattern-002[1]	a pattern with flags
+data-shapes-test-suite/property/pattern-002[2]	a pattern with flags
+data-shapes-test-suite/property/pattern-002[3]	a pattern with flags
+data-shapes-test-suite/property/pattern-002[4]	a pattern with flags
+data-shapes-test-suite/property/property-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/qualifiedMinCountDisjoint-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/qualifiedValueShape-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/qualifiedValueShapesDisjoint-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/uniqueLang-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/property/uniqueLang-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/multipleTargets-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/targetClass-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/targetClassImplicit-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/targetNode-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/targetObjectsOf-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/targetSubjectsOf-001	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/targets/targetSubjectsOf-002	a test of another constraint than a datatype or a facet
+data-shapes-test-suite/validation-reports/shared	a test of another constraint than a datatype or a facet
+shacl12-test-suite/complex/personexample	a test of another constraint than a datatype or a facet
+shacl12-test-suite/complex/shacl-shacl	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-004	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-005	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-006	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-007	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-008	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-009	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-010	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/condition-011	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/deactivated-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/deactivated-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/deactivated-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/deactivated-004	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/message-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/message-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/message-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/severity-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/severity-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/severity-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/severity-004	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/severity-005	a test of another constraint than a datatype or a facet
+shacl12-test-suite/misc/severity-006	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/and-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/and-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/class-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/class-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/class-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/closed-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/closed-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/closed-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/closed-004	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/closed-005	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/datatype-002[1]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/node/datatype-002[2]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/node/datatype-003[1]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/node/datatype-003[2]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/node/disjoint-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/equals-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/hasValue-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/in-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/in-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/in-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/in-004	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/languageIn-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/maxExclusive-001[5]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+shacl12-test-suite/node/maxInclusive-001[5]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+shacl12-test-suite/node/maxLength-001[1]	maxLength does not apply to integer, so there is no such datatype
+shacl12-test-suite/node/maxLength-001[2]	maxLength does not apply to integer, so there is no such datatype
+shacl12-test-suite/node/maxLength-001[3]	maxLength does not apply to integer, so there is no such datatype
+shacl12-test-suite/node/maxLength-001[4]	maxLength does not apply to date, so there is no such datatype
+shacl12-test-suite/node/maxListLength-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/memberShape-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/minExclusive-001[5]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+shacl12-test-suite/node/minLength-001[1]	minLength does not apply to integer, so there is no such datatype
+shacl12-test-suite/node/minLength-001[2]	minLength does not apply to integer, so there is no such datatype
+shacl12-test-suite/node/minLength-001[3]	minLength does not apply to integer, so there is no such datatype
+shacl12-test-suite/node/minLength-001[4]	minLength does not apply to date, so there is no such datatype
+shacl12-test-suite/node/minListLength-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/node-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/nodeKind-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/nodeKind-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/not-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/not-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/or-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/pattern-002[1]	a pattern with flags
+shacl12-test-suite/node/pattern-002[2]	a pattern with flags
+shacl12-test-suite/node/pattern-002[3]	a pattern with flags
+shacl12-test-suite/node/qualified-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/rootClass-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/subsetOf-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueMembers-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueValuesFor-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueValuesFor-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueValuesFor-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueValuesFor-004	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueValuesFor-005	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/uniqueValuesFor-006	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/xone-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/xone-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/xone-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/node/xone-duplicate	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-alternative-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-complex-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-complex-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-inverse-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-oneOrMore-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-oneOrMore-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-sequence-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-sequence-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-sequence-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-sequence-duplicate-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-unused-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-zeroOrMore-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-zeroOrMore-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/path/path-zeroOrOne-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/and-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/class-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/class-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/closed-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/datatype-001[1]	the literal has another datatype than the shape
+shacl12-test-suite/property/datatype-001[3]	the literal has another datatype than the shape
+shacl12-test-suite/property/datatype-002[1]	the literal has another datatype than the shape
+shacl12-test-suite/property/datatype-003[1]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/property/datatype-003[2]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/property/datatype-003[3]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/property/datatype-004[1]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/property/datatype-004[2]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/property/datatype-004[3]	a datatype that is not one of XSD, or a list of several
+shacl12-test-suite/property/datatype-ill-formed[2]	the literal has another datatype than the shape
+shacl12-test-suite/property/defaultValue-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/disjoint-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/disjoint-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/equals-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/equals-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/hasValue-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/in-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/languageIn-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/lessThan-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/lessThan-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/lessThan-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/lessThanOrEquals-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/lessThanOrEquals-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/maxCount-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/maxCount-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/maxExclusive-001[3]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+shacl12-test-suite/property/maxInclusive-001[2]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+shacl12-test-suite/property/maxListLength-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/memberShape-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/minCount-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/minCount-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/minExclusive-002[1]	the literal and the limit have different datatypes, which SPARQL compares after a conversion
+shacl12-test-suite/property/minListLength-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/node-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/node-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/node-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/nodeKind-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/nodeKind-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/not-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/or-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/or-datatypes-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/pattern-001[1]	a pattern that matches a part of the text
+shacl12-test-suite/property/pattern-001[2]	a pattern that matches a part of the text
+shacl12-test-suite/property/pattern-001[3]	a pattern that matches a part of the text
+shacl12-test-suite/property/pattern-001[4]	a pattern that matches a part of the text
+shacl12-test-suite/property/pattern-002[1]	a pattern with flags
+shacl12-test-suite/property/pattern-002[2]	a pattern with flags
+shacl12-test-suite/property/pattern-002[3]	a pattern with flags
+shacl12-test-suite/property/pattern-002[4]	a pattern with flags
+shacl12-test-suite/property/property-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/qualifiedMaxCount-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/qualifiedMinCountDisjoint-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/qualifiedValueShape-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/qualifiedValueShapesDisjoint-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/reifierShape-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/reifierShape-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/reifierShape-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/rootClass-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/singleLine-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/someValue-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/someValue-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/subsetOf-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/subsetOf-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/uniqueLang-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/uniqueLang-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/uniqueLang-003	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/uniqueMembers-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/property/values-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/multipleTargets-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/shape-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetClass-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetClass-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetClassImplicit-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetClassImplicit-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetNode-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetObjectsOf-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetSubjectsOf-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetSubjectsOf-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/targets/targetWhere-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/validation-reports/conformance-disallows-001	a test of another constraint than a datatype or a facet
+shacl12-test-suite/validation-reports/conformance-disallows-002	a test of another constraint than a datatype or a facet
+shacl12-test-suite/validation-reports/shared	a test of another constraint than a datatype or a facet

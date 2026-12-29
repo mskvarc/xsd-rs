@@ -1,0 +1,64 @@
+index-test.ts:20	no datatype of XSD
+index-test.ts:25	no datatype of XSD
+index-test.ts:30	no datatype of XSD
+index-test.ts:35	read without validation
+index-test.ts:40	read without validation
+index-test.ts:45	read without validation
+index-test.ts:50	read without validation
+index-test.ts:55	read without validation
+index-test.ts:60	read without validation
+index-test.ts:65	read without validation
+index-test.ts:70	read without validation
+index-test.ts:75	no datatype of XSD
+index-test.ts:80	read without validation
+index-test.ts:85	read without validation
+index-test.ts:90	read without validation
+index-test.ts:97	read without validation
+index-test.ts:102	read without validation
+index-test.ts:107	read without validation
+index-test.ts:112	read without validation
+index-test.ts:122	read without validation
+index-test.ts:129	read without validation
+index-test.ts:144	read without validation
+index-test.ts:149	read without validation
+index-test.ts:159	read without validation
+index-test.ts:164	read without validation
+index-test.ts:169	read without validation
+index-test.ts:174	read without validation
+index-test.ts:179	read without validation
+index-test.ts:184	read without validation
+index-test.ts:189	read without validation
+index-test.ts:194	read without validation
+index-test.ts:199	read without validation
+index-test.ts:204	read without validation
+index-test.ts:209	read without validation
+index-test.ts:214	read without validation
+index-test.ts:219	read without validation
+index-test.ts:224	read without validation
+index-test.ts:231	read without validation
+index-test.ts:241	read without validation
+index-test.ts:246	read without validation
+index-test.ts:251	read without validation
+index-test.ts:257	read without validation
+index-test.ts:263	read without validation
+index-test.ts:268	read without validation
+index-test.ts:274	read without validation
+index-test.ts:280	read without validation
+index-test.ts:285	read without validation
+index-test.ts:290	read without validation
+index-test.ts:300	read without validation
+index-test.ts:307	read without validation
+index-test.ts:328	read without validation
+index-test.ts:344	read without validation
+index-test.ts:360	read without validation
+index-test.ts:376	read without validation
+index-test.ts:392	read without validation
+index-test.ts:413	no datatype of XSD
+index-test.ts:418	no datatype of XSD
+index-test.ts:423	no datatype of XSD
+index-test.ts:428	no datatype of XSD
+index-test.ts:445	no datatype of XSD
+index-test.ts:457	no datatype of XSD
+index-test.ts:489	no datatype of XSD
+index-test.ts:521	no datatype of XSD
+index-test.ts:614	read without validation

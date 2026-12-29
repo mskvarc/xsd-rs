@@ -1,0 +1,29 @@
+TestLocalDate.java:2000	a form of ISO 8601 that XSD does not have
+TestLocalDate.java:2002	a form of ISO 8601 that XSD does not have
+TestLocalDate.java (216 rows)	about values that are made from numbers, and what Java does with them
+TestLocalDate.java (8 rows)	in a function that is called with the texts of a table
+TestLocalDate.java (7 rows)	an argument is missing
+TestLocalDate.java (1 row)	a text in a format of its own
+TestLocalTime.java:2218	a form of ISO 8601 that XSD does not have
+TestLocalTime.java:2219	a form of ISO 8601 that XSD does not have
+TestLocalTime.java:2220	a form of ISO 8601 that XSD does not have
+TestLocalTime.java:2221	a form of ISO 8601 that XSD does not have
+TestLocalTime.java:2222	a form of ISO 8601 that XSD does not have
+TestLocalTime.java:2223	a form of ISO 8601 that XSD does not have
+TestLocalTime.java (221 rows)	about values that are made from numbers, and what Java does with them
+TestLocalTime.java (5 rows)	in a function that is called with the texts of a table
+TestLocalTime.java (8 rows)	an argument is missing
+TestLocalTime.java (1 row)	a text in a format of its own
+TestOffsetTime.java (221 rows)	about values that are made from numbers, and what Java does with them
+TestOffsetTime.java (3 rows)	in a function that is called with the texts of a table
+TestOffsetTime.java (1 row)	a text in a format of its own
+TestOffsetTime.java (5 rows)	an argument is missing
+TestLocalDateTime.java:2975	a form of ISO 8601 that XSD does not have
+TestLocalDateTime.java (205 rows)	about values that are made from numbers, and what Java does with them
+TestLocalDateTime.java (5 rows)	in a function that is called with the texts of a table
+TestLocalDateTime.java (6 rows)	an argument is missing
+TestLocalDateTime.java (1 row)	a text in a format of its own
+TestOffsetDateTime.java (244 rows)	about values that are made from numbers, and what Java does with them
+TestOffsetDateTime.java (1 row)	in a function that is called with the texts of a table
+TestOffsetDateTime.java (4 rows)	an argument is missing
+TestOffsetDateTime.java (1 row)	a text in a format of its own

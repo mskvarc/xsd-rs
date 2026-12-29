@@ -1,0 +1,139 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_PROFILE_DEV_DEBUG: line-tables-only
+  CARGO_PROFILE_TEST_DEBUG: line-tables-only
+
+# A Dependabot pull request runs the quick check in check.yaml instead.
+jobs:
+  test:
+    name: cargo test (${{ matrix.name }})
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The kernels and the binary codecs choose their vector instructions by architecture.
+        include:
+          - name: x86_64
+            runs-on: ubuntu-24.04
+          - name: aarch64
+            runs-on: ubuntu-24.04-arm
+          - name: macos
+            runs-on: macos-15
+          - name: windows
+            runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: ${{ matrix.name }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # Library, integration and doc tests; doc tests keep every rustdoc example compiling. Without --no-fail-fast the first
+      # test program that fails hides the failures of the ones behind it.
+      - run: cargo test --all-features --no-fail-fast --locked
+      # `cargo test` only builds the examples. They check their results with assertions, so they have to run.
+      - name: Run the examples
+        run: |
+          for example in examples/*.rs; do
+            cargo run --all-features --locked --example "$(basename "$example" .rs)"
+          done
+      - run: cargo test --no-default-features --no-fail-fast --locked
+      # Makes every call of the benchmarks once and measures nothing.
+      - run: cargo test --all-features --locked --bench cost
+
+  cross:
+    name: cargo test (${{ matrix.name }})
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        # i686 has a 32-bit `usize`, and s390x is big-endian. An emulator runs s390x, and without optimization the searches
+        # that use up their steps take longer there than their test allows. The debug assertions stay on. The emulated tests
+        # take several times as long as the others, so three jobs share them. The two patterns together match every file.
+        include:
+          - name: i686
+            target: i686-unknown-linux-gnu
+            opt-level: 0
+            tests: --lib --tests
+          - name: s390x, library
+            target: s390x-unknown-linux-gnu
+            opt-level: 2
+            tests: --lib
+          - name: s390x, properties
+            target: s390x-unknown-linux-gnu
+            opt-level: 2
+            tests: --test 'p*'
+          - name: s390x, other tests
+            target: s390x-unknown-linux-gnu
+            opt-level: 2
+            tests: --test '[!p]*'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: taiki-e/setup-cross-toolchain-action@be8cad6b026df20e8391bf21ae06f34a569cf34a # v1
+        with:
+          target: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: ${{ matrix.name }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo test --all-features ${{ matrix.tests }} --no-fail-fast --locked
+        env:
+          CARGO_PROFILE_DEV_OPT_LEVEL: ${{ matrix.opt-level }}
+
+  suites:
+    name: cargo test (W3C suites)
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      XSD_CORPUS: /tmp/corpus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # The key has no fallback, because fetch.sh does not replace a source whose pin changed.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.XSD_CORPUS }}
+          key: corpus-${{ hashFiles('tests/corpus/fetch.sha256') }}
+      - run: tests/corpus/fetch.sh "${XSD_CORPUS}"
+      - name: W3C schema test suite
+        run: cargo test --release --all-features --locked --test suites
+      # Nothing public matches a text with a pattern alone, so the patterns of the schema test suite are a unit test.
+      - name: W3C schema test suite, regular expressions
+        run: |
+          cargo test --release --all-features --locked --lib regular_expression::tests | tee "${RUNNER_TEMP}/patterns.txt"
+          grep -q '^test result: ok\. [1-9]' "${RUNNER_TEMP}/patterns.txt"
+      # The evaluator is private, so its suite is a unit test. A filter that matches no test passes as well, so the
+      # output has to show that tests ran, here and above.
+      - name: W3C XPath test suite
+        run: |
+          cargo test --release --all-features --locked --lib xpath::tests::qt3 | tee "${RUNNER_TEMP}/qt3.txt"
+          grep -q '^test result: ok\. [1-9]' "${RUNNER_TEMP}/qt3.txt"

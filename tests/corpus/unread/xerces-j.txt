@@ -1,0 +1,13 @@
+DateDVTest.java (3 rows)	in a function that is called with a literal
+XMLGregorianCalendarTest.java:62	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:89	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:90	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:91	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:94	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:95	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:96	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java:102	no fixed text, or a comparison of hashes alone
+XMLGregorianCalendarTest.java (6 rows)	asks for a part of a value
+XMLGregorianCalendarTest.java (2 rows)	in a function that is called with a literal
+XMLGregorianCalendarTest.java (3 rows)	asks for the hash of a value
+XMLGregorianCalendarTest.java (1 row)	compares objects of Java

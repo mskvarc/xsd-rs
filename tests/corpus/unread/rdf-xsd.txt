@@ -1,0 +1,10 @@
+duration_spec.rb:556	says that one value is not less, which leaves three relations
+duration_spec.rb:558	says that one value is not less, which leaves three relations
+duration_spec.rb:592	says that one value is not less, which leaves three relations
+duration_spec.rb:876	says that one value is not less, which leaves three relations
+duration_spec.rb:898	says that one value is not less, which leaves three relations
+duration_spec.rb (35 rows)	a value that is made from numbers
+duration_spec.rb (110 rows)	asks for a part of a value, or for the result of an operation
+numeric_spec.rb (12 rows)	the class that belongs to a datatype
+numeric_spec.rb (64 rows)	the datatype of a sum or a product
+numeric_spec.rb (3 rows)	asks for a part of a value, or for the result of an operation

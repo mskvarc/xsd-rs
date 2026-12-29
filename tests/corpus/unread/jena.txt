@@ -1,0 +1,476 @@
+TestTypedLiterals.java:81	compares terms or objects of Java and not their values
+TestTypedLiterals.java:82	compares terms or objects of Java and not their values
+TestTypedLiterals.java:83	compares terms or objects of Java and not their values
+TestTypedLiterals.java:86	compares values that are not made from a text or a number
+TestTypedLiterals.java:87	compares values that are not made from a text or a number
+TestTypedLiterals.java:88	compares values that are not made from a text or a number
+TestTypedLiterals.java:93	asks whether a call before it was refused
+TestTypedLiterals.java:95	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:105	asks whether a call before it was refused
+TestTypedLiterals.java:111	asks for the text that a value was made from
+TestTypedLiterals.java:127	compares terms or objects of Java and not their values
+TestTypedLiterals.java:128	compares terms or objects of Java and not their values
+TestTypedLiterals.java:131	compares values that are not made from a text or a number
+TestTypedLiterals.java:134	asks which datatype or which form a value has
+TestTypedLiterals.java:135	asks which datatype or which form a value has
+TestTypedLiterals.java:137	asks which datatype or which form a value has
+TestTypedLiterals.java:138	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:139	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:142	asks whether a call before it was refused
+TestTypedLiterals.java:150	about texts with a language tag
+TestTypedLiterals.java:151	about texts with a language tag
+TestTypedLiterals.java:158	about texts with a language tag
+TestTypedLiterals.java:160	asks which datatype or which form a value has
+TestTypedLiterals.java:176	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:177	asks which datatype or which form a value has
+TestTypedLiterals.java:178	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:179	asks which datatype or which form a value has
+TestTypedLiterals.java:180	asks which datatype or which form a value has
+TestTypedLiterals.java:193	asks which datatype or which form a value has
+TestTypedLiterals.java:194	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:195	asks which datatype or which form a value has
+TestTypedLiterals.java:196	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:197	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:198	asks which datatype or which form a value has
+TestTypedLiterals.java:278	asks which datatype or which form a value has
+TestTypedLiterals.java:283	asks which datatype or which form a value has
+TestTypedLiterals.java:320	asks whether a call before it was refused
+TestTypedLiterals.java:329	asks whether a call before it was refused
+TestTypedLiterals.java:337	compares terms or objects of Java and not their values
+TestTypedLiterals.java:355	compares values that are not made from a text or a number
+TestTypedLiterals.java:356	compares values that are not made from a text or a number
+TestTypedLiterals.java:357	compares values that are not made from a text or a number
+TestTypedLiterals.java:358	asks which datatype or which form a value has
+TestTypedLiterals.java:360	compares values that are not made from a text or a number
+TestTypedLiterals.java:361	compares values that are not made from a text or a number
+TestTypedLiterals.java:363	compares values that are not made from a text or a number
+TestTypedLiterals.java:364	compares values that are not made from a text or a number
+TestTypedLiterals.java:452	compares terms or objects of Java and not their values
+TestTypedLiterals.java:453	compares terms or objects of Java and not their values
+TestTypedLiterals.java:476	in a function that other tests call with their values
+TestTypedLiterals.java:477	in a function that other tests call with their values
+TestTypedLiterals.java:487	asks which datatype or which form a value has
+TestTypedLiterals.java:488	asks which datatype or which form a value has
+TestTypedLiterals.java:489	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:490	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:491	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:492	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:493	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:494	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:495	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:496	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:499	compares terms or objects of Java and not their values
+TestTypedLiterals.java:511	asks which datatype or which form a value has
+TestTypedLiterals.java:512	asks which datatype or which form a value has
+TestTypedLiterals.java:513	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:516	compares terms or objects of Java and not their values
+TestTypedLiterals.java:523	asks for the text that a value was made from
+TestTypedLiterals.java:541	asks which datatype or which form a value has
+TestTypedLiterals.java:542	asks which datatype or which form a value has
+TestTypedLiterals.java:543	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:544	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:545	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:546	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:547	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:548	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:563	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:564	compares terms or objects of Java and not their values
+TestTypedLiterals.java:565	compares terms or objects of Java and not their values
+TestTypedLiterals.java:572	compares terms or objects of Java and not their values
+TestTypedLiterals.java:574	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:575	compares terms or objects of Java and not their values
+TestTypedLiterals.java:584	asks for the text that a value was made from
+TestTypedLiterals.java:591	compares terms or objects of Java and not their values
+TestTypedLiterals.java:595	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:614	in a function that other tests call with their values
+TestTypedLiterals.java:615	in a function that other tests call with their values
+TestTypedLiterals.java:617	in a function that other tests call with their values
+TestTypedLiterals.java:618	in a function that other tests call with their values
+TestTypedLiterals.java:635	asks which datatype or which form a value has
+TestTypedLiterals.java:636	asks for the text that a value was made from
+TestTypedLiterals.java:649	asks whether a call before it was refused
+TestTypedLiterals.java:656	asks which datatype or which form a value has
+TestTypedLiterals.java:657	asks which datatype or which form a value has
+TestTypedLiterals.java:659	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:660	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:661	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:664	asks whether a call before it was refused
+TestTypedLiterals.java:672	asks which datatype or which form a value has
+TestTypedLiterals.java:673	asks which datatype or which form a value has
+TestTypedLiterals.java:675	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:676	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:677	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:680	asks whether a call before it was refused
+TestTypedLiterals.java:688	asks which datatype or which form a value has
+TestTypedLiterals.java:689	asks which datatype or which form a value has
+TestTypedLiterals.java:691	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:692	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:695	asks whether a call before it was refused
+TestTypedLiterals.java:704	asks which datatype or which form a value has
+TestTypedLiterals.java:705	asks which datatype or which form a value has
+TestTypedLiterals.java:707	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:710	asks whether a call before it was refused
+TestTypedLiterals.java:719	asks which datatype or which form a value has
+TestTypedLiterals.java:720	asks which datatype or which form a value has
+TestTypedLiterals.java:722	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:725	asks whether a call before it was refused
+TestTypedLiterals.java:734	asks which datatype or which form a value has
+TestTypedLiterals.java:735	asks which datatype or which form a value has
+TestTypedLiterals.java:737	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:738	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:741	asks whether a call before it was refused
+TestTypedLiterals.java:750	asks which datatype or which form a value has
+TestTypedLiterals.java:751	asks which datatype or which form a value has
+TestTypedLiterals.java:753	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:756	asks whether a call before it was refused
+TestTypedLiterals.java:768	asks which datatype or which form a value has
+TestTypedLiterals.java:769	asks which datatype or which form a value has
+TestTypedLiterals.java:770	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:790	asks which datatype or which form a value has
+TestTypedLiterals.java:791	asks which datatype or which form a value has
+TestTypedLiterals.java:792	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:799	asks which datatype or which form a value has
+TestTypedLiterals.java:800	asks which datatype or which form a value has
+TestTypedLiterals.java:801	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:819	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:820	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:838	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:852	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:858	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:859	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:864	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:869	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:874	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:877	compares terms or objects of Java and not their values
+TestTypedLiterals.java:878	compares terms or objects of Java and not their values
+TestTypedLiterals.java:879	compares terms or objects of Java and not their values
+TestTypedLiterals.java:880	compares terms or objects of Java and not their values
+TestTypedLiterals.java:885	compares terms or objects of Java and not their values
+TestTypedLiterals.java:886	compares terms or objects of Java and not their values
+TestTypedLiterals.java:887	compares terms or objects of Java and not their values
+TestTypedLiterals.java:888	compares terms or objects of Java and not their values
+TestTypedLiterals.java:895	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:901	a literal of another datatype than the one that is asked
+TestTypedLiterals.java:916	asks which datatype or which form a value has
+TestTypedLiterals.java:920	asks which datatype or which form a value has
+TestTypedLiterals.java:921	asks for the text that a value was made from
+TestTypedLiterals.java:929	asks which datatype or which form a value has
+TestTypedLiterals.java:931	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:932	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:933	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:941	asks which datatype or which form a value has
+TestTypedLiterals.java:942	asks for the text that a value was made from
+TestTypedLiterals.java:947	asks which datatype or which form a value has
+TestTypedLiterals.java:949	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:950	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:951	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:952	compares terms or objects of Java and not their values
+TestTypedLiterals.java:973	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:974	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:981	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:982	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:989	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:990	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:997	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:998	asks for a part of a value, or for a value that is made from an object of Java
+TestTypedLiterals.java:1035	compares terms or objects of Java and not their values
+TestTypedLiterals.java:1097	in a function that other tests call with their values
+TestTypedLiterals.java:1125	asks whether a call before it was refused
+TestTypedLiterals.java:1134	asks whether a call before it was refused
+TestTypedLiterals.java:1142	asks whether a call before it was refused
+TestTypedLiterals.java:1155	compares terms or objects of Java and not their values
+TestTypedLiterals.java:1156	compares terms or objects of Java and not their values
+TestTypedLiterals.java:1164	compares terms or objects of Java and not their values
+TestTypedLiterals.java:1165	compares terms or objects of Java and not their values
+TestTypedLiterals.java:1192	in a function that other tests call with their values
+TestTypedLiterals.java:1195	in a function that other tests call with their values
+TestTypedLiterals.java:1205	in a function that other tests call with their values
+TestTypedLiterals.java:1207	in a function that other tests call with their values
+TestTypedLiterals.java:1209	in a function that other tests call with their values
+TestTypedLiterals.java:1223	asks which datatype or which form a value has
+TestTypedLiterals.java:1231	in a function that other tests call with their values
+TestTypedLiterals.java:1238	in a function that other tests call with their values
+TestTypedLiterals.java:1245	in a function that other tests call with their values
+TestTypedLiterals.java:1255	in a function that other tests call with their values
+TestTypedLiterals.java:1266	in a function that other tests call with their values
+TestTypedLiterals.java:1267	in a function that other tests call with their values
+TestTypedLiterals.java:1268	in a function that other tests call with their values
+TestTypedLiterals.java:1276	in a function that other tests call with their values
+TestTypedLiterals.java:1295	in a function that other tests call with their values
+TestTypedLiterals.java:1298	in a function that other tests call with their values
+TestNodeValue.java:69	asks which datatype or which form a value has
+TestNodeValue.java:70	asks which datatype or which form a value has
+TestNodeValue.java:71	asks which datatype or which form a value has
+TestNodeValue.java:77	asks which datatype or which form a value has
+TestNodeValue.java:78	asks which datatype or which form a value has
+TestNodeValue.java:79	asks which datatype or which form a value has
+TestNodeValue.java:86	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:92	asks which datatype or which form a value has
+TestNodeValue.java:93	asks which datatype or which form a value has
+TestNodeValue.java:94	asks which datatype or which form a value has
+TestNodeValue.java:95	asks which datatype or which form a value has
+TestNodeValue.java:101	asks which datatype or which form a value has
+TestNodeValue.java:102	asks which datatype or which form a value has
+TestNodeValue.java:103	asks which datatype or which form a value has
+TestNodeValue.java:104	asks which datatype or which form a value has
+TestNodeValue.java:111	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:112	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:119	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:120	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:126	asks which datatype or which form a value has
+TestNodeValue.java:127	asks which datatype or which form a value has
+TestNodeValue.java:128	asks which datatype or which form a value has
+TestNodeValue.java:134	asks which datatype or which form a value has
+TestNodeValue.java:135	asks which datatype or which form a value has
+TestNodeValue.java:136	asks which datatype or which form a value has
+TestNodeValue.java:143	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:149	asks which datatype or which form a value has
+TestNodeValue.java:150	asks which datatype or which form a value has
+TestNodeValue.java:151	asks which datatype or which form a value has
+TestNodeValue.java:159	asks which datatype or which form a value has
+TestNodeValue.java:166	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:167	compares terms or objects of Java and not their values
+TestNodeValue.java:182	asks which datatype or which form a value has
+TestNodeValue.java:183	asks which datatype or which form a value has
+TestNodeValue.java:192	asks which datatype or which form a value has
+TestNodeValue.java:193	asks which datatype or which form a value has
+TestNodeValue.java:201	asks which datatype or which form a value has
+TestNodeValue.java:202	asks which datatype or which form a value has
+TestNodeValue.java:222	asks which datatype or which form a value has
+TestNodeValue.java:223	asks which datatype or which form a value has
+TestNodeValue.java:225	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:235	asks which datatype or which form a value has
+TestNodeValue.java:258	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:279	asks which datatype or which form a value has
+TestNodeValue.java:292	asks which datatype or which form a value has
+TestNodeValue.java:293	asks which datatype or which form a value has
+TestNodeValue.java:301	asks which datatype or which form a value has
+TestNodeValue.java:302	asks which datatype or which form a value has
+TestNodeValue.java:309	asks which datatype or which form a value has
+TestNodeValue.java:310	asks which datatype or which form a value has
+TestNodeValue.java:331	asks which datatype or which form a value has
+TestNodeValue.java:332	asks which datatype or which form a value has
+TestNodeValue.java:334	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:344	asks which datatype or which form a value has
+TestNodeValue.java:357	asks which datatype or which form a value has
+TestNodeValue.java:365	asks which datatype or which form a value has
+TestNodeValue.java:373	asks which datatype or which form a value has
+TestNodeValue.java:375	asks for the text that a value was made from
+TestNodeValue.java:381	asks which datatype or which form a value has
+TestNodeValue.java:382	asks which datatype or which form a value has
+TestNodeValue.java:383	asks which datatype or which form a value has
+TestNodeValue.java:385	asks for the text that a value was made from
+TestNodeValue.java:394	asks which datatype or which form a value has
+TestNodeValue.java:396	asks for the text that a value was made from
+TestNodeValue.java:405	asks which datatype or which form a value has
+TestNodeValue.java:414	asks which datatype or which form a value has
+TestNodeValue.java:423	asks which datatype or which form a value has
+TestNodeValue.java:433	asks which datatype or which form a value has
+TestNodeValue.java:434	asks which datatype or which form a value has
+TestNodeValue.java:437	asks for the text that a value was made from
+TestNodeValue.java:446	asks which datatype or which form a value has
+TestNodeValue.java:447	asks which datatype or which form a value has
+TestNodeValue.java:450	asks for the text that a value was made from
+TestNodeValue.java:460	asks which datatype or which form a value has
+TestNodeValue.java:463	asks for the text that a value was made from
+TestNodeValue.java:474	asks which datatype or which form a value has
+TestNodeValue.java:477	asks for the text that a value was made from
+TestNodeValue.java:486	asks which datatype or which form a value has
+TestNodeValue.java:489	asks for the text that a value was made from
+TestNodeValue.java:498	asks which datatype or which form a value has
+TestNodeValue.java:505	asks which datatype or which form a value has
+TestNodeValue.java:506	about the condition that a value stands for
+TestNodeValue.java:513	asks which datatype or which form a value has
+TestNodeValue.java:514	about the condition that a value stands for
+TestNodeValue.java:520	asks which datatype or which form a value has
+TestNodeValue.java:522	about the condition that a value stands for
+TestNodeValue.java:529	asks which datatype or which form a value has
+TestNodeValue.java:531	about the condition that a value stands for
+TestNodeValue.java:589	asks which datatype or which form a value has
+TestNodeValue.java:590	asks which datatype or which form a value has
+TestNodeValue.java:591	asks which datatype or which form a value has
+TestNodeValue.java:592	asks which datatype or which form a value has
+TestNodeValue.java:598	asks which datatype or which form a value has
+TestNodeValue.java:600	asks which datatype or which form a value has
+TestNodeValue.java:601	asks which datatype or which form a value has
+TestNodeValue.java:602	asks which datatype or which form a value has
+TestNodeValue.java:608	asks which datatype or which form a value has
+TestNodeValue.java:609	asks which datatype or which form a value has
+TestNodeValue.java:611	asks which datatype or which form a value has
+TestNodeValue.java:612	asks which datatype or which form a value has
+TestNodeValue.java:618	asks which datatype or which form a value has
+TestNodeValue.java:619	asks which datatype or which form a value has
+TestNodeValue.java:620	asks which datatype or which form a value has
+TestNodeValue.java:622	asks which datatype or which form a value has
+TestNodeValue.java:628	asks which datatype or which form a value has
+TestNodeValue.java:629	asks which datatype or which form a value has
+TestNodeValue.java:630	asks which datatype or which form a value has
+TestNodeValue.java:631	asks which datatype or which form a value has
+TestNodeValue.java:638	asks which datatype or which form a value has
+TestNodeValue.java:639	about texts with a language tag
+TestNodeValue.java:640	about texts with a language tag
+TestNodeValue.java:641	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:642	asks for the text that a value was made from
+TestNodeValue.java:647	asks which datatype or which form a value has
+TestNodeValue.java:648	about texts with a language tag
+TestNodeValue.java:649	about texts with a language tag
+TestNodeValue.java:650	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:651	asks for the text that a value was made from
+TestNodeValue.java:706	asks which datatype or which form a value has
+TestNodeValue.java:721	asks which datatype or which form a value has
+TestNodeValue.java:722	about the condition that a value stands for
+TestNodeValue.java:728	asks which datatype or which form a value has
+TestNodeValue.java:729	about the condition that a value stands for
+TestNodeValue.java:736	asks which datatype or which form a value has
+TestNodeValue.java:743	asks which datatype or which form a value has
+TestNodeValue.java:746	about the condition that a value stands for
+TestNodeValue.java:755	asks which datatype or which form a value has
+TestNodeValue.java:759	about the condition that a value stands for
+TestNodeValue.java:768	asks which datatype or which form a value has
+TestNodeValue.java:771	about the condition that a value stands for
+TestNodeValue.java:782	calculates with a value that is no literal of a datatype
+TestNodeValue.java:789	calculates with a value that is no literal of a datatype
+TestNodeValue.java:869	asks which datatype or which form a value has
+TestNodeValue.java:877	asks which datatype or which form a value has
+TestNodeValue.java:878	asks which datatype or which form a value has
+TestNodeValue.java:885	asks which datatype or which form a value has
+TestNodeValue.java:886	asks which datatype or which form a value has
+TestNodeValue.java:888	asks for the text that a value was made from
+TestNodeValue.java:895	asks which datatype or which form a value has
+TestNodeValue.java:899	asks for the text that a value was made from
+TestNodeValue.java:905	about texts with a language tag
+TestNodeValue.java:908	asks for the text that a value was made from
+TestNodeValue.java:934	about texts with a language tag
+TestNodeValue.java:960	about texts with a language tag
+TestNodeValue.java:986	about texts with a language tag
+TestNodeValue.java:1012	about texts with a language tag
+TestNodeValue.java:1109	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:1133	asks for a part of a value, or for a value that is made from an object of Java
+TestNodeValue.java:1157	double and float share no value, so the source converts one of them first
+TestNodeValue.java:1158	double and float share no value, so the source converts one of them first
+TestNodeValue.java:1170	compares values that are not made from a text or a number
+TestNodeValue.java:1179	compares values that are not made from a text or a number
+TestNodeValue.java:1181	compares terms or objects of Java and not their values
+TestNodeValue.java:1190	compares values that are not made from a text or a number
+TestNodeValue.java:1197	compares values that are not made from a text or a number
+TestNodeValue.java:1199	compares terms or objects of Java and not their values
+TestNodeValue.java:1208	about the order in which any two terms are sorted
+TestNodeValue.java:1209	about the order in which any two terms are sorted
+TestNodeValue.java:1218	about the order in which any two terms are sorted
+TestNodeValue.java:1219	about the order in which any two terms are sorted
+TestNodeValue.java:1227	about the order in which any two terms are sorted
+TestNodeValue.java:1228	about the order in which any two terms are sorted
+TestNodeValue.java:1235	compares terms or objects of Java and not their values
+TestNodeValue.java:1242	compares terms or objects of Java and not their values
+TestNodeValue.java:1249	compares terms or objects of Java and not their values
+TestNodeValue.java:1256	compares terms or objects of Java and not their values
+TestNodeValue.java:1263	compares terms or objects of Java and not their values
+TestNodeValue.java:1270	compares terms or objects of Java and not their values
+TestNodeValue.java:1277	compares terms or objects of Java and not their values
+TestNodeValue.java:1287	compares values that are not made from a text or a number
+TestNodeValue.java:1289	compares values that are not made from a text or a number
+TestNodeValue.java:1298	compares values that are not made from a text or a number
+TestNodeValue.java:1309	compares in a way that says no single relation
+TestNodeValue.java:1314	about a term that is no literal, or about a function
+TestNodeValue.java:1322	about a term that is no literal, or about a function
+TestNodeValue.java:1330	about a term that is no literal, or about a function
+TestNodeValue.java:1342	about a term that is no literal, or about a function
+TestXSDFuncOp.java:49	the source also gives the canonical form '0'
+TestXSDFuncOp.java:109	in a function that other tests call with their values
+TestXSDFuncOp.java:115	in a function that other tests call with their values
+TestXSDFuncOp.java:121	in a function that other tests call with their values
+TestXSDFuncOp.java:130	asks which datatype or which form a value has
+TestXSDFuncOp.java:139	asks which datatype or which form a value has
+TestXSDFuncOp.java:148	asks which datatype or which form a value has
+TestXSDFuncOp.java:158	asks which datatype or which form a value has
+TestXSDFuncOp.java:167	asks which datatype or which form a value has
+TestXSDFuncOp.java:176	asks which datatype or which form a value has
+TestXSDFuncOp.java:185	asks which datatype or which form a value has
+TestXSDFuncOp.java:194	asks which datatype or which form a value has
+TestXSDFuncOp.java:203	asks which datatype or which form a value has
+TestXSDFuncOp.java:212	asks which datatype or which form a value has
+TestXSDFuncOp.java:221	asks which datatype or which form a value has
+TestXSDFuncOp.java:230	asks which datatype or which form a value has
+TestXSDFuncOp.java:239	asks which datatype or which form a value has
+TestXSDFuncOp.java:248	asks which datatype or which form a value has
+TestXSDFuncOp.java:257	asks which datatype or which form a value has
+TestXSDFuncOp.java:266	asks which datatype or which form a value has
+TestXSDFuncOp.java:276	asks which datatype or which form a value has
+TestXSDFuncOp.java:294	in a function that other tests call with their values
+TestXSDFuncOp.java:296	in a function that other tests call with their values
+TestXSDFuncOp.java:310	rounds to the 24 digits of the source
+TestXSDFuncOp.java:311	asks for the result of an operation on values
+TestXSDFuncOp.java:316	asks for the result of an operation on values
+TestXSDFuncOp.java:323	asks for the result of an operation on values
+TestXSDFuncOp.java:330	asks for the result of an operation on values
+TestXSDFuncOp.java:345	asks which datatype or which form a value has
+TestXSDFuncOp.java:353	asks which datatype or which form a value has
+TestXSDFuncOp.java:375	asks which datatype or which form a value has
+TestXSDFuncOp.java:384	asks which datatype or which form a value has
+TestXSDFuncOp.java:393	asks which datatype or which form a value has
+TestXSDFuncOp.java:402	asks which datatype or which form a value has
+TestXSDFuncOp.java:506	asks whether a call before it was refused
+TestXSDFuncOp.java:510	about the order in which any two terms are sorted
+TestXSDFuncOp.java:519	compares terms or objects of Java and not their values
+TestXSDFuncOp.java:520	compares terms or objects of Java and not their values
+TestXSDFuncOp.java:526	compares values that are not made from a text or a number
+TestXSDFuncOp.java:598	about a term that is no literal, or about a function
+TestXSDFuncOp.java:602	about a term that is no literal, or about a function
+TestXSDFuncOp.java:606	about a term that is no literal, or about a function
+TestXSDFuncOp.java:610	about a term that is no literal, or about a function
+TestXSDFuncOp.java:614	compares in a way that says no single relation
+TestXSDFuncOp.java:635	compares values that are not made from a text or a number
+TestXSDFuncOp.java:636	compares values that are not made from a text or a number
+TestXSDFuncOp.java:638	compares values that are not made from a text or a number
+TestXSDFuncOp.java:646	compares values that are not made from a text or a number
+TestXSDFuncOp.java:647	compares values that are not made from a text or a number
+TestXSDFuncOp.java:649	compares values that are not made from a text or a number
+TestXSDFuncOp.java:700	asks whether a call before it was refused
+TestXSDFuncOp.java:705	asks whether a call before it was refused
+TestXSDFuncOp.java:733	asks whether a call before it was refused
+TestXSDFuncOp.java:738	asks whether a call before it was refused
+TestXSDFuncOp.java:752	about the order in which any two terms are sorted
+TestXSDFuncOp.java:761	about the order in which any two terms are sorted
+TestXSDFuncOp.java:770	about the order in which any two terms are sorted
+TestXSDFuncOp.java:778	about the order in which any two terms are sorted
+TestXSDFuncOp.java:823	in a function that other tests call with their values
+TestXSDFuncOp.java:827	in a function that other tests call with their values
+TestXSDFuncOp.java:839	in a function that other tests call with their values
+TestXSDFuncOp.java:862	asks which datatype or which form a value has
+TestXSDFuncOp.java:870	asks which datatype or which form a value has
+TestXSDFuncOp.java:878	asks which datatype or which form a value has
+TestXSDFuncOp.java:886	asks which datatype or which form a value has
+TestXSDFuncOp.java:894	asks which datatype or which form a value has
+TestXSDFuncOp.java:902	asks which datatype or which form a value has
+TestXSDFuncOp.java:910	asks which datatype or which form a value has
+TestXSDFuncOp.java:918	asks which datatype or which form a value has
+TestXSDFuncOp.java:926	asks which datatype or which form a value has
+TestXSDFuncOp.java:934	asks which datatype or which form a value has
+TestXSDFuncOp.java:942	asks which datatype or which form a value has
+TestXSDFuncOp.java:968	asks which datatype or which form a value has
+TestXSDFuncOp.java:976	asks which datatype or which form a value has
+TestXSDFuncOp.java:984	asks which datatype or which form a value has
+TestXSDFuncOp.java:1024	asks which datatype or which form a value has
+TestXSDFuncOp.java:1032	asks which datatype or which form a value has
+TestXSDFuncOp.java:1040	asks which datatype or which form a value has
+TestXSDFuncOp.java:1048	asks which datatype or which form a value has
+TestXSDFuncOp.java:1056	asks which datatype or which form a value has
+TestXSDFuncOp.java:1064	asks which datatype or which form a value has
+TestXSDFuncOp.java:1072	asks which datatype or which form a value has
+TestXSDFuncOp.java:1080	asks which datatype or which form a value has
+TestXSDFuncOp.java:1088	asks which datatype or which form a value has
+TestXSDFuncOp.java:1096	asks which datatype or which form a value has
+TestXSDFuncOp.java:1106	about a function that XPath 2.0 does not have
+TestXSDFuncOp.java:1107	about a function that XPath 2.0 does not have
+TestXSDFuncOp.java:1108	compares values that are not made from a text or a number
+TestXSDFuncOp.java:1109	compares values that are not made from a text or a number
+TestXSDFuncOp.java:1117	about a function that XPath 2.0 does not have
+TestXSDFuncOp.java:1118	compares values that are not made from a text or a number
+TestXSDFuncOp.java:1120	about a function that XPath 2.0 does not have
+TestXSDFuncOp.java:1145	in a function that other tests call with their values
+TestXSDFuncOp.java:1209	asks whether a call before it was refused
+TestXSDFuncOp.java:1212	about a term that is no literal, or about a function
+TestXSDFuncOp.java:1219	asks whether a call before it was refused
+TestXSDFuncOp.java:1222	about a term that is no literal, or about a function
+TestCastXSD.java:150	in a function that other tests call with their values
+TestCastXSD.java:157	in a function that other tests call with their values

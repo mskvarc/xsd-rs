@@ -1,0 +1,271 @@
+{"expression":"fn:abs(xs:decimal(\"-2\"))","result":[["decimal","2"]],"tests":{"jena":["TestXSDFuncOp.java:887","TestXSDFuncOp.java:888"]}}
+{"expression":"fn:abs(xs:decimal(\"2\"))","result":[["decimal","2"]],"tests":{"jena":["TestXSDFuncOp.java:879","TestXSDFuncOp.java:880"]}}
+{"expression":"fn:abs(xs:double(\"-2\"))","result":[["double","2"]],"tests":{"jena":["TestXSDFuncOp.java:919","TestXSDFuncOp.java:920"]}}
+{"expression":"fn:abs(xs:double(\"2\"))","result":[["double","2"]],"tests":{"jena":["TestXSDFuncOp.java:911","TestXSDFuncOp.java:912"]}}
+{"expression":"fn:abs(xs:float(\"-2\"))","result":[["float","2"]],"tests":{"jena":["TestXSDFuncOp.java:903","TestXSDFuncOp.java:904"]}}
+{"expression":"fn:abs(xs:float(\"2\"))","result":[["float","2"]],"tests":{"jena":["TestXSDFuncOp.java:895","TestXSDFuncOp.java:896"]}}
+{"expression":"fn:abs(xs:integer(\"-2\"))","result":[["integer","2"]],"tests":{"jena":["TestXSDFuncOp.java:871","TestXSDFuncOp.java:872"]}}
+{"expression":"fn:abs(xs:integer(\"2\"))","result":[["integer","2"]],"tests":{"jena":["TestXSDFuncOp.java:863","TestXSDFuncOp.java:864"]}}
+{"expression":"fn:boolean(fn:false())","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:730"]}}
+{"expression":"fn:boolean(fn:true())","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:723"]}}
+{"expression":"fn:boolean(xs:boolean(\"false\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:532"]}}
+{"expression":"fn:boolean(xs:boolean(\"true\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:523"]}}
+{"expression":"fn:boolean(xs:double(\"-0.0\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:800"]}}
+{"expression":"fn:boolean(xs:double(\"-INF\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:809"]}}
+{"expression":"fn:boolean(xs:double(\"0.01\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:798"]}}
+{"expression":"fn:boolean(xs:double(\"0.0\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:799"]}}
+{"expression":"fn:boolean(xs:double(\"1.7976931348623157E308\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:806"]}}
+{"expression":"fn:boolean(xs:double(\"2.2250738585072014E-308\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:804"]}}
+{"expression":"fn:boolean(xs:double(\"4.9E-324\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:805"]}}
+{"expression":"fn:boolean(xs:double(\"INF\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:808"]}}
+{"expression":"fn:boolean(xs:double(\"NaN\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:802","TestNodeValue.java:813"]}}
+{"expression":"fn:boolean(xs:float(\"-0.0\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:824"]}}
+{"expression":"fn:boolean(xs:float(\"-INF\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:833"]}}
+{"expression":"fn:boolean(xs:float(\"0.01\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:822"]}}
+{"expression":"fn:boolean(xs:float(\"0.0\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:823"]}}
+{"expression":"fn:boolean(xs:float(\"1.17549435E-38\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:828"]}}
+{"expression":"fn:boolean(xs:float(\"1.4E-45\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:829"]}}
+{"expression":"fn:boolean(xs:float(\"3.4028235E38\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:830"]}}
+{"expression":"fn:boolean(xs:float(\"INF\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:832"]}}
+{"expression":"fn:boolean(xs:float(\"NaN\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:826","TestNodeValue.java:837"]}}
+{"expression":"fn:boolean(xs:integer(\"0\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:749"]}}
+{"expression":"fn:boolean(xs:integer(\"1\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:737"]}}
+{"expression":"fn:boolean(xs:string(\"\"))","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:774"]}}
+{"expression":"fn:boolean(xs:string(\"xyz\"))","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:762"]}}
+{"expression":"fn:ceiling(xs:decimal(\"-3.6\"))","result":[["decimal","-3"]],"tests":{"jena":["TestXSDFuncOp.java:1033","TestXSDFuncOp.java:1034"]}}
+{"expression":"fn:ceiling(xs:decimal(\"2.6\"))","result":[["decimal","3"]],"tests":{"jena":["TestXSDFuncOp.java:1025","TestXSDFuncOp.java:1026"]}}
+{"expression":"fn:ceiling(xs:double(\"-3.6\"))","result":[["double","-3"]],"tests":{"jena":["TestXSDFuncOp.java:1049","TestXSDFuncOp.java:1050"]}}
+{"expression":"fn:ceiling(xs:double(\"2.6\"))","result":[["double","3"]],"tests":{"jena":["TestXSDFuncOp.java:1041","TestXSDFuncOp.java:1042"]}}
+{"expression":"fn:ceiling(xs:integer(\"3\"))","result":[["integer","3"]],"tests":{"jena":["TestXSDFuncOp.java:1057","TestXSDFuncOp.java:1058"]}}
+{"expression":"fn:floor(xs:decimal(\"-3.6\"))","result":[["decimal","-4"]],"tests":{"jena":["TestXSDFuncOp.java:1073","TestXSDFuncOp.java:1074"]}}
+{"expression":"fn:floor(xs:decimal(\"2.6\"))","result":[["decimal","2"]],"tests":{"jena":["TestXSDFuncOp.java:1065","TestXSDFuncOp.java:1066"]}}
+{"expression":"fn:floor(xs:double(\"-3.6\"))","result":[["double","-4"]],"tests":{"jena":["TestXSDFuncOp.java:1089","TestXSDFuncOp.java:1090"]}}
+{"expression":"fn:floor(xs:double(\"2.6\"))","result":[["double","2"]],"tests":{"jena":["TestXSDFuncOp.java:1081","TestXSDFuncOp.java:1082"]}}
+{"expression":"fn:floor(xs:integer(\"3\"))","result":[["integer","3"]],"tests":{"jena":["TestXSDFuncOp.java:1097","TestXSDFuncOp.java:1098"]}}
+{"expression":"fn:replace(xs:string(\"AGIKLAKLMTUARAR\"), xs:string(\"^(?:-*[^-]){-9}\"), xs:string(\"\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1129"]}}
+{"expression":"fn:round(xs:decimal(\"-1.23\"))","result":[["decimal","-1"]],"tests":{"jena":["TestXSDFuncOp.java:1017","TestXSDFuncOp.java:1018"]}}
+{"expression":"fn:round(xs:decimal(\"1.23\"))","result":[["decimal","1"]],"tests":{"jena":["TestXSDFuncOp.java:1010","TestXSDFuncOp.java:1011"]}}
+{"expression":"fn:round(xs:double(\"-0\"))","result":[["double","-0.0"]],"tests":{"jena":["TestXSDFuncOp.java:943","TestXSDFuncOp.java:944"]}}
+{"expression":"fn:round(xs:double(\"-INF\"))","result":[["number","-INF"]],"tests":{"jena":["TestXSDFuncOp.java:962"]}}
+{"expression":"fn:round(xs:double(\"0\"))","result":[["double","0.0"]],"tests":{"jena":["TestXSDFuncOp.java:935","TestXSDFuncOp.java:936"]}}
+{"expression":"fn:round(xs:double(\"1.23\"))","result":[["double","1"]],"tests":{"jena":["TestXSDFuncOp.java:927","TestXSDFuncOp.java:928"]}}
+{"expression":"fn:round(xs:double(\"INF\"))","result":[["number","INF"]],"tests":{"jena":["TestXSDFuncOp.java:956"]}}
+{"expression":"fn:round(xs:double(\"NaN\"))","result":[["number","NaN"]],"tests":{"jena":["TestXSDFuncOp.java:950"]}}
+{"expression":"fn:round(xs:float(\"-0\"))","result":[["float","-0.0"]],"tests":{"jena":["TestXSDFuncOp.java:985","TestXSDFuncOp.java:986"]}}
+{"expression":"fn:round(xs:float(\"-INF\"))","result":[["number","-INF"]],"tests":{"jena":["TestXSDFuncOp.java:1004"]}}
+{"expression":"fn:round(xs:float(\"0\"))","result":[["float","0.0"]],"tests":{"jena":["TestXSDFuncOp.java:977","TestXSDFuncOp.java:978"]}}
+{"expression":"fn:round(xs:float(\"1.23\"))","result":[["float","1"]],"tests":{"jena":["TestXSDFuncOp.java:969","TestXSDFuncOp.java:970"]}}
+{"expression":"fn:round(xs:float(\"INF\"))","result":[["number","INF"]],"tests":{"jena":["TestXSDFuncOp.java:998"]}}
+{"expression":"fn:round(xs:float(\"NaN\"))","result":[["number","NaN"]],"tests":{"jena":["TestXSDFuncOp.java:992"]}}
+{"expression":"xs:boolean(\"true\") eq xs:boolean(\"true\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1096"]}}
+{"expression":"xs:boolean(\"true\") ne xs:boolean(\"true\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1097"]}}
+{"expression":"xs:boolean(xs:boolean(\"1\"))","result":[["boolean","1"]],"tests":{"jena":["TestCastXSD.java:115"]}}
+{"expression":"xs:boolean(xs:boolean(\"true\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:114"]}}
+{"expression":"xs:boolean(xs:decimal(\"-1.00\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:100"]}}
+{"expression":"xs:boolean(xs:decimal(\"0.0\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:99"]}}
+{"expression":"xs:boolean(xs:decimal(\"1.0\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:98"]}}
+{"expression":"xs:boolean(xs:double(\"+1.0e5\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:88"]}}
+{"expression":"xs:boolean(xs:double(\"-0.0e0\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:91"]}}
+{"expression":"xs:boolean(xs:double(\"0.0e0\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:90"]}}
+{"expression":"xs:boolean(xs:double(\"1\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:87"]}}
+{"expression":"xs:boolean(xs:double(\"INF\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:95"]}}
+{"expression":"xs:boolean(xs:double(\"NaN\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:94"]}}
+{"expression":"xs:boolean(xs:float(\"-INF\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:96"]}}
+{"expression":"xs:boolean(xs:float(\"0\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:89"]}}
+{"expression":"xs:boolean(xs:float(\"NaN\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:93"]}}
+{"expression":"xs:boolean(xs:integer(\"0\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:101"]}}
+{"expression":"xs:boolean(xs:string(\"0\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:105"]}}
+{"expression":"xs:boolean(xs:string(\"1\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:103"]}}
+{"expression":"xs:boolean(xs:string(\"false\"))","result":[["boolean","false"]],"tests":{"jena":["TestCastXSD.java:106"]}}
+{"expression":"xs:boolean(xs:string(\"true\"))","result":[["boolean","true"]],"tests":{"jena":["TestCastXSD.java:104"]}}
+{"expression":"xs:byte(xs:decimal(\"-1\"))","result":[["byte","-1"]],"tests":{"jena":["TestCastXSD.java:75"]}}
+{"expression":"xs:byte(xs:decimal(\"01.0\"))","result":[["byte","1"]],"tests":{"jena":["TestCastXSD.java:73"]}}
+{"expression":"xs:byte(xs:decimal(\"500\"))","error":[],"tests":{"jena":["TestCastXSD.java:77"]}}
+{"expression":"xs:byte(xs:decimal(\"HaHa\"))","error":[],"tests":{"jena":["TestCastXSD.java:74"]}}
+{"expression":"xs:byte(xs:double(\"-1\"))","result":[["byte","-1"]],"tests":{"jena":["TestCastXSD.java:55"]}}
+{"expression":"xs:byte(xs:double(\"1e0\"))","result":[["byte","1"]],"tests":{"jena":["TestCastXSD.java:53"]}}
+{"expression":"xs:byte(xs:double(\"HaHa\"))","error":[],"tests":{"jena":["TestCastXSD.java:54"]}}
+{"expression":"xs:byte(xs:float(\"500\"))","error":[],"tests":{"jena":["TestCastXSD.java:57"]}}
+{"expression":"xs:byte(xs:integer(\"+1\"))","result":[["byte","+1"]],"tests":{"jena":["TestCastXSD.java:62"]}}
+{"expression":"xs:byte(xs:integer(\"-1\"))","result":[["byte","-1"]],"tests":{"jena":["TestCastXSD.java:64"]}}
+{"expression":"xs:byte(xs:integer(\"500\"))","error":[],"tests":{"jena":["TestCastXSD.java:66"]}}
+{"expression":"xs:byte(xs:integer(\"HaHa\"))","error":[],"tests":{"jena":["TestCastXSD.java:63"]}}
+{"expression":"xs:date(\"2005-10-14Z\") lt xs:dateTime(\"2005-10-14T14:09:43Z\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:469"]}}
+{"expression":"xs:date(\"2006-07-21-08:00\") gt xs:date(\"2006-07-21+01:00\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:461"]}}
+{"expression":"xs:date(\"2007-09-04Z\") eq xs:date(\"2007-09-04+00:00\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:723"]}}
+{"expression":"xs:date(\"2007-09-04Z\") ne xs:date(\"2007-09-04+00:00\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:724"]}}
+{"expression":"xs:date(\"2007-09-04\") eq xs:date(\"2007-09-04\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:715"]}}
+{"expression":"xs:date(\"2007-09-04\") ne xs:date(\"2007-09-04\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:716"]}}
+{"expression":"xs:date(xs:date(\"2010-03-22\"))","result":[["date","2010-03-22"]],"tests":{"jena":["TestXSDFuncOp.java:1161"]}}
+{"expression":"xs:date(xs:dateTime(\"2010-03-22T20:31:54.5+01:00\"))","result":[["date","2010-03-22+01:00"]],"tests":{"jena":["TestXSDFuncOp.java:1198"]}}
+{"expression":"xs:date(xs:dateTime(\"2010-03-22T20:31:54.5-05:00\"))","result":[["date","2010-03-22-05:00"]],"tests":{"jena":["TestXSDFuncOp.java:1199"]}}
+{"expression":"xs:date(xs:dateTime(\"2010-03-22T20:31:54.5Z\"))","result":[["date","2010-03-22Z"]],"tests":{"jena":["TestXSDFuncOp.java:1200"]}}
+{"expression":"xs:date(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["date","2010-03-22"]],"tests":{"jena":["TestXSDFuncOp.java:1150"]}}
+{"expression":"xs:date(xs:dateTime(\"2015-10-12T15:00:24+01:00\"))","result":[["date","2015-10-12+01:00"]],"tests":{"jena":["TestCastXSD.java:136"]}}
+{"expression":"xs:date(xs:dateTime(\"2015-10-12T15:00:24\"))","result":[["date","2015-10-12"]],"tests":{"jena":["TestCastXSD.java:135"]}}
+{"expression":"xs:date(xs:gDay(\"---22\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1180"]}}
+{"expression":"xs:date(xs:gMonth(\"--03\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1179"]}}
+{"expression":"xs:date(xs:gMonthDay(\"--03-22\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1178"]}}
+{"expression":"xs:date(xs:gYear(\"2010\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1177"]}}
+{"expression":"xs:date(xs:gYearMonth(\"2010-03\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1176"]}}
+{"expression":"xs:dateTime(\"2005-10-14T13:09:43-08:00\") gt xs:dateTime(\"2005-10-14T13:09:43+01:00\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:453"]}}
+{"expression":"xs:dateTime(\"2005-10-14T13:09:43Z\") lt xs:dateTime(\"2005-10-14T14:09:43Z\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:446"]}}
+{"expression":"xs:dateTime(\"2007-09-04T09:22:03\") eq xs:dateTime(\"2007-09-04T09:22:03\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:663"]}}
+{"expression":"xs:dateTime(\"2007-09-04T09:22:03\") eq xs:dateTime(\"2007-09-04T19:00:00\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:671"]}}
+{"expression":"xs:dateTime(\"2007-09-04T09:22:03\") ne xs:dateTime(\"2007-09-04T09:22:03\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:664"]}}
+{"expression":"xs:dateTime(\"2007-09-04T09:22:03\") ne xs:dateTime(\"2007-09-04T19:00:00\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:672"]}}
+{"expression":"xs:dateTime(\"2007-09-04T10:22:03+01:00\") eq xs:dateTime(\"2007-09-04T09:22:03Z\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:680"]}}
+{"expression":"xs:dateTime(\"2007-09-04T10:22:03+01:00\") eq xs:dateTime(\"2007-09-04T10:22:03Z\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:689"]}}
+{"expression":"xs:dateTime(\"2007-09-04T10:22:03+01:00\") ne xs:dateTime(\"2007-09-04T09:22:03Z\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:681"]}}
+{"expression":"xs:dateTime(\"2007-09-04T10:22:03+01:00\") ne xs:dateTime(\"2007-09-04T10:22:03Z\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:690"]}}
+{"expression":"xs:dateTime(xs:date(\"2010-03-22\"))","result":[["dateTime","2010-03-22T00:00:00"]],"tests":{"jena":["TestXSDFuncOp.java:1160"]}}
+{"expression":"xs:dateTime(xs:date(\"2015-10-12+01:00\"))","result":[["dateTime","2015-10-12T00:00:00+01:00"]],"tests":{"jena":["TestCastXSD.java:138"]}}
+{"expression":"xs:dateTime(xs:date(\"2015-10-12\"))","result":[["dateTime","2015-10-12T00:00:00"]],"tests":{"jena":["TestCastXSD.java:137"]}}
+{"expression":"xs:dateTime(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["dateTime","2010-03-22T20:31:54.5"]],"tests":{"jena":["TestXSDFuncOp.java:1149"]}}
+{"expression":"xs:dateTime(xs:string(\"2015-10-12T15:00:24Z\"))","result":[["dateTime","2015-10-12T15:00:24Z"]],"tests":{"jena":["TestCastXSD.java:140"]}}
+{"expression":"xs:dayTimeDuration(xs:duration(\"P1Y2M3DT1H2M3S\"))","result":[["dayTimeDuration","P3DT1H2M3S"]],"tests":{"jena":["TestCastXSD.java:124"]}}
+{"expression":"xs:dayTimeDuration(xs:duration(\"P1Y\"))","result":[["dayTimeDuration","PT0S"]],"tests":{"jena":["TestCastXSD.java:125"]}}
+{"expression":"xs:dayTimeDuration(xs:string(\"P1DT10H\"))","result":[["dayTimeDuration","P1DT10H"]],"tests":{"jena":["TestCastXSD.java:132"]}}
+{"expression":"xs:dayTimeDuration(xs:yearMonthDuration(\"P1Y2M\"))","result":[["dayTimeDuration","PT0S"]],"tests":{"jena":["TestCastXSD.java:129"]}}
+{"expression":"xs:decimal(\"-1.5\") eq xs:double(\"-1.5\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1072"]}}
+{"expression":"xs:decimal(\"-1.5\") eq xs:double(\"1.5\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1069"]}}
+{"expression":"xs:decimal(\"-1.5\") ne xs:double(\"-1.5\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1073"]}}
+{"expression":"xs:decimal(\"-1.5\") ne xs:double(\"1.5\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1068"]}}
+{"expression":"xs:decimal(\"0\") div xs:decimal(\"3\")","result":[["decimal","0"]],"tests":{"jena":["TestXSDFuncOp.java:315"]}}
+{"expression":"xs:decimal(\"1.0\") div xs:decimal(\"-0.0\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:285"]}}
+{"expression":"xs:decimal(\"1.0\") div xs:decimal(\"0.00\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:285"]}}
+{"expression":"xs:decimal(\"1.0\") div xs:decimal(\"0.0\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:285"]}}
+{"expression":"xs:decimal(\"1.5\") eq xs:decimal(\"1.50\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1047"]}}
+{"expression":"xs:decimal(\"1.5\") eq xs:decimal(\"1.6\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1044"]}}
+{"expression":"xs:decimal(\"1.5\") ne xs:decimal(\"1.50\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1048"]}}
+{"expression":"xs:decimal(\"1.5\") ne xs:decimal(\"1.6\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1043"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"0\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:368"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"10000000000000000000000000000\")","result":[["decimal","0.0000000000000000000000000001"]],"tests":{"jena":["TestXSDFuncOp.java:328"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"10000000000000000000000000\")","result":[["decimal","0.0000000000000000000000001"]],"tests":{"jena":["TestXSDFuncOp.java:321"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"10\")","result":[["decimal","0.1"]],"tests":{"jena":["TestXSDFuncOp.java:301"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"2\")","result":[["decimal","0.5"]],"tests":{"jena":["TestXSDFuncOp.java:305"]}}
+{"expression":"xs:decimal(\"3.5\") * xs:integer(\"2\")","result":[["decimal","7"]],"tests":{"jena":["TestXSDFuncOp.java:403","TestXSDFuncOp.java:404"]}}
+{"expression":"xs:decimal(\"3.5\") + xs:double(\"4.5\")","result":[["double","8"]],"tests":{"jena":["TestXSDFuncOp.java:240","TestXSDFuncOp.java:241"]}}
+{"expression":"xs:decimal(\"3.5\") + xs:float(\"4.5\")","result":[["float","8"]],"tests":{"jena":["TestXSDFuncOp.java:222","TestXSDFuncOp.java:223"]}}
+{"expression":"xs:decimal(\"3.5\") - xs:integer(\"2\")","result":[["decimal","1.5"]],"tests":{"jena":["TestXSDFuncOp.java:385","TestXSDFuncOp.java:386"]}}
+{"expression":"xs:decimal(\"3\") eq xs:integer(\"3\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1059"]}}
+{"expression":"xs:decimal(\"3\") eq xs:integer(\"4\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1056"]}}
+{"expression":"xs:decimal(\"3\") ne xs:integer(\"3\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1060"]}}
+{"expression":"xs:decimal(\"3\") ne xs:integer(\"4\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1055"]}}
+{"expression":"xs:decimal(\"4.3\") + xs:decimal(\"3.7\")","result":[["decimal","8"]],"tests":{"jena":["TestXSDFuncOp.java:140","TestXSDFuncOp.java:141"]}}
+{"expression":"xs:decimal(\"7\") + xs:integer(\"5\")","result":[["decimal","12"]],"tests":{"jena":["TestXSDFuncOp.java:177","TestXSDFuncOp.java:178"]}}
+{"expression":"xs:decimal(xs:boolean(\"false\"))","result":[["decimal","0.0"]],"tests":{"jena":["TestCastXSD.java:117"]}}
+{"expression":"xs:decimal(xs:double(\"-0.01\"))","result":[["decimal","-0.01"]],"tests":{"jena":["TestCastXSD.java:84"]}}
+{"expression":"xs:decimal(xs:double(\"11e0\"))","result":[["decimal","11.0"]],"tests":{"jena":["TestCastXSD.java:83"]}}
+{"expression":"xs:decimal(xs:double(\"1\"))","result":[["decimal","1.0"]],"tests":{"jena":["TestCastXSD.java:85"]}}
+{"expression":"xs:decimal(xs:double(\"1e-18\"))","result":[["decimal","0.000000000000000001"]],"tests":{"jena":["TestCastXSD.java:81"]}}
+{"expression":"xs:decimal(xs:double(\"1e-19\"))","result":[["decimal","0.0000000000000000001"]],"tests":{"jena":["TestCastXSD.java:80"]}}
+{"expression":"xs:decimal(xs:double(\"1e-20\"))","result":[["decimal","0.00000000000000000001"]],"tests":{"jena":["TestCastXSD.java:79"]}}
+{"expression":"xs:decimal(xs:double(\"1e0\"))","result":[["decimal","1.0"]],"tests":{"jena":["TestCastXSD.java:82"]}}
+{"expression":"xs:decimal(xs:integer(\"1000000000000\"))","result":[["decimal","1000000000000"]],"tests":{"jena":["TestCastXSD.java:67"]}}
+{"expression":"xs:double(\"1.0e0\") eq xs:float(\"NaN\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:544"]}}
+{"expression":"xs:double(\"1.0e0\") ge xs:string(\"A\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:624"]}}
+{"expression":"xs:double(\"1.0e0\") lt xs:string(\"A\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:628"]}}
+{"expression":"xs:double(\"1.3\") eq xs:float(\"1.3\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:860"]}}
+{"expression":"xs:double(\"1.5\") eq xs:float(\"1.5\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:853"]}}
+{"expression":"xs:double(\"1\") gt xs:double(\"NaN\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:572"]}}
+{"expression":"xs:double(\"1\") lt xs:double(\"NaN\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:580"]}}
+{"expression":"xs:double(\"4.5\") * xs:decimal(\"3.5\")","result":[["double","15.75"]],"tests":{"jena":["TestXSDFuncOp.java:394","TestXSDFuncOp.java:395"]}}
+{"expression":"xs:double(\"4.5\") + xs:decimal(\"3.5\")","result":[["double","8"]],"tests":{"jena":["TestXSDFuncOp.java:249","TestXSDFuncOp.java:250"]}}
+{"expression":"xs:double(\"4.5\") + xs:float(\"3.5\")","result":[["double","8"]],"tests":{"jena":["TestXSDFuncOp.java:258","TestXSDFuncOp.java:259"]}}
+{"expression":"xs:double(\"4.5\") - xs:decimal(\"3.5\")","result":[["double","1"]],"tests":{"jena":["TestXSDFuncOp.java:376","TestXSDFuncOp.java:377"]}}
+{"expression":"xs:double(\"7.5\") + xs:double(\"2.5\")","result":[["double","10"]],"tests":{"jena":["TestXSDFuncOp.java:159","TestXSDFuncOp.java:160"]}}
+{"expression":"xs:double(\"7\") + xs:integer(\"5\")","result":[["double","12"]],"tests":{"jena":["TestXSDFuncOp.java:213","TestXSDFuncOp.java:214"]}}
+{"expression":"xs:double(\"NaN\") eq xs:double(\"NaN\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1137","TestNodeValue.java:1148","TestXSDFuncOp.java:536"]}}
+{"expression":"xs:double(\"NaN\") eq xs:float(\"NaN\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1159","TestXSDFuncOp.java:540"]}}
+{"expression":"xs:double(\"NaN\") ge xs:double(\"1\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:592"]}}
+{"expression":"xs:double(\"NaN\") gt xs:double(\"1\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:576","TestXSDFuncOp.java:588"]}}
+{"expression":"xs:double(\"NaN\") le xs:double(\"1\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:584"]}}
+{"expression":"xs:double(\"NaN\") lt xs:double(\"1\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:568"]}}
+{"expression":"xs:double(\"NaN\") ne xs:double(\"NaN\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1138","TestNodeValue.java:1149","TestXSDFuncOp.java:552"]}}
+{"expression":"xs:double(\"NaN\") ne xs:float(\"NaN\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1160"]}}
+{"expression":"xs:double(xs:boolean(\"false\"))","result":[["double","0.0E0"]],"tests":{"jena":["TestCastXSD.java:118"]}}
+{"expression":"xs:double(xs:string(\"12\"))","result":[["double","12"]],"tests":{"jena":["TestCastXSD.java:111"]}}
+{"expression":"xs:double(xs:string(\"abc\"))","error":[],"tests":{"jena":["TestCastXSD.java:112"]}}
+{"expression":"xs:duration(xs:dayTimeDuration(\"P1DT10S\"))","result":[["duration","P1DT10S"]],"tests":{"jena":["TestCastXSD.java:122"]}}
+{"expression":"xs:duration(xs:string(\"P1Y2M3DT1H2M3S\"))","result":[["duration","P1Y2M3DT1H2M3S"]],"tests":{"jena":["TestCastXSD.java:133"]}}
+{"expression":"xs:duration(xs:string(\"PT10S\"))","result":[["duration","PT10S"]],"tests":{"jena":["TestCastXSD.java:121"]}}
+{"expression":"xs:float(\"1\") ne xs:float(\"NaN\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:560"]}}
+{"expression":"xs:float(\"4.5\") + xs:decimal(\"3.5\")","result":[["float","8"]],"tests":{"jena":["TestXSDFuncOp.java:231","TestXSDFuncOp.java:232"]}}
+{"expression":"xs:float(\"4.5\") + xs:double(\"3.5\")","result":[["double","8"]],"tests":{"jena":["TestXSDFuncOp.java:267","TestXSDFuncOp.java:268"]}}
+{"expression":"xs:float(\"7.5\") + xs:float(\"2.5\")","result":[["float","10"]],"tests":{"jena":["TestXSDFuncOp.java:149","TestXSDFuncOp.java:150","TestXSDFuncOp.java:151"]}}
+{"expression":"xs:float(\"7\") + xs:integer(\"5\")","result":[["float","12"]],"tests":{"jena":["TestXSDFuncOp.java:195","TestXSDFuncOp.java:196"]}}
+{"expression":"xs:float(\"NaN\") eq xs:double(\"1.0e0\")","result":[["boolean","false"]],"tests":{"jena":["TestXSDFuncOp.java:548"]}}
+{"expression":"xs:float(\"NaN\") eq xs:float(\"NaN\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1113","TestNodeValue.java:1124"]}}
+{"expression":"xs:float(\"NaN\") ne xs:double(\"NaN\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:556"]}}
+{"expression":"xs:float(\"NaN\") ne xs:float(\"1\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:564"]}}
+{"expression":"xs:float(\"NaN\") ne xs:float(\"NaN\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1114","TestNodeValue.java:1125"]}}
+{"expression":"xs:gDay(xs:boolean(\"false\"))","error":[],"tests":{"jena":["TestXSDFuncOp.java:1184"]}}
+{"expression":"xs:gDay(xs:date(\"2010-03-22\"))","result":[["gDay","---22"]],"tests":{"jena":["TestXSDFuncOp.java:1166"]}}
+{"expression":"xs:gDay(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["gDay","---22"]],"tests":{"jena":["TestXSDFuncOp.java:1155"]}}
+{"expression":"xs:gDay(xs:gDay(\"---22\"))","result":[["gDay","---22"]],"tests":{"jena":["TestXSDFuncOp.java:1173"]}}
+{"expression":"xs:gMonth(xs:date(\"2010-03-22\"))","result":[["gMonth","--03"]],"tests":{"jena":["TestXSDFuncOp.java:1165"]}}
+{"expression":"xs:gMonth(xs:date(\"2015-10-12\"))","result":[["gMonth","--10"]],"tests":{"jena":["TestCastXSD.java:143"]}}
+{"expression":"xs:gMonth(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["gMonth","--03"]],"tests":{"jena":["TestXSDFuncOp.java:1154"]}}
+{"expression":"xs:gMonth(xs:gMonth(\"--03\"))","result":[["gMonth","--03"]],"tests":{"jena":["TestXSDFuncOp.java:1172"]}}
+{"expression":"xs:gMonthDay(xs:date(\"2010-03-22\"))","result":[["gMonthDay","--03-22"]],"tests":{"jena":["TestXSDFuncOp.java:1164"]}}
+{"expression":"xs:gMonthDay(xs:date(\"2015-10-12\"))","result":[["gMonthDay","--10-12"]],"tests":{"jena":["TestCastXSD.java:144"]}}
+{"expression":"xs:gMonthDay(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["gMonthDay","--03-22"]],"tests":{"jena":["TestXSDFuncOp.java:1153"]}}
+{"expression":"xs:gMonthDay(xs:gMonthDay(\"--03-22\"))","result":[["gMonthDay","--03-22"]],"tests":{"jena":["TestXSDFuncOp.java:1171"]}}
+{"expression":"xs:gYear(xs:date(\"2010-03-22\"))","result":[["gYear","2010"]],"tests":{"jena":["TestXSDFuncOp.java:1162"]}}
+{"expression":"xs:gYear(xs:date(\"2015-10-12\"))","result":[["gYear","2015"]],"tests":{"jena":["TestCastXSD.java:142"]}}
+{"expression":"xs:gYear(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["gYear","2010"]],"tests":{"jena":["TestXSDFuncOp.java:1151"]}}
+{"expression":"xs:gYear(xs:gYear(\"2010\"))","result":[["gYear","2010"]],"tests":{"jena":["TestXSDFuncOp.java:1170"]}}
+{"expression":"xs:gYearMonth(xs:date(\"2010-03-22\"))","result":[["gYearMonth","2010-03"]],"tests":{"jena":["TestXSDFuncOp.java:1163"]}}
+{"expression":"xs:gYearMonth(xs:date(\"2015-10-12\"))","result":[["gYearMonth","2015-10"]],"tests":{"jena":["TestCastXSD.java:145"]}}
+{"expression":"xs:gYearMonth(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["gYearMonth","2010-03"]],"tests":{"jena":["TestXSDFuncOp.java:1152"]}}
+{"expression":"xs:gYearMonth(xs:gYearMonth(\"2010-03\"))","result":[["gYearMonth","2010-03"]],"tests":{"jena":["TestXSDFuncOp.java:1169"]}}
+{"expression":"xs:int(xs:boolean(\"false\"))","result":[["int","0"]],"tests":{"jena":["TestCastXSD.java:119"]}}
+{"expression":"xs:int(xs:integer(\"1000\"))","result":[["int","1000"]],"tests":{"jena":["TestCastXSD.java:68"]}}
+{"expression":"xs:integer(\"-1\") div xs:double(\"0\")","result":[["double","-INF"]],"tests":{"jena":["TestXSDFuncOp.java:354"]}}
+{"expression":"xs:integer(\"17\") eq xs:double(\"17\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1084"]}}
+{"expression":"xs:integer(\"17\") eq xs:double(\"34\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1081"]}}
+{"expression":"xs:integer(\"17\") ne xs:double(\"17\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1085"]}}
+{"expression":"xs:integer(\"17\") ne xs:double(\"34\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1080"]}}
+{"expression":"xs:integer(\"1\") div xs:decimal(\"0\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:361"]}}
+{"expression":"xs:integer(\"1\") div xs:double(\"0\")","result":[["double","INF"]],"tests":{"jena":["TestXSDFuncOp.java:346"]}}
+{"expression":"xs:integer(\"1\") div xs:integer(\"0\")","error":[],"tests":{"jena":["TestXSDFuncOp.java:338"]}}
+{"expression":"xs:integer(\"25\") div xs:integer(\"2\")","result":[["decimal","12.5"]],"tests":{"jena":["TestXSDFuncOp.java:277","TestXSDFuncOp.java:278"]}}
+{"expression":"xs:integer(\"5\") + xs:decimal(\"7\")","result":[["decimal","12"]],"tests":{"jena":["TestXSDFuncOp.java:168","TestXSDFuncOp.java:169"]}}
+{"expression":"xs:integer(\"5\") + xs:double(\"7\")","result":[["double","12"]],"tests":{"jena":["TestXSDFuncOp.java:204","TestXSDFuncOp.java:205"]}}
+{"expression":"xs:integer(\"5\") + xs:float(\"7\")","result":[["float","12"]],"tests":{"jena":["TestXSDFuncOp.java:186","TestXSDFuncOp.java:187"]}}
+{"expression":"xs:integer(\"5\") + xs:integer(\"7\")","result":[["integer","12"]],"tests":{"jena":["TestXSDFuncOp.java:131","TestXSDFuncOp.java:132"]}}
+{"expression":"xs:integer(\"5\") eq xs:integer(\"5\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1023","TestNodeValue.java:1035","TestXSDFuncOp.java:413","TestXSDFuncOp.java:422"]}}
+{"expression":"xs:integer(\"5\") eq xs:integer(\"7\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1020","TestNodeValue.java:1032"]}}
+{"expression":"xs:integer(\"5\") lt xs:decimal(\"7\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:440"]}}
+{"expression":"xs:integer(\"5\") lt xs:double(\"7\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:428"]}}
+{"expression":"xs:integer(\"5\") lt xs:float(\"7\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:434"]}}
+{"expression":"xs:integer(\"5\") lt xs:integer(\"7\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:410","TestXSDFuncOp.java:419"]}}
+{"expression":"xs:integer(\"5\") ne xs:integer(\"5\")","result":[["boolean","false"]],"tests":{"jena":["TestNodeValue.java:1024","TestNodeValue.java:1036"]}}
+{"expression":"xs:integer(\"5\") ne xs:integer(\"7\")","result":[["boolean","true"]],"tests":{"jena":["TestNodeValue.java:1019","TestNodeValue.java:1031"]}}
+{"expression":"xs:integer(xs:boolean(\"1\"))","result":[["integer","1"]],"tests":{"jena":["TestCastXSD.java:116"]}}
+{"expression":"xs:integer(xs:decimal(\"+1\"))","result":[["integer","1"]],"tests":{"jena":["TestCastXSD.java:71"]}}
+{"expression":"xs:integer(xs:decimal(\"1.4\"))","result":[["integer","1"]],"tests":{"jena":["TestCastXSD.java:72"]}}
+{"expression":"xs:integer(xs:double(\"1e0\"))","result":[["integer","1"]],"tests":{"jena":["TestCastXSD.java:52"]}}
+{"expression":"xs:integer(xs:double(\"1e18\"))","result":[["integer","1000000000000000000"]],"tests":{"jena":["TestCastXSD.java:60"]}}
+{"expression":"xs:integer(xs:double(\"1e19\"))","result":[["integer","10000000000000000000"]],"tests":{"jena":["TestCastXSD.java:59"]}}
+{"expression":"xs:integer(xs:double(\"1e20\"))","result":[["integer","100000000000000000000"]],"tests":{"jena":["TestCastXSD.java:58"]}}
+{"expression":"xs:integer(xs:int(\"1000\"))","result":[["integer","1000"]],"tests":{"jena":["TestCastXSD.java:69"]}}
+{"expression":"xs:integer(xs:integer(\"+1\"))","result":[["integer","+1"]],"tests":{"jena":["TestCastXSD.java:61"]}}
+{"expression":"xs:integer(xs:string(\"+1\"))","result":[["integer","+1"]],"tests":{"jena":["TestCastXSD.java:108"]}}
+{"expression":"xs:integer(xs:string(\"11\"))","result":[["integer","11"]],"tests":{"jena":["TestCastXSD.java:110"]}}
+{"expression":"xs:integer(xs:string(\"a\"))","error":[],"tests":{"jena":["TestCastXSD.java:109"]}}
+{"expression":"xs:negativeInteger(xs:int(\"1000\"))","error":[],"tests":{"jena":["TestCastXSD.java:70"]}}
+{"expression":"xs:string(\"aaa\") lt xs:string(\"aaabbb\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:518"]}}
+{"expression":"xs:string(\"abcd\") gt xs:string(\"abc\")","result":[["boolean","true"]],"tests":{"jena":["TestXSDFuncOp.java:497"]}}
+{"expression":"xs:time(xs:dateTime(\"2010-03-22T20:31:54.5+01:00\"))","result":[["time","20:31:54.5+01:00"]],"tests":{"jena":["TestXSDFuncOp.java:1202"]}}
+{"expression":"xs:time(xs:dateTime(\"2010-03-22T20:31:54.5-05:00\"))","result":[["time","20:31:54.5-05:00"]],"tests":{"jena":["TestXSDFuncOp.java:1203"]}}
+{"expression":"xs:time(xs:dateTime(\"2010-03-22T20:31:54.5Z\"))","result":[["time","20:31:54.5Z"]],"tests":{"jena":["TestXSDFuncOp.java:1204"]}}
+{"expression":"xs:time(xs:dateTime(\"2010-03-22T20:31:54.5\"))","result":[["time","20:31:54.5"]],"tests":{"jena":["TestXSDFuncOp.java:1157"]}}
+{"expression":"xs:time(xs:dateTime(\"2015-10-12T15:00:24\"))","result":[["time","15:00:24"]],"tests":{"jena":["TestCastXSD.java:139"]}}
+{"expression":"xs:unsignedInt(xs:decimal(\"-1\"))","error":[],"tests":{"jena":["TestCastXSD.java:76"]}}
+{"expression":"xs:unsignedInt(xs:double(\"-1\"))","error":[],"tests":{"jena":["TestCastXSD.java:56"]}}
+{"expression":"xs:unsignedInt(xs:integer(\"-1\"))","error":[],"tests":{"jena":["TestCastXSD.java:65"]}}
+{"expression":"xs:yearMonthDuration(xs:dayTimeDuration(\"P1DT10H\"))","result":[["yearMonthDuration","P0M"]],"tests":{"jena":["TestCastXSD.java:130"]}}
+{"expression":"xs:yearMonthDuration(xs:duration(\"P1Y2M3DT1H2M3S\"))","result":[["yearMonthDuration","P1Y2M"]],"tests":{"jena":["TestCastXSD.java:126"]}}
+{"expression":"xs:yearMonthDuration(xs:string(\"P1Y2M\"))","result":[["yearMonthDuration","P1Y2M"]],"tests":{"jena":["TestCastXSD.java:131"]}}

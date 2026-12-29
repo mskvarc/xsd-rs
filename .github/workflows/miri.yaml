@@ -1,0 +1,57 @@
+name: miri
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: miri-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Must match the channel of fuzz/rust-toolchain.toml.
+  NIGHTLY: nightly-2026-09-25
+
+# A Dependabot pull request runs the quick check in check.yaml instead.
+jobs:
+  miri:
+    name: cargo miri test (kernels, ${{ matrix.level }})
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Miri has no CPU to ask, so each level of the kernels runs in a build for CPUs that have it.
+        include:
+          - level: sse2
+            cpu: x86-64
+          - level: ssse3
+            cpu: x86-64-v2
+          - level: avx2
+            cpu: x86-64-v3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install nightly with Miri
+        run: rustup toolchain install "$NIGHTLY" --profile minimal --component miri,rust-src
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: ${{ matrix.level }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2
+        with:
+          tool: cargo-nextest
+      # Miri runs the tests of one process one after the other. nextest gives each test a process, and so uses every core.
+      # The time limit of a test is in .config/nextest.toml.
+      #
+      # Only the kernels have unsafe code. The test that is left out tries pairs of bytes at every two places of a date,
+      # which has too many texts for Miri. Another test runs the same kernels on texts of any bytes.
+      - run: >-
+          cargo "+$NIGHTLY" miri nextest run --all-features --lib --target x86_64-unknown-linux-gnu --locked kernel::
+          -- --skip a_text_near_the_form_has_the_numbers_of_the_portable_form
+        env:
+          RUSTFLAGS: -C target-cpu=${{ matrix.cpu }}

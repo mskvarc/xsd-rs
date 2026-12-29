@@ -1,0 +1,641 @@
+# The number of vectors by source, datatype and kind. `read` counts the tests that became a vector and `unread` the rows
+# listed below `unread/`. When a source or a script changes, the test prints where it left the new numbers.
+
+[csvw]
+read = 81
+unread = 235
+anyURI = { valid = 2 }
+boolean = { invalid = 1, valid = 4 }
+byte = { invalid = 1, valid = 2 }
+date = { valid = 3 }
+dateTime = { valid = 3 }
+dateTimeStamp = { valid = 2 }
+dayTimeDuration = { invalid = 1 }
+decimal = { invalid = 5 }
+double = { invalid = 1, valid = 5 }
+duration = { invalid = 1 }
+float = { invalid = 1, valid = 5 }
+gDay = { valid = 3 }
+gMonth = { valid = 3 }
+gMonthDay = { valid = 3 }
+gYear = { valid = 3 }
+gYearMonth = { valid = 3 }
+int = { valid = 2 }
+integer = { invalid = 1 }
+long = { valid = 2 }
+negativeInteger = { invalid = 1, valid = 2 }
+nonNegativeInteger = { invalid = 1, valid = 2 }
+nonPositiveInteger = { invalid = 1, valid = 2 }
+positiveInteger = { invalid = 1, valid = 2 }
+short = { valid = 2 }
+time = { valid = 3 }
+unsignedByte = { invalid = 1, valid = 2 }
+unsignedInt = { valid = 2 }
+unsignedLong = { invalid = 1, valid = 2 }
+unsignedShort = { invalid = 1, valid = 2 }
+user-defined = { invalid = 3, invalid-definition = 13, valid = 12 }
+yearMonthDuration = { invalid = 1 }
+
+[data-shapes]
+read = 119
+unread = 293
+byte = { invalid = 2 }
+date = { valid = 1 }
+integer = { invalid = 1, valid = 3 }
+string = { valid = 1 }
+user-defined = { invalid = 24, valid = 27 }
+
+[dectest]
+read = 1968
+unread = 63159
+decimal = { equal = 327, greater = 307, less = 280, valid = 1064 }
+
+[dotnet]
+read = 104
+unread = 69
+NCName = { invalid = 2 }
+NMTOKEN = { valid = 2 }
+Name = { valid = 2 }
+boolean = { valid = 4 }
+byte = { valid = 6 }
+dateTime = { invalid = 7, valid = 51 }
+decimal = { valid = 12 }
+double = { valid = 11 }
+duration = { valid = 19 }
+float = { valid = 11 }
+int = { valid = 3 }
+long = { valid = 3 }
+short = { valid = 3 }
+time = { invalid = 3, valid = 4 }
+unsignedByte = { valid = 4 }
+unsignedInt = { valid = 2 }
+unsignedLong = { valid = 3 }
+unsignedShort = { valid = 3 }
+
+[double-conversion]
+read = 109952
+unread = 48
+double = { canonical = 99974, valid = 99974 }
+float = { canonical = 9978, valid = 9978 }
+
+[elementpath]
+read = 1450
+unread = 2633
+ENTITY = { valid = 1 }
+ID = { invalid = 3, valid = 2 }
+IDREF = { valid = 1 }
+NCName = { invalid = 4, valid = 6 }
+NMTOKEN = { invalid = 2, valid = 1 }
+Name = { invalid = 3, valid = 6 }
+QName = { invalid = 1, valid = 1 }
+anyURI = { canonical = 1, greater = 1, invalid = 7, less = 1, unequal = 1, valid = 11 }
+base64Binary = { canonical = 1, equal = 1, invalid = 3, unequal = 1, valid = 7 }
+boolean = { invalid = 1, valid = 4 }
+byte = { valid = 1 }
+date = { canonical = 5, equal = 3, invalid = 4, unequal = 1, valid = 62 }
+dateTime = { canonical = 6, equal = 6, greater = 2, invalid = 9, less = 7, unequal = 2, valid = 54 }
+dateTimeStamp = { invalid = 2, valid = 2 }
+dayTimeDuration = { canonical = 1, invalid = 3, valid = 23 }
+decimal = { invalid = 5, valid = 3 }
+double = { invalid = 5, valid = 8 }
+duration = { canonical = 8, invalid = 8, unequal = 2, valid = 36 }
+expressions = { error = 265, result = 517 }
+float = { equal = 2, invalid = 6, unequal = 3, valid = 20 }
+gDay = { canonical = 2, invalid = 2, valid = 4 }
+gMonth = { canonical = 1, invalid = 3, valid = 2 }
+gMonthDay = { canonical = 1, invalid = 3, valid = 3 }
+gYear = { canonical = 3, invalid = 2, valid = 7 }
+gYearMonth = { canonical = 2, invalid = 2, valid = 3 }
+hexBinary = { canonical = 1, equal = 4, greater = 1, invalid = 1, less = 1, unequal = 1, valid = 6 }
+int = { invalid = 2, valid = 2 }
+integer = { invalid = 5, valid = 3 }
+language = { invalid = 1, valid = 5 }
+long = { invalid = 2, valid = 1 }
+nonNegativeInteger = { invalid = 1 }
+nonPositiveInteger = { valid = 1 }
+normalizedString = { valid = 5 }
+positiveInteger = { valid = 1 }
+short = { invalid = 1, valid = 1 }
+string = { valid = 3 }
+time = { canonical = 3, invalid = 1, valid = 5 }
+token = { valid = 1 }
+unsignedByte = { valid = 1 }
+unsignedInt = { invalid = 1, valid = 1 }
+unsignedLong = { invalid = 1, valid = 1 }
+unsignedShort = { invalid = 1, valid = 1 }
+user-defined = { invalid = 56, invalid-definition = 24, valid = 50, valid-definition = 53 }
+yearMonthDuration = { canonical = 4, invalid = 4, valid = 10 }
+
+[fxx]
+read = 7129
+unread = 0
+double = { equal = 433, valid = 6423 }
+float = { equal = 906, valid = 6423 }
+
+[iana]
+read = 9297
+unread = 4
+language = { valid = 9287 }
+
+[jena]
+read = 589
+unread = 476
+anyURI = { unequal = 1, valid = 1 }
+base64Binary = { canonical = 1, equal = 1, valid = 1 }
+boolean = { equal = 1, unequal = 1, valid = 4 }
+byte = { invalid = 4, unequal = 2, valid = 9 }
+date = { canonical = 2, equal = 3, greater = 1, incomparable = 1, invalid = 1, valid = 19 }
+dateTime = { canonical = 6, equal = 7, greater = 2, incomparable = 1, invalid = 3, less = 1, unequal = 2, valid = 36 }
+dateTimeStamp = { valid = 1 }
+dayTimeDuration = { incomparable = 1, valid = 6 }
+decimal = { canonical = 16, equal = 6, invalid = 1, unequal = 6, valid = 44 }
+double = { equal = 3, invalid = 1, unequal = 13, valid = 26 }
+duration = { canonical = 3, equal = 2, greater = 2, incomparable = 2, invalid = 1, unequal = 1, valid = 13 }
+expressions = { error = 28, result = 243 }
+float = { equal = 1, unequal = 5, valid = 7 }
+gDay = { canonical = 1, valid = 3 }
+gMonth = { canonical = 1, valid = 4 }
+gMonthDay = { canonical = 1, valid = 4 }
+gYear = { canonical = 1, valid = 6 }
+gYearMonth = { canonical = 1, valid = 5 }
+hexBinary = { canonical = 1, valid = 1 }
+int = { equal = 6, invalid = 2, unequal = 3, valid = 8 }
+integer = { equal = 4, invalid = 4, less = 2, unequal = 3, valid = 22 }
+long = { invalid = 1, valid = 4 }
+negativeInteger = { invalid = 3, valid = 3 }
+nonNegativeInteger = { invalid = 1, valid = 5 }
+nonPositiveInteger = { invalid = 1, valid = 3 }
+normalizedString = { valid = 1 }
+positiveInteger = { invalid = 3, valid = 3 }
+short = { invalid = 2, valid = 6 }
+string = { greater = 1, less = 1, unequal = 1, valid = 15 }
+time = { valid = 6 }
+unsignedByte = { invalid = 1, valid = 2 }
+unsignedInt = { invalid = 2, valid = 3 }
+unsignedLong = { invalid = 2, valid = 4 }
+unsignedShort = { invalid = 2, valid = 3 }
+yearMonthDuration = { greater = 1, incomparable = 1, valid = 5 }
+
+[jing-trang]
+read = 384
+unread = 1
+ENTITIES = { invalid = 2, valid = 1 }
+ENTITY = { invalid = 2, valid = 1 }
+ID = { invalid = 2, valid = 1 }
+NCName = { equal = 2, invalid = 2, unequal = 1, valid = 2 }
+NMTOKEN = { valid = 6 }
+NMTOKENS = { invalid = 1, valid = 2 }
+NOTATION = { invalid = 1, valid = 2 }
+Name = { invalid = 3, valid = 3 }
+QName = { equal = 6, invalid = 2, unequal = 10, valid = 9 }
+anyAtomicType = { valid = 1 }
+anyURI = { invalid = 2, valid = 4 }
+base64Binary = { equal = 2, invalid = 5, unequal = 1, valid = 27 }
+boolean = { equal = 2, invalid = 2, unequal = 1, valid = 4 }
+byte = { invalid = 2, valid = 3 }
+date = { invalid = 3, less = 2, valid = 8 }
+dateTime = { equal = 3, invalid = 2, unequal = 1, valid = 7 }
+decimal = { invalid = 10, less = 1, valid = 9 }
+double = { equal = 17, invalid = 5, less = 5, unequal = 15, valid = 24 }
+duration = { equal = 8, incomparable = 14, invalid = 5, less = 14, unequal = 15, valid = 48 }
+float = { equal = 17, invalid = 5, less = 5, unequal = 15, valid = 24 }
+gDay = { less = 1, valid = 4 }
+gMonth = { invalid = 4, less = 2, valid = 4 }
+gMonthDay = { less = 2, valid = 4 }
+gYear = { less = 2, valid = 6 }
+gYearMonth = { equal = 5, invalid = 1, unequal = 6, valid = 7 }
+hexBinary = { equal = 4, invalid = 3, unequal = 6, valid = 8 }
+int = { equal = 5, invalid = 3, unequal = 1, valid = 8 }
+integer = { equal = 8, invalid = 4, unequal = 3, valid = 14 }
+language = { invalid = 1, valid = 5 }
+long = { invalid = 5, valid = 5 }
+negativeInteger = { invalid = 2, valid = 1 }
+nonNegativeInteger = { invalid = 1, valid = 4 }
+nonPositiveInteger = { invalid = 1, valid = 3 }
+normalizedString = { valid = 1 }
+positiveInteger = { invalid = 2, valid = 2 }
+short = { equal = 5, invalid = 3, unequal = 1, valid = 7 }
+string = { valid = 1 }
+time = { valid = 2 }
+token = { equal = 3, unequal = 3, valid = 4 }
+unsignedByte = { invalid = 2, valid = 4 }
+unsignedInt = { invalid = 2, valid = 4 }
+unsignedLong = { invalid = 2, valid = 4 }
+unsignedShort = { invalid = 2, valid = 4 }
+user-defined = { valid = 16 }
+
+[libxml2]
+read = 165
+unread = 240
+user-defined = { invalid = 63, invalid-definition = 5, valid = 97 }
+
+[oxsdatatypes]
+read = 696
+unread = 178
+date = { canonical = 2, equal = 1, greater = 1, invalid = 1, less = 1, unequal = 1, valid = 41 }
+dateTime = { canonical = 30, equal = 5, unequal = 2, valid = 74 }
+dayTimeDuration = { canonical = 10, equal = 2, less = 5, valid = 28 }
+decimal = { canonical = 16, equal = 1, invalid = 10, valid = 44 }
+double = { canonical = 18, invalid = 9, valid = 18 }
+duration = { canonical = 19, equal = 9, less = 3, unequal = 2, valid = 73 }
+expressions = { error = 8, result = 304 }
+gDay = { canonical = 2, equal = 1, greater = 1, incomparable = 1, less = 1, unequal = 2, valid = 12 }
+gMonth = { canonical = 2, unequal = 2, valid = 7 }
+gMonthDay = { canonical = 3, equal = 1, invalid = 2, less = 1, unequal = 1, valid = 10 }
+gYear = { canonical = 3, invalid = 3, unequal = 2, valid = 8 }
+gYearMonth = { canonical = 2, unequal = 2, valid = 8 }
+time = { canonical = 12, equal = 3, less = 1, unequal = 2, valid = 53 }
+yearMonthDuration = { canonical = 5, equal = 2, less = 3, valid = 7 }
+
+[pyxb]
+read = 215
+unread = 325
+ENTITIES = { invalid = 1, valid = 1 }
+ENTITY = { invalid = 8, valid = 4 }
+ID = { invalid = 8, valid = 4 }
+IDREF = { invalid = 8, valid = 4 }
+IDREFS = { invalid = 1, valid = 1 }
+NCName = { invalid = 8, valid = 4 }
+NMTOKEN = { invalid = 6, valid = 6 }
+NMTOKENS = { invalid = 1, valid = 1 }
+Name = { invalid = 7, valid = 5 }
+QName = { invalid = 5, valid = 3 }
+base64Binary = { invalid = 6, valid = 12 }
+boolean = { invalid = 2, valid = 4 }
+byte = { invalid = 2, valid = 2 }
+date = { equal = 8, invalid = 2, valid = 8 }
+dateTime = { equal = 6, invalid = 5, valid = 15 }
+decimal = { equal = 1, invalid = 3, valid = 5 }
+duration = { equal = 9, invalid = 2, valid = 12 }
+gDay = { equal = 3, valid = 4 }
+gMonth = { equal = 3, valid = 4 }
+gMonthDay = { equal = 7, valid = 8 }
+gYear = { equal = 3, valid = 4 }
+gYearMonth = { equal = 7, valid = 8 }
+hexBinary = { invalid = 4, valid = 6 }
+int = { invalid = 2, valid = 2 }
+language = { invalid = 3, valid = 4 }
+long = { invalid = 2, valid = 2 }
+negativeInteger = { invalid = 1, valid = 1 }
+nonNegativeInteger = { invalid = 1, valid = 1 }
+nonPositiveInteger = { invalid = 1, valid = 1 }
+normalizedString = { invalid = 5, valid = 5 }
+positiveInteger = { invalid = 1, valid = 1 }
+short = { invalid = 2, valid = 2 }
+time = { equal = 5, invalid = 4, valid = 11 }
+token = { invalid = 8, valid = 9 }
+unsignedByte = { invalid = 2, valid = 2 }
+unsignedInt = { invalid = 2, valid = 2 }
+unsignedLong = { invalid = 2, valid = 2 }
+unsignedShort = { invalid = 2, valid = 2 }
+
+[rdf-literal-js]
+read = 45
+unread = 64
+boolean = { invalid = 1, valid = 2 }
+date = { invalid = 1, valid = 1 }
+dateTime = { invalid = 1, valid = 7 }
+double = { invalid = 1, valid = 5 }
+gDay = { invalid = 1, valid = 1 }
+gMonthDay = { invalid = 1, valid = 2 }
+gYear = { invalid = 1, valid = 1 }
+gYearMonth = { invalid = 1, valid = 2 }
+integer = { invalid = 2, valid = 4 }
+long = { valid = 2 }
+
+[rdf-tests]
+read = 56
+unread = 98
+boolean = { invalid = 5, valid = 1 }
+dateTime = { invalid = 5, valid = 1 }
+decimal = { invalid = 4, valid = 3 }
+double = { distinct = 2, identical = 2, invalid = 3, valid = 10 }
+float = { distinct = 2, identical = 2, invalid = 3, valid = 10 }
+int = { invalid = 1 }
+integer = { identical = 3, invalid = 6, valid = 3 }
+string = { identical = 1, valid = 7 }
+
+[rdf-validate-datatype]
+read = 374
+unread = 12
+anyAtomicType = { valid = 2 }
+anySimpleType = { valid = 2 }
+anyURI = { invalid = 4, valid = 8 }
+base64Binary = { invalid = 9, valid = 8 }
+boolean = { invalid = 1, valid = 2 }
+byte = { invalid = 4, valid = 3 }
+date = { invalid = 4, valid = 8 }
+dateTime = { invalid = 5, valid = 8 }
+dateTimeStamp = { invalid = 6, valid = 7 }
+dayTimeDuration = { invalid = 11, valid = 4 }
+decimal = { invalid = 7, valid = 12 }
+double = { invalid = 5, valid = 10 }
+duration = { invalid = 4, valid = 11 }
+float = { invalid = 5, valid = 10 }
+gDay = { invalid = 8, valid = 5 }
+gMonth = { invalid = 6, valid = 5 }
+gMonthDay = { invalid = 8, valid = 6 }
+gYear = { invalid = 4, valid = 9 }
+gYearMonth = { invalid = 5, valid = 9 }
+hexBinary = { invalid = 4, valid = 3 }
+int = { invalid = 5, valid = 5 }
+integer = { invalid = 2, valid = 5 }
+language = { invalid = 5, valid = 5 }
+long = { invalid = 4, valid = 4 }
+negativeInteger = { invalid = 6, valid = 2 }
+nonNegativeInteger = { invalid = 4, valid = 4 }
+nonPositiveInteger = { invalid = 5, valid = 3 }
+normalizedString = { invalid = 3, valid = 2 }
+positiveInteger = { invalid = 5, valid = 3 }
+short = { invalid = 4, valid = 3 }
+string = { valid = 2 }
+time = { invalid = 3, valid = 6 }
+token = { invalid = 6, valid = 2 }
+unsignedByte = { invalid = 5, valid = 2 }
+unsignedInt = { invalid = 5, valid = 2 }
+unsignedLong = { invalid = 5, valid = 3 }
+unsignedShort = { invalid = 5, valid = 2 }
+yearMonthDuration = { invalid = 11, valid = 4 }
+
+[rdf-xsd]
+read = 221
+unread = 10
+anyURI = { valid = 11 }
+base64Binary = { invalid = 1, valid = 9 }
+byte = { invalid = 6, valid = 5 }
+dateTimeStamp = { invalid = 5, valid = 8 }
+dayTimeDuration = { canonical = 2, equal = 1, greater = 4, invalid = 13, less = 4, valid = 22 }
+duration = { canonical = 21, equal = 4, invalid = 5, unequal = 1, valid = 33 }
+gDay = { invalid = 5, valid = 5 }
+gMonth = { invalid = 5, valid = 4 }
+gMonthDay = { invalid = 3, valid = 4 }
+gYear = { invalid = 4, valid = 7 }
+gYearMonth = { invalid = 5, valid = 7 }
+hexBinary = { canonical = 3, invalid = 1, valid = 3 }
+int = { invalid = 2, valid = 9 }
+long = { valid = 11 }
+negativeInteger = { invalid = 6, valid = 5 }
+nonNegativeInteger = { invalid = 5, valid = 6 }
+nonPositiveInteger = { invalid = 5, valid = 6 }
+positiveInteger = { invalid = 6, valid = 5 }
+short = { invalid = 4, valid = 7 }
+unsignedByte = { invalid = 8, valid = 3 }
+unsignedInt = { invalid = 6, valid = 5 }
+unsignedLong = { invalid = 5, valid = 6 }
+unsignedShort = { invalid = 7, valid = 4 }
+yearMonthDuration = { canonical = 2, equal = 2, greater = 4, invalid = 19, less = 3, unequal = 1, valid = 11 }
+
+[rdf4j]
+read = 51
+unread = 3
+QName = { invalid = 5, valid = 10 }
+anyURI = { invalid = 2, valid = 8 }
+date = { invalid = 9, valid = 5 }
+dateTimeStamp = { equal = 1, greater = 1, invalid = 4, less = 1, valid = 9 }
+dayTimeDuration = { invalid = 9, valid = 6 }
+double = { canonical = 5, valid = 5 }
+duration = { invalid = 7, valid = 10 }
+float = { invalid = 10, valid = 11 }
+gDay = { invalid = 7, valid = 4 }
+gMonth = { invalid = 6, valid = 5 }
+gMonthDay = { invalid = 6, valid = 5 }
+gYear = { invalid = 4, valid = 6 }
+gYearMonth = { invalid = 6, valid = 4 }
+time = { invalid = 8, valid = 7 }
+
+[rdflib]
+read = 63
+unread = 107
+base64Binary = { valid = 2 }
+boolean = { invalid = 1, valid = 4 }
+byte = { invalid = 1, valid = 2 }
+date = { invalid = 1, valid = 1 }
+dateTime = { valid = 3 }
+decimal = { invalid = 14, valid = 6 }
+double = { canonical = 4, invalid = 1, valid = 6 }
+float = { canonical = 1, valid = 1 }
+hexBinary = { valid = 3 }
+int = { invalid = 1, valid = 1 }
+integer = { invalid = 1, valid = 2 }
+nonNegativeInteger = { invalid = 1, valid = 1 }
+short = { invalid = 1, valid = 1 }
+string = { valid = 2 }
+time = { invalid = 1 }
+unsignedByte = { invalid = 1, valid = 2 }
+
+[shexTest]
+read = 385
+unread = 924
+boolean = { invalid = 9, valid = 4 }
+byte = { invalid = 3, valid = 3 }
+dateTime = { invalid = 3, valid = 1 }
+decimal = { invalid = 4, valid = 6 }
+double = { invalid = 2, valid = 11 }
+float = { invalid = 2, valid = 11 }
+int = { valid = 4 }
+integer = { invalid = 5, valid = 4 }
+long = { valid = 4 }
+negativeInteger = { invalid = 4, valid = 1 }
+nonNegativeInteger = { invalid = 1, valid = 5 }
+nonPositiveInteger = { invalid = 4, valid = 4 }
+positiveInteger = { invalid = 2, valid = 1 }
+short = { invalid = 2, valid = 3 }
+string = { valid = 3 }
+unsignedByte = { invalid = 2, valid = 2 }
+unsignedInt = { invalid = 1, valid = 2 }
+unsignedLong = { invalid = 1, valid = 2 }
+unsignedShort = { invalid = 2, valid = 2 }
+user-defined = { invalid = 62, valid = 71 }
+
+[spec]
+read = 806
+unread = 16
+boolean = { valid = 2 }
+byte = { valid = 4 }
+date = { equal = 1, greater = 1, less = 1, unequal = 1, valid = 44 }
+dateTime = { equal = 4, unequal = 2, valid = 81 }
+dayTimeDuration = { equal = 1, valid = 30 }
+double = { valid = 1 }
+duration = { equal = 4, invalid = 3, unequal = 1, valid = 84 }
+float = { valid = 1 }
+gDay = { unequal = 1, valid = 12 }
+gMonth = { unequal = 1, valid = 6 }
+gMonthDay = { equal = 1, valid = 9 }
+gYear = { unequal = 1, valid = 4 }
+gYearMonth = { valid = 5 }
+int = { valid = 4 }
+integer = { valid = 4 }
+long = { valid = 4 }
+negativeInteger = { valid = 3 }
+nonNegativeInteger = { valid = 4 }
+nonPositiveInteger = { valid = 4 }
+positiveInteger = { valid = 3 }
+short = { valid = 4 }
+time = { equal = 2, unequal = 1, valid = 47 }
+unsignedByte = { valid = 3 }
+unsignedInt = { valid = 5 }
+unsignedLong = { valid = 3 }
+unsignedShort = { valid = 3 }
+yearMonthDuration = { equal = 2, unequal = 1, valid = 16 }
+
+[threetenbp]
+read = 105
+unread = 29
+date = { invalid = 13, less = 16, valid = 24 }
+dateTime = { invalid = 4, valid = 12 }
+time = { invalid = 16, valid = 28 }
+
+[ucd]
+read = 4431
+unread = 6
+user-defined = { invalid = 7273, valid = 6742 }
+
+[xerces-c]
+read = 474
+unread = 379
+ENTITIES = { invalid = 3, valid = 3 }
+ENTITY = { invalid = 3, valid = 3 }
+ID = { invalid = 3, valid = 3 }
+IDREF = { invalid = 3, valid = 3 }
+IDREFS = { invalid = 3, valid = 3 }
+NCName = { invalid = 3, valid = 3 }
+NMTOKEN = { invalid = 3, valid = 3 }
+NMTOKENS = { invalid = 3, valid = 3 }
+NOTATION = { valid = 1 }
+Name = { invalid = 3, valid = 3 }
+QName = { invalid = 3, valid = 3 }
+anyURI = { invalid = 3, valid = 3 }
+base64Binary = { canonical = 2, invalid = 2, valid = 2 }
+boolean = { canonical = 4, invalid = 1, valid = 4 }
+byte = { canonical = 4, invalid = 4, valid = 5 }
+date = { canonical = 15, invalid = 3, valid = 15 }
+dateTime = { canonical = 3, invalid = 5, valid = 3 }
+decimal = { canonical = 11, invalid = 2, valid = 12 }
+double = { canonical = 9, invalid = 2, valid = 14 }
+duration = { invalid = 3, valid = 3 }
+float = { canonical = 9, invalid = 2, valid = 14 }
+gDay = { invalid = 3, valid = 3 }
+gMonth = { invalid = 3, valid = 3 }
+gMonthDay = { invalid = 3, valid = 3 }
+gYear = { invalid = 3, valid = 3 }
+gYearMonth = { invalid = 3, valid = 3 }
+hexBinary = { canonical = 2, invalid = 2, valid = 2 }
+int = { canonical = 4, invalid = 4, valid = 5 }
+integer = { canonical = 6, invalid = 2, valid = 7 }
+language = { invalid = 3, valid = 3 }
+long = { canonical = 4, invalid = 4, valid = 5 }
+negativeInteger = { canonical = 3, invalid = 3, valid = 4 }
+nonNegativeInteger = { canonical = 4, invalid = 3, valid = 5 }
+nonPositiveInteger = { canonical = 4, invalid = 3, valid = 5 }
+normalizedString = { invalid = 2, valid = 3 }
+positiveInteger = { canonical = 4, invalid = 3, valid = 5 }
+short = { canonical = 4, invalid = 4, valid = 5 }
+string = { valid = 1 }
+time = { canonical = 3, invalid = 5, valid = 3 }
+token = { invalid = 3, valid = 3 }
+unsignedByte = { canonical = 4, invalid = 4, valid = 5 }
+unsignedInt = { canonical = 4, invalid = 4, valid = 5 }
+unsignedLong = { canonical = 4, invalid = 4, valid = 5 }
+unsignedShort = { canonical = 4, invalid = 4, valid = 5 }
+
+[xerces-j]
+read = 41
+unread = 13
+date = { canonical = 27, invalid = 1, valid = 27 }
+dateTime = { valid = 2 }
+gMonth = { identical = 8, invalid = 4, valid = 8 }
+gMonthDay = { valid = 1 }
+
+[xmlschema]
+read = 351
+unread = 165
+boolean = { invalid = 5, valid = 4 }
+byte = { invalid = 1 }
+date = { invalid = 8, valid = 6 }
+dateTime = { invalid = 5, valid = 5 }
+dateTimeStamp = { invalid = 3, valid = 2 }
+dayTimeDuration = { invalid = 9, valid = 6 }
+decimal = { valid = 1 }
+double = { invalid = 1, valid = 1 }
+duration = { invalid = 10, valid = 10 }
+float = { invalid = 3, valid = 5 }
+gDay = { invalid = 6, valid = 3 }
+gMonth = { invalid = 5, valid = 2 }
+gMonthDay = { invalid = 5, valid = 2 }
+gYear = { invalid = 3, valid = 7 }
+gYearMonth = { invalid = 5, valid = 2 }
+integer = { invalid = 3, valid = 3 }
+time = { invalid = 4, valid = 6 }
+unsignedInt = { invalid = 1 }
+user-defined = { invalid = 45, invalid-definition = 54, valid = 44, valid-definition = 81 }
+yearMonthDuration = { invalid = 8, valid = 5 }
+
+[xmlts]
+read = 500
+unread = 453
+Name = { invalid = 45, valid = 562 }
+string = { invalid = 31, valid = 4 }
+
+[xsdata]
+read = 66
+unread = 132
+date = { equal = 1, greater = 1, invalid = 9, less = 1, valid = 10 }
+dateTime = { equal = 8, invalid = 8, less = 7, unequal = 7, valid = 38 }
+duration = { invalid = 19, valid = 10 }
+gDay = { invalid = 3, valid = 7 }
+gMonth = { equal = 1, invalid = 8, valid = 7 }
+gMonthDay = { equal = 1, invalid = 3, unequal = 1, valid = 7 }
+gYear = { equal = 2, invalid = 4, valid = 6 }
+gYearMonth = { invalid = 7, valid = 6 }
+time = { equal = 6, greater = 5, invalid = 5, less = 5, unequal = 1, valid = 24 }
+
+[xsd-rs]
+read = 112
+unread = 0
+ENTITIES = { canonical = 421, invalid = 411, valid = 421 }
+ENTITY = { canonical = 208, invalid = 289, valid = 208 }
+ID = { canonical = 208, invalid = 289, valid = 208 }
+IDREF = { canonical = 208, invalid = 289, valid = 208 }
+IDREFS = { canonical = 421, invalid = 411, valid = 421 }
+NCName = { canonical = 208, invalid = 289, valid = 208 }
+NMTOKEN = { canonical = 208, invalid = 264, valid = 242 }
+NMTOKENS = { canonical = 421, invalid = 411, valid = 421 }
+NOTATION = { invalid = 299, valid = 608 }
+Name = { canonical = 208, invalid = 291, valid = 215 }
+QName = { invalid = 299, valid = 608 }
+anyURI = { canonical = 234, invalid = 217, unequal = 1, valid = 236 }
+base64Binary = { canonical = 268, equal = 1, invalid = 193, valid = 268 }
+boolean = { canonical = 4, invalid = 208, valid = 4 }
+byte = { canonical = 214, identical = 1, invalid = 458, valid = 215 }
+date = { canonical = 320, distinct = 1, equal = 1, incomparable = 1, invalid = 548, less = 2, valid = 344 }
+dateTime = { canonical = 339, distinct = 1, equal = 1, greater = 1, identical = 1, incomparable = 4, invalid = 707, less = 2, valid = 371 }
+dateTimeStamp = { canonical = 305, invalid = 1054, valid = 324 }
+dayTimeDuration = { canonical = 280, identical = 1, invalid = 359, less = 3, valid = 283 }
+decimal = { canonical = 224, greater = 2, identical = 3, invalid = 253, less = 2, unequal = 1, valid = 234 }
+double = { canonical = 438, distinct = 1, equal = 1, identical = 3, incomparable = 3, invalid = 278, less = 3, valid = 444 }
+duration = { canonical = 665, greater = 3, identical = 5, incomparable = 11, invalid = 225, less = 4, valid = 687 }
+float = { canonical = 442, distinct = 2, equal = 1, identical = 3, incomparable = 3, invalid = 278, less = 3, valid = 448 }
+gDay = { canonical = 280, distinct = 1, equal = 1, greater = 3, incomparable = 2, invalid = 191, less = 3, valid = 286 }
+gMonth = { canonical = 224, greater = 1, identical = 1, incomparable = 1, invalid = 227, less = 1, valid = 225 }
+gMonthDay = { canonical = 306, distinct = 1, equal = 1, invalid = 422, less = 4, valid = 321 }
+gYear = { canonical = 204, greater = 1, identical = 1, incomparable = 1, invalid = 201, less = 2, valid = 209 }
+gYearMonth = { canonical = 400, greater = 1, incomparable = 1, invalid = 385, less = 2, valid = 403 }
+hexBinary = { canonical = 259, equal = 1, invalid = 248, valid = 260 }
+int = { canonical = 213, invalid = 456, valid = 213 }
+integer = { canonical = 210, identical = 1, invalid = 256, valid = 210 }
+language = { canonical = 204, invalid = 221, unequal = 1, valid = 206 }
+long = { canonical = 214, invalid = 458, valid = 214 }
+negativeInteger = { canonical = 225, invalid = 359, valid = 225 }
+nonNegativeInteger = { canonical = 302, invalid = 356, valid = 302 }
+nonPositiveInteger = { canonical = 228, invalid = 356, valid = 228 }
+normalizedString = { canonical = 228, invalid = 457, valid = 228 }
+positiveInteger = { canonical = 300, invalid = 359, valid = 300 }
+short = { canonical = 213, invalid = 456, valid = 213 }
+string = { canonical = 232, invalid = 217, valid = 232 }
+time = { canonical = 168, distinct = 1, equal = 1, greater = 2, identical = 1, incomparable = 3, invalid = 222, less = 1, valid = 179 }
+token = { canonical = 224, invalid = 537, valid = 224 }
+unsignedByte = { canonical = 246, invalid = 458, valid = 246 }
+unsignedInt = { canonical = 245, invalid = 456, valid = 245 }
+unsignedLong = { canonical = 245, invalid = 456, valid = 245 }
+unsignedShort = { canonical = 245, invalid = 456, valid = 245 }
+yearMonthDuration = { canonical = 408, greater = 1, identical = 2, invalid = 307, less = 2, valid = 412 }

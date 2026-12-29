@@ -1,0 +1,532 @@
+# The answers to questions that some test answers in another way than the rules of the crate.
+#
+# `rule` decides, and `text` is what the standard says, word for word. `differs_from` marks a difference between the two
+# editions of XSD: the test is right for XSD 1.0. Every answer goes against at least one test, and a test fails for one that
+# does not. A literal goes below `valid` or `invalid`, a pair of a literal and its canonical form below `canonical`, and a pair
+# of literals below the name of the relation that holds between them, always by datatype.
+#
+# An answer about an expression of XPath stands below `expressions` and is written as a vector without its tests. A limit of
+# the crate stands there by its name, in the place of a code.
+
+[[ruling]]
+id = "year-zero"
+rule = "TM-4"
+standard = "xmlschema11-2"
+text = "a year value of zero represents 1 BCE, −1 represents 2 BCE, etc."
+differs_from = "XSD 1.0"
+valid.dateTime = ["0000-12-31T23:59:59"]
+valid.gYear = ["0000"]
+valid.gYearMonth = ["0000-12"]
+valid.date = ["0000-01-01", "0000-02-29"]
+invalid.date = ["-0001-02-29", "-0257-02-29"]
+expressions = [
+    '{"expression":"xs:date(\"0001-01-01\") - xs:date(\"-0001-01-01\")","result":[["dayTimeDuration","P731D"]]}',
+    '{"expression":"xs:date(\"-0001-01-01\") - xs:date(\"0001-01-01\")","result":[["dayTimeDuration","-P731D"]]}',
+    '{"expression":"xs:date(\"0200-01-01\") - xs:date(\"-0121-01-01\")","result":[["dayTimeDuration","P117243D"]]}',
+    '{"expression":"xs:date(\"-0201-01-01\") - xs:date(\"0120-01-01\")","result":[["dayTimeDuration","-P117242D"]]}',
+]
+
+[[ruling]]
+id = "plus-infinity"
+rule = "FLT-5"
+standard = "xmlschema11-2"
+text = "numericalSpecialRep ::= '+INF' | minimalNumericalSpecialRep"
+differs_from = "XSD 1.0"
+valid.float = ["+INF"]
+valid.double = ["+INF"]
+
+[[ruling]]
+id = "hyphen-after-a-range"
+rule = "RX-16"
+standard = "xmlschema11-2"
+text = "Otherwise, the hyphen must be immediately followed by some singleChar other than a hyphen. In this case the hyphen is not part of the charGroupPart; instead it is recognized, together with the immediately preceding and following instances of singleChar, as a charRange."
+differs_from = "XSD 1.0"
+valid_definitions = ['{"base":"string","facets":[["pattern","[a-b-c]"]]}']
+
+[[ruling]]
+id = "hyphen-after-an-escape"
+rule = "RX-16"
+standard = "xmlschema11-2"
+text = "A character group part (charGroupPart) is any of: a single unescaped character (SingleCharNoEsc), a single escaped character (SingleCharEsc), a character class escape (charClassEsc), or a character range (charRange)."
+differs_from = "XSD 1.0"
+valid_definitions = ['{"base":"string","facets":[["pattern","[\\P{L}-\\D]"]]}']
+
+[[ruling]]
+id = "quantity-of-any-size"
+rule = "RX-3"
+standard = "xmlschema11-2"
+text = "QuantExact ::= [0-9]+"
+valid_definitions = ['{"base":"string","facets":[["pattern",".{2147483648}"]]}']
+
+[[ruling]]
+id = "punctuation-is-in-no-word"
+rule = "RX-8"
+standard = "xmlschema11-2"
+text = '[#x0000-#x10FFFF]-[\p{P}\p{Z}\p{C}] (all characters except the set of "punctuation", "separator" and "other" characters)'
+invalid.'{"base":"string","facets":[["pattern","\\w*"]]}' = ["aA_x7"]
+
+[[ruling]]
+id = "unknown-block"
+rule = "RX-11"
+standard = "xmlschema11-2"
+text = 'If a string "IsX" matches the non-terminal IsBlock but X is not a recognized block name, then the expressions "\p{IsX}" and "\P{IsX}" each denote the set of all characters.'
+differs_from = "XSD 1.0"
+valid_definitions = ['{"base":"string","facets":[["pattern","\\p{IsUnknown}"]]}']
+
+[[ruling]]
+id = "integer-value-without-a-point"
+rule = "DEC-7"
+standard = "xmlschema11-2"
+text = "Specifically, for integers, the decimal point and fractional part are prohibited."
+differs_from = "XSD 1.0"
+canonical.decimal = [
+    [
+        "123.00",
+        "123",
+    ],
+    [
+        "12345",
+        "12345",
+    ],
+    [
+        "+.0",
+        "0",
+    ],
+    [
+        "-.0",
+        "0",
+    ],
+    [
+        "0010",
+        "10",
+    ],
+    [
+        "0012.0000",
+        "12",
+    ],
+    [
+        "-0012.0000",
+        "-12",
+    ],
+    [
+        "1.0",
+        "1",
+    ],
+    [
+        "1000000000000000.0",
+        "1000000000000000",
+    ],
+    [
+        "-1000000000000000.0",
+        "-1000000000000000",
+    ],
+]
+
+[[ruling]]
+id = "canonical-form-keeps-the-offset"
+rule = "TM-35"
+standard = "xmlschema11-2"
+text = "Return DT when dt's timezoneOffset is absent, and DT & timezoneCanonicalFragmentMap(dt's timezoneOffset) otherwise."
+differs_from = "XSD 1.0"
+canonical.dateTime = [["2000-10-01T11:10:20+13:30", "2000-10-01T11:10:20+13:30"], ["2000-10-01T11:10:20-06:00", "2000-10-01T11:10:20-06:00"]]
+canonical.time = [["23:59:59+00:01", "23:59:59+00:01"]]
+canonical.date = [
+    [
+        "1993-05-31-12:00",
+        "1993-05-31-12:00",
+    ],
+    [
+        "1993-05-31-14:00",
+        "1993-05-31-14:00",
+    ],
+    [
+        "1994-01-01+12:01",
+        "1994-01-01+12:01",
+    ],
+    [
+        "1994-01-01+14:00",
+        "1994-01-01+14:00",
+    ],
+    [
+        "99991-07-31+14:00",
+        "99991-07-31+14:00",
+    ],
+    [
+        "2003-12-31-12:00",
+        "2003-12-31-12:00",
+    ],
+    [
+        "2003-12-31-13:00",
+        "2003-12-31-13:00",
+    ],
+    [
+        "2003-12-31-13:13",
+        "2003-12-31-13:13",
+    ],
+    [
+        "2003-12-31+13:00",
+        "2003-12-31+13:00",
+    ],
+    [
+        "2003-12-31+13:13",
+        "2003-12-31+13:13",
+    ],
+    [
+        "2011-06-01-12:00",
+        "2011-06-01-12:00",
+    ],
+    [
+        "2011-06-01-13:30",
+        "2011-06-01-13:30",
+    ],
+    [
+        "2011-06-01-14:00",
+        "2011-06-01-14:00",
+    ],
+    [
+        "2011-06-01+12:01",
+        "2011-06-01+12:01",
+    ],
+    [
+        "2011-06-01+13:30",
+        "2011-06-01+13:30",
+    ],
+    [
+        "2011-06-01+14:00",
+        "2011-06-01+14:00",
+    ],
+]
+
+[[ruling]]
+id = "month-without-trailing-hyphens"
+rule = "GM-2"
+standard = "xmlschema11-2"
+text = "gMonthLexicalRep ::= '--' monthFrag timezoneFrag?"
+differs_from = "XSD 1.0"
+invalid.gMonth = ["--05--", "--05---05:00", "--07--", "--07--Z", "--07--+05:30", "--07---05:30"]
+
+[[ruling]]
+id = "nan-is-not-equal-to-itself"
+rule = "FLT-15"
+standard = "xmlschema11-2"
+text = "NaN ≠ NaN (although NaN is of course identical to itself)"
+differs_from = "XSD 1.0"
+incomparable.float = [["NaN", "NaN"]]
+incomparable.double = [["NaN", "NaN"]]
+
+[[ruling]]
+id = "zero-has-an-exponent"
+rule = "FLT-12"
+standard = "xmlschema11-2"
+text = "return '0.0E0' when f is positiveZero; return '-0.0E0' when f is negativeZero"
+canonical.float = [["+1.175494351e-46", "0.0E0"], ["-1.175494351e-46", "-0.0E0"]]
+canonical.double = [["+2.2250738585072014e-329", "0.0E0"], ["-2.2250738585072014e-329", "-0.0E0"]]
+
+[[ruling]]
+id = "numeral-beyond-the-largest-float"
+rule = "FLT-3"
+standard = "xmlschema11-2"
+text = "scientificNotationNumeral ::= ('+' | '-')? unsignedScientificNotationNumeral"
+valid.float = ["1E106", "100E104"]
+
+[[ruling]]
+id = "decimal-of-any-length"
+rule = "DEC-3"
+standard = "xmlschema11-2"
+text = "The value space of decimal is the set of numbers that can be obtained by dividing an integer by a non-negative power of ten"
+valid.decimal = ["0.0000000000000000001", "1000000000000000000000"]
+
+[[ruling]]
+id = "raw-literal-with-whitespace"
+rule = "DEC-5"
+standard = "xmlschema11-2"
+text = '(\+|-)?([0-9]+(\.[0-9]*)?|\.[0-9]+)'
+invalid.decimal = [" 1.5 "]
+
+[[ruling]]
+id = "raw-base64-with-line-feeds"
+rule = "B64-2"
+standard = "xmlschema11-2"
+text = "Base64Binary ::= (B64quad* B64final)?"
+invalid.base64Binary = [
+    "U2VuZCByZWluZm9yY2VtZW50cw==\n",
+    "TWFuIGlzIGRpc3Rpbmd1aXNoZWQsIG5vdCBvbmx5IGJ5IGhpcyByZWFzb24sIGJ1dCBieSB0aGlz\n        IHNpbmd1bGFyIHBhc3Npb24gZnJvbSBvdGhlciBhbmltYWxzLCB3aGljaCBpcyBhIGx1c3Qgb2Yg\n        dGhlIG1pbmQsIHRoYXQgYnkgYSBwZXJzZXZlcmFuY2Ugb2YgZGVsaWdodCBpbiB0aGUgY29udGlu\n        dWVkIGFuZCBpbmRlZmF0aWdhYmxlIGdlbmVyYXRpb24gb2Yga25vd2xlZGdlLCBleGNlZWRzIHRo\n        ZSBzaG9ydCB2ZWhlbWVuY2Ugb2YgYW55IGNhcm5hbCBwbGVhc3VyZS4=",
+]
+
+[[ruling]]
+id = "any-characters-in-a-uri"
+rule = "URI-3"
+standard = "xmlschema11-2"
+text = "The lexical space of anyURI is the set of finite-length sequences of zero or more characters (as defined in [XML]) that match the Char production from [XML]."
+valid.anyURI = [
+    "f%oobar",
+    "foo$bar:stuff",
+    "../path/page.html#frag1#frag2",
+    "http://[xpath.test",
+    "http:://xpath.test",
+    "https://example.com/index%.html",
+    "https://example.com/index.%html",
+    "https://example.com/index.html% frag",
+    "https://example.com:65536",
+    "http://datypic.com#f% rag",
+    "http://datypic.com#frag1#frag2",
+    "+htp://peiyongz@:90",
+    "<///www.ibm.9om",
+    ">////1.2.3.4.",
+]
+expressions = [
+    '{"expression":"xs:anyURI(\"../path/page.html#frag1#frag2\")","result":[["anyURI","../path/page.html#frag1#frag2"]]}',
+    '{"expression":"xs:anyURI(\"https://example.com/index%.html\")","result":[["anyURI","https://example.com/index%.html"]]}',
+    '{"expression":"xs:anyURI(\"https://example.com/index.%html\")","result":[["anyURI","https://example.com/index.%html"]]}',
+    '{"expression":"xs:anyURI(\"https://example.com:65536\")","result":[["anyURI","https://example.com:65536"]]}',
+    '{"expression":"xs:anyURI(\"https://example.com/index.html%  frag\")","result":[["anyURI","https://example.com/index.html% frag"]]}',
+]
+
+[[ruling]]
+id = "names-without-order"
+rule = "URI-6"
+standard = "xmlschema11-2"
+text = "each pair of values is either equal or incomparable"
+incomparable.anyURI = [["1", "2"]]
+
+[[ruling]]
+id = "texts-without-order"
+rule = "STR-5"
+standard = "xmlschema11-2"
+text = 'string and list datatypes constructed from ordered atomic datatypes are sometimes given "lexical" orderings. They are not ordered for schema-processing purposes.'
+incomparable.string = [["aaa", "aaabbb"], ["abcd", "abc"]]
+
+[[ruling]]
+id = "octets-without-order"
+rule = "BIN-2"
+standard = "xmlschema11-2"
+text = "each pair of values is either equal or incomparable"
+incomparable.hexBinary = [["F858", "F859"]]
+
+[[ruling]]
+id = "name-with-an-optional-prefix"
+rule = "QN-2"
+standard = "xmlschema11-2"
+text = "The lexical space of QName is the set of strings that match the QName production of [Namespaces in XML]."
+valid.QName = ["foo", "_:bar"]
+invalid.QName = [":bar", ":_1bar", "foo:"]
+
+[[ruling]]
+id = "notation-as-a-name"
+rule = "NOT-1"
+standard = "xmlschema11-2"
+text = "The lexical space of NOTATION is the set of all names of notations declared in the current schema (in the form of QNames)."
+invalid.NOTATION = ["http://www.ibm.com/test:notation1"]
+
+[[ruling]]
+id = "equal-durations"
+rule = "DUR-13"
+standard = "xmlschema11-2"
+text = "two duration values are equal if and only if they are identical."
+equal.duration = [["PT60S", "PT1M"], ["PT60M", "PT1H"], ["P1D", "PT24H"], ["P12M", "P1Y"]]
+
+[[ruling]]
+id = "duration-of-any-length"
+rule = "DUR-4"
+standard = "xmlschema11-2"
+text = "duDayFrag ::= unsignedNoDecimalPtNumeral 'D'"
+valid.dayTimeDuration = ["P999999999999999D"]
+
+[[ruling]]
+id = "year-of-any-length"
+rule = "TM-9"
+standard = "xmlschema11-2"
+text = "yearFrag ::= '-'? (([1-9] digit digit digit+)) | ('0' digit digit digit))"
+valid.date = ["-0024-01-01", "-0000-02-01", "10000-01-01"]
+valid.dateTime = ["-0024-01-01T00:00:00", "-25252734927766554-12-31T12:00:00"]
+
+[[ruling]]
+id = "end-of-the-last-day"
+rule = "TM-13"
+standard = "xmlschema11-2"
+text = "endOfDayFrag ::= '24:00:00' ('.' '0'+)?"
+valid.dateTime = ["9999-12-31T24:00:00"]
+
+[[ruling]]
+id = "offset"
+rule = "TM-14"
+standard = "xmlschema11-2"
+text = "timezoneFrag ::= 'Z' | ('+' | '-') (('0' digit | '1' [0-3]) ':' minuteFrag | '14:00')"
+valid.date = ["2008-02-01+01:00", "2008-02-01Z"]
+invalid.dateTime = [
+    "0001-01-01T00:00:00-13:60",
+    "0001-01-01T00:00:00.99999999999999999999-13:60",
+    "2000-02-29T23:59:59.999999999999999+01:99",
+    "2000-02-29T23:59:59.99999999999999999-00:99",
+    "2000-02-29T23:59:59.99999999999999999z",
+    "9998-12-31T12:59:59+12:99",
+    "9998-12-31T12:59:59-12:99",
+    "9999-12-31T12:59:59+13:60",
+    "9999-12-31T12:59:59-10:60",
+    "9999-12-31T12:59:59.99999999999+13:60",
+    "9999-12-31T12:59:59z",
+]
+
+[[ruling]]
+id = "times-within-the-interval-of-incomparability"
+rule = "TIME-7"
+standard = "xmlschema11-2"
+text = "Many such combinations will be incomparable because the two imputed time zone offsets yield different orders."
+incomparable.time = [["12:00:00Z", "13:00:00.000"]]
+
+[[ruling]]
+id = "day-with-three-hyphens"
+rule = "GD-2"
+standard = "xmlschema11-2"
+text = "gDayLexicalRep ::= '---' dayFrag timezoneFrag?"
+invalid.gDay = ["17"]
+
+[[ruling]]
+id = "month-and-day-with-two-hyphens"
+rule = "GMD-3"
+standard = "xmlschema11-2"
+text = "gMonthDayLexicalRep ::= '--' monthFrag '-' dayFrag timezoneFrag?"
+invalid.gMonthDay = ["03-17", "3-17"]
+
+[[ruling]]
+id = "month-with-two-digits"
+rule = "TM-11"
+standard = "xmlschema11-2"
+text = "monthFrag ::= ('0' [1-9]) | ('1' [0-2])"
+invalid.gYearMonth = ["2012-3"]
+
+[[ruling]]
+id = "unclosed-call"
+rule = "XP-1"
+standard = "xpath20"
+text = "It is a static error if an expression is not a valid instance of the grammar defined in A.1 EBNF."
+expressions = [
+    '{"expression":"xs:string(()","error":["XPST0003"]}',
+    '{"expression":"xs:normalizedString(()","error":["XPST0003"]}',
+    '{"expression":"xs:NOTATION(()","error":["XPST0003"]}',
+    '{"expression":"xs:dateTimeStamp(\"1969-07-20T20:18:00+07:00\"","error":["XPST0003"]}',
+    '{"expression":"fn:QName(\"http://www.example.com/ns/\", \"person\"","error":["XPST0003"]}',
+    '{"expression":"document-node(element(A), 1)","error":["XPST0003"]}',
+]
+
+[[ruling]]
+id = "unknown-type"
+rule = "XP-4"
+standard = "xpath20"
+text = "The target type must be an atomic type that is in the in-scope schema types [err:XPST0051]."
+expressions = ['{"expression":"5 castable as xs:void","error":["XPST0051"]}']
+
+[[ruling]]
+id = "empty-operand"
+rule = "XP-17"
+standard = "xpath20"
+text = "If the atomized operand is an empty sequence, the result of the arithmetic expression is an empty sequence"
+expressions = ['{"expression":"-3.5 idiv ()","result":[]}']
+
+[[ruling]]
+id = "argument-of-another-type"
+rule = "XP-12"
+standard = "xpath20"
+text = "If, after the above conversions, the resulting value does not match the expected type according to the rules for SequenceType Matching, a type error is raised [err:XPTY0004]."
+expressions = [
+    '{"expression":"codepoints-to-string((2309.1))","error":["XPTY0004"]}',
+    '{"expression":"fn:resolve-QName((), 4)","error":["XPTY0004"]}',
+    '''{"expression":"fn:resolve-QName('p3:C3', 4)","error":["XPTY0004"]}''',
+]
+
+[[ruling]]
+id = "cast-that-is-not-supported"
+rule = "XP-28"
+standard = "xpath-functions-20101214"
+text = "If casting is attempted from an ST to a TT for which casting is not supported, as defined in the table below, a type error is raised"
+expressions = ['{"expression":"xs:dateTime(50)","error":["XPTY0004"]}', '{"expression":"xs:duration(1)","error":["XPTY0004"]}']
+
+[[ruling]]
+id = "duration-without-multiplication"
+rule = "XP-23"
+standard = "xpath20"
+text = "If the types of the operands, after evaluation, are not a valid combination for the given operator, according to the rules in B.2 Operator Mapping, a type error is raised [err:XPTY0004]."
+expressions = [
+    '{"expression":"xs:duration(\"P1Y\") * xs:float(\"INF\")","error":["XPTY0004"]}',
+    '{"expression":"xs:duration(\"P1Y\") * xs:float(\"NaN\")","error":["XPTY0004"]}',
+    '{"expression":"xs:float(\"INF\") * xs:duration(\"P1Y\")","error":["XPTY0004"]}',
+    '{"expression":"xs:float(\"NaN\") * xs:duration(\"P1Y\")","error":["XPTY0004"]}',
+]
+
+[[ruling]]
+id = "exact-decimal-of-a-double"
+rule = "XP-28"
+standard = "xpath-functions-20101214"
+text = "If ST is xs:float or xs:double, then TV is the xs:decimal value, within the set of xs:decimal values that the implementation is capable of representing, that is numerically closest to SV."
+expressions = [
+    '{"expression":"xs:decimal(xs:double(\"-0.01\"))","result":[["decimal","-0.01000000000000000020816681711721685132943093776702880859375"]]}',
+    '{"expression":"xs:decimal(xs:double(\"1e-18\"))","result":[["decimal","0.00000000000000000100000000000000007154242405462192450852805618492324772617063644020163337700068950653076171875"]]}',
+    '{"expression":"xs:decimal(xs:double(\"1e-19\"))","result":[["decimal","0.000000000000000000099999999999999997524592683526013185572915905567688179926555402943222361500374972820281982421875"]]}',
+    '{"expression":"xs:decimal(xs:double(\"1e-20\"))","result":[["decimal","0.00000000000000000000999999999999999945153271454209571651729503702787392447107715776066783064379706047475337982177734375"]]}',
+]
+
+[[ruling]]
+id = "digits-of-a-quotient"
+rule = "XP-32"
+standard = "xpath-functions-20101214"
+text = "For xs:decimal values the number of digits of precision returned by the numeric operators is implementation-defined."
+expressions = ['{"expression":"xs:dayTimeDuration(\"P2DT53M11S\") div xs:dayTimeDuration(\"P1DT10H\")","result":[["decimal","1.4378349673202614379084967320261437908"]]}']
+
+[[ruling]]
+id = "relative-reference-with-a-path"
+rule = "XP-36"
+standard = "xpath-functions-20101214"
+text = "If $relative is a relative URI reference, it is resolved against $base, or against the base-uri property from the static context"
+expressions = ['{"expression":"fn:resolve-uri(\"/dir1/dir2\")","base_uri":"http://www.example.com/ns/","result":[["anyURI","http://www.example.com/dir1/dir2"]]}']
+
+[[ruling]]
+id = "absolute-reference"
+rule = "XP-36"
+standard = "xpath-functions-20101214"
+text = "If $relative is an absolute URI reference, it is returned unchanged."
+expressions = [
+    '{"expression":"fn:resolve-uri(\"http:://xpath.test\")","base_uri":"http://www.example.com/ns/","result":[["anyURI","http:://xpath.test"]]}',
+    '{"expression":"fn:resolve-uri(\"file:://file1.txt\", \"http://xpath.test\")","result":[["anyURI","file:://file1.txt"]]}',
+]
+
+[[ruling]]
+id = "order-of-unordered-items"
+rule = "XP-41"
+standard = "xpath-functions-20101214"
+text = "Returns the items of $sourceSeq in an implementation dependent order."
+expressions = ['{"expression":"fn:unordered((\"z\", 2, \"3\", \"Z\", \"b\", \"a\"))","result":[["string","z"],["integer","2"],["string","3"],["string","Z"],["string","b"],["string","a"]]}']
+
+[[ruling]]
+id = "largest-uri-is-a-string"
+rule = "XP-41"
+standard = "xpath-functions-20101214"
+text = "Values of type xs:anyURI are cast to xs:string"
+expressions = [
+    '{"expression":"max((xs:anyURI(\"http://xpath.test/ns0\"), xs:anyURI(\"http://xpath.test/ns1\")))","result":[["string","http://xpath.test/ns1"]]}',
+    '{"expression":"min((xs:anyURI(\"http://xpath.test/ns0\"), xs:anyURI(\"http://xpath.test/ns1\")))","result":[["string","http://xpath.test/ns0"]]}',
+]
+
+[[ruling]]
+id = "duration-within-the-limits"
+rule = "DUR-17"
+standard = "xpath-functions-20101214"
+text = "In casting to a duration value, if the value is too large or too small to be represented by the implementation, error [err:FODT0002] is raised."
+expressions = [
+    '{"expression":"\"P8192912991912Y\" castable as xs:duration","result":[["boolean","true"]]}',
+    '{"expression":"\"P9999999999999999Y\" castable as xs:yearMonthDuration","result":[["boolean","true"]]}',
+    '{"expression":"xs:dayTimeDuration(\"P999999999999999D\")","result":[["dayTimeDuration","P999999999999999D"]]}',
+]
+
+[[ruling]]
+id = "fraction-of-a-second-beyond-the-limit"
+rule = "TM-39"
+standard = "xpath-functions-20101214"
+text = "However, conforming processors may set larger implementation-defined limits on the maximum number of digits they support in these two situations."
+expressions = ['{"expression":"xs:string(xs:time(\"23:59:59.9999999999\"))","error":["SecondFraction"]}']
+
+[[ruling]]
+id = "repetition-beyond-the-limit"
+rule = "RX-19"
+standard = "xpath20"
+text = "For example, limitations may exist on the maximum numbers or sizes of various objects."
+expressions = ['{"expression":"fn:matches(\"abracadabra\", \"a{1,99999999999999999999999999}\")","error":["PatternSize"]}']

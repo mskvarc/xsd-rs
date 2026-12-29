@@ -1,0 +1,3 @@
+XMLDatatypeUtilTest.java:164	a mail address, which can be the one of a person
+XMLDatatypeUtilTest.java (3 rows)	in the function that goes through the lists
+XMLDatatypeUtilTest.java (1 row)	about a number of Java

@@ -1,0 +1,782 @@
+{"expression":"data(fn:resolve-uri(()))","base_uri":"http://www.example.com/ns/","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1108"]}}
+{"expression":"fn:resolve-uri(())","base_uri":"http://www.example.com/ns/","result":[],"tests":{"elementpath":["test_xpath2_functions.py:590"]}}
+{"expression":"fn:resolve-uri(\"/dir1/dir2\")","base_uri":"http://www.example.com/ns/","result":[["text","/dir1/dir2"]],"tests":{"elementpath":["test_xpath2_functions.py:588"]}}
+{"expression":"fn:resolve-uri(\"dir1/dir2\")","base_uri":"http://www.example.com/ns/","result":[["text","http://www.example.com/ns/dir1/dir2"]],"tests":{"elementpath":["test_xpath2_functions.py:587"]}}
+{"expression":"fn:resolve-uri(\"file:text.txt\")","base_uri":"http://www.example.com/ns/","result":[["text","file:text.txt"]],"tests":{"elementpath":["test_xpath2_functions.py:589"]}}
+{"expression":"fn:resolve-uri(\"http:://xpath.test\")","base_uri":"http://www.example.com/ns/","error":["FORG0002"],"tests":{"elementpath":["test_xpath2_functions.py:592"]}}
+{"expression":" 7+5 ","result":[["number","12"]],"tests":{"elementpath":["test_xpath1_parser.py:982"]}}
+{"expression":" ^)","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:259"]}}
+{"expression":" child::node( ))","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:247"]}}
+{"expression":" child::node() )","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:251"]}}
+{"expression":" child::node())","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:243"]}}
+{"expression":" eg : example ","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:269"]}}
+{"expression":"$alpha","variables":{"alpha":"10"},"result":[["number","10"]],"tests":{"elementpath":["test_xpath1_parser.py:1201"]}}
+{"expression":"$beta","error":["XPST0008","XPST0010","XPST0051","XPST0080","XPST0081"],"tests":{"elementpath":["test_xpath1_parser.py:1202"]}}
+{"expression":"$id","variables":{"id":"\"19273222\""},"result":[["text","19273222"]],"tests":{"elementpath":["test_xpath1_parser.py:1203"]}}
+{"expression":"$word","variables":{"word":"\"alpha\""},"result":[["text","alpha"]],"tests":{"elementpath":["test_xpath1_parser.py:600"]}}
+{"expression":"${http://xpath.test/ns}word","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:601"]}}
+{"expression":"'5' cast as xs:integer","result":[["number","5"]],"tests":{"elementpath":["test_xpath2_parser.py:1070"]}}
+{"expression":"'5' castable as xs:integer","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:1050"]}}
+{"expression":"'NaN' castable as xs:double","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:1060"]}}
+{"expression":"'NaN' castable as xs:float","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:1062"]}}
+{"expression":"'NaN' castable as xs:integer","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1063"]}}
+{"expression":"'None' castable as xs:double","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1061"]}}
+{"expression":"'hello' cast as xs:integer","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_parser.py:1071"]}}
+{"expression":"'hello' castable as xs:integer","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1051"]}}
+{"expression":"('5', '6') cast as xs:integer","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:1072"]}}
+{"expression":"('5', '6') castable as xs:integer","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1052"]}}
+{"expression":"() * ()","result":[],"tests":{"elementpath":["test_xpath2_parser.py:437"]}}
+{"expression":"() * 7","result":[],"tests":{"elementpath":["test_xpath2_parser.py:436"]}}
+{"expression":"() + 81","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1044"]}}
+{"expression":"() - 6","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1068"]}}
+{"expression":"() cast as xs:integer?","result":[],"tests":{"elementpath":["test_xpath2_parser.py:1074"]}}
+{"expression":"() castable as xs:integer","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1053"]}}
+{"expression":"() div 2","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1024"]}}
+{"expression":"() instance of item()","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:960","test_xpath2_parser.py:964"]}}
+{"expression":"() le 4","result":[],"tests":{"elementpath":["test_xpath2_parser.py:441"]}}
+{"expression":"() mod 2e1","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1089"]}}
+{"expression":"() treat as empty-sequence()","result":[],"tests":{"elementpath":["test_xpath2_parser.py:942","test_xpath2_parser.py:1029"]}}
+{"expression":"() treat as item()","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:955"]}}
+{"expression":"() treat as xs:integer","error":["XPDY0050"],"tests":{"elementpath":["test_xpath2_parser.py:1031"]}}
+{"expression":"() treat as xs:integer?","result":[],"tests":{"elementpath":["test_xpath2_parser.py:1030"]}}
+{"expression":"(-9, 28, 10)","result":[["number","-9"],["number","28"],["number","10"]],"tests":{"elementpath":["test_xpath2_parser.py:243"]}}
+{"expression":"(1, 2)","result":[["number","1"],["number","2"]],"tests":{"elementpath":["test_xpath2_parser.py:240","test_xpath2_parser.py:244"]}}
+{"expression":"(1, 2, '10')","result":[["number","1"],["number","2"],["text","10"]],"tests":{"elementpath":["test_xpath2_parser.py:266"]}}
+{"expression":"(1, 2, ())","result":[["number","1"],["number","2"]],"tests":{"elementpath":["test_xpath2_parser.py:241"]}}
+{"expression":"(1, fn:round-half-to-even(()), 7)","result":[["number","1"],["number","7"]],"tests":{"elementpath":["test_xpath2_parser.py:242"]}}
+{"expression":"(5 * 7) + 9","result":[["number","44"]],"tests":{"elementpath":["test_xpath1_parser.py:986"]}}
+{"expression":"(5, 6) treat as xs:integer","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:1024"]}}
+{"expression":"(5, 6) treat as xs:integer*","result":[["number","5"],["number","6"]],"tests":{"elementpath":["test_xpath2_parser.py:1025"]}}
+{"expression":"(5, 6) treat as xs:integer+","result":[["number","5"],["number","6"]],"tests":{"elementpath":["test_xpath2_parser.py:1021"]}}
+{"expression":"(5, 6) treat as xs:integer?","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:1026"]}}
+{"expression":"(6 + 9)","result":[["number","15"]],"tests":{"elementpath":["test_xpath1_parser.py:1547"]}}
+{"expression":"(9 - 1) + 6","result":[["number","14"]],"tests":{"elementpath":["test_xpath1_parser.py:1000"]}}
+{"expression":"(: comment 1 :) true() (: comment 2 :)","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:224"]}}
+{"expression":"(: comment 1 :)(: comment 2 :) true()","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:223"]}}
+{"expression":"(: this is a (: nested :) comment :) true()","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:226"]}}
+{"expression":"(: this is a (: nested :) comment :)","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:225"]}}
+{"expression":"(: this is a comment :) true()","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:222"]}}
+{"expression":"(: this is a comment :)","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:221"]}}
+{"expression":"+'alpha'","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1042"]}}
+{"expression":"+()","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1046"]}}
+{"expression":"+9","result":[["number","9"]],"tests":{"elementpath":["test_xpath1_parser.py:1029"]}}
+{"expression":"-","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:1054"]}}
+{"expression":"-'alpha'","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1066"]}}
+{"expression":"-()","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1070"]}}
+{"expression":"-1.0 = 1.0","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:947"]}}
+{"expression":"-1.0 eq 1.0","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:422"]}}
+{"expression":"-3 * 7","result":[["number","-21"]],"tests":{"elementpath":["test_xpath1_parser.py:985","test_xpath1_parser.py:987"]}}
+{"expression":"-3.5 idiv ()","error":["XPST0005"],"tests":{"elementpath":["test_xpath2_parser.py:414"]}}
+{"expression":"-3.5 idiv -2","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_parser.py:409"]}}
+{"expression":"-3.5 idiv 0","error":["FOAR0001"],"tests":{"elementpath":["test_xpath2_parser.py:412"]}}
+{"expression":"-3.5 idiv 2","result":[["number","-1"]],"tests":{"elementpath":["test_xpath2_parser.py:410"]}}
+{"expression":"-8 - 5","result":[["number","-13"]],"tests":{"elementpath":["test_xpath1_parser.py:984"]}}
+{"expression":"-8","result":[["number","-8"]],"tests":{"elementpath":["test_xpath1_parser.py:1053"]}}
+{"expression":"./ /.","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:268"]}}
+{"expression":"./*:*","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:267"]}}
+{"expression":"./fn:A","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:347"]}}
+{"expression":"./tst:1","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:346"]}}
+{"expression":"./xs:true()","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:348"]}}
+{"expression":"/|","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:1239"]}}
+{"expression":"0 = false()","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:960"]}}
+{"expression":"0 and 'mars'","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:920"]}}
+{"expression":"0 div 2","result":[["number","0"]],"tests":{"elementpath":["test_xpath1_parser.py:1020"]}}
+{"expression":"0 eq false()","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_parser.py:434"]}}
+{"expression":"0.05 = 0.05","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:945"]}}
+{"expression":"0.05 eq 0.05","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:420"]}}
+{"expression":"0.45e3","result":[["number","450"]],"tests":{"elementpath":["test_xpath1_parser.py:981"]}}
+{"expression":"1 + 2 * 4 + (1 + 2 + 3 * 4)","result":[["number","24"]],"tests":{"elementpath":["test_xpath1_parser.py:1005"]}}
+{"expression":"1 <= 2","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:948"]}}
+{"expression":"1 and 'jupiter'","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:919"]}}
+{"expression":"1 and mars","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:921"]}}
+{"expression":"1 le 2","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:423"]}}
+{"expression":"1, 2","result":[["number","1"],["number","2"]],"tests":{"elementpath":["test_xpath2_parser.py:239"]}}
+{"expression":"1.0 lt 1e2","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:426"]}}
+{"expression":"1.23E2 mod 0.6E1","result":[["number","3"]],"tests":{"elementpath":["test_xpath1_parser.py:1078"]}}
+{"expression":"10 mod 0e1","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath1_parser.py:1079"]}}
+{"expression":"11 mod 3","result":[["number","2"]],"tests":{"elementpath":["test_xpath1_parser.py:1076"]}}
+{"expression":"15 - 13.64 - 1.36","result":[["number","0"]],"tests":{"elementpath":["test_xpath1_parser.py:1009"]}}
+{"expression":"19 - ()","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1069"]}}
+{"expression":"19.03 != 19.02999","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:946"]}}
+{"expression":"19.03 ne 19.02999","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:421"]}}
+{"expression":"1e0 eq 1e2","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:424"]}}
+{"expression":"1e2 lt 1000","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:427"]}}
+{"expression":"2 * 2 = 4","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:952"]}}
+{"expression":"2 * 2 eq 4","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:435"]}}
+{"expression":"2 - 1 instance of xs:int","error":["XPTY0004"],"tests":{"elementpath":["test_xpath1_parser.py:1016"]}}
+{"expression":"2 mod xs:float('INF')","result":[["number","2"]],"tests":{"elementpath":["test_xpath1_parser.py:1090"]}}
+{"expression":"3 * xs:dayTimeDuration(\"P1D\")","result":[["dayTimeDuration","P3D"]],"tests":{"elementpath":["test_xpath2_parser.py:745"]}}
+{"expression":"3 + 'alpha'","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1043"]}}
+{"expression":"3 + 8","result":[["number","11"]],"tests":{"elementpath":["test_xpath1_parser.py:1028"]}}
+{"expression":"3 - 'alpha'","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1067"]}}
+{"expression":"3 le 2","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:429"]}}
+{"expression":"4 gt ()","result":[],"tests":{"elementpath":["test_xpath2_parser.py:442"]}}
+{"expression":"4 treat as item()","result":[["number","4"]],"tests":{"elementpath":["test_xpath2_parser.py:954"]}}
+{"expression":"4.5 mod 1.2","result":[["number","0.9"]],"tests":{"elementpath":["test_xpath1_parser.py:1077"]}}
+{"expression":"5 (: before operator comment :) < 4","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:230"]}}
+{"expression":"5 < (: after operator comment :) 4","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:231"]}}
+{"expression":"5 < 20.0","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:951"]}}
+{"expression":"5 > 3 < 4","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:953"]}}
+{"expression":"5 > 3","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:950"]}}
+{"expression":"5 >= 9","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:949"]}}
+{"expression":"5 cast as xs:integer","result":[["number","5"]],"tests":{"elementpath":["test_xpath2_parser.py:1069"]}}
+{"expression":"5 castable as empty-sequence()","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:1056"]}}
+{"expression":"5 castable as void","error":["XPST0051"],"tests":{"elementpath":["test_xpath2_parser.py:1057"]}}
+{"expression":"5 castable as xs:integer","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:1049"]}}
+{"expression":"5 castable as xs:void","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1058"]}}
+{"expression":"5 div 2","result":[["number","2.5"]],"tests":{"elementpath":["test_xpath1_parser.py:1019"]}}
+{"expression":"5 ge 9","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:430"]}}
+{"expression":"5 gt 3","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:431"]}}
+{"expression":"5 idiv '2'","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_parser.py:416"]}}
+{"expression":"5 idiv 2","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_parser.py:408"]}}
+{"expression":"5 lt 20.0","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:432"]}}
+{"expression":"5 treat as empty-sequence()","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:1028"]}}
+{"expression":"5 treat as xs:decimal","result":[["number","5"]],"tests":{"elementpath":["test_xpath2_parser.py:1020"]}}
+{"expression":"5 treat as xs:integer","result":[["number","5"]],"tests":{"elementpath":["test_xpath2_parser.py:1018"]}}
+{"expression":"5 treat as xs:string","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:1019"]}}
+{"expression":"6 treat as empty-sequence()","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:943"]}}
+{"expression":"7.1","result":[["number","7.1"]],"tests":{"elementpath":["test_xpath1_parser.py:980"]}}
+{"expression":"72 + ()","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1045"]}}
+{"expression":"8 - 5","result":[["number","3"]],"tests":{"elementpath":["test_xpath1_parser.py:983"]}}
+{"expression":"88[..]","error":["XPTY0020"],"tests":{"elementpath":["test_xpath1_parser.py:1538"]}}
+{"expression":"9 + 1 + 6","result":[["number","16"]],"tests":{"elementpath":["test_xpath1_parser.py:998"]}}
+{"expression":"9 - 1 + 6","result":[["number","14"]],"tests":{"elementpath":["test_xpath1_parser.py:1001"]}}
+{"expression":"9 - 5.0","result":[["number","4"]],"tests":{"elementpath":["test_xpath1_parser.py:1052"]}}
+{"expression":"@choice","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:1403"]}}
+{"expression":"A/unknown::node()","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:603"]}}
+{"expression":"\"0\" cast as xs:boolean","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:1076"]}}
+{"expression":"\"1\" cast as xs:boolean","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:1075"]}}
+{"expression":"\"A120\" castable as xs:NOTATION","error":["XPST0080"],"tests":{"elementpath":["test_xpath2_constructors.py:710"]}}
+{"expression":"\"P8192912991912Y\" castable as xs:duration","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:583"]}}
+{"expression":"\"P9999999999999999Y\" castable as xs:yearMonthDuration","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:607"]}}
+{"expression":"^)","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:255"]}}
+{"expression":"avg((1.0, 2.0, 3.0))","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_functions.py:157"]}}
+{"expression":"avg((xs:float(1), true(), xs:integer(0)))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:158"]}}
+{"expression":"avg((xs:float(1), xs:untypedAtomic(2), xs:integer(0)))","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:156"]}}
+{"expression":"avg((xs:untypedAtomic(3), xs:integer(3), \"three\"))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:159"]}}
+{"expression":"boolean('hello!')","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:825"]}}
+{"expression":"boolean((-10, 35))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:94"]}}
+{"expression":"boolean(1, 5)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:276"]}}
+{"expression":"ceiling(())","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1162"]}}
+{"expression":"ceiling((10.5))","result":[["number","11"]],"tests":{"elementpath":["test_xpath1_parser.py:1163"]}}
+{"expression":"ceiling((10.5, 17.3))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1165"]}}
+{"expression":"ceiling((xs:float('NaN')))","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath1_parser.py:1164"]}}
+{"expression":"child::1","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:265"]}}
+{"expression":"child::node())","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:239"]}}
+{"expression":"codepoints-to-string(('z'))","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:229"]}}
+{"expression":"codepoints-to-string((2309.1))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:230"]}}
+{"expression":"codepoints-to-string((55296))","error":["FOCH0001"],"tests":{"elementpath":["test_xpath2_functions.py:228"]}}
+{"expression":"codepoints-to-string(2309)","result":[["text","\u0905"]],"tests":{"elementpath":["test_xpath2_functions.py:227"]}}
+{"expression":"compare(\"&#65537;\", \"&#65520;\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:280"]}}
+{"expression":"compare(\"&#65537;\", \"&#65538;\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["number","-1"]],"tests":{"elementpath":["test_xpath2_functions.py:277"]}}
+{"expression":"compare(xs:anyURI('http://example.com/'), 'http://example.com/')","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:272"]}}
+{"expression":"compare(xs:untypedAtomic('http://example.com/'), 'http://example.com/')","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:273"]}}
+{"expression":"concat('', '', '')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:698"]}}
+{"expression":"concat('alpha', 'beta', 'gamma')","result":[["text","alphabetagamma"]],"tests":{"elementpath":["test_xpath1_parser.py:697","test_xpath1_parser.py:701"]}}
+{"expression":"concat('alpha', 'gamma')","result":[["text","alphagamma"]],"tests":{"elementpath":["test_xpath1_parser.py:703"]}}
+{"expression":"concat('alpha', 10, 'gamma')","result":[["text","alpha10gamma"]],"tests":{"elementpath":["test_xpath1_parser.py:699","test_xpath1_parser.py:702"]}}
+{"expression":"concat(('a'), (), ('c'))","result":[["text","ac"]],"tests":{"elementpath":["test_xpath1_parser.py:715"]}}
+{"expression":"concat(('a', 'b'), (), ('c'))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:716"]}}
+{"expression":"concat((), (), ())","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:714"]}}
+{"expression":"contains('XP','XPath')","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:725"]}}
+{"expression":"contains('XPath', 'XP', 20)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:275"]}}
+{"expression":"contains('XPath', 20)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:743"]}}
+{"expression":"contains('XPath','XP')","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:724"]}}
+{"expression":"count('')","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:362"]}}
+{"expression":"count(('1', (2, '3')))","result":[["number","3"]],"tests":{"elementpath":["test_xpath2_functions.py:372"]}}
+{"expression":"count(('1', (2, ())))","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_functions.py:371"]}}
+{"expression":"count((0, 1, 2 + 1, 3 - 1))","result":[["number","4"]],"tests":{"elementpath":["test_xpath2_functions.py:378"]}}
+{"expression":"count(//*[@name='John Doe'])","error":["XPDY0002"],"tests":{"elementpath":["test_xpath2_functions.py:383"]}}
+{"expression":"count(0, 1, 2)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:273"]}}
+{"expression":"count(1 to 5)","result":[["number","5"]],"tests":{"elementpath":["test_xpath2_functions.py:373"]}}
+{"expression":"count(5)","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:377"]}}
+{"expression":"count(reverse((1, 2, 3, 4)))","result":[["number","4"]],"tests":{"elementpath":["test_xpath2_functions.py:374"]}}
+{"expression":"deep-equal(('1', '2', '3'), ('1', '2', '3'))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1348"]}}
+{"expression":"deep-equal(('1', '2', '3'), ('1', '4', '3'))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1349"]}}
+{"expression":"deep-equal((), (1, 2, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1345"]}}
+{"expression":"deep-equal((1, 2, 3), (1, '2', 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1347"]}}
+{"expression":"deep-equal((1, 2, 3), (1, (), 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1331"]}}
+{"expression":"deep-equal((1, 2, 3), (1, 2, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1330"]}}
+{"expression":"deep-equal((1, 2, 3), (1, 2, 4))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1346"]}}
+{"expression":"deep-equal((1, 2, 3), (1E0, 2E0, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1363"]}}
+{"expression":"deep-equal((1, 2, 3), (true(), 2, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1334"]}}
+{"expression":"deep-equal((1, 2, 3), (xs:untypedAtomic(\"1\"), 2, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1337"]}}
+{"expression":"deep-equal((1, 4, 3), (1E0, 2E0, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1364"]}}
+{"expression":"deep-equal((1.1, 2.0, 3), (1.1E0, 2E0, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1361"]}}
+{"expression":"deep-equal((1.1, 2.1, 3), (1.1E0, 2E0, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1362"]}}
+{"expression":"deep-equal((1.1E0, 2E0, 3), (1.1, 2.0, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1356"]}}
+{"expression":"deep-equal((1.1E0, 2E0, 3), (1.1, 2.1, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1357"]}}
+{"expression":"deep-equal((1E0, 2E0, 3), (1, 2, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1358"]}}
+{"expression":"deep-equal((1E0, 2E0, 3), (1, 4, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1359"]}}
+{"expression":"deep-equal((true(), 2, 3), (1, 2, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1332"]}}
+{"expression":"deep-equal((true(), 2, 3), (true(), 2, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1333"]}}
+{"expression":"deep-equal((xs:untypedAtomic(\"1\"), 2, 3), (1, 2, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1336"]}}
+{"expression":"deep-equal((xs:untypedAtomic(\"1\"), 2, 3), (xs:untypedAtomic(\"1\"), 2, 3))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1341"]}}
+{"expression":"deep-equal((xs:untypedAtomic(\"1\"), 2, 3), (xs:untypedAtomic(\"2\"), 2, 3))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1338"]}}
+{"expression":"deep-equal(3.1, xs:anyURI(\"http://xpath.test\"))   ","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1366"]}}
+{"expression":"document-node(A)","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:755"]}}
+{"expression":"document-node(element(A), 1)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:759"]}}
+{"expression":"document-node(node())","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:758"]}}
+{"expression":"document-node(true())","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:757"]}}
+{"expression":"element('name')","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:773"]}}
+{"expression":"element(A, 'name')","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:774"]}}
+{"expression":"encode-for-uri(\"http://xpath.test\")","result":[["text","http%3A%2F%2Fxpath.test"]],"tests":{"elementpath":["test_xpath2_functions.py:426"]}}
+{"expression":"false() = 1","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:959"]}}
+{"expression":"false() eq 1","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_parser.py:433"]}}
+{"expression":"floor(())","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1178"]}}
+{"expression":"floor((10.5))","result":[["number","10"]],"tests":{"elementpath":["test_xpath1_parser.py:1179"]}}
+{"expression":"floor((10.5, 17.3))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1180"]}}
+{"expression":"fn:QName(1.0, \"person\")","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:734"]}}
+{"expression":"fn:QName(\"\", 2)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:735"]}}
+{"expression":"fn:QName(\"\", \"3\")","error":["FOCA0002"],"tests":{"elementpath":["test_xpath2_functions.py:736"]}}
+{"expression":"fn:QName(\"\", \"xs:int\")","error":["FOCA0002"],"tests":{"elementpath":["test_xpath2_functions.py:737"]}}
+{"expression":"fn:QName(\"http://www.example.com/ns/\")","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_functions.py:739"]}}
+{"expression":"fn:QName(\"http://www.example.com/ns/\", \"@person\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:733"]}}
+{"expression":"fn:QName(\"http://www.example.com/ns/\", \"person\"","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_functions.py:741"]}}
+{"expression":"fn:adjust-date-to-timezone((), ())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1441"]}}
+{"expression":"fn:adjust-dateTime-to-timezone((), ())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1422"]}}
+{"expression":"fn:adjust-time-to-timezone(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1449"]}}
+{"expression":"fn:adjust-time-to-timezone((), ())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1450"]}}
+{"expression":"fn:avg('10')","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:154"]}}
+{"expression":"fn:base-uri(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1514"]}}
+{"expression":"fn:base-uri(9)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:1512"]}}
+{"expression":"fn:codepoint-equal('abc', 'abc')","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:240"]}}
+{"expression":"fn:codepoint-equal('abc', 'abcd')","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:241"]}}
+{"expression":"fn:codepoint-equal((), 'abc')","result":[],"tests":{"elementpath":["test_xpath2_functions.py:243"]}}
+{"expression":"fn:compare('', ' foo bar')","result":[["number","-1"]],"tests":{"elementpath":["test_xpath2_functions.py:260"]}}
+{"expression":"fn:compare('Strasse', 'Stra\u00dfe', 'invalid_collation')","error":["FOCH0002"],"tests":{"elementpath":["test_xpath2_functions.py:311"]}}
+{"expression":"fn:compare('Strasse', 111)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:314"]}}
+{"expression":"fn:compare('abc', 'abb')","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:256"]}}
+{"expression":"fn:compare('abc', 'abcd')","result":[["number","-1"]],"tests":{"elementpath":["test_xpath2_functions.py:259"]}}
+{"expression":"fn:compare('abc', 'abd')","result":[["number","-1"]],"tests":{"elementpath":["test_xpath2_functions.py:255"]}}
+{"expression":"fn:compare('abcd', 'abc')","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:261"]}}
+{"expression":"fn:compare('foo bar', '')","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:262"]}}
+{"expression":"fn:compare('foo bar', 'foo bar')","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:257"]}}
+{"expression":"fn:compare(\"+++\",\"++\")","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:266"]}}
+{"expression":"fn:compare(\"1234\", 1234)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:315"]}}
+{"expression":"fn:compare(\"1234\",\"123\")","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:267"]}}
+{"expression":"fn:concat($unknown, fn:lower-case(10))","error":["XPST0008","XPST0010","XPST0051","XPST0080","XPST0081"],"tests":{"elementpath":["test_xpath2_parser.py:970"]}}
+{"expression":"fn:concat($word, fn:lower-case(10))","variables":{"word":"\"alpha\""},"error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_parser.py:969"]}}
+{"expression":"fn:concat($word, fn:lower-case(\" BETA\"))","variables":{"word":"\"alpha\""},"result":[["text","alpha beta"]],"tests":{"elementpath":["test_xpath2_parser.py:968"]}}
+{"expression":"fn:contains ( \"tattoo\", \"t\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:738"]}}
+{"expression":"fn:contains ( \"tattoo\", \"ttt\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:740"]}}
+{"expression":"fn:contains(xs:anyURI(\"http://xpath.test\"), \"th\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:746"]}}
+{"expression":"fn:contains(xs:untypedAtomic(\"abcde\"), \"bcd\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:745"]}}
+{"expression":"fn:count('')","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:361"]}}
+{"expression":"fn:count('abc')","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:363"]}}
+{"expression":"fn:count((((()))))","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:368"]}}
+{"expression":"fn:count((((), (), ()), (), (), (), ()))","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:369"]}}
+{"expression":"fn:count(())","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:365"]}}
+{"expression":"fn:count((1, 2, ()))","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_functions.py:367"]}}
+{"expression":"fn:count((1, 2, 3))","result":[["number","3"]],"tests":{"elementpath":["test_xpath2_functions.py:366"]}}
+{"expression":"fn:count(1, 2)","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_functions.py:396"]}}
+{"expression":"fn:count(7)","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:364"]}}
+{"expression":"fn:count(fn:compare('abc', ()))","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:270"]}}
+{"expression":"fn:dateTime((), xs:time(\"24:00:00\"))","result":[],"tests":{"elementpath":["test_xpath2_functions.py:913"]}}
+{"expression":"fn:dateTime(xs:date(\"1999-12-31+03:00\"), xs:time(\"13:00:00+05:24\"))","error":["FORG0008"],"tests":{"elementpath":["test_xpath2_functions.py:921"]}}
+{"expression":"fn:dateTime(xs:date(\"1999-12-31\"), ())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:914"]}}
+{"expression":"fn:dateTime(xs:date(\"1999-12-31\"), xs:time(\"13:00:00+05:24\"))","result":[["dateTime","1999-12-31T13:00:00+05:24"]],"tests":{"elementpath":["test_xpath2_functions.py:919"]}}
+{"expression":"fn:days-from-duration(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1032"]}}
+{"expression":"fn:deep-equal(((1), 1), (1, (1)))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1391"]}}
+{"expression":"fn:deep-equal((1, ()), (1, (1)))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1390"]}}
+{"expression":"fn:deep-equal(1, (1))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1387"]}}
+{"expression":"fn:deep-equal(1, (1, ()))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1388"]}}
+{"expression":"fn:deep-equal(1, (1, (1)))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1389"]}}
+{"expression":"fn:deep-equal(1, 1)","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:1386"]}}
+{"expression":"fn:deep-equal(1.0, xs:double(\"NaN\"))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1354"]}}
+{"expression":"fn:deep-equal(xs:float(\"NaN\"), 1.0)","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:1353"]}}
+{"expression":"fn:distinct-values((xs:float('NaN'), xs:double('NaN'), xs:float('NaN')))","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath2_functions.py:633"]}}
+{"expression":"fn:distinct-values((xs:float(\"0\"), xs:float(\"0\")))","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_functions.py:637"]}}
+{"expression":"fn:distinct-values(\"foo\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["text","foo"]],"tests":{"elementpath":["test_xpath2_functions.py:638"]}}
+{"expression":"fn:document-uri(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1522"]}}
+{"expression":"fn:ends-with ( \"tattoo\", \"atto\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:527"]}}
+{"expression":"fn:ends-with ( \"tattoo\", \"tattoo\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:525"]}}
+{"expression":"fn:ends-with(\"abracadabra\", \"a\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:514"]}}
+{"expression":"fn:ends-with(\"abracadabra\", \"bra\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:513"]}}
+{"expression":"fn:ends-with(\"abracadabra\", \"cbra\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:515"]}}
+{"expression":"fn:error(\"err:XPST0001\")","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:1668"]}}
+{"expression":"fn:error(fn:QName('http://www.w3.org/2005/xqt-errors', 'err:XPST0001'))","error":["XPST0001"],"tests":{"elementpath":["test_xpath2_functions.py:1672"]}}
+{"expression":"fn:error(fn:QName('http://www.w3.org/2005/xqt-errors', 'err:XPST0001'), 'Missing schema')","error":["XPST0001"],"tests":{"elementpath":["test_xpath2_functions.py:1678"]}}
+{"expression":"fn:exactly-one((10, 20, 30, 40))","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:722"]}}
+{"expression":"fn:exactly-one((20))","result":[["number","20"]],"tests":{"elementpath":["test_xpath2_functions.py:720"]}}
+{"expression":"fn:exists(())","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:608"]}}
+{"expression":"fn:exists((\"hello\", \"world\"))","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:607"]}}
+{"expression":"fn:hours-from-duration(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1038"]}}
+{"expression":"fn:index-of ((10, 20, 30, 40), ())","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:644"]}}
+{"expression":"fn:index-of ((\"foo\", \"bar\"), \"bar\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_functions.py:647"]}}
+{"expression":"fn:insert-before($x, \"1\", \"z\")","variables":{"x":"(\"a\", \"b\", \"c\")"},"error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:673"]}}
+{"expression":"fn:local-name-from-QName(8)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:772"]}}
+{"expression":"fn:local-name-from-QName(\"8\")","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:773"]}}
+{"expression":"fn:local-name-from-QName(fn:QName(\"http://www.example.com/ns/\", \"person\"))","result":[["text","person"]],"tests":{"elementpath":["test_xpath2_functions.py:768"]}}
+{"expression":"fn:matches(\" \", \"\\S\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:490"]}}
+{"expression":"fn:matches(\" foo bar\", \"\\S\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:493"]}}
+{"expression":"fn:matches(\"1\", \"\\S\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_functions.py:489"]}}
+{"expression":"fn:matches(\"\", \"\\S\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:491"]}}
+{"expression":"fn:matches(\"\t\", \"\\S\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_functions.py:492"]}}
+{"expression":"fn:matches(\"abracadabra\", \"[bra\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:485"]}}
+{"expression":"fn:matches(\"abracadabra\", \"a{1,99999999999999999999999999}\")","error":["FORX0002"],"tests":{"elementpath":["test_xpath2_functions.py:486"]}}
+{"expression":"fn:matches(\"abracadabra\", \"bra\", \"k\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:484"]}}
+{"expression":"fn:max(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:172"]}}
+{"expression":"fn:max((3, 4, xs:float('NaN')))","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath2_functions.py:174"]}}
+{"expression":"fn:max((xs:float(1.0E0), xs:double(15.0)))","result":[["number","15"]],"tests":{"elementpath":["test_xpath2_functions.py:177"]}}
+{"expression":"fn:min(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:200"]}}
+{"expression":"fn:min((3, 4, xs:float('NaN')))","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath2_functions.py:202"]}}
+{"expression":"fn:min((xs:float(1.0E0), xs:double(15.0)))","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:205"]}}
+{"expression":"fn:minutes-from-duration(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1045"]}}
+{"expression":"fn:minutes-from-time(xs:time(\"09:45:10\"))","result":[["number","45"]],"tests":{"elementpath":["test_xpath2_functions.py:1007"]}}
+{"expression":"fn:months-from-duration(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1026"]}}
+{"expression":"fn:namespace-uri-for-prefix('p1', 9)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:837"]}}
+{"expression":"fn:namespace-uri-from-QName(1)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:785"]}}
+{"expression":"fn:namespace-uri-from-QName(\"1\")","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:786"]}}
+{"expression":"fn:namespace-uri-from-QName(fn:QName(\"http://www.example.com/ns/\", \"person\"))","result":[["text","http://www.example.com/ns/"]],"tests":{"elementpath":["test_xpath2_functions.py:780","test_xpath2_functions.py:845"]}}
+{"expression":"fn:namespace-uri-from-QName(xs:QName('p3:C3'))","error":["FONS0004"],"tests":{"elementpath":["test_xpath2_functions.py:787"]}}
+{"expression":"fn:normalize-unicode(\"\u00e0\", ())","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:329"]}}
+{"expression":"fn:normalize-unicode(\"\u00e0\", \"FULLY-NORMALIZED\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:325"]}}
+{"expression":"fn:normalize-unicode(\"\u00e0\", \"UNKNOWN\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:328"]}}
+{"expression":"fn:normalize-unicode(\"\u00e0\", \"\")","result":[["text","\u00e0"]],"tests":{"elementpath":["test_xpath2_functions.py:327"]}}
+{"expression":"fn:normalize-unicode(\"men\u00f9\")","result":[["text","men\u00f9"]],"tests":{"elementpath":["test_xpath2_functions.py:322"]}}
+{"expression":"fn:normalize-unicode(xs:hexBinary(\"84\"))","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:323"]}}
+{"expression":"fn:one-or-more((10))","result":[["number","10"]],"tests":{"elementpath":["test_xpath2_functions.py:717"]}}
+{"expression":"fn:one-or-more((10, 20, 30, 40))","result":[["number","10"],["number","20"],["number","30"],["number","40"]],"tests":{"elementpath":["test_xpath2_functions.py:718"]}}
+{"expression":"fn:prefix-from-QName(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:763"]}}
+{"expression":"fn:prefix-from-QName(7)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:764"]}}
+{"expression":"fn:prefix-from-QName(\"7\")","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:765"]}}
+{"expression":"fn:prefix-from-QName(fn:QName(\"http://www.example.com/ns/\", \"ht:person\"))","result":[["text","ht"]],"tests":{"elementpath":["test_xpath2_functions.py:757"]}}
+{"expression":"fn:prefix-from-QName(fn:QName(\"http://www.example.com/ns/\", \"person\"))","result":[],"tests":{"elementpath":["test_xpath2_functions.py:760"]}}
+{"expression":"fn:replace(\"abracadabra\")","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:539"]}}
+{"expression":"fn:replace(\"abracadabra\", \"[a\", \"\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:538"]}}
+{"expression":"fn:replace(\"abracadabra\", \"a\", \"\", \"i\")","result":[["text","brcdbr"]],"tests":{"elementpath":["test_xpath2_functions.py:536"]}}
+{"expression":"fn:replace(\"abracadabra\", \"a\", \"\", \"z\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:537"]}}
+{"expression":"fn:resolve-QName('p3:C3', 4)","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:818"]}}
+{"expression":"fn:resolve-QName((), 4)","result":[],"tests":{"elementpath":["test_xpath2_functions.py:817"]}}
+{"expression":"fn:resolve-uri((), \"http://xpath.test\")","result":[],"tests":{"elementpath":["test_xpath2_functions.py:578"]}}
+{"expression":"fn:resolve-uri(\"dir1/dir2\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:577"]}}
+{"expression":"fn:resolve-uri(\"dir1/dir2\", \"file:///home/\")","result":[["text","file:///home/dir1/dir2"]],"tests":{"elementpath":["test_xpath2_functions.py:575"]}}
+{"expression":"fn:resolve-uri(\"dir1/dir2\", \"home/\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:576"]}}
+{"expression":"fn:resolve-uri(\"dir1/dir2\", \"http:://xpath.test\")","error":["FORG0002"],"tests":{"elementpath":["test_xpath2_functions.py:582"]}}
+{"expression":"fn:resolve-uri(\"file:://file1.txt\", \"http://xpath.test\")","error":["FORG0002"],"tests":{"elementpath":["test_xpath2_functions.py:580"]}}
+{"expression":"fn:root(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1628"]}}
+{"expression":"fn:round(xs:double(\"1E300\"))","result":[["number","1E300"]],"tests":{"elementpath":["test_xpath1_parser.py:1195"]}}
+{"expression":"fn:round-half-to-even(4.8712122, 8328782878)","result":[["number","4.8712122"]],"tests":{"elementpath":["test_xpath2_functions.py:130"]}}
+{"expression":"fn:round-half-to-even(xs:double(\"1.0E300\"))","result":[["number","1E300"]],"tests":{"elementpath":["test_xpath2_functions.py:129"]}}
+{"expression":"fn:seconds-from-duration(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1050"]}}
+{"expression":"fn:seconds-from-time(xs:time(\"03:59:59.000001\"))","result":[["number","59.000001"]],"tests":{"elementpath":["test_xpath2_functions.py:1012"]}}
+{"expression":"fn:seconds-from-time(xs:time(\"20:50:10.0\"))","result":[["number","10"]],"tests":{"elementpath":["test_xpath2_functions.py:1011"]}}
+{"expression":"fn:starts-with (\"tattoo\", \"att\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:686"]}}
+{"expression":"fn:starts-with(\"abracadabra\", \"a\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:677"]}}
+{"expression":"fn:starts-with(\"abracadabra\", \"abra\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:676"]}}
+{"expression":"fn:starts-with(\"abracadabra\", \"bra\")","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:678"]}}
+{"expression":"fn:starts-with(\"tattoo\", \"tat\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:684"]}}
+{"expression":"fn:string(fn:QName((), \"person\"))","result":[["text","person"]],"tests":{"elementpath":["test_xpath2_functions.py:726"]}}
+{"expression":"fn:string(fn:QName(\"\", \"person\"))","result":[["text","person"]],"tests":{"elementpath":["test_xpath2_functions.py:725"]}}
+{"expression":"fn:string(fn:QName(\"http://www.example.com/ns/\", \"ht:person\"))","result":[["text","ht:person"]],"tests":{"elementpath":["test_xpath2_functions.py:728"]}}
+{"expression":"fn:string(fn:QName(\"http://www.example.com/ns/\", \"person\"))","result":[["text","person"]],"tests":{"elementpath":["test_xpath2_functions.py:727"]}}
+{"expression":"fn:string(fn:QName(\"http://www.example.com/ns/\", \"xs:person\"))","result":[["text","xs:person"]],"tests":{"elementpath":["test_xpath2_functions.py:730"]}}
+{"expression":"fn:subsequence((), 5)","result":[],"tests":{"elementpath":["test_xpath2_functions.py:692"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), -1)","result":[["number","1"],["number","2"],["number","3"],["number","4"],["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:695"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 0)","result":[["number","1"],["number","2"],["number","3"],["number","4"],["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:694"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 1)","result":[["number","1"],["number","2"],["number","3"],["number","4"],["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:693"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 10)","result":[],"tests":{"elementpath":["test_xpath2_functions.py:696"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 3, 10)","result":[["number","3"],["number","4"],["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:699"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 4)","result":[["number","4"],["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:697"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 4, 2)","result":[["number","4"],["number","5"]],"tests":{"elementpath":["test_xpath2_functions.py:698"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 5, xs:float(\"-INF\"))","result":[],"tests":{"elementpath":["test_xpath2_functions.py:704"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), 5, xs:float(\"INF\"))","result":[["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:705"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), xs:float(\"-INF\"))","result":[["number","1"],["number","2"],["number","3"],["number","4"],["number","5"],["number","6"],["number","7"]],"tests":{"elementpath":["test_xpath2_functions.py:702"]}}
+{"expression":"fn:subsequence((1, 2, 3, 4, 5, 6, 7), xs:float(\"INF\"))","result":[],"tests":{"elementpath":["test_xpath2_functions.py:701"]}}
+{"expression":"fn:substring((\"alpha\"), (1), 3)","result":[["text","alp"]],"tests":{"elementpath":["test_xpath1_parser.py:645"]}}
+{"expression":"fn:substring((\"alpha\"), (1, 2), 3)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:647"]}}
+{"expression":"fn:substring((\"alpha\"), 1, (3))","result":[["text","alp"]],"tests":{"elementpath":["test_xpath1_parser.py:646"]}}
+{"expression":"fn:substring((\"alpha\"), 1, 3)","result":[["text","alp"]],"tests":{"elementpath":["test_xpath1_parser.py:644"]}}
+{"expression":"fn:substring((\"alpha\", \"beta\"), 1, 3)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:648"]}}
+{"expression":"fn:substring(\"12345\", -42, 1 div 0)","error":["FOAR0001"],"tests":{"elementpath":["test_xpath1_parser.py:640"]}}
+{"expression":"fn:substring-before ( \"tattoo\", \"attoo\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["text","t"]],"tests":{"elementpath":["test_xpath1_parser.py:772"]}}
+{"expression":"fn:substring-before ( \"tattoo\", \"tatto\", \"http://www.w3.org/2005/xpath-functions/collation/codepoint\")","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:774"]}}
+{"expression":"fn:timezone-from-date(xs:date(\"2000-06-12\"))","result":[],"tests":{"elementpath":["test_xpath2_functions.py:995"]}}
+{"expression":"fn:timezone-from-dateTime(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:975"]}}
+{"expression":"fn:tokenize(\"\", \"(ab)|(a)\")","result":[],"tests":{"elementpath":["test_xpath2_functions.py:565"]}}
+{"expression":"fn:tokenize(\"abc\", \".*?\")","error":["FORX0003"],"tests":{"elementpath":["test_xpath2_functions.py:568"]}}
+{"expression":"fn:tokenize(\"abc\", \"[a\")","error":["FORX0002"],"tests":{"elementpath":["test_xpath2_functions.py:567"]}}
+{"expression":"fn:tokenize(\"abracadabra\", ())","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:571"]}}
+{"expression":"fn:tokenize(\"abracadabra\", \"(ab)|(a)\", ())","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:572"]}}
+{"expression":"fn:tokenize(\"abracadabra\", \"(ab)|(a)\", \"sxf\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:570"]}}
+{"expression":"fn:unordered(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:708"]}}
+{"expression":"fn:unordered((\"z\", 2, \"3\", \"Z\", \"b\", \"a\"))","result":[["number","2"],["text","3"],["text","Z"],["text","a"],["text","b"],["text","z"]],"tests":{"elementpath":["test_xpath2_functions.py:709"]}}
+{"expression":"fn:year-from-dateTime(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:941"]}}
+{"expression":"fn:years-from-duration(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1020"]}}
+{"expression":"fn:zero-or-one(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:712"]}}
+{"expression":"fn:zero-or-one((10))","result":[["number","10"]],"tests":{"elementpath":["test_xpath2_functions.py:713"]}}
+{"expression":"fn:zero-or-one((10, 20))","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_functions.py:714"]}}
+{"expression":"following-sibling::*","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:1388"]}}
+{"expression":"following::*","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:1376"]}}
+{"expression":"fx:true()","error":["XPST0008","XPST0010","XPST0051","XPST0080","XPST0081"],"tests":{"elementpath":["test_xpath1_parser.py:337"]}}
+{"expression":"id('ID21256')","error":["XPDY0002"],"tests":{"elementpath":["test_xpath2_functions.py:1165"]}}
+{"expression":"idref('ID21256')","error":["XPDY0002"],"tests":{"elementpath":["test_xpath2_functions.py:1282"]}}
+{"expression":"if (1) then 2 else 3","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_parser.py:276"]}}
+{"expression":"lower-case(())","result":[["text",""]],"tests":{"elementpath":["test_xpath2_functions.py:402"]}}
+{"expression":"lower-case((10))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:403"]}}
+{"expression":"lower-case((\"aBcDe01\"))","result":[["text","abcde01"]],"tests":{"elementpath":["test_xpath2_functions.py:401"]}}
+{"expression":"lower-case(\"aBcDe01\")","result":[["text","abcde01"]],"tests":{"elementpath":["test_xpath2_functions.py:400"]}}
+{"expression":"mars","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:313"]}}
+{"expression":"max((xs:anyURI(\"http://xpath.test/ns0\"), xs:anyURI(\"http://xpath.test/ns1\")))","result":[["anyURI","http://xpath.test/ns1"]],"tests":{"elementpath":["test_xpath2_functions.py:188"]}}
+{"expression":"max((xs:dayTimeDuration(\"P1D\"), xs:dayTimeDuration(\"P2D\")))","result":[["dayTimeDuration","PT172800S"]],"tests":{"elementpath":["test_xpath2_functions.py:192"]}}
+{"expression":"max(QName(\"http://xpath.test/ns\", \"foo\"))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:194"]}}
+{"expression":"max(xs:duration(\"P1Y\"))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:196"]}}
+{"expression":"min((xs:anyURI(\"http://xpath.test/ns0\"), xs:anyURI(\"http://xpath.test/ns1\")))","result":[["anyURI","http://xpath.test/ns0"]],"tests":{"elementpath":["test_xpath2_functions.py:214"]}}
+{"expression":"min((xs:dayTimeDuration(\"P1D\"), xs:dayTimeDuration(\"P2D\")))","result":[["dayTimeDuration","PT86400S"]],"tests":{"elementpath":["test_xpath2_functions.py:218"]}}
+{"expression":"min(QName(\"http://xpath.test/ns\", \"foo\"))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:220"]}}
+{"expression":"min(xs:duration(\"P1Y\"))","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_functions.py:221"]}}
+{"expression":"name(1.0)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:484"]}}
+{"expression":"nilled(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1067"]}}
+{"expression":"nilled(.)","error":["XPDY0002"],"tests":{"elementpath":["test_xpath2_functions.py:1064"]}}
+{"expression":"nilled(8)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:1068"]}}
+{"expression":"node-name(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1070"]}}
+{"expression":"node-name(8)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:1071"]}}
+{"expression":"normalize-space('  hello  \t  world ')","result":[["text","hello world"]],"tests":{"elementpath":["test_xpath1_parser.py:548"]}}
+{"expression":"normalize-space(('\ta  b c  ', 'other'))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:559"]}}
+{"expression":"normalize-space(true())","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:558"]}}
+{"expression":"number('-11')","result":[["number","-11"]],"tests":{"elementpath":["test_xpath1_parser.py:1103"]}}
+{"expression":"number('text')","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath1_parser.py:1102"]}}
+{"expression":"number(5.0)","result":[["number","5"]],"tests":{"elementpath":["test_xpath1_parser.py:1101"]}}
+{"expression":"number(9)","result":[["number","9"]],"tests":{"elementpath":["test_xpath1_parser.py:1104"]}}
+{"expression":"parent::*","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:1447"]}}
+{"expression":"position()<=2","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:474"]}}
+{"expression":"preceding::*","error":["XPDY0002"],"tests":{"elementpath":["test_xpath1_parser.py:1472"]}}
+{"expression":"remove($x, \"6\")","variables":{"x":"(\"a\", \"b\", \"c\")"},"error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:681"]}}
+{"expression":"replace(\"abc\", \"a(.)\", \"$x\")","error":["FORX0004"],"tests":{"elementpath":["test_xpath2_functions.py:542"]}}
+{"expression":"root(7)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:1624"]}}
+{"expression":"round('foo')","error":["XPTY0004"],"tests":{"elementpath":["test_xpath1_parser.py:1194"]}}
+{"expression":"round(())","result":[],"tests":{"elementpath":["test_xpath1_parser.py:1190"]}}
+{"expression":"round((10.5))","result":[["number","11"]],"tests":{"elementpath":["test_xpath1_parser.py:1191"]}}
+{"expression":"round((2.5, 12.2))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1192"]}}
+{"expression":"round(2.5, 1.7)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:274"]}}
+{"expression":"round-half-to-even(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:119"]}}
+{"expression":"round-half-to-even(1)","result":[["number","1"]],"tests":{"elementpath":["test_xpath2_functions.py:121"]}}
+{"expression":"round-half-to-even(3.5, \"2\")","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:128"]}}
+{"expression":"round-half-to-even(\"wrong\")","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:136"]}}
+{"expression":"round-half-to-even(xs:float(2.5))","result":[["number","2"]],"tests":{"elementpath":["test_xpath2_functions.py:124"]}}
+{"expression":"seconds-from-dateTime(xs:dateTime(\"2001-02-03T08:23:12.43\"))","result":[["number","12.43"]],"tests":{"elementpath":["test_xpath2_functions.py:969"]}}
+{"expression":"starts-with('1999', 19)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:689"]}}
+{"expression":"starts-with('Hello World', 'Hello')","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath1_parser.py:659"]}}
+{"expression":"starts-with('Hello World', 'hello')","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath1_parser.py:660"]}}
+{"expression":"string(10.0)","result":[["text","10"]],"tests":{"elementpath":["test_xpath1_parser.py:507"]}}
+{"expression":"string-join(('a', 'b', 'c'), ', ')","result":[["text","a, b, c"]],"tests":{"elementpath":["test_xpath2_functions.py:459"]}}
+{"expression":"string-join(('a', 'b', 'c'), 8)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:460"]}}
+{"expression":"string-join(('a', 4, 'c'), ', ')","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:463"]}}
+{"expression":"string-length('hello world')","result":[["number","11"]],"tests":{"elementpath":["test_xpath1_parser.py:519"]}}
+{"expression":"string-length(('12345', 'abc'))","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:536"]}}
+{"expression":"string-length(('alpha'))","result":[["number","5"]],"tests":{"elementpath":["test_xpath1_parser.py:533","test_xpath1_parser.py:534"]}}
+{"expression":"string-length(12345)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:535"]}}
+{"expression":"string-to-codepoints((\"Th\u00e9r\", \"\u00e8se\"))","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:237"]}}
+{"expression":"string-to-codepoints((\"Th\u00e9r\u00e8se\"))","result":[["number","84"],["number","104"],["number","233"],["number","114"],["number","232"],["number","115"],["number","101"]],"tests":{"elementpath":["test_xpath2_functions.py:236"]}}
+{"expression":"string-to-codepoints(84)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:235"]}}
+{"expression":"substring('Preem Palver', 'c', 5)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:613"]}}
+{"expression":"substring('Preem Palver', 1)","result":[["text","Preem Palver"]],"tests":{"elementpath":["test_xpath1_parser.py:609"]}}
+{"expression":"substring('Preem Palver', 1, '5')","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:614"]}}
+{"expression":"substring('Preem Palver', 1, 5)","result":[["text","Preem"]],"tests":{"elementpath":["test_xpath1_parser.py:612"]}}
+{"expression":"substring('Preem Palver', 2)","result":[["text","reem Palver"]],"tests":{"elementpath":["test_xpath1_parser.py:610"]}}
+{"expression":"substring('Preem Palver', 7)","result":[["text","Palver"]],"tests":{"elementpath":["test_xpath1_parser.py:611"]}}
+{"expression":"substring-after('2017-10-27', 10)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:812"]}}
+{"expression":"substring-after('Mozart', '')","result":[["text","Mozart"]],"tests":{"elementpath":["test_xpath1_parser.py:793"]}}
+{"expression":"substring-after('Mozart', 'Amadeus')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:792"]}}
+{"expression":"substring-after('Mozart', 'B')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:790"]}}
+{"expression":"substring-after('Mozart', 'Bach')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:791"]}}
+{"expression":"substring-after('Wolfgang Amadeus Mozart', 'Amadeus ')","result":[["text","Mozart"]],"tests":{"elementpath":["test_xpath1_parser.py:787","test_xpath1_parser.py:797"]}}
+{"expression":"substring-after('Wolfgang Amadeus Mozart', 'Mozart')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:788","test_xpath1_parser.py:798"]}}
+{"expression":"substring-after(\"1999/04/01\",\"/\")","result":[["text","04/01"]],"tests":{"elementpath":["test_xpath1_parser.py:794"]}}
+{"expression":"substring-after(\"1999/04/01\",\"19\")","result":[["text","99/04/01"]],"tests":{"elementpath":["test_xpath1_parser.py:795"]}}
+{"expression":"substring-before('2017-10-27', 10)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:779"]}}
+{"expression":"substring-before('Wolfgang Amadeus Mozart', 'Amadeus')","result":[["text","Wolfgang "]],"tests":{"elementpath":["test_xpath1_parser.py:758"]}}
+{"expression":"substring-before('Wolfgang Amadeus Mozart', 'Wolfgang')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:757"]}}
+{"expression":"substring-before(\"1999/04/01\",\"/\")","result":[["text","1999"]],"tests":{"elementpath":["test_xpath1_parser.py:759"]}}
+{"expression":"sum($values)","variables":{"values":"(10, 20, 5)"},"result":[["number","35"]],"tests":{"elementpath":["test_xpath1_parser.py:1137"]}}
+{"expression":"sum((1.0, xs:float('NaN')))","result":[["number","NaN"]],"tests":{"elementpath":["test_xpath1_parser.py:1151"]}}
+{"expression":"sum((10, 15, 6, -2))","result":[["number","29"]],"tests":{"elementpath":["test_xpath2_functions.py:139"]}}
+{"expression":"sum((\"P2Y\", \"P1Y\"))","error":["FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1150"]}}
+{"expression":"sum((xs:duration(\"P2Y\"), xs:duration(\"P1Y\")))","error":["FORG0006"],"tests":{"elementpath":["test_xpath1_parser.py:1149"]}}
+{"expression":"sum((xs:yearMonthDuration(\"P2Y\"), xs:yearMonthDuration(\"P1Y\")))","result":[["yearMonthDuration","P36M"]],"tests":{"elementpath":["test_xpath1_parser.py:1147"]}}
+{"expression":"timezone-from-time(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1017"]}}
+{"expression":"trace((), \"trace message\")","result":[],"tests":{"elementpath":["test_xpath2_functions.py:1685"]}}
+{"expression":"trace(\"foo\", \"trace message\")","result":[["text","foo"]],"tests":{"elementpath":["test_xpath2_functions.py:1686"]}}
+{"expression":"translate('hello world!', 'hw!', 'HW')","result":[["text","Hello World"]],"tests":{"elementpath":["test_xpath1_parser.py:570"]}}
+{"expression":"translate('hello world!', 'hw', 'HW!')","result":[["text","Hello World!"]],"tests":{"elementpath":["test_xpath1_parser.py:571"]}}
+{"expression":"translate('hello world!', 'hw', 'HW')","result":[["text","Hello World!"]],"tests":{"elementpath":["test_xpath1_parser.py:568"]}}
+{"expression":"translate('hello world!', 'hwx', 'HW')","result":[["text","Hello World!"]],"tests":{"elementpath":["test_xpath1_parser.py:569"]}}
+{"expression":"translate((), 'hw', 'HW')","result":[["text",""]],"tests":{"elementpath":["test_xpath1_parser.py:584"]}}
+{"expression":"translate((), 'hw', ())","error":["XPTY0004"],"tests":{"elementpath":["test_xpath1_parser.py:587"]}}
+{"expression":"translate((), (), 'HW')","error":["XPTY0004"],"tests":{"elementpath":["test_xpath1_parser.py:585"]}}
+{"expression":"true (:# nasty function comment :) ()","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:232"]}}
+{"expression":"true(","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:830"]}}
+{"expression":"true() eq true() eq true()","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:444"]}}
+{"expression":"tst:B1:B2","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:342"]}}
+{"expression":"unknown('5')","error":["XPST0017"],"tests":{"elementpath":["test_xpath1_parser.py:456"]}}
+{"expression":"unknown::node()","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:602"]}}
+{"expression":"upper-case(())","result":[["text",""]],"tests":{"elementpath":["test_xpath2_functions.py:415"]}}
+{"expression":"upper-case((10))","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_functions.py:416"]}}
+{"expression":"upper-case((\"aBcDe01\"))","result":[["text","ABCDE01"]],"tests":{"elementpath":["test_xpath2_functions.py:414"]}}
+{"expression":"upper-case(\"aBcDe01\")","result":[["text","ABCDE01"]],"tests":{"elementpath":["test_xpath2_functions.py:413"]}}
+{"expression":"xs:(: invalid QName :)string","error":["XPST0003"],"tests":{"elementpath":["test_xpath2_parser.py:236"]}}
+{"expression":"xs:ENTITY(\"xyz\")","result":[["text","xyz"]],"tests":{"elementpath":["test_xpath2_constructors.py:159"]}}
+{"expression":"xs:ENTITY(xs:untypedAtomic(\"xyz\"))","result":[["text","xyz"]],"tests":{"elementpath":["test_xpath2_constructors.py:160"]}}
+{"expression":"xs:ID(\"xyz\")","result":[["text","xyz"]],"tests":{"elementpath":["test_xpath2_constructors.py:151"]}}
+{"expression":"xs:ID(xs:untypedAtomic(\"xyz\"))","result":[["text","xyz"]],"tests":{"elementpath":["test_xpath2_constructors.py:152"]}}
+{"expression":"xs:IDREF(\"xyz\")","result":[["text","xyz"]],"tests":{"elementpath":["test_xpath2_constructors.py:155"]}}
+{"expression":"xs:IDREF(xs:untypedAtomic(\"xyz\"))","result":[["text","xyz"]],"tests":{"elementpath":["test_xpath2_constructors.py:156"]}}
+{"expression":"xs:NCName(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:142"]}}
+{"expression":"xs:NCName(\" -values \")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:141"]}}
+{"expression":"xs:NCName(\" .values \")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:140"]}}
+{"expression":"xs:NCName(\" _level_alpha \")","result":[["text","_level_alpha"]],"tests":{"elementpath":["test_xpath2_constructors.py:134"]}}
+{"expression":"xs:NCName(\" base \")","result":[["text","base"]],"tests":{"elementpath":["test_xpath2_constructors.py:132"]}}
+{"expression":"xs:NCName(\"2_values\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:139"]}}
+{"expression":"xs:NCName(\"\u0110\")","result":[["text","\u0110"]],"tests":{"elementpath":["test_xpath2_constructors.py:138"]}}
+{"expression":"xs:NCName(\"__init__ \")","result":[["text","__init__"]],"tests":{"elementpath":["test_xpath2_constructors.py:137"]}}
+{"expression":"xs:NCName(\"level-alpha\")","result":[["text","level-alpha"]],"tests":{"elementpath":["test_xpath2_constructors.py:135"]}}
+{"expression":"xs:NCName(\"level.alpha\t\n\")","result":[["text","level.alpha"]],"tests":{"elementpath":["test_xpath2_constructors.py:136"]}}
+{"expression":"xs:NCName(\"tns:example\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:144"]}}
+{"expression":"xs:NCName(xs:untypedAtomic(\" base \"))","result":[["text","base"]],"tests":{"elementpath":["test_xpath2_constructors.py:133"]}}
+{"expression":"xs:NMTOKEN(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:108"]}}
+{"expression":"xs:NMTOKEN(\" :men\u00f9.09-_ \")","result":[["text",":men\u00f9.09-_"]],"tests":{"elementpath":["test_xpath2_constructors.py:104"]}}
+{"expression":"xs:NMTOKEN(\"alpha+\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:106"]}}
+{"expression":"xs:NMTOKEN(\"hello world\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:107"]}}
+{"expression":"xs:NMTOKEN(xs:untypedAtomic(\" :men\u00f9.09-_ \"))","result":[["text",":men\u00f9.09-_"]],"tests":{"elementpath":["test_xpath2_constructors.py:105"]}}
+{"expression":"xs:NOTATION(()","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:707"]}}
+{"expression":"xs:NOTATION(())","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:708"]}}
+{"expression":"xs:Name(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:125"]}}
+{"expression":"xs:Name(\" -values \")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:124"]}}
+{"expression":"xs:Name(\" .values \")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:123"]}}
+{"expression":"xs:Name(\" ::level_alpha \")","result":[["text","::level_alpha"]],"tests":{"elementpath":["test_xpath2_constructors.py:117"]}}
+{"expression":"xs:Name(\" :base \")","result":[["text",":base"]],"tests":{"elementpath":["test_xpath2_constructors.py:115"]}}
+{"expression":"xs:Name(\"2_values\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:122"]}}
+{"expression":"xs:Name(\"\u0110\")","result":[["text","\u0110"]],"tests":{"elementpath":["test_xpath2_constructors.py:121"]}}
+{"expression":"xs:Name(\"__init__ \")","result":[["text","__init__"]],"tests":{"elementpath":["test_xpath2_constructors.py:120"]}}
+{"expression":"xs:Name(\"level-alpha\")","result":[["text","level-alpha"]],"tests":{"elementpath":["test_xpath2_constructors.py:118"]}}
+{"expression":"xs:Name(\"level.alpha\t\n\")","result":[["text","level.alpha"]],"tests":{"elementpath":["test_xpath2_constructors.py:119"]}}
+{"expression":"xs:Name(xs:untypedAtomic(\" :base \"))","result":[["text",":base"]],"tests":{"elementpath":["test_xpath2_constructors.py:116"]}}
+{"expression":"xs:QName(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:164"]}}
+{"expression":"xs:QName(5)","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_constructors.py:173"]}}
+{"expression":"xs:QName(\"1\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:174"]}}
+{"expression":"xs:QName(\"xs:element\")","result":[["QName","xs:element"]],"tests":{"elementpath":["test_xpath2_constructors.py:165"]}}
+{"expression":"xs:QName(xs:QName(\"xs:element\"))","result":[["QName","xs:element"]],"tests":{"elementpath":["test_xpath2_constructors.py:166"]}}
+{"expression":"xs:QName(xs:untypedAtomic(\"xs:element\"))","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_constructors.py:169"]}}
+{"expression":"xs:anyURI(\"../path/page.html#frag1#frag2\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:185"]}}
+{"expression":"xs:anyURI(\"../path/page.html#frag\")","result":[["text","../path/page.html#frag"]],"tests":{"elementpath":["test_xpath2_constructors.py:184"]}}
+{"expression":"xs:anyURI(\"../principi/libert%E0.html\")","result":[["text","../principi/libert%E0.html"]],"tests":{"elementpath":["test_xpath2_constructors.py:183"]}}
+{"expression":"xs:anyURI(\"../principi/libert\u00e0.html\")","result":[["text","../principi/libert\u00e0.html"]],"tests":{"elementpath":["test_xpath2_constructors.py:182"]}}
+{"expression":"xs:anyURI(\"\")","result":[["text",""]],"tests":{"elementpath":["test_xpath2_constructors.py:177"]}}
+{"expression":"xs:anyURI(\"https://example.com/index%.html\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:186"]}}
+{"expression":"xs:anyURI(\"https://example.com/index.%html\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:187"]}}
+{"expression":"xs:anyURI(\"https://example.com/index.html%  frag\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:188"]}}
+{"expression":"xs:anyURI(\"https://example.com:65536\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:193"]}}
+{"expression":"xs:anyURI(\"https://example.com\")","result":[["text","https://example.com"]],"tests":{"elementpath":["test_xpath2_constructors.py:178"]}}
+{"expression":"xs:anyURI(\"mailto:info@example.com\")","result":[["text","mailto:info@example.com"]],"tests":{"elementpath":["test_xpath2_constructors.py:179"]}}
+{"expression":"xs:anyURI(\"urn:example:com\")","result":[["text","urn:example:com"]],"tests":{"elementpath":["test_xpath2_constructors.py:180"]}}
+{"expression":"xs:anyURI(xs:untypedAtomic(\"urn:example:com\"))","result":[["text","urn:example:com"]],"tests":{"elementpath":["test_xpath2_constructors.py:181"]}}
+{"expression":"xs:base64Binary(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:672"]}}
+{"expression":"xs:base64Binary(1.1)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_constructors.py:680"]}}
+{"expression":"xs:base64Binary(1e2)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_constructors.py:679"]}}
+{"expression":"xs:base64Binary(\"ODQ=\")","result":[["base64Binary","ODQ="]],"tests":{"elementpath":["test_xpath2_constructors.py:673"]}}
+{"expression":"xs:base64Binary(\"YWJjZWZnaGk=\")","result":[["base64Binary","YWJjZWZnaGk="]],"tests":{"elementpath":["test_xpath2_constructors.py:675"]}}
+{"expression":"xs:base64Binary(\"\u0411\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:678"]}}
+{"expression":"xs:base64Binary(\"xyz\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:677"]}}
+{"expression":"xs:base64Binary(xs:base64Binary(\"ODQ=\"))","result":[["base64Binary","ODQ="]],"tests":{"elementpath":["test_xpath2_constructors.py:674"]}}
+{"expression":"xs:boolean(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:201"]}}
+{"expression":"xs:boolean(0)","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:203"]}}
+{"expression":"xs:boolean(1)","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:202"]}}
+{"expression":"xs:boolean(\"2\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:207"]}}
+{"expression":"xs:boolean(xs:boolean(0))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:204"]}}
+{"expression":"xs:boolean(xs:hexBinary(\"FF\"))","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_constructors.py:206"]}}
+{"expression":"xs:boolean(xs:untypedAtomic(0))","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:205"]}}
+{"expression":"xs:byte(-90)","result":[["number","-90"]],"tests":{"elementpath":["test_xpath2_constructors.py:256"]}}
+{"expression":"xs:byte(127)","result":[["number","127"]],"tests":{"elementpath":["test_xpath2_constructors.py:255"]}}
+{"expression":"xs:date(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:431"]}}
+{"expression":"xs:date(\"-0001-01-01\") - xs:date(\"-0001-01-01\")","result":[["dayTimeDuration","P0D"]],"tests":{"elementpath":["test_xpath2_parser.py:636"]}}
+{"expression":"xs:date(\"-0001-01-01\") - xs:date(\"-0001-01-02\")","result":[["dayTimeDuration","-P1D"]],"tests":{"elementpath":["test_xpath2_parser.py:641"]}}
+{"expression":"xs:date(\"-0001-01-01\") - xs:date(\"0001-01-01\")","result":[["dayTimeDuration","-P366D"]],"tests":{"elementpath":["test_xpath2_parser.py:638"]}}
+{"expression":"xs:date(\"-0001-01-04\") - xs:date(\"-0001-01-01\")","result":[["dayTimeDuration","P3D"]],"tests":{"elementpath":["test_xpath2_parser.py:643"]}}
+{"expression":"xs:date(\"-0201-01-01\") - xs:date(\"0120-01-01\")","result":[["dayTimeDuration","-P116877D"]],"tests":{"elementpath":["test_xpath2_parser.py:648"]}}
+{"expression":"xs:date(\"0001-01-01\") - xs:date(\"-0001-01-01\")","result":[["dayTimeDuration","P366D"]],"tests":{"elementpath":["test_xpath2_parser.py:634"]}}
+{"expression":"xs:date(\"0001-01-05\") - xs:dayTimeDuration(\"P3DT1H15M\")","result":[["date","0001-01-01"]],"tests":{"elementpath":["test_xpath2_parser.py:693"]}}
+{"expression":"xs:date(\"0200-01-01\") - xs:date(\"-0121-01-01\")","result":[["dayTimeDuration","P116878D"]],"tests":{"elementpath":["test_xpath2_parser.py:646"]}}
+{"expression":"xs:date(\"11-11-11\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:430"]}}
+{"expression":"xs:date(\"2000-10-30\") - xs:date(\"1999-11-28Z\")","timezone":"+05:00","result":[["dayTimeDuration","P336DT19H"]],"tests":{"elementpath":["test_xpath2_parser.py:628"]}}
+{"expression":"xs:date(\"2011-11-11-14:00\")","result":[["date","2011-11-11-14:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:424"]}}
+{"expression":"xs:date(\"2011-11-11-14:01\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:429"]}}
+{"expression":"xs:date(\"2017-01-19\")","result":[["date","2017-01-19"]],"tests":{"elementpath":["test_xpath2_constructors.py:420"]}}
+{"expression":"xs:date(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["date","1969-07-20"]],"tests":{"elementpath":["test_xpath2_constructors.py:426"]}}
+{"expression":"xs:date(xs:untypedAtomic(\"2017-01-19\"))","result":[["date","2017-01-19"]],"tests":{"elementpath":["test_xpath2_constructors.py:422"]}}
+{"expression":"xs:dateTime(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:324"]}}
+{"expression":"xs:dateTime(50)","error":["FORG0006"],"tests":{"elementpath":["test_xpath2_constructors.py:353"]}}
+{"expression":"xs:dateTime(\"-25252734927766554-12-31T12:00:00\")","error":["FOAR0002","FODT0001","FODT0002"],"tests":{"elementpath":["test_xpath2_constructors.py:352"]}}
+{"expression":"xs:dateTime(\"1969-07-20T20:18:00+07:00\") cast as xs:dateTimeStamp","result":[["dateTimeStamp","1969-07-20T20:18:00+07:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:386"]}}
+{"expression":"xs:dateTime(\"1969-07-20T20:18:00\")","result":[["dateTime","1969-07-20T20:18:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:325"]}}
+{"expression":"xs:dateTime(\"2000-05-10T21:13:0+05:24\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:350"]}}
+{"expression":"xs:dateTime(\"2000-05-10T21:13:0\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:351"]}}
+{"expression":"xs:dateTime(\"2000-05-10T21:30:00+05:24\")","result":[["dateTime","2000-05-10T21:30:00+05:24"]],"tests":{"elementpath":["test_xpath2_constructors.py:329"]}}
+{"expression":"xs:dateTime(\"2000-05-10T21:30:00\", \"+05:24\")","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:354"]}}
+{"expression":"xs:dateTime(\"2000-05-10T21:3:00+05:24\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:349"]}}
+{"expression":"xs:dateTime(\"2000-05-10t21:30:00+05:24\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:347"]}}
+{"expression":"xs:dateTime(\"2000-10-30T06:12:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")","timezone":"-05:00","result":[["dayTimeDuration","P337DT2H12M"]],"tests":{"elementpath":["test_xpath2_parser.py:618"]}}
+{"expression":"xs:dateTime(\"2000-10-30T06:12:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")","result":[["dayTimeDuration","P336DT21H12M"]],"tests":{"elementpath":["test_xpath2_parser.py:620"]}}
+{"expression":"xs:dateTime(\"2000-10-30T11:12:00\") - xs:yearMonthDuration(\"P0Y2M\")","result":[["dateTime","2000-08-30T11:12:00"]],"tests":{"elementpath":["test_xpath2_parser.py:671"]}}
+{"expression":"xs:dateTime(\"2000-5-10T21:30:00+05:24\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:348"]}}
+{"expression":"xs:dateTime(xs:date(\"1969-07-20\"))","result":[["dateTime","1969-07-20T00:00:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:333","test_xpath2_constructors.py:342"]}}
+{"expression":"xs:dateTime(xs:untypedAtomic(\"1969-07-20T20:18:00\"))","result":[["dateTime","1969-07-20T20:18:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:327"]}}
+{"expression":"xs:dateTimeStamp(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:379"]}}
+{"expression":"xs:dateTimeStamp(\"1969-07-20T20:18:00+07:00\"","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:394"]}}
+{"expression":"xs:dateTimeStamp(\"1969-07-20T20:18:00+07:00\") castable as xs:dateTimeStamp","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:382"]}}
+{"expression":"xs:dateTimeStamp(\"1969-07-20T20:18:00+07:00\")","result":[["dateTimeStamp","1969-07-20T20:18:00+07:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:380"]}}
+{"expression":"xs:dateTimeStamp(\"1969-07-20T20:18:00\", \"+07:00\")","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:393"]}}
+{"expression":"xs:dateTimeStamp(\"1999-12-31T24:00:00\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:391"]}}
+{"expression":"xs:dateTimeStamp(\"2000-05-10T21:30:00+05:24\")","result":[["dateTimeStamp","2000-05-10T21:30:00+05:24"]],"tests":{"elementpath":["test_xpath2_constructors.py:389"]}}
+{"expression":"xs:dateTimeStamp(\"2000-05-10t21:30:00+05:24\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:392"]}}
+{"expression":"xs:dateTimeStamp(xs:untypedAtomic(\"1969-07-20T20:18:00+07:00\"))","result":[["dateTimeStamp","1969-07-20T20:18:00+07:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:381"]}}
+{"expression":"xs:dayTimeDuration(\"P1DT2H30M10.5S\") div 1.5","result":[["dayTimeDuration","PT17H40M7S"]],"tests":{"elementpath":["test_xpath2_parser.py:743"]}}
+{"expression":"xs:dayTimeDuration(\"P1D\") + xs:duration(\"P6M\")","error":["XPTY0004"],"tests":{"elementpath":["test_xpath1_parser.py:1047"]}}
+{"expression":"xs:dayTimeDuration(\"P2DT53M11S\") div xs:dayTimeDuration(\"P1DT10H\")","result":[["number","1.437834967320261437908496732"]],"tests":{"elementpath":["test_xpath2_parser.py:747"]}}
+{"expression":"xs:dayTimeDuration(\"P999999999999999D\")","error":["FOAR0002","FODT0001","FODT0002"],"tests":{"elementpath":["test_xpath2_constructors.py:637"]}}
+{"expression":"xs:dayTimeDuration(xs:duration(\"-P2DT15H\"))","result":[["dayTimeDuration","-PT226800S"]],"tests":{"elementpath":["test_xpath2_constructors.py:622"]}}
+{"expression":"xs:dayTimeDuration(xs:untypedAtomic(\"PT240H\"))","result":[["dayTimeDuration","P10D"]],"tests":{"elementpath":["test_xpath2_constructors.py:627"]}}
+{"expression":"xs:decimal(0.36) = round(0.36*100) div 100","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:1153"]}}
+{"expression":"xs:decimal(\"19\")","result":[["number","19"]],"tests":{"elementpath":["test_xpath2_constructors.py:268"]}}
+{"expression":"xs:decimal(\"hello\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:272"]}}
+{"expression":"xs:decimal(xs:untypedAtomic(\"19\"))","result":[["number","19"]],"tests":{"elementpath":["test_xpath2_constructors.py:270"]}}
+{"expression":"xs:double(-5)","result":[["number","-5"]],"tests":{"elementpath":["test_xpath2_constructors.py:283"]}}
+{"expression":"xs:double(1) instance of xs:double","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:292"]}}
+{"expression":"xs:double(1) instance of xs:float","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:293"]}}
+{"expression":"xs:double(\"39.09\")","result":[["number","39.09"]],"tests":{"elementpath":["test_xpath2_constructors.py:281"]}}
+{"expression":"xs:double(\"world\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:280"]}}
+{"expression":"xs:double(xs:untypedAtomic(\"39.09\"))","result":[["number","39.09"]],"tests":{"elementpath":["test_xpath2_constructors.py:282"]}}
+{"expression":"xs:duration(1)","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:586"]}}
+{"expression":"xs:duration(\"P1Y\") * 3","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_parser.py:711"]}}
+{"expression":"xs:duration(\"P1Y\") * xs:float(\"INF\")","error":["FOAR0002","FODT0001","FODT0002"],"tests":{"elementpath":["test_xpath2_parser.py:713"]}}
+{"expression":"xs:duration(\"P1Y\") * xs:float(\"NaN\")","error":["FOCA0005"],"tests":{"elementpath":["test_xpath2_parser.py:712"]}}
+{"expression":"xs:duration(\"P3Y5M1DT1H3M2.01S\")","result":[["duration","P41MT90182.01S"]],"tests":{"elementpath":["test_xpath2_constructors.py:580"]}}
+{"expression":"xs:duration(\"P3Y5M1DT1H\")","result":[["duration","P41MT90000S"]],"tests":{"elementpath":["test_xpath2_constructors.py:579"]}}
+{"expression":"xs:duration(\"P3Y5M1D\")","result":[["duration","P41MT86400S"]],"tests":{"elementpath":["test_xpath2_constructors.py:577"]}}
+{"expression":"xs:duration(\"P3Y5M1X\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:585"]}}
+{"expression":"xs:duration(\"P3Y\") - xs:yearMonthDuration(\"P2Y3M\")","error":["XPTY0004"],"tests":{"elementpath":["test_xpath1_parser.py:1071"]}}
+{"expression":"xs:duration(\"P3Y\") div 3","error":["XPTY0004"],"tests":{"elementpath":["test_xpath2_parser.py:716"]}}
+{"expression":"xs:duration(xs:untypedAtomic(\"P3Y5M1D\"))","result":[["duration","P41MT86400S"]],"tests":{"elementpath":["test_xpath2_constructors.py:578"]}}
+{"expression":"xs:float('1e0') eq 1e2","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_parser.py:425"]}}
+{"expression":"xs:float('INF') idiv 2","error":["FOAR0002","FODT0001","FODT0002"],"tests":{"elementpath":["test_xpath2_parser.py:413"]}}
+{"expression":"xs:float(-0.00001)","result":[["number","-1E-05"]],"tests":{"elementpath":["test_xpath2_constructors.py:302"]}}
+{"expression":"xs:float(1) instance of xs:double","result":[["boolean","false"]],"tests":{"elementpath":["test_xpath2_constructors.py:320"]}}
+{"expression":"xs:float(1) instance of xs:float","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:319"]}}
+{"expression":"xs:float(25.05)","result":[["number","25.05"]],"tests":{"elementpath":["test_xpath2_constructors.py:300"]}}
+{"expression":"xs:float(9.001)","result":[["number","9.001"]],"tests":{"elementpath":["test_xpath2_constructors.py:315"]}}
+{"expression":"xs:float(\"..\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:296"]}}
+{"expression":"xs:float(\"INF\") * xs:duration(\"P1Y\")","error":["FOAR0002","FODT0001","FODT0002"],"tests":{"elementpath":["test_xpath2_parser.py:715"]}}
+{"expression":"xs:float(\"NaN\") * xs:duration(\"P1Y\")","error":["FOCA0005"],"tests":{"elementpath":["test_xpath2_parser.py:714"]}}
+{"expression":"xs:float(\"ab\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:297"]}}
+{"expression":"xs:float(xs:untypedAtomic(25.05))","result":[["number","25.05"]],"tests":{"elementpath":["test_xpath2_constructors.py:301"]}}
+{"expression":"xs:gDay(\"---21+05:24\")","result":[["gDay","---21+05:24"]],"tests":{"elementpath":["test_xpath2_constructors.py:481"]}}
+{"expression":"xs:gDay(\"---30\")","result":[["gDay","---30"]],"tests":{"elementpath":["test_xpath2_constructors.py:477"]}}
+{"expression":"xs:gDay(\"--19\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:487"]}}
+{"expression":"xs:gDay(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["gDay","---20"]],"tests":{"elementpath":["test_xpath2_constructors.py:483"]}}
+{"expression":"xs:gDay(xs:untypedAtomic(\"---30\"))","result":[["gDay","---30"]],"tests":{"elementpath":["test_xpath2_constructors.py:479"]}}
+{"expression":"xs:gMonth(\"--09\")","result":[["gMonth","--09"]],"tests":{"elementpath":["test_xpath2_constructors.py:497"]}}
+{"expression":"xs:gMonth(\"--9\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:500"]}}
+{"expression":"xs:gMonth(\"-09\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:501"]}}
+{"expression":"xs:gMonth(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["gMonth","--07"]],"tests":{"elementpath":["test_xpath2_constructors.py:503"]}}
+{"expression":"xs:gMonth(xs:untypedAtomic(\"--09\"))","result":[["gMonth","--09"]],"tests":{"elementpath":["test_xpath2_constructors.py:498"]}}
+{"expression":"xs:gMonthDay(\"--07-02-14:00\")","result":[["gMonthDay","--07-02-14:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:520"]}}
+{"expression":"xs:gMonthDay(\"--07-02\")","result":[["gMonthDay","--07-02"]],"tests":{"elementpath":["test_xpath2_constructors.py:516"]}}
+{"expression":"xs:gMonthDay(\"--07-32\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:527"]}}
+{"expression":"xs:gMonthDay(\"--7-02\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:525"]}}
+{"expression":"xs:gMonthDay(\"-07-02\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:526"]}}
+{"expression":"xs:gMonthDay(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["gMonthDay","--07-20"]],"tests":{"elementpath":["test_xpath2_constructors.py:522"]}}
+{"expression":"xs:gMonthDay(xs:untypedAtomic(\"--07-02\"))","result":[["gMonthDay","--07-02"]],"tests":{"elementpath":["test_xpath2_constructors.py:518"]}}
+{"expression":"xs:gYear(\"-12540\")","result":[["gYear","-12540"]],"tests":{"elementpath":["test_xpath2_constructors.py:540"]}}
+{"expression":"xs:gYear(\"-2004\")","result":[["gYear","-2004"]],"tests":{"elementpath":["test_xpath2_constructors.py:539"]}}
+{"expression":"xs:gYear(\"12540\")","result":[["gYear","12540"]],"tests":{"elementpath":["test_xpath2_constructors.py:541"]}}
+{"expression":"xs:gYear(\"2004\")","result":[["gYear","2004"]],"tests":{"elementpath":["test_xpath2_constructors.py:537"]}}
+{"expression":"xs:gYear(\"821\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:546"]}}
+{"expression":"xs:gYear(\"84\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:545","test_xpath2_constructors.py:547"]}}
+{"expression":"xs:gYear(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["gYear","1969"]],"tests":{"elementpath":["test_xpath2_constructors.py:542"]}}
+{"expression":"xs:gYear(xs:untypedAtomic(\"2004\"))","result":[["gYear","2004"]],"tests":{"elementpath":["test_xpath2_constructors.py:538"]}}
+{"expression":"xs:gYearMonth(\"2004-02\")","result":[["gYearMonth","2004-02"]],"tests":{"elementpath":["test_xpath2_constructors.py:558"]}}
+{"expression":"xs:gYearMonth(\"2004-2\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:565"]}}
+{"expression":"xs:gYearMonth(\"204-02\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:566"]}}
+{"expression":"xs:gYearMonth(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["gYearMonth","1969-07"]],"tests":{"elementpath":["test_xpath2_constructors.py:562"]}}
+{"expression":"xs:gYearMonth(xs:untypedAtomic(\"2004-02\"))","result":[["gYearMonth","2004-02"]],"tests":{"elementpath":["test_xpath2_constructors.py:560"]}}
+{"expression":"xs:hexBinary(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:647"]}}
+{"expression":"xs:hexBinary(12)","error":["XPTY0004","XPST0017","XPTY0018","XPTY0019","XPTY0020","XPDY0050","FORG0006"],"tests":{"elementpath":["test_xpath2_constructors.py:650"]}}
+{"expression":"xs:hexBinary(\"84\")","result":[["hexBinary","84"]],"tests":{"elementpath":["test_xpath2_constructors.py:648"]}}
+{"expression":"xs:hexBinary(xs:hexBinary(\"84\"))","result":[["hexBinary","84"]],"tests":{"elementpath":["test_xpath2_constructors.py:649"]}}
+{"expression":"xs:int(\"-20 91\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:244"]}}
+{"expression":"xs:int(xs:untypedAtomic(\"INF\"))","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:246"]}}
+{"expression":"xs:integer('-5')","result":[["number","-5"]],"tests":{"elementpath":["test_xpath2_constructors.py:213"]}}
+{"expression":"xs:integer('NaN')","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:216"]}}
+{"expression":"xs:integer('inf')","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:215"]}}
+{"expression":"xs:integer(\"19\")","result":[["number","19"]],"tests":{"elementpath":["test_xpath2_constructors.py:211"]}}
+{"expression":"xs:integer(\"hello\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_constructors.py:210"]}}
+{"expression":"xs:integer(xs:untypedAtomic(\"19\"))","result":[["number","19"]],"tests":{"elementpath":["test_xpath2_constructors.py:212"]}}
+{"expression":"xs:language(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:97"]}}
+{"expression":"xs:language(\" en \")","result":[["text","en"]],"tests":{"elementpath":["test_xpath2_constructors.py:90"]}}
+{"expression":"xs:language(\" en-GB \")","result":[["text","en-GB"]],"tests":{"elementpath":["test_xpath2_constructors.py:92"]}}
+{"expression":"xs:language(\"MoreThan8\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:96"]}}
+{"expression":"xs:language(\"i-klingon\")","result":[["text","i-klingon"]],"tests":{"elementpath":["test_xpath2_constructors.py:94"]}}
+{"expression":"xs:language(\"it-IT\")","result":[["text","it-IT"]],"tests":{"elementpath":["test_xpath2_constructors.py:93"]}}
+{"expression":"xs:language(\"x-another-language-code\")","result":[["text","x-another-language-code"]],"tests":{"elementpath":["test_xpath2_constructors.py:95"]}}
+{"expression":"xs:language(xs:untypedAtomic(\" en \"))","result":[["text","en"]],"tests":{"elementpath":["test_xpath2_constructors.py:91"]}}
+{"expression":"xs:long(\"-20\")","result":[["number","-20"]],"tests":{"elementpath":["test_xpath2_constructors.py:243"]}}
+{"expression":"xs:long(\"340282366920938463463374607431768211456\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:242"]}}
+{"expression":"xs:long(\"true\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:241"]}}
+{"expression":"xs:negativeInteger(-1)","result":[["number","-1"]],"tests":{"elementpath":["test_xpath2_constructors.py:235"]}}
+{"expression":"xs:nonNegativeInteger(0)","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_constructors.py:230"]}}
+{"expression":"xs:nonNegativeInteger(1000)","result":[["number","1000"]],"tests":{"elementpath":["test_xpath2_constructors.py:231"]}}
+{"expression":"xs:nonPositiveInteger(0)","result":[["number","0"]],"tests":{"elementpath":["test_xpath2_constructors.py:237"]}}
+{"expression":"xs:normalizedString(()","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:55"]}}
+{"expression":"xs:normalizedString(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:73"]}}
+{"expression":"xs:normalizedString(5, 2)","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:56"]}}
+{"expression":"xs:normalizedString(\" hello  \")","result":[["text"," hello  "]],"tests":{"elementpath":["test_xpath2_constructors.py:71"]}}
+{"expression":"xs:normalizedString(\"\thello \n\")","result":[["text"," hello  "]],"tests":{"elementpath":["test_xpath2_constructors.py:72"]}}
+{"expression":"xs:normalizedString(\"hello\")","result":[["text","hello"]],"tests":{"elementpath":["test_xpath2_constructors.py:70"]}}
+{"expression":"xs:short(-9999)","result":[["number","-9999"]],"tests":{"elementpath":["test_xpath2_constructors.py:251"]}}
+{"expression":"xs:short(\"40000\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:249"]}}
+{"expression":"xs:short(\"9999\")","result":[["number","9999"]],"tests":{"elementpath":["test_xpath2_constructors.py:250"]}}
+{"expression":"xs:string(()","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:64"]}}
+{"expression":"xs:string(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:63"]}}
+{"expression":"xs:string(5.0)","result":[["text","5"]],"tests":{"elementpath":["test_xpath2_constructors.py:59"]}}
+{"expression":"xs:string(5.2)","result":[["text","5.2"]],"tests":{"elementpath":["test_xpath2_constructors.py:60"]}}
+{"expression":"xs:string(\" hello  \")","result":[["text"," hello  "]],"tests":{"elementpath":["test_xpath2_constructors.py:61"]}}
+{"expression":"xs:string(\"\thello \n\")","result":[["text","\thello \n"]],"tests":{"elementpath":["test_xpath2_constructors.py:62"]}}
+{"expression":"xs:string(\"http://xpath.test\") eq xs:anyURI(\"http://xpath.test\")","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_parser.py:439"]}}
+{"expression":"xs:string(xs:hexBinary(\"ef\"))","result":[["text","EF"]],"tests":{"elementpath":["test_xpath2_constructors.py:67"]}}
+{"expression":"xs:time(\"11:12:00Z\") - xs:time(\"04:00:00\")","timezone":"-05:00","result":[["dayTimeDuration","PT2H12M"]],"tests":{"elementpath":["test_xpath2_parser.py:653"]}}
+{"expression":"xs:time(\"11:15:48+05:24\")","result":[["time","11:15:48+05:24"]],"tests":{"elementpath":["test_xpath2_constructors.py:404"]}}
+{"expression":"xs:time(\"21:30:00\")","result":[["time","21:30:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:400"]}}
+{"expression":"xs:time(\"24:00:00\") - xs:time(\"23:59:59\")","timezone":"-05:00","result":[["dayTimeDuration","-PT23H59M59S"]],"tests":{"elementpath":["test_xpath2_parser.py:659"]}}
+{"expression":"xs:time(xs:dateTime(\"1969-07-20T20:18:00\"))","result":[["time","20:18:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:406"]}}
+{"expression":"xs:time(xs:untypedAtomic(\"21:30:00\"))","result":[["time","21:30:00"]],"tests":{"elementpath":["test_xpath2_constructors.py:402"]}}
+{"expression":"xs:token(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:83"]}}
+{"expression":"xs:token(\" hello  world \")","result":[["text","hello world"]],"tests":{"elementpath":["test_xpath2_constructors.py:80"]}}
+{"expression":"xs:token(\"hello\t world\n\")","result":[["text","hello world"]],"tests":{"elementpath":["test_xpath2_constructors.py:81"]}}
+{"expression":"xs:token(xs:untypedAtomic(\"hello\t world\n\"))","result":[["text","hello world"]],"tests":{"elementpath":["test_xpath2_constructors.py:82"]}}
+{"expression":"xs:unknown('5')","error":["XPST0017"],"tests":{"elementpath":["test_xpath2_constructors.py:51"]}}
+{"expression":"xs:unsignedByte(-128)","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:264"]}}
+{"expression":"xs:unsignedByte(\"128\")","result":[["number","128"]],"tests":{"elementpath":["test_xpath2_constructors.py:265"]}}
+{"expression":"xs:unsignedInt(\"-4294967296\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:260"]}}
+{"expression":"xs:unsignedLong(\"-10\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:258"]}}
+{"expression":"xs:unsignedLong(\"3\")","result":[["number","3"]],"tests":{"elementpath":["test_xpath2_constructors.py:259"]}}
+{"expression":"xs:untypedAtomic('1E3') cast as xs:double","result":[["number","1000"]],"tests":{"elementpath":["test_xpath2_parser.py:1078"]}}
+{"expression":"xs:untypedAtomic('x') cast as xs:double","error":["FORG0001"],"tests":{"elementpath":["test_xpath2_parser.py:1079"]}}
+{"expression":"xs:untypedAtomic(())","result":[],"tests":{"elementpath":["test_xpath2_constructors.py:696"]}}
+{"expression":"xs:untypedAtomic(\"1969-07-20T20:18:00+07:00\") castable as xs:dateTimeStamp","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:384"]}}
+{"expression":"xs:untypedAtomic(\"1\") = xs:dayTimeDuration(\"PT1S\")","error":["FORG0001"],"tests":{"elementpath":["test_xpath1_parser.py:961"]}}
+{"expression":"xs:untypedAtomic(\"P3Y5M1D\") castable as xs:duration","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:582"]}}
+{"expression":"xs:untypedAtomic(\"P3Y5M\") castable as xs:yearMonthDuration","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:606"]}}
+{"expression":"xs:untypedAtomic(\"PT240H\") castable as xs:dayTimeDuration","result":[["boolean","true"]],"tests":{"elementpath":["test_xpath2_constructors.py:629"]}}
+{"expression":"xs:yearMonthDuration(\"-P15M1D\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:609"]}}
+{"expression":"xs:yearMonthDuration(\"P15MT1H\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:610"]}}
+{"expression":"xs:yearMonthDuration(\"P1MT10H\")","error":["XPST0005","FOCA0001","FOCA0002","FOCA0003","FOCA0005","FOCA0006","FOCH0001","FOCH0003","FODC0001","FODC0002","FODC0003","FODC0004","FODC0005","FODT0003","FONS0005","FORG0001","FORG0002","FORG0003","FORG0004","FORG0005","FORG0008","FORG0009","FORX0001","FORX0002","FORX0003","FORX0004","FOTY0012"],"tests":{"elementpath":["test_xpath2_constructors.py:611"]}}
+{"expression":"xs:yearMonthDuration(\"P1Y\") * xs:double(\"INF\")","error":["FOAR0002","FODT0001","FODT0002"],"tests":{"elementpath":["test_xpath2_parser.py:729"]}}
+{"expression":"xs:yearMonthDuration(\"P2Y11M\") - xs:yearMonthDuration(\"P3Y3M\")","result":[["yearMonthDuration","-P4M"]],"tests":{"elementpath":["test_xpath2_parser.py:721"]}}
+{"expression":"xs:yearMonthDuration(\"P2Y11M\") div 1.5","result":[["yearMonthDuration","P1Y11M"]],"tests":{"elementpath":["test_xpath2_parser.py:725"]}}
+{"expression":"xs:yearMonthDuration(\"P3Y\") div xs:double(\"NaN\")","error":["FOCA0005"],"tests":{"elementpath":["test_xpath2_parser.py:730"]}}
+{"expression":"xs:yearMonthDuration(\"P3Y\") div xs:yearMonthDuration(\"P0Y\")","error":["FOAR0001"],"tests":{"elementpath":["test_xpath2_parser.py:732"]}}
+{"expression":"xs:yearMonthDuration(xs:duration(\"P3Y5M\"))","result":[["yearMonthDuration","P41M"]],"tests":{"elementpath":["test_xpath2_constructors.py:605"]}}
+{"expression":"xs:yearMonthDuration(xs:untypedAtomic(\"P3Y5M\"))","result":[["yearMonthDuration","P41M"]],"tests":{"elementpath":["test_xpath2_constructors.py:601"]}}
+{"expression":"year-from-date(())","result":[],"tests":{"elementpath":["test_xpath2_functions.py:980"]}}
+{"expression":"{http://www.w3.org/2001/XMLSchema}string","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:389"]}}
+{"expression":"{}egg","error":["XPST0003"],"tests":{"elementpath":["test_xpath1_parser.py:266"]}}

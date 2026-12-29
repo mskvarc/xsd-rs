@@ -1,0 +1,52 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directories:
+      - "."
+      - "/fuzz"
+    schedule:
+      interval: "daily"
+    rebase-strategy: "auto"
+    allow:
+      - dependency-type: "all"
+    ignore:
+      # The feature `num-bigint-0_4` names the version whose types it converts, and bigdecimal 0.4 uses the same one. A
+      # new version is a new feature beside it, as `num-bigint-0_5` is. A rule here holds for both entries of the crate, so
+      # 0.5 is raised by hand. The same holds for the other crates with a version in a feature name.
+      - dependency-name: "num-bigint"
+        versions: [">=0.5.0"]
+      - dependency-name: "bigdecimal"
+        versions: [">=0.5.0"]
+      - dependency-name: "chrono"
+        versions: [">=0.5.0"]
+      - dependency-name: "jiff"
+        versions: [">=2.0.0"]
+      # `Iri` is part of the public API, so a new major version of iri-rs is a breaking change here.
+      - dependency-name: "iri-rs"
+        versions: [">=6.0.0"]
+    open-pull-requests-limit: 50
+    commit-message:
+      prefix: "build"
+      include: "scope"
+  # The stable toolchain only. The nightly of fuzz/rust-toolchain.toml, which the workflows name too, is raised by hand,
+  # since a dated nightly would change every day.
+  - package-ecosystem: "rust-toolchain"
+    directories:
+      - "."
+    schedule:
+      interval: "daily"
+    rebase-strategy: "auto"
+    open-pull-requests-limit: 50
+    commit-message:
+      prefix: "build"
+      include: "scope"
+  - package-ecosystem: "github-actions"
+    directories:
+      - "."
+    schedule:
+      interval: "daily"
+    rebase-strategy: "auto"
+    open-pull-requests-limit: 50
+    commit-message:
+      prefix: "ci"
+      include: "scope"

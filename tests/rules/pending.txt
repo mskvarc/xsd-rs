@@ -1,0 +1,109 @@
+# Rules of identifiers.txt that no code implements, or not whole. The identifier of a rule goes when its test arrives. The
+# headings stay, so that two changes to neighbouring groups merge without a conflict.
+#
+# A line above a rule names the test of the part that is written. A test without an identifier takes that of the rule when
+# the open part is tested too.
+
+# Cost and limits
+
+# Test corpus
+
+# The registry
+
+# Fundamental facets
+
+# The three relations
+
+# Whitespace
+
+# XML characters
+
+# Errors and limits
+
+# Naming a datatype
+
+# Context
+
+# Generic types
+
+# boolean
+
+# decimal
+
+# integer and its twelve derived datatypes
+
+# float and double
+
+# string, normalizedString, token
+
+# language, NMTOKEN, Name, NCName, ID, IDREF, ENTITY
+
+# hexBinary and base64Binary
+
+# anyURI
+
+# QName and NOTATION
+
+# The seven-property date and time model: the model
+
+# The seven-property date and time model: lexical fragments
+
+# The seven-property date and time model: construction and normalization
+
+# The seven-property date and time model: the timeline and the relations
+
+# The seven-property date and time model: canonical fragments
+
+# The seven-property date and time model: facets and limits
+
+# dateTime and dateTimeStamp
+
+# date and time
+
+# gYearMonth, gYear, gMonthDay, gDay, gMonth
+
+# duration
+
+# Adding a duration to a dateTime
+
+# yearMonthDuration
+
+# dayTimeDuration
+
+# NMTOKENS, IDREFS and ENTITIES
+
+# Values, assessment and dispatch
+
+# XSD regular expressions
+
+# Definition
+
+# Validation
+
+# length, minLength, maxLength
+
+# pattern
+
+# enumeration
+
+# whiteSpace
+
+# The four bounding facets
+
+# totalDigits, fractionDigits
+
+# explicitTimezone
+
+# assertions
+
+# Lists and unions
+
+# Fundamental facets of user-defined datatypes
+
+# XPath 2.0: language
+
+# XPath 2.0: functions and casts
+
+# Interoperability features
+
+# Interoperability: serde

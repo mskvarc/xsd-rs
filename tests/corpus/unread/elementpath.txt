@@ -1,0 +1,2633 @@
+test_datatypes.py:142	the argument is not a fixed text
+test_datatypes.py:143	the argument is not a fixed text
+test_datatypes.py:144	the argument is not a fixed text
+test_datatypes.py:168	the argument is not a fixed text
+test_datatypes.py:191	the argument is not a fixed text
+test_datatypes.py:279	the argument is not a fixed text
+test_datatypes.py:284	the argument is not a fixed text
+test_datatypes.py:285	the argument is not a fixed text
+test_datatypes.py:296	the argument is not a fixed text
+test_datatypes.py:313	the argument is not a fixed text
+test_datatypes.py:314	the argument is not a fixed text
+test_datatypes.py:314	the argument is not a fixed text
+test_datatypes.py:324	the argument is not a fixed text
+test_datatypes.py:734	the argument is not a fixed text
+test_datatypes.py:734	the argument is not a fixed text
+test_datatypes.py:735	the argument is not a fixed text
+test_datatypes.py:735	the argument is not a fixed text
+test_datatypes.py:736	the argument is not a fixed text
+test_datatypes.py:736	the argument is not a fixed text
+test_datatypes.py:737	the argument is not a fixed text
+test_datatypes.py:737	the argument is not a fixed text
+test_datatypes.py:739	the argument is not a fixed text
+test_datatypes.py:739	the argument is not a fixed text
+test_datatypes.py:740	the argument is not a fixed text
+test_datatypes.py:740	the argument is not a fixed text
+test_datatypes.py:742	the argument is not a fixed text
+test_datatypes.py:742	the argument is not a fixed text
+test_datatypes.py:743	the argument is not a fixed text
+test_datatypes.py:743	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:933	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:951	the argument is not a fixed text
+test_datatypes.py:1448	the argument is not a fixed text
+test_datatypes.py:1449	the argument is not a fixed text
+test_datatypes.py:1452	the argument is not a fixed text
+test_datatypes.py:1454	the argument is not a fixed text
+test_datatypes.py:1543	the argument is not a fixed text
+test_datatypes.py:1554	the argument is not a fixed text
+test_datatypes.py:1706	the argument is not a fixed text
+test_datatypes.py:1707	the argument is not a fixed text
+test_datatypes.py:1749	the argument is not a fixed text
+test_datatypes.py:1812	the argument is not a fixed text
+test_datatypes.py:1835	the argument is not a fixed text
+test_datatypes.py:1838	the argument is not a fixed text
+test_datatypes.py:1839	the argument is not a fixed text
+test_datatypes.py:1840	the argument is not a fixed text
+test_datatypes.py:1845	the argument is not a fixed text
+test_datatypes.py:1853	the argument is not a fixed text
+test_datatypes.py:1855	the argument is not a fixed text
+test_datatypes.py:1857	the argument is not a fixed text
+test_datatypes.py:1858	the argument is not a fixed text
+test_datatypes.py:1861	the argument is not a fixed text
+test_datatypes.py:1870	the argument is not a fixed text
+test_datatypes.py:1879	the argument is not a fixed text
+test_datatypes.py:1899	the argument is not a fixed text
+test_datatypes.py:1910	the argument is not a fixed text
+test_datatypes.py:1939	the argument is not a fixed text
+test_datatypes.py:45	about a class or a function that stands for no single datatype
+test_datatypes.py:46	about a class or a function that stands for no single datatype
+test_datatypes.py:74	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:78	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:81	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:85	asks for a class of Python
+test_datatypes.py:86	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:89	asks for a class of Python
+test_datatypes.py:90	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:93	asks for a class of Python
+test_datatypes.py:94	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:97	asks for a class of Python
+test_datatypes.py:98	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:101	asks for a class of Python
+test_datatypes.py:102	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:109	asks for an error of the function or for its text
+test_datatypes.py:118	about a class or a function that stands for no single datatype
+test_datatypes.py:119	about a class or a function that stands for no single datatype
+test_datatypes.py:121	asks for an error of the function or for its text
+test_datatypes.py:123	asks for an error of the function or for its text
+test_datatypes.py:125	about a class or a function that stands for no single datatype
+test_datatypes.py:127	asks for an error of the function or for its text
+test_datatypes.py:146	compares a value with one of Python, or takes one
+test_datatypes.py:148	asks for an error of the function or for its text
+test_datatypes.py:152	asks for a class of Python
+test_datatypes.py:153	asks for a class of Python
+test_datatypes.py:154	asks for a class of Python
+test_datatypes.py:155	asks for a class of Python
+test_datatypes.py:156	asks for a class of Python
+test_datatypes.py:159	asks for a class of Python
+test_datatypes.py:160	asks for a class of Python
+test_datatypes.py:161	asks for a class of Python
+test_datatypes.py:162	asks for a class of Python
+test_datatypes.py:208	asks for an error of the function or for its text
+test_datatypes.py:211	asks for an error of the function or for its text
+test_datatypes.py:220	asks for an error of the function or for its text
+test_datatypes.py:223	asks for an error of the function or for its text
+test_datatypes.py:232	asks for an error of the function or for its text
+test_datatypes.py:235	asks for an error of the function or for its text
+test_datatypes.py:244	asks for an error of the function or for its text
+test_datatypes.py:247	asks for an error of the function or for its text
+test_datatypes.py:256	asks for an error of the function or for its text
+test_datatypes.py:259	asks for an error of the function or for its text
+test_datatypes.py:262	asks for an error of the function or for its text
+test_datatypes.py:269	compares a value with one of Python, or takes one
+test_datatypes.py:270	compares a value with one of Python, or takes one
+test_datatypes.py:274	compares a value with one of Python, or takes one
+test_datatypes.py:276	compares a value with one of Python, or takes one
+test_datatypes.py:293	asks for an error of the function or for its text
+test_datatypes.py:297	asks for a class of Python
+test_datatypes.py:298	asks for a class of Python
+test_datatypes.py:299	asks for a class of Python
+test_datatypes.py:300	asks for a class of Python
+test_datatypes.py:301	asks for a class of Python
+test_datatypes.py:302	asks for a class of Python
+test_datatypes.py:305	asks for a class of Python
+test_datatypes.py:306	asks for a class of Python
+test_datatypes.py:307	asks for a class of Python
+test_datatypes.py:317	asks for an error of the function or for its text
+test_datatypes.py:325	asks for a class of Python
+test_datatypes.py:326	asks for a class of Python
+test_datatypes.py:327	asks for a class of Python
+test_datatypes.py:328	asks for a class of Python
+test_datatypes.py:329	asks for a class of Python
+test_datatypes.py:330	asks for a class of Python
+test_datatypes.py:333	asks for a class of Python
+test_datatypes.py:334	asks for a class of Python
+test_datatypes.py:335	asks for a class of Python
+test_datatypes.py:336	asks for a class of Python
+test_datatypes.py:337	asks for a class of Python
+test_datatypes.py:338	asks for a class of Python
+test_datatypes.py:344	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:345	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:346	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:347	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:348	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:349	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:352	asks for an error of the function or for its text
+test_datatypes.py:354	asks for an error of the function or for its text
+test_datatypes.py:357	asks how Python shows, hashes or stores an object
+test_datatypes.py:358	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:361	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:362	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:363	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:364	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:365	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:367	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:368	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:369	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:370	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:371	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:372	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:373	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:375	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:376	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:378	asks for an error of the function or for its text
+test_datatypes.py:380	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:381	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:383	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:384	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:385	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:388	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:389	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:390	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:391	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:394	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:395	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:396	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:397	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:400	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:401	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:402	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:403	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:406	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:407	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:408	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:409	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:412	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:413	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:416	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:417	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:418	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:419	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:422	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:423	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:424	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:426	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:427	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:428	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:429	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:432	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:433	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:434	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:435	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:436	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:437	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:438	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:439	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:440	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:441	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:444	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:447	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:448	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:451	asks how Python shows, hashes or stores an object
+test_datatypes.py:452	asks for a class of Python
+test_datatypes.py:455	about the class for untypedAtomic, which is no built-in datatype
+test_datatypes.py:456	asks for an error of the function or for its text
+test_datatypes.py:457	asks for an error of the function or for its text
+test_datatypes.py:461	asks for a class of Python
+test_datatypes.py:462	asks for a class of Python
+test_datatypes.py:463	asks for a class of Python
+test_datatypes.py:464	asks for a class of Python
+test_datatypes.py:467	asks for a class of Python
+test_datatypes.py:468	asks for a class of Python
+test_datatypes.py:469	asks for a class of Python
+test_datatypes.py:475	asks for an error of the function or for its text
+test_datatypes.py:476	asks for an error of the function or for its text
+test_datatypes.py:479	about a value that is made from numbers
+test_datatypes.py:481	asks for an error of the function or for its text
+test_datatypes.py:483	asks for an error of the function or for its text
+test_datatypes.py:485	asks for an error of the function or for its text
+test_datatypes.py:489	asks for a class of Python
+test_datatypes.py:490	asks for a part of a value or for another form of it
+test_datatypes.py:493	asks for a class of Python
+test_datatypes.py:494	asks for a part of a value or for another form of it
+test_datatypes.py:495	asks for a part of a value or for another form of it
+test_datatypes.py:498	asks for a class of Python
+test_datatypes.py:499	asks for a part of a value or for another form of it
+test_datatypes.py:501	asks for an error of the function or for its text
+test_datatypes.py:503	asks for an error of the function or for its text
+test_datatypes.py:505	asks for an error of the function or for its text
+test_datatypes.py:507	asks for an error of the function or for its text
+test_datatypes.py:511	asks for an error of the function or for its text
+test_datatypes.py:515	asks for an error of the function or for its text
+test_datatypes.py:519	asks for an error of the function or for its text
+test_datatypes.py:522	asks for a class of Python
+test_datatypes.py:523	asks for a part of a value or for another form of it
+test_datatypes.py:527	asks for a part of a value or for another form of it
+test_datatypes.py:529	asks for a part of a value or for another form of it
+test_datatypes.py:533	asks for a class of Python
+test_datatypes.py:537	asks for a part of a value or for another form of it
+test_datatypes.py:543	asks for a class of Python
+test_datatypes.py:544	asks for a part of a value or for another form of it
+test_datatypes.py:547	asks for a class of Python
+test_datatypes.py:548	asks for a part of a value or for another form of it
+test_datatypes.py:551	asks for a class of Python
+test_datatypes.py:552	asks for a part of a value or for another form of it
+test_datatypes.py:557	asks for a class of Python
+test_datatypes.py:558	about the class for a time zone, which is no datatype
+test_datatypes.py:562	asks for a class of Python
+test_datatypes.py:563	asks for a part of a value or for another form of it
+test_datatypes.py:582	asks for an error of the function or for its text
+test_datatypes.py:586	asks for an error of the function or for its text
+test_datatypes.py:590	asks for a part of a value or for another form of it
+test_datatypes.py:591	asks for a part of a value or for another form of it
+test_datatypes.py:592	asks for a part of a value or for another form of it
+test_datatypes.py:593	asks for a part of a value or for another form of it
+test_datatypes.py:594	asks for a part of a value or for another form of it
+test_datatypes.py:598	asks for a part of a value or for another form of it
+test_datatypes.py:600	asks for an error of the function or for its text
+test_datatypes.py:602	asks for an error of the function or for its text
+test_datatypes.py:604	asks for an error of the function or for its text
+test_datatypes.py:606	asks for an error of the function or for its text
+test_datatypes.py:608	asks for a part of a value or for another form of it
+test_datatypes.py:611	asks for a part of a value or for another form of it
+test_datatypes.py:612	asks for a part of a value or for another form of it
+test_datatypes.py:613	asks for a part of a value or for another form of it
+test_datatypes.py:614	asks for a part of a value or for another form of it
+test_datatypes.py:615	asks for a part of a value or for another form of it
+test_datatypes.py:616	asks for a part of a value or for another form of it
+test_datatypes.py:620	asks how Python shows, hashes or stores an object
+test_datatypes.py:624	asks how Python shows, hashes or stores an object
+test_datatypes.py:629	asks how Python shows, hashes or stores an object
+test_datatypes.py:634	asks how Python shows, hashes or stores an object
+test_datatypes.py:639	asks how Python shows, hashes or stores an object
+test_datatypes.py:640	about a value that is made from numbers
+test_datatypes.py:648	asks how Python shows, hashes or stores an object
+test_datatypes.py:652	asks how Python shows, hashes or stores an object
+test_datatypes.py:656	asks how Python shows, hashes or stores an object
+test_datatypes.py:660	asks how Python shows, hashes or stores an object
+test_datatypes.py:664	asks how Python shows, hashes or stores an object
+test_datatypes.py:669	asks how Python shows, hashes or stores an object
+test_datatypes.py:673	asks how Python shows, hashes or stores an object
+test_datatypes.py:677	asks how Python shows, hashes or stores an object
+test_datatypes.py:682	asks how Python shows, hashes or stores an object
+test_datatypes.py:686	asks how Python shows, hashes or stores an object
+test_datatypes.py:691	asks how Python shows, hashes or stores an object
+test_datatypes.py:696	asks how Python shows, hashes or stores an object
+test_datatypes.py:701	asks how Python shows, hashes or stores an object
+test_datatypes.py:705	asks how Python shows, hashes or stores an object
+test_datatypes.py:710	asks how Python shows, hashes or stores an object
+test_datatypes.py:714	asks how Python shows, hashes or stores an object
+test_datatypes.py:718	asks how Python shows, hashes or stores an object
+test_datatypes.py:754	about a value that is made from numbers
+test_datatypes.py:755	about a value that is made from numbers
+test_datatypes.py:771	asks for an error of the function or for its text
+test_datatypes.py:774	asks for an error of the function or for its text
+test_datatypes.py:789	asks for an error of the function or for its text
+test_datatypes.py:792	asks for an error of the function or for its text
+test_datatypes.py:807	asks for an error of the function or for its text
+test_datatypes.py:810	asks for an error of the function or for its text
+test_datatypes.py:826	asks for an error of the function or for its text
+test_datatypes.py:829	asks for an error of the function or for its text
+test_datatypes.py:936	asks for a part of a value or for another form of it
+test_datatypes.py:939	asks for a part of a value or for another form of it
+test_datatypes.py:954	asks for a part of a value or for another form of it
+test_datatypes.py:957	asks for a part of a value or for another form of it
+test_datatypes.py:978	asks for an error of the function or for its text
+test_datatypes.py:980	asks for an error of the function or for its text
+test_datatypes.py:984	asks for an error of the function or for its text
+test_datatypes.py:986	asks for an error of the function or for its text
+test_datatypes.py:989	asks for the result of an operation on values
+test_datatypes.py:991	asks for an error of the function or for its text
+test_datatypes.py:993	asks for an error of the function or for its text
+test_datatypes.py:1024	asks for the result of an operation on values
+test_datatypes.py:1026	asks for an error of the function or for its text
+test_datatypes.py:1028	asks for an error of the function or for its text
+test_datatypes.py:1032	asks for a class of Python
+test_datatypes.py:1036	asks for a class of Python
+test_datatypes.py:1037	asks for a class of Python
+test_datatypes.py:1038	asks for a class of Python
+test_datatypes.py:1039	asks for a class of Python
+test_datatypes.py:1040	asks for a class of Python
+test_datatypes.py:1041	asks for a class of Python
+test_datatypes.py:1044	asks for a class of Python
+test_datatypes.py:1045	asks for a class of Python
+test_datatypes.py:1046	asks for a class of Python
+test_datatypes.py:1047	asks for a class of Python
+test_datatypes.py:1048	asks for a class of Python
+test_datatypes.py:1049	asks for a class of Python
+test_datatypes.py:1050	asks for a class of Python
+test_datatypes.py:1051	asks for a class of Python
+test_datatypes.py:1052	asks for a class of Python
+test_datatypes.py:1058	asks for a class of Python
+test_datatypes.py:1060	about a value that is made from numbers
+test_datatypes.py:1062	asks for an error of the function or for its text
+test_datatypes.py:1065	asks for a part of a value or for another form of it
+test_datatypes.py:1067	about a value that is made from numbers
+test_datatypes.py:1070	about a value that is made from numbers
+test_datatypes.py:1073	asks for a part of a value or for another form of it
+test_datatypes.py:1074	asks for a part of a value or for another form of it
+test_datatypes.py:1096	asks for an error of the function or for its text
+test_datatypes.py:1102	asks for an error of the function or for its text
+test_datatypes.py:1105	asks how Python shows, hashes or stores an object
+test_datatypes.py:1166	about a value that is made from numbers
+test_datatypes.py:1167	about a value that is made from numbers
+test_datatypes.py:1174	about a value that is made from numbers
+test_datatypes.py:1175	about a value that is made from numbers
+test_datatypes.py:1177	asks for an error of the function or for its text
+test_datatypes.py:1179	asks for an error of the function or for its text
+test_datatypes.py:1182	about a value that is made from numbers
+test_datatypes.py:1183	about a value that is made from numbers
+test_datatypes.py:1189	about a value that is made from numbers
+test_datatypes.py:1190	about a value that is made from numbers
+test_datatypes.py:1193	about a value that is made from numbers
+test_datatypes.py:1194	about a value that is made from numbers
+test_datatypes.py:1195	about a value that is made from numbers
+test_datatypes.py:1196	about a value that is made from numbers
+test_datatypes.py:1199	about a value that is made from numbers
+test_datatypes.py:1200	about a value that is made from numbers
+test_datatypes.py:1202	about a value that is made from numbers
+test_datatypes.py:1203	about a value that is made from numbers
+test_datatypes.py:1225	asks for an error of the function or for its text
+test_datatypes.py:1227	asks for an error of the function or for its text
+test_datatypes.py:1232	asks for an error of the function or for its text
+test_datatypes.py:1234	asks for an error of the function or for its text
+test_datatypes.py:1249	asks for an error of the function or for its text
+test_datatypes.py:1251	asks for an error of the function or for its text
+test_datatypes.py:1256	asks for an error of the function or for its text
+test_datatypes.py:1258	asks for an error of the function or for its text
+test_datatypes.py:1270	asks for an error of the function or for its text
+test_datatypes.py:1272	asks for an error of the function or for its text
+test_datatypes.py:1274	asks for the result of an operation on values
+test_datatypes.py:1276	asks for an error of the function or for its text
+test_datatypes.py:1277	asks for an error of the function or for its text
+test_datatypes.py:1281	asks for an error of the function or for its text
+test_datatypes.py:1283	asks for an error of the function or for its text
+test_datatypes.py:1292	asks for an error of the function or for its text
+test_datatypes.py:1294	asks for an error of the function or for its text
+test_datatypes.py:1298	asks for an error of the function or for its text
+test_datatypes.py:1300	asks for an error of the function or for its text
+test_datatypes.py:1302	asks for the result of an operation on values
+test_datatypes.py:1304	asks for an error of the function or for its text
+test_datatypes.py:1305	asks for an error of the function or for its text
+test_datatypes.py:1308	asks for a class of Python
+test_datatypes.py:1312	asks for a class of Python
+test_datatypes.py:1313	asks for a class of Python
+test_datatypes.py:1314	asks for a class of Python
+test_datatypes.py:1315	asks for a class of Python
+test_datatypes.py:1316	asks for a class of Python
+test_datatypes.py:1319	asks for a class of Python
+test_datatypes.py:1320	asks for a class of Python
+test_datatypes.py:1321	asks for a class of Python
+test_datatypes.py:1322	asks for a class of Python
+test_datatypes.py:1323	asks for a class of Python
+test_datatypes.py:1326	asks for a class of Python
+test_datatypes.py:1327	asks for a class of Python
+test_datatypes.py:1328	asks for a class of Python
+test_datatypes.py:1329	asks for a class of Python
+test_datatypes.py:1330	asks for a class of Python
+test_datatypes.py:1333	asks for a class of Python
+test_datatypes.py:1334	asks for a class of Python
+test_datatypes.py:1335	asks for a class of Python
+test_datatypes.py:1339	asks for a part of a value or for another form of it
+test_datatypes.py:1341	asks for a part of a value or for another form of it
+test_datatypes.py:1342	asks for the result of an operation on values
+test_datatypes.py:1345	asks for a part of a value or for another form of it
+test_datatypes.py:1347	asks for a part of a value or for another form of it
+test_datatypes.py:1348	asks for the result of an operation on values
+test_datatypes.py:1354	about the class for a time zone, which is no datatype
+test_datatypes.py:1355	about the class for a time zone, which is no datatype
+test_datatypes.py:1356	about the class for a time zone, which is no datatype
+test_datatypes.py:1357	about the class for a time zone, which is no datatype
+test_datatypes.py:1358	about the class for a time zone, which is no datatype
+test_datatypes.py:1359	about the class for a time zone, which is no datatype
+test_datatypes.py:1361	about the class for a time zone, which is no datatype
+test_datatypes.py:1362	about the class for a time zone, which is no datatype
+test_datatypes.py:1364	about the class for a time zone, which is no datatype
+test_datatypes.py:1366	about the class for a time zone, which is no datatype
+test_datatypes.py:1367	about the class for a time zone, which is no datatype
+test_datatypes.py:1369	asks for an error of the function or for its text
+test_datatypes.py:1370	about the class for a time zone, which is no datatype
+test_datatypes.py:1371	about the class for a time zone, which is no datatype
+test_datatypes.py:1372	about the class for a time zone, which is no datatype
+test_datatypes.py:1373	about the class for a time zone, which is no datatype
+test_datatypes.py:1374	about the class for a time zone, which is no datatype
+test_datatypes.py:1376	about the class for a time zone, which is no datatype
+test_datatypes.py:1378	asks for an error of the function or for its text
+test_datatypes.py:1386	about the class for a time zone, which is no datatype
+test_datatypes.py:1387	about the class for a time zone, which is no datatype
+test_datatypes.py:1388	about the class for a time zone, which is no datatype
+test_datatypes.py:1389	about the class for a time zone, which is no datatype
+test_datatypes.py:1390	asks for an error of the function or for its text
+test_datatypes.py:1393	about the class for a time zone, which is no datatype
+test_datatypes.py:1394	about the class for a time zone, which is no datatype
+test_datatypes.py:1397	about the class for a time zone, which is no datatype
+test_datatypes.py:1400	about the class for a time zone, which is no datatype
+test_datatypes.py:1403	asks for a class of Python
+test_datatypes.py:1407	about the class for a time zone, which is no datatype
+test_datatypes.py:1408	asks for an error of the function or for its text
+test_datatypes.py:1413	about the class for a time zone, which is no datatype
+test_datatypes.py:1414	asks for an error of the function or for its text
+test_datatypes.py:1419	about the class for a time zone, which is no datatype
+test_datatypes.py:1420	asks for an error of the function or for its text
+test_datatypes.py:1426	about the class for a time zone, which is no datatype
+test_datatypes.py:1428	asks for an error of the function or for its text
+test_datatypes.py:1431	asks for an error of the function or for its text
+test_datatypes.py:1438	asks how Python shows, hashes or stores an object
+test_datatypes.py:1499	asks for an error of the function or for its text
+test_datatypes.py:1502	asks for an error of the function or for its text
+test_datatypes.py:1510	asks for an error of the function or for its text
+test_datatypes.py:1513	asks for an error of the function or for its text
+test_datatypes.py:1521	asks for an error of the function or for its text
+test_datatypes.py:1524	asks for an error of the function or for its text
+test_datatypes.py:1532	asks for an error of the function or for its text
+test_datatypes.py:1535	asks for an error of the function or for its text
+test_datatypes.py:1546	asks for an error of the function or for its text
+test_datatypes.py:1557	asks for an error of the function or for its text
+test_datatypes.py:1566	asks for a part of a value or for another form of it
+test_datatypes.py:1578	asks for a class of Python
+test_datatypes.py:1579	asks for a class of Python
+test_datatypes.py:1580	asks for a class of Python
+test_datatypes.py:1581	asks for a class of Python
+test_datatypes.py:1582	asks for a class of Python
+test_datatypes.py:1585	asks for a class of Python
+test_datatypes.py:1586	asks for a class of Python
+test_datatypes.py:1587	asks for a class of Python
+test_datatypes.py:1588	asks for a class of Python
+test_datatypes.py:1589	asks for a class of Python
+test_datatypes.py:1592	asks for a class of Python
+test_datatypes.py:1593	asks for a class of Python
+test_datatypes.py:1594	asks for a class of Python
+test_datatypes.py:1595	asks for a class of Python
+test_datatypes.py:1597	asks for a class of Python
+test_datatypes.py:1598	asks for a class of Python
+test_datatypes.py:1599	asks for a class of Python
+test_datatypes.py:1600	asks for a class of Python
+test_datatypes.py:1607	about names that are made from a namespace and a local name
+test_datatypes.py:1608	about names that are made from a namespace and a local name
+test_datatypes.py:1609	about names that are made from a namespace and a local name
+test_datatypes.py:1610	about names that are made from a namespace and a local name
+test_datatypes.py:1611	about names that are made from a namespace and a local name
+test_datatypes.py:1613	about names that are made from a namespace and a local name
+test_datatypes.py:1615	asks for an error of the function or for its text
+test_datatypes.py:1617	asks for an error of the function or for its text
+test_datatypes.py:1619	asks for an error of the function or for its text
+test_datatypes.py:1622	about names that are made from a namespace and a local name
+test_datatypes.py:1623	about names that are made from a namespace and a local name
+test_datatypes.py:1624	about names that are made from a namespace and a local name
+test_datatypes.py:1625	about names that are made from a namespace and a local name
+test_datatypes.py:1626	about names that are made from a namespace and a local name
+test_datatypes.py:1629	about names that are made from a namespace and a local name
+test_datatypes.py:1630	about names that are made from a namespace and a local name
+test_datatypes.py:1631	about names that are made from a namespace and a local name
+test_datatypes.py:1632	about names that are made from a namespace and a local name
+test_datatypes.py:1636	asks how Python shows, hashes or stores an object
+test_datatypes.py:1639	asks how Python shows, hashes or stores an object
+test_datatypes.py:1642	asks how Python shows, hashes or stores an object
+test_datatypes.py:1646	asks how Python shows, hashes or stores an object
+test_datatypes.py:1652	about names that are made from a namespace and a local name
+test_datatypes.py:1653	about names that are made from a namespace and a local name
+test_datatypes.py:1654	about names that are made from a namespace and a local name
+test_datatypes.py:1655	about names that are made from a namespace and a local name
+test_datatypes.py:1656	about names that are made from a namespace and a local name
+test_datatypes.py:1660	asks for a class of Python
+test_datatypes.py:1661	asks for a class of Python
+test_datatypes.py:1662	asks for a class of Python
+test_datatypes.py:1663	asks for a class of Python
+test_datatypes.py:1664	asks for a class of Python
+test_datatypes.py:1667	asks for a class of Python
+test_datatypes.py:1668	asks for a class of Python
+test_datatypes.py:1669	asks for a class of Python
+test_datatypes.py:1670	asks for a class of Python
+test_datatypes.py:1673	asks for an error of the function or for its text
+test_datatypes.py:1675	asks for an error of the function or for its text
+test_datatypes.py:1682	about names that are made from a namespace and a local name
+test_datatypes.py:1685	about names that are made from a namespace and a local name
+test_datatypes.py:1687	asks how Python shows, hashes or stores an object
+test_datatypes.py:1689	asks for a class of Python
+test_datatypes.py:1690	asks for a class of Python
+test_datatypes.py:1691	asks for a class of Python
+test_datatypes.py:1692	asks for a class of Python
+test_datatypes.py:1694	asks for a class of Python
+test_datatypes.py:1695	asks for a class of Python
+test_datatypes.py:1696	asks for a class of Python
+test_datatypes.py:1697	asks for a class of Python
+test_datatypes.py:1704	compares a value with one of Python, or takes one
+test_datatypes.py:1709	asks for an error of the function or for its text
+test_datatypes.py:1725	compares a value with one of Python, or takes one
+test_datatypes.py:1726	compares a value with one of Python, or takes one
+test_datatypes.py:1730	compares a value with one of Python, or takes one
+test_datatypes.py:1733	compares a value with one of Python, or takes one
+test_datatypes.py:1753	asks for an error of the function or for its text
+test_datatypes.py:1764	asks for a class of Python
+test_datatypes.py:1765	asks for a class of Python
+test_datatypes.py:1766	asks for a class of Python
+test_datatypes.py:1767	asks for a class of Python
+test_datatypes.py:1770	asks for a class of Python
+test_datatypes.py:1771	asks for a class of Python
+test_datatypes.py:1772	asks for a class of Python
+test_datatypes.py:1778	asks for a class of Python
+test_datatypes.py:1779	asks for a class of Python
+test_datatypes.py:1780	asks for a class of Python
+test_datatypes.py:1781	asks for a class of Python
+test_datatypes.py:1784	about a class or a function that stands for no single datatype
+test_datatypes.py:1785	about a class or a function that stands for no single datatype
+test_datatypes.py:1786	about a class or a function that stands for no single datatype
+test_datatypes.py:1788	asks for a class of Python
+test_datatypes.py:1789	asks for a class of Python
+test_datatypes.py:1790	asks for a class of Python
+test_datatypes.py:1791	asks for a class of Python
+test_datatypes.py:1792	asks for a class of Python
+test_datatypes.py:1793	asks for a class of Python
+test_datatypes.py:1796	asks for a class of Python
+test_datatypes.py:1798	about a class or a function that stands for no single datatype
+test_datatypes.py:1799	about a class or a function that stands for no single datatype
+test_datatypes.py:1800	about a class or a function that stands for no single datatype
+test_datatypes.py:1802	asks for a class of Python
+test_datatypes.py:1803	asks for a class of Python
+test_datatypes.py:1804	asks for a class of Python
+test_datatypes.py:1805	asks for a class of Python
+test_datatypes.py:1806	asks for a class of Python
+test_datatypes.py:1809	compares a value with one of Python, or takes one
+test_datatypes.py:1810	compares a value with one of Python, or takes one
+test_datatypes.py:1818	asks for an error of the function or for its text
+test_datatypes.py:1824	asks for a class of Python
+test_datatypes.py:1825	asks for a class of Python
+test_datatypes.py:1826	asks for a class of Python
+test_datatypes.py:1827	asks for a class of Python
+test_datatypes.py:1828	asks for a class of Python
+test_datatypes.py:1829	asks for a class of Python
+test_datatypes.py:1831	asks for a class of Python
+test_datatypes.py:1832	asks for a class of Python
+test_datatypes.py:1842	asks for an error of the function or for its text
+test_datatypes.py:1864	asks for an error of the function or for its text
+test_datatypes.py:1867	asks for a class of Python
+test_datatypes.py:1868	asks for a class of Python
+test_datatypes.py:1869	asks for a class of Python
+test_datatypes.py:1871	asks for a class of Python
+test_datatypes.py:1872	asks for a class of Python
+test_datatypes.py:1873	asks for a class of Python
+test_datatypes.py:1875	asks for a class of Python
+test_datatypes.py:1876	asks for a class of Python
+test_datatypes.py:1902	asks for an error of the function or for its text
+test_datatypes.py:1907	asks for a class of Python
+test_datatypes.py:1908	asks for a class of Python
+test_datatypes.py:1909	asks for a class of Python
+test_datatypes.py:1911	asks for a class of Python
+test_datatypes.py:1912	asks for a class of Python
+test_datatypes.py:1913	asks for a class of Python
+test_datatypes.py:1915	asks for a class of Python
+test_datatypes.py:1916	asks for a class of Python
+test_datatypes.py:1919	about a class or a function that stands for no single datatype
+test_datatypes.py:1920	about a class or a function that stands for no single datatype
+test_datatypes.py:1922	about a class or a function that stands for no single datatype
+test_datatypes.py:1923	about a class or a function that stands for no single datatype
+test_datatypes.py:1924	about a class or a function that stands for no single datatype
+test_datatypes.py:1926	about a class or a function that stands for no single datatype
+test_datatypes.py:1927	about a class or a function that stands for no single datatype
+test_datatypes.py:1928	about a class or a function that stands for no single datatype
+test_datatypes.py:1931	asks for a class of Python
+test_datatypes.py:1933	asks for an error of the function or for its text
+test_datatypes.py:1936	asks for a class of Python
+test_datatypes.py:1938	asks for a class of Python
+test_datatypes.py:1940	asks for a class of Python
+test_datatypes.py:1941	asks for a class of Python
+test_datatypes.py:1942	asks for a class of Python
+test_datatypes.py:1944	asks for a class of Python
+test_datatypes.py:1945	asks for a class of Python
+test_xpath1_parser.py:185	for another version of XPath
+test_xpath1_parser.py:199	for another version of XPath
+test_xpath1_parser.py:263	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:264	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:272	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:292	for XPath 1.0 alone
+test_xpath1_parser.py:298	for XPath 1.0 alone
+test_xpath1_parser.py:299	for XPath 1.0 alone
+test_xpath1_parser.py:301	for XPath 1.0 alone
+test_xpath1_parser.py:302	for XPath 1.0 alone
+test_xpath1_parser.py:304	for XPath 1.0 alone
+test_xpath1_parser.py:305	for XPath 1.0 alone
+test_xpath1_parser.py:307	for XPath 1.0 alone
+test_xpath1_parser.py:308	for XPath 1.0 alone
+test_xpath1_parser.py:316	needs a node, a document or a context item
+test_xpath1_parser.py:317	needs a node, a document or a context item
+test_xpath1_parser.py:318	needs a node, a document or a context item
+test_xpath1_parser.py:319	needs a node, a document or a context item
+test_xpath1_parser.py:336	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:340	needs a node, a document or a context item
+test_xpath1_parser.py:341	needs a node, a document or a context item
+test_xpath1_parser.py:352	for another version of XPath
+test_xpath1_parser.py:372	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:373	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:374	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:375	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:380	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:384	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:385	for a parser that also takes expressions of XPath 3
+test_xpath1_parser.py:393	needs a node, a document or a context item
+test_xpath1_parser.py:395	needs a node, a document or a context item
+test_xpath1_parser.py:396	needs a node, a document or a context item
+test_xpath1_parser.py:407	needs a node, a document or a context item
+test_xpath1_parser.py:415	needs a node, a document or a context item
+test_xpath1_parser.py:419	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:421	needs a node, a document or a context item
+test_xpath1_parser.py:427	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:432	needs a node, a document or a context item
+test_xpath1_parser.py:433	needs a node, a document or a context item
+test_xpath1_parser.py:440	needs a node, a document or a context item
+test_xpath1_parser.py:441	needs a node, a document or a context item
+test_xpath1_parser.py:442	needs a node, a document or a context item
+test_xpath1_parser.py:444	needs a node, a document or a context item
+test_xpath1_parser.py:450	needs a node, a document or a context item
+test_xpath1_parser.py:453	needs a node, a document or a context item
+test_xpath1_parser.py:461	needs a node, a document or a context item
+test_xpath1_parser.py:464	needs a node, a document or a context item
+test_xpath1_parser.py:467	needs a node, a document or a context item
+test_xpath1_parser.py:472	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:473	needs a node, a document or a context item
+test_xpath1_parser.py:475	needs a node, a document or a context item
+test_xpath1_parser.py:476	needs a node, a document or a context item
+test_xpath1_parser.py:477	needs a node, a document or a context item
+test_xpath1_parser.py:478	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:479	needs a node, a document or a context item
+test_xpath1_parser.py:480	needs a node, a document or a context item
+test_xpath1_parser.py:482	needs a node, a document or a context item
+test_xpath1_parser.py:483	needs a node, a document or a context item
+test_xpath1_parser.py:485	needs a node, a document or a context item
+test_xpath1_parser.py:486	needs a node, a document or a context item
+test_xpath1_parser.py:487	needs a node, a document or a context item
+test_xpath1_parser.py:488	needs a node, a document or a context item
+test_xpath1_parser.py:489	needs a node, a document or a context item
+test_xpath1_parser.py:491	for another version of XPath
+test_xpath1_parser.py:494	needs a node, a document or a context item
+test_xpath1_parser.py:498	needs a node, a document or a context item
+test_xpath1_parser.py:499	needs a node, a document or a context item
+test_xpath1_parser.py:506	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:511	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:509	for another version of XPath
+test_xpath1_parser.py:514	needs a node, a document or a context item
+test_xpath1_parser.py:520	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:521	needs a node, a document or a context item
+test_xpath1_parser.py:522	needs a node, a document or a context item
+test_xpath1_parser.py:523	needs a node, a document or a context item
+test_xpath1_parser.py:524	needs a node, a document or a context item
+test_xpath1_parser.py:525	needs a node, a document or a context item
+test_xpath1_parser.py:526	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:532	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:538	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:539	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:529	for another version of XPath
+test_xpath1_parser.py:530	for another version of XPath
+test_xpath1_parser.py:543	needs a node, a document or a context item
+test_xpath1_parser.py:549	needs a node, a document or a context item
+test_xpath1_parser.py:550	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:557	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:561	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:562	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:553	for another version of XPath
+test_xpath1_parser.py:554	for another version of XPath
+test_xpath1_parser.py:555	for another version of XPath
+test_xpath1_parser.py:572	needs a node, a document or a context item
+test_xpath1_parser.py:573	needs a node, a document or a context item
+test_xpath1_parser.py:574	needs a node, a document or a context item
+test_xpath1_parser.py:576	needs a node, a document or a context item
+test_xpath1_parser.py:577	needs a node, a document or a context item
+test_xpath1_parser.py:579	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:580	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:581	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:597	needs a node, a document or a context item
+test_xpath1_parser.py:604	a variable with a prefix, which no assertion has
+test_xpath1_parser.py:615	needs a node, a document or a context item
+test_xpath1_parser.py:616	needs a node, a document or a context item
+test_xpath1_parser.py:617	needs a node, a document or a context item
+test_xpath1_parser.py:618	needs a node, a document or a context item
+test_xpath1_parser.py:619	needs a node, a document or a context item
+test_xpath1_parser.py:620	needs a node, a document or a context item
+test_xpath1_parser.py:621	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:622	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:630	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:631	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:632	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:633	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:634	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:635	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:636	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:637	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:638	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:641	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:642	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:651	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:652	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:653	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:625	for another version of XPath
+test_xpath1_parser.py:626	for another version of XPath
+test_xpath1_parser.py:627	for another version of XPath
+test_xpath1_parser.py:628	for another version of XPath
+test_xpath1_parser.py:662	needs a node, a document or a context item
+test_xpath1_parser.py:663	needs a node, a document or a context item
+test_xpath1_parser.py:664	needs a node, a document or a context item
+test_xpath1_parser.py:665	needs a node, a document or a context item
+test_xpath1_parser.py:666	needs a node, a document or a context item
+test_xpath1_parser.py:668	needs a node, a document or a context item
+test_xpath1_parser.py:669	needs a node, a document or a context item
+test_xpath1_parser.py:670	needs a node, a document or a context item
+test_xpath1_parser.py:671	needs a node, a document or a context item
+test_xpath1_parser.py:672	needs a node, a document or a context item
+test_xpath1_parser.py:674	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:688	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:691	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:681	for another version of XPath
+test_xpath1_parser.py:682	for another version of XPath
+test_xpath1_parser.py:704	needs a node, a document or a context item
+test_xpath1_parser.py:705	needs a node, a document or a context item
+test_xpath1_parser.py:706	needs a node, a document or a context item
+test_xpath1_parser.py:707	needs a node, a document or a context item
+test_xpath1_parser.py:708	needs a node, a document or a context item
+test_xpath1_parser.py:709	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:718	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:712	for another version of XPath
+test_xpath1_parser.py:726	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:728	needs a node, a document or a context item
+test_xpath1_parser.py:729	needs a node, a document or a context item
+test_xpath1_parser.py:730	needs a node, a document or a context item
+test_xpath1_parser.py:731	needs a node, a document or a context item
+test_xpath1_parser.py:732	needs a node, a document or a context item
+test_xpath1_parser.py:742	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:750	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:735	for another version of XPath
+test_xpath1_parser.py:736	for another version of XPath
+test_xpath1_parser.py:761	needs a node, a document or a context item
+test_xpath1_parser.py:762	needs a node, a document or a context item
+test_xpath1_parser.py:763	needs a node, a document or a context item
+test_xpath1_parser.py:764	needs a node, a document or a context item
+test_xpath1_parser.py:765	needs a node, a document or a context item
+test_xpath1_parser.py:766	needs a node, a document or a context item
+test_xpath1_parser.py:777	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:778	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:781	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:769	for another version of XPath
+test_xpath1_parser.py:770	for another version of XPath
+test_xpath1_parser.py:789	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:799	needs a node, a document or a context item
+test_xpath1_parser.py:800	needs a node, a document or a context item
+test_xpath1_parser.py:801	needs a node, a document or a context item
+test_xpath1_parser.py:802	needs a node, a document or a context item
+test_xpath1_parser.py:803	needs a node, a document or a context item
+test_xpath1_parser.py:804	needs a node, a document or a context item
+test_xpath1_parser.py:809	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:810	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:811	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:814	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath1_parser.py:807	for another version of XPath
+test_xpath1_parser.py:818	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:819	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:820	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:821	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:822	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:823	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:824	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:826	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:827	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:829	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:835	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:833	for another version of XPath
+test_xpath1_parser.py:875	needs a node, a document or a context item
+test_xpath1_parser.py:879	needs a node, a document or a context item
+test_xpath1_parser.py:881	needs a node, a document or a context item
+test_xpath1_parser.py:883	needs a node, a document or a context item
+test_xpath1_parser.py:887	for another version of XPath
+test_xpath1_parser.py:888	for another version of XPath
+test_xpath1_parser.py:891	needs a node, a document or a context item
+test_xpath1_parser.py:893	needs a node, a document or a context item
+test_xpath1_parser.py:894	needs a node, a document or a context item
+test_xpath1_parser.py:897	for another version of XPath
+test_xpath1_parser.py:899	needs a node, a document or a context item
+test_xpath1_parser.py:900	needs a node, a document or a context item
+test_xpath1_parser.py:901	needs a node, a document or a context item
+test_xpath1_parser.py:902	needs a node, a document or a context item
+test_xpath1_parser.py:909	needs a node, a document or a context item
+test_xpath1_parser.py:911	needs a node, a document or a context item
+test_xpath1_parser.py:907	for another version of XPath
+test_xpath1_parser.py:915	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:916	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:917	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:918	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:923	needs a node, a document or a context item
+test_xpath1_parser.py:926	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:927	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:956	for another version of XPath
+test_xpath1_parser.py:957	for another version of XPath
+test_xpath1_parser.py:971	needs a node, a document or a context item
+test_xpath1_parser.py:972	needs a node, a document or a context item
+test_xpath1_parser.py:973	needs a node, a document or a context item
+test_xpath1_parser.py:975	needs a node, a document or a context item
+test_xpath1_parser.py:978	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:979	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:988	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:989	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:992	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:993	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1025	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1022	for another version of XPath
+test_xpath1_parser.py:1030	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1040	needs a node, a document or a context item
+test_xpath1_parser.py:1041	needs a node, a document or a context item
+test_xpath1_parser.py:1034	for another version of XPath
+test_xpath1_parser.py:1035	for another version of XPath
+test_xpath1_parser.py:1036	for another version of XPath
+test_xpath1_parser.py:1037	for another version of XPath
+test_xpath1_parser.py:1038	for another version of XPath
+test_xpath1_parser.py:1049	needs a node, a document or a context item
+test_xpath1_parser.py:1064	needs a node, a document or a context item
+test_xpath1_parser.py:1065	needs a node, a document or a context item
+test_xpath1_parser.py:1058	for another version of XPath
+test_xpath1_parser.py:1059	for another version of XPath
+test_xpath1_parser.py:1060	for another version of XPath
+test_xpath1_parser.py:1061	for another version of XPath
+test_xpath1_parser.py:1062	for another version of XPath
+test_xpath1_parser.py:1073	needs a node, a document or a context item
+test_xpath1_parser.py:1080	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1087	needs a node, a document or a context item
+test_xpath1_parser.py:1088	needs a node, a document or a context item
+test_xpath1_parser.py:1084	for another version of XPath
+test_xpath1_parser.py:1085	for another version of XPath
+test_xpath1_parser.py:1092	needs a node, a document or a context item
+test_xpath1_parser.py:1097	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1098	needs a node, a document or a context item
+test_xpath1_parser.py:1099	needs a node, a document or a context item
+test_xpath1_parser.py:1100	needs a node, a document or a context item
+test_xpath1_parser.py:1109	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1112	needs a node, a document or a context item
+test_xpath1_parser.py:1116	needs a node, a document or a context item
+test_xpath1_parser.py:1117	needs a node, a document or a context item
+test_xpath1_parser.py:1107	for another version of XPath
+test_xpath1_parser.py:1121	needs a node, a document or a context item
+test_xpath1_parser.py:1122	needs a node, a document or a context item
+test_xpath1_parser.py:1125	needs a node, a document or a context item
+test_xpath1_parser.py:1126	needs a node, a document or a context item
+test_xpath1_parser.py:1127	needs a node, a document or a context item
+test_xpath1_parser.py:1128	needs a node, a document or a context item
+test_xpath1_parser.py:1129	needs a node, a document or a context item
+test_xpath1_parser.py:1130	needs a node, a document or a context item
+test_xpath1_parser.py:1131	needs a node, a document or a context item
+test_xpath1_parser.py:1132	needs a node, a document or a context item
+test_xpath1_parser.py:1138	needs a node, a document or a context item
+test_xpath1_parser.py:1144	needs a node, a document or a context item
+test_xpath1_parser.py:1145	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1146	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1141	for another version of XPath
+test_xpath1_parser.py:1142	for another version of XPath
+test_xpath1_parser.py:1155	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1156	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1157	needs a node, a document or a context item
+test_xpath1_parser.py:1158	needs a node, a document or a context item
+test_xpath1_parser.py:1160	for another version of XPath
+test_xpath1_parser.py:1169	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1170	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1171	needs a node, a document or a context item
+test_xpath1_parser.py:1172	needs a node, a document or a context item
+test_xpath1_parser.py:1175	for another version of XPath
+test_xpath1_parser.py:1176	for another version of XPath
+test_xpath1_parser.py:1183	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1184	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1185	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1193	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1187	for another version of XPath
+test_xpath1_parser.py:1188	for another version of XPath
+test_xpath1_parser.py:1200	asks for a context that the expression does not use
+test_xpath1_parser.py:1208	asks for a context that the expression does not use
+test_xpath1_parser.py:1206	for another version of XPath
+test_xpath1_parser.py:1214	needs a node, a document or a context item
+test_xpath1_parser.py:1217	needs a node, a document or a context item
+test_xpath1_parser.py:1219	needs a node, a document or a context item
+test_xpath1_parser.py:1220	needs a node, a document or a context item
+test_xpath1_parser.py:1221	needs a node, a document or a context item
+test_xpath1_parser.py:1222	needs a node, a document or a context item
+test_xpath1_parser.py:1223	needs a node, a document or a context item
+test_xpath1_parser.py:1224	needs a node, a document or a context item
+test_xpath1_parser.py:1225	needs a node, a document or a context item
+test_xpath1_parser.py:1226	needs a node, a document or a context item
+test_xpath1_parser.py:1227	needs a node, a document or a context item
+test_xpath1_parser.py:1228	needs a node, a document or a context item
+test_xpath1_parser.py:1229	needs a node, a document or a context item
+test_xpath1_parser.py:1230	needs a node, a document or a context item
+test_xpath1_parser.py:1237	needs a node, a document or a context item
+test_xpath1_parser.py:1238	needs a node, a document or a context item
+test_xpath1_parser.py:1233	for another version of XPath
+test_xpath1_parser.py:1234	for another version of XPath
+test_xpath1_parser.py:1235	for another version of XPath
+test_xpath1_parser.py:1243	needs a node, a document or a context item
+test_xpath1_parser.py:1246	needs a node, a document or a context item
+test_xpath1_parser.py:1250	needs a node, a document or a context item
+test_xpath1_parser.py:1252	needs a node, a document or a context item
+test_xpath1_parser.py:1254	needs a node, a document or a context item
+test_xpath1_parser.py:1258	needs a node, a document or a context item
+test_xpath1_parser.py:1259	needs a node, a document or a context item
+test_xpath1_parser.py:1260	needs a node, a document or a context item
+test_xpath1_parser.py:1261	needs a node, a document or a context item
+test_xpath1_parser.py:1265	needs a node, a document or a context item
+test_xpath1_parser.py:1266	needs a node, a document or a context item
+test_xpath1_parser.py:1267	needs a node, a document or a context item
+test_xpath1_parser.py:1268	needs a node, a document or a context item
+test_xpath1_parser.py:1269	needs a node, a document or a context item
+test_xpath1_parser.py:1270	needs a node, a document or a context item
+test_xpath1_parser.py:1271	needs a node, a document or a context item
+test_xpath1_parser.py:1272	needs a node, a document or a context item
+test_xpath1_parser.py:1273	needs a node, a document or a context item
+test_xpath1_parser.py:1274	needs a node, a document or a context item
+test_xpath1_parser.py:1275	needs a node, a document or a context item
+test_xpath1_parser.py:1276	needs a node, a document or a context item
+test_xpath1_parser.py:1281	needs a node, a document or a context item
+test_xpath1_parser.py:1284	needs a node, a document or a context item
+test_xpath1_parser.py:1288	needs a node, a document or a context item
+test_xpath1_parser.py:1289	needs a node, a document or a context item
+test_xpath1_parser.py:1293	needs a node, a document or a context item
+test_xpath1_parser.py:1294	needs a node, a document or a context item
+test_xpath1_parser.py:1295	needs a node, a document or a context item
+test_xpath1_parser.py:1296	needs a node, a document or a context item
+test_xpath1_parser.py:1297	needs a node, a document or a context item
+test_xpath1_parser.py:1307	needs a node, a document or a context item
+test_xpath1_parser.py:1308	needs a node, a document or a context item
+test_xpath1_parser.py:1312	needs a node, a document or a context item
+test_xpath1_parser.py:1313	needs a node, a document or a context item
+test_xpath1_parser.py:1317	needs a node, a document or a context item
+test_xpath1_parser.py:1318	needs a node, a document or a context item
+test_xpath1_parser.py:1319	needs a node, a document or a context item
+test_xpath1_parser.py:1320	needs a node, a document or a context item
+test_xpath1_parser.py:1321	needs a node, a document or a context item
+test_xpath1_parser.py:1322	needs a node, a document or a context item
+test_xpath1_parser.py:1323	needs a node, a document or a context item
+test_xpath1_parser.py:1325	needs a node, a document or a context item
+test_xpath1_parser.py:1338	needs a node, a document or a context item
+test_xpath1_parser.py:1343	needs a node, a document or a context item
+test_xpath1_parser.py:1347	needs a node, a document or a context item
+test_xpath1_parser.py:1352	needs a node, a document or a context item
+test_xpath1_parser.py:1365	needs a node, a document or a context item
+test_xpath1_parser.py:1367	needs a node, a document or a context item
+test_xpath1_parser.py:1372	needs a node, a document or a context item
+test_xpath1_parser.py:1375	needs a node, a document or a context item
+test_xpath1_parser.py:1380	needs a node, a document or a context item
+test_xpath1_parser.py:1382	needs a node, a document or a context item
+test_xpath1_parser.py:1384	needs a node, a document or a context item
+test_xpath1_parser.py:1386	needs a node, a document or a context item
+test_xpath1_parser.py:1387	needs a node, a document or a context item
+test_xpath1_parser.py:1393	needs a node, a document or a context item
+test_xpath1_parser.py:1394	needs a node, a document or a context item
+test_xpath1_parser.py:1395	needs a node, a document or a context item
+test_xpath1_parser.py:1396	needs a node, a document or a context item
+test_xpath1_parser.py:1399	needs a node, a document or a context item
+test_xpath1_parser.py:1401	needs a node, a document or a context item
+test_xpath1_parser.py:1402	needs a node, a document or a context item
+test_xpath1_parser.py:1404	needs a node, a document or a context item
+test_xpath1_parser.py:1412	for another version of XPath
+test_xpath1_parser.py:1414	for another version of XPath
+test_xpath1_parser.py:1426	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1427	needs a node, a document or a context item
+test_xpath1_parser.py:1430	for another version of XPath
+test_xpath1_parser.py:1438	needs a node, a document or a context item
+test_xpath1_parser.py:1439	needs a node, a document or a context item
+test_xpath1_parser.py:1440	needs a node, a document or a context item
+test_xpath1_parser.py:1441	needs a node, a document or a context item
+test_xpath1_parser.py:1442	needs a node, a document or a context item
+test_xpath1_parser.py:1443	needs a node, a document or a context item
+test_xpath1_parser.py:1445	needs a node, a document or a context item
+test_xpath1_parser.py:1446	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1452	needs a node, a document or a context item
+test_xpath1_parser.py:1453	needs a node, a document or a context item
+test_xpath1_parser.py:1454	needs a node, a document or a context item
+test_xpath1_parser.py:1455	needs a node, a document or a context item
+test_xpath1_parser.py:1456	needs a node, a document or a context item
+test_xpath1_parser.py:1457	needs a node, a document or a context item
+test_xpath1_parser.py:1460	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1464	needs a node, a document or a context item
+test_xpath1_parser.py:1465	needs a node, a document or a context item
+test_xpath1_parser.py:1471	needs a node, a document or a context item
+test_xpath1_parser.py:1475	needs a node, a document or a context item
+test_xpath1_parser.py:1479	needs a node, a document or a context item
+test_xpath1_parser.py:1480	needs a node, a document or a context item
+test_xpath1_parser.py:1482	needs a node, a document or a context item
+test_xpath1_parser.py:1487	needs a node, a document or a context item
+test_xpath1_parser.py:1488	needs a node, a document or a context item
+test_xpath1_parser.py:1489	needs a node, a document or a context item
+test_xpath1_parser.py:1490	needs a node, a document or a context item
+test_xpath1_parser.py:1491	needs a node, a document or a context item
+test_xpath1_parser.py:1493	needs a node, a document or a context item
+test_xpath1_parser.py:1494	needs a node, a document or a context item
+test_xpath1_parser.py:1495	needs a node, a document or a context item
+test_xpath1_parser.py:1496	needs a node, a document or a context item
+test_xpath1_parser.py:1497	needs a node, a document or a context item
+test_xpath1_parser.py:1498	needs a node, a document or a context item
+test_xpath1_parser.py:1501	for another version of XPath
+test_xpath1_parser.py:1504	for XPath 1.0 alone
+test_xpath1_parser.py:1505	for XPath 1.0 alone
+test_xpath1_parser.py:1509	needs a node, a document or a context item
+test_xpath1_parser.py:1510	needs a node, a document or a context item
+test_xpath1_parser.py:1511	needs a node, a document or a context item
+test_xpath1_parser.py:1512	needs a node, a document or a context item
+test_xpath1_parser.py:1513	needs a node, a document or a context item
+test_xpath1_parser.py:1514	needs a node, a document or a context item
+test_xpath1_parser.py:1515	needs a node, a document or a context item
+test_xpath1_parser.py:1518	needs a node, a document or a context item
+test_xpath1_parser.py:1519	needs a node, a document or a context item
+test_xpath1_parser.py:1520	needs a node, a document or a context item
+test_xpath1_parser.py:1523	needs a node, a document or a context item
+test_xpath1_parser.py:1524	needs a node, a document or a context item
+test_xpath1_parser.py:1529	needs a node, a document or a context item
+test_xpath1_parser.py:1534	needs a node, a document or a context item
+test_xpath1_parser.py:1536	needs a node, a document or a context item
+test_xpath1_parser.py:1543	needs a node, a document or a context item
+test_xpath1_parser.py:1544	needs a node, a document or a context item
+test_xpath1_parser.py:1551	an example of the standard, whose licence allows no copy
+test_xpath1_parser.py:1549	for another version of XPath
+test_xpath1_parser.py:1556	needs a node, a document or a context item
+test_xpath1_parser.py:1557	needs a node, a document or a context item
+test_xpath1_parser.py:1558	needs a node, a document or a context item
+test_xpath1_parser.py:1559	needs a node, a document or a context item
+test_xpath1_parser.py:1560	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath1_parser.py:1565	needs a node, a document or a context item
+test_xpath1_parser.py:1568	for another version of XPath
+test_xpath1_parser.py:1576	needs a node, a document or a context item
+test_xpath1_parser.py:1579	for another version of XPath
+test_xpath1_parser.py:1592	for another version of XPath
+test_xpath1_parser.py:1612	for another version of XPath
+test_xpath1_parser.py:1608	for another version of XPath
+test_xpath1_parser.py:1628	for another version of XPath
+test_xpath1_parser.py:1754	for another version of XPath
+test_xpath1_parser.py:1833	needs a node, a document or a context item
+test_xpath1_parser.py:1842	needs a node, a document or a context item
+test_xpath1_parser.py:1845	needs a node, a document or a context item
+test_xpath1_parser.py:1848	needs a node, a document or a context item
+test_xpath1_parser.py:1851	needs a node, a document or a context item
+test_xpath1_parser.py:80	asks for a class of Python
+test_xpath1_parser.py:83	asks for a class of Python
+test_xpath1_parser.py:86	asks for a class of Python
+test_xpath1_parser.py:96	about the parser and not about the value of an expression
+test_xpath1_parser.py:97	about the parser and not about the value of an expression
+test_xpath1_parser.py:101	about the tokens and the tree of the parser
+test_xpath1_parser.py:102	about the tokens and the tree of the parser
+test_xpath1_parser.py:103	about the tokens and the tree of the parser
+test_xpath1_parser.py:104	about the tokens and the tree of the parser
+test_xpath1_parser.py:105	about the tokens and the tree of the parser
+test_xpath1_parser.py:106	about the tokens and the tree of the parser
+test_xpath1_parser.py:107	about the tokens and the tree of the parser
+test_xpath1_parser.py:108	about the tokens and the tree of the parser
+test_xpath1_parser.py:111	about the tokens and the tree of the parser
+test_xpath1_parser.py:112	about the tokens and the tree of the parser
+test_xpath1_parser.py:113	about the tokens and the tree of the parser
+test_xpath1_parser.py:114	about the tokens and the tree of the parser
+test_xpath1_parser.py:115	about the tokens and the tree of the parser
+test_xpath1_parser.py:116	about the tokens and the tree of the parser
+test_xpath1_parser.py:117	about the tokens and the tree of the parser
+test_xpath1_parser.py:118	about the tokens and the tree of the parser
+test_xpath1_parser.py:119	about the tokens and the tree of the parser
+test_xpath1_parser.py:123	about the tokens and the tree of the parser
+test_xpath1_parser.py:126	about the tokens and the tree of the parser
+test_xpath1_parser.py:127	about the tokens and the tree of the parser
+test_xpath1_parser.py:128	about the tokens and the tree of the parser
+test_xpath1_parser.py:131	about the tokens and the tree of the parser
+test_xpath1_parser.py:132	about the tokens and the tree of the parser
+test_xpath1_parser.py:133	about the tokens and the tree of the parser
+test_xpath1_parser.py:137	about the tokens and the tree of the parser
+test_xpath1_parser.py:139	about the tokens and the tree of the parser
+test_xpath1_parser.py:140	about the tokens and the tree of the parser
+test_xpath1_parser.py:141	about the tokens and the tree of the parser
+test_xpath1_parser.py:142	about the tokens and the tree of the parser
+test_xpath1_parser.py:143	about the tokens and the tree of the parser
+test_xpath1_parser.py:147	about the tokens and the tree of the parser
+test_xpath1_parser.py:151	about the tokens and the tree of the parser
+test_xpath1_parser.py:155	about the tokens and the tree of the parser
+test_xpath1_parser.py:159	about the tokens and the tree of the parser
+test_xpath1_parser.py:163	about the tokens and the tree of the parser
+test_xpath1_parser.py:169	about the tokens and the tree of the parser
+test_xpath1_parser.py:172	about the tokens and the tree of the parser
+test_xpath1_parser.py:173	about the tokens and the tree of the parser
+test_xpath1_parser.py:174	about the tokens and the tree of the parser
+test_xpath1_parser.py:175	about the tokens and the tree of the parser
+test_xpath1_parser.py:176	about the tokens and the tree of the parser
+test_xpath1_parser.py:179	about the tokens and the tree of the parser
+test_xpath1_parser.py:180	about the tokens and the tree of the parser
+test_xpath1_parser.py:181	about the tokens and the tree of the parser
+test_xpath1_parser.py:182	about the tokens and the tree of the parser
+test_xpath1_parser.py:183	about the tokens and the tree of the parser
+test_xpath1_parser.py:186	about the tokens and the tree of the parser
+test_xpath1_parser.py:187	about the tokens and the tree of the parser
+test_xpath1_parser.py:190	about the tokens and the tree of the parser
+test_xpath1_parser.py:197	about the tokens and the tree of the parser
+test_xpath1_parser.py:201	about the tokens and the tree of the parser
+test_xpath1_parser.py:204	about the tokens and the tree of the parser
+test_xpath1_parser.py:205	about the tokens and the tree of the parser
+test_xpath1_parser.py:206	about the tokens and the tree of the parser
+test_xpath1_parser.py:207	about the tokens and the tree of the parser
+test_xpath1_parser.py:208	about the tokens and the tree of the parser
+test_xpath1_parser.py:209	about the tokens and the tree of the parser
+test_xpath1_parser.py:210	about the tokens and the tree of the parser
+test_xpath1_parser.py:211	about the tokens and the tree of the parser
+test_xpath1_parser.py:212	about the tokens and the tree of the parser
+test_xpath1_parser.py:213	about the tokens and the tree of the parser
+test_xpath1_parser.py:214	about the tokens and the tree of the parser
+test_xpath1_parser.py:218	about the tokens and the tree of the parser
+test_xpath1_parser.py:219	about the tokens and the tree of the parser
+test_xpath1_parser.py:220	about the tokens and the tree of the parser
+test_xpath1_parser.py:221	about the tokens and the tree of the parser
+test_xpath1_parser.py:222	about the tokens and the tree of the parser
+test_xpath1_parser.py:223	about the tokens and the tree of the parser
+test_xpath1_parser.py:224	about the tokens and the tree of the parser
+test_xpath1_parser.py:225	about the tokens and the tree of the parser
+test_xpath1_parser.py:226	about the tokens and the tree of the parser
+test_xpath1_parser.py:231	about the tokens and the tree of the parser
+test_xpath1_parser.py:236	about the parser and not about the value of an expression
+test_xpath1_parser.py:240	asks for an error of the function or for its text
+test_xpath1_parser.py:244	asks for an error of the function or for its text
+test_xpath1_parser.py:248	asks for an error of the function or for its text
+test_xpath1_parser.py:252	asks for an error of the function or for its text
+test_xpath1_parser.py:256	asks for an error of the function or for its text
+test_xpath1_parser.py:260	asks for an error of the function or for its text
+test_xpath1_parser.py:280	about the parser and not about the value of an expression
+test_xpath1_parser.py:284	about the parser and not about the value of an expression
+test_xpath1_parser.py:287	about the parser and not about the value of an expression
+test_xpath1_parser.py:289	asks for an error of the function or for its text
+test_xpath1_parser.py:332	about the tokens and the tree of the parser
+test_xpath1_parser.py:333	about the tokens and the tree of the parser
+test_xpath1_parser.py:344	needs a node, a document or a context item
+test_xpath1_parser.py:345	needs a node, a document or a context item
+test_xpath1_parser.py:354	needs a node, a document or a context item
+test_xpath1_parser.py:368	about the tokens and the tree of the parser
+test_xpath1_parser.py:370	about the tokens and the tree of the parser
+test_xpath1_parser.py:410	needs a node, a document or a context item
+test_xpath1_parser.py:413	needs a node, a document or a context item
+test_xpath1_parser.py:417	needs a node, a document or a context item
+test_xpath1_parser.py:418	needs a node, a document or a context item
+test_xpath1_parser.py:423	needs a node, a document or a context item
+test_xpath1_parser.py:424	needs a node, a document or a context item
+test_xpath1_parser.py:425	needs a node, a document or a context item
+test_xpath1_parser.py:426	needs a node, a document or a context item
+test_xpath1_parser.py:430	needs a node, a document or a context item
+test_xpath1_parser.py:431	needs a node, a document or a context item
+test_xpath1_parser.py:447	needs a node, a document or a context item
+test_xpath1_parser.py:497	needs a node, a document or a context item
+test_xpath1_parser.py:500	needs a node, a document or a context item
+test_xpath1_parser.py:502	needs a node, a document or a context item
+test_xpath1_parser.py:842	needs a node, a document or a context item
+test_xpath1_parser.py:845	needs a node, a document or a context item
+test_xpath1_parser.py:847	needs a node, a document or a context item
+test_xpath1_parser.py:854	needs a node, a document or a context item
+test_xpath1_parser.py:857	asks for an error of the function or for its text
+test_xpath1_parser.py:863	asks for an error of the function or for its text
+test_xpath1_parser.py:870	needs a node, a document or a context item
+test_xpath1_parser.py:932	needs a node, a document or a context item
+test_xpath1_parser.py:934	needs a node, a document or a context item
+test_xpath1_parser.py:936	needs a node, a document or a context item
+test_xpath1_parser.py:938	needs a node, a document or a context item
+test_xpath1_parser.py:940	needs a node, a document or a context item
+test_xpath1_parser.py:942	needs a node, a document or a context item
+test_xpath1_parser.py:999	about the tokens and the tree of the parser
+test_xpath1_parser.py:1003	about the tokens and the tree of the parser
+test_xpath1_parser.py:1007	about the tokens and the tree of the parser
+test_xpath1_parser.py:1008	about the tokens and the tree of the parser
+test_xpath1_parser.py:1012	about the tokens and the tree of the parser
+test_xpath1_parser.py:1014	about the tokens and the tree of the parser
+test_xpath1_parser.py:1015	about the tokens and the tree of the parser
+test_xpath1_parser.py:1114	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1115	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1300	needs a node, a document or a context item
+test_xpath1_parser.py:1302	needs a node, a document or a context item
+test_xpath1_parser.py:1418	needs a node, a document or a context item
+test_xpath1_parser.py:1422	needs a node, a document or a context item
+test_xpath1_parser.py:1470	about the tokens and the tree of the parser
+test_xpath1_parser.py:1528	about the tokens and the tree of the parser
+test_xpath1_parser.py:1532	about the tokens and the tree of the parser
+test_xpath1_parser.py:1541	about the tokens and the tree of the parser
+test_xpath1_parser.py:1570	needs a node, a document or a context item
+test_xpath1_parser.py:1573	needs a node, a document or a context item
+test_xpath1_parser.py:1581	needs a node, a document or a context item
+test_xpath1_parser.py:1585	needs a node, a document or a context item
+test_xpath1_parser.py:1589	needs a node, a document or a context item
+test_xpath1_parser.py:1601	about the parser and not about the value of an expression
+test_xpath1_parser.py:1603	about the parser and not about the value of an expression
+test_xpath1_parser.py:1605	about the parser and not about the value of an expression
+test_xpath1_parser.py:1610	about the parser and not about the value of an expression
+test_xpath1_parser.py:1615	asks for a class of Python
+test_xpath1_parser.py:1616	about the parser and not about the value of an expression
+test_xpath1_parser.py:1617	asks for a class of Python
+test_xpath1_parser.py:1618	asks for a class of Python
+test_xpath1_parser.py:1621	about the parser and not about the value of an expression
+test_xpath1_parser.py:1623	about the parser and not about the value of an expression
+test_xpath1_parser.py:1626	about the parser and not about the value of an expression
+test_xpath1_parser.py:1631	asks for a class of Python
+test_xpath1_parser.py:1632	about the parser and not about the value of an expression
+test_xpath1_parser.py:1633	about the parser and not about the value of an expression
+test_xpath1_parser.py:1658	needs a node, a document or a context item
+test_xpath1_parser.py:1667	needs a node, a document or a context item
+test_xpath1_parser.py:1671	needs a node, a document or a context item
+test_xpath1_parser.py:1675	about the parser and not about the value of an expression
+test_xpath1_parser.py:1676	asks how Python shows, hashes or stores an object
+test_xpath1_parser.py:1677	about the parser and not about the value of an expression
+test_xpath1_parser.py:1679	about the parser and not about the value of an expression
+test_xpath1_parser.py:1681	asks for an error of the function or for its text
+test_xpath1_parser.py:1683	asks for an error of the function or for its text
+test_xpath1_parser.py:1685	asks for an error of the function or for its text
+test_xpath1_parser.py:1688	asks how Python shows, hashes or stores an object
+test_xpath1_parser.py:1689	about the parser and not about the value of an expression
+test_xpath1_parser.py:1692	asks how Python shows, hashes or stores an object
+test_xpath1_parser.py:1693	about the parser and not about the value of an expression
+test_xpath1_parser.py:1695	asks for an error of the function or for its text
+test_xpath1_parser.py:1697	asks for an error of the function or for its text
+test_xpath1_parser.py:1699	asks for an error of the function or for its text
+test_xpath1_parser.py:1701	asks for an error of the function or for its text
+test_xpath1_parser.py:1704	asks how Python shows, hashes or stores an object
+test_xpath1_parser.py:1705	about the parser and not about the value of an expression
+test_xpath1_parser.py:1707	about the parser and not about the value of an expression
+test_xpath1_parser.py:1722	needs a node, a document or a context item
+test_xpath1_parser.py:1756	needs a node, a document or a context item
+test_xpath1_parser.py:1766	asks for a class of Python
+test_xpath1_parser.py:1775	needs a node, a document or a context item
+test_xpath1_parser.py:1778	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1781	needs a node, a document or a context item
+test_xpath1_parser.py:1784	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1786	needs a node, a document or a context item
+test_xpath1_parser.py:1789	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1791	needs a node, a document or a context item
+test_xpath1_parser.py:1792	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1794	asks for a class of Python
+test_xpath1_parser.py:1796	looks at one item of a result, or at the result of a function of Python
+test_xpath1_parser.py:1804	needs a node, a document or a context item
+test_xpath1_parser.py:1806	needs a node, a document or a context item
+test_xpath1_parser.py:1811	needs a node, a document or a context item
+test_xpath1_parser.py:1835	about the tokens and the tree of the parser
+test_xpath1_parser.py:1839	about the tokens and the tree of the parser
+test_xpath2_parser.py:145	expects a class, a node or a value that Python computes
+test_xpath2_parser.py:148	a variable with a prefix, which no assertion has
+test_xpath2_parser.py:247	needs a node, a document or a context item
+test_xpath2_parser.py:248	needs a node, a document or a context item
+test_xpath2_parser.py:249	needs a node, a document or a context item
+test_xpath2_parser.py:253	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:254	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:255	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:256	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:257	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:258	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:259	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:262	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:263	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:267	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:277	needs a node, a document or a context item
+test_xpath2_parser.py:278	needs a node, a document or a context item
+test_xpath2_parser.py:286	needs a node, a document or a context item
+test_xpath2_parser.py:295	needs a node, a document or a context item
+test_xpath2_parser.py:307	needs a node, a document or a context item
+test_xpath2_parser.py:308	needs a node, a document or a context item
+test_xpath2_parser.py:315	needs a node, a document or a context item
+test_xpath2_parser.py:317	needs a node, a document or a context item
+test_xpath2_parser.py:321	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:323	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:326	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:328	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:331	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:332	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:342	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:343	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:344	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:350	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:376	needs a node, a document or a context item
+test_xpath2_parser.py:377	needs a node, a document or a context item
+test_xpath2_parser.py:380	needs a node, a document or a context item
+test_xpath2_parser.py:382	needs a node, a document or a context item
+test_xpath2_parser.py:384	needs a node, a document or a context item
+test_xpath2_parser.py:387	needs a node, a document or a context item
+test_xpath2_parser.py:390	needs a node, a document or a context item
+test_xpath2_parser.py:393	needs a node, a document or a context item
+test_xpath2_parser.py:404	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:405	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:411	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:415	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:443	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:447	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:448	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:453	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:457	needs a node, a document or a context item
+test_xpath2_parser.py:458	needs a node, a document or a context item
+test_xpath2_parser.py:481	needs a node, a document or a context item
+test_xpath2_parser.py:482	needs a node, a document or a context item
+test_xpath2_parser.py:483	needs a node, a document or a context item
+test_xpath2_parser.py:484	needs a node, a document or a context item
+test_xpath2_parser.py:485	needs a node, a document or a context item
+test_xpath2_parser.py:486	needs a node, a document or a context item
+test_xpath2_parser.py:487	needs a node, a document or a context item
+test_xpath2_parser.py:493	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:494	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:495	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:496	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:497	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:498	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:499	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:509	needs a node, a document or a context item
+test_xpath2_parser.py:510	needs a node, a document or a context item
+test_xpath2_parser.py:512	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:513	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:514	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:515	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:520	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:521	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:523	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:527	needs a node, a document or a context item
+test_xpath2_parser.py:528	needs a node, a document or a context item
+test_xpath2_parser.py:531	needs a node, a document or a context item
+test_xpath2_parser.py:532	needs a node, a document or a context item
+test_xpath2_parser.py:547	needs a schema
+test_xpath2_parser.py:548	needs a schema
+test_xpath2_parser.py:552	needs a schema
+test_xpath2_parser.py:557	needs a schema
+test_xpath2_parser.py:560	needs a schema
+test_xpath2_parser.py:564	needs a schema
+test_xpath2_parser.py:568	needs a node, a document or a context item
+test_xpath2_parser.py:578	needs a schema
+test_xpath2_parser.py:581	needs a node, a document or a context item
+test_xpath2_parser.py:582	needs a node, a document or a context item
+test_xpath2_parser.py:583	needs a node, a document or a context item
+test_xpath2_parser.py:584	needs a node, a document or a context item
+test_xpath2_parser.py:585	needs a node, a document or a context item
+test_xpath2_parser.py:586	needs a node, a document or a context item
+test_xpath2_parser.py:599	needs a node, a document or a context item
+test_xpath2_parser.py:606	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:607	for the compatibility with XPath 1.0, which an assertion does not have
+test_xpath2_parser.py:613	needs a node, a document or a context item
+test_xpath2_parser.py:614	needs a node, a document or a context item
+test_xpath2_parser.py:625	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:630	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:655	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:657	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:663	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:667	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:673	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:677	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:681	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:685	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:687	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:689	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:695	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:699	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:701	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:705	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:707	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:719	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:723	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:727	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:728	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:734	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:737	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:739	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:741	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:756	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:762	needs a node, a document or a context item
+test_xpath2_parser.py:763	needs a node, a document or a context item
+test_xpath2_parser.py:846	needs a node, a document or a context item
+test_xpath2_parser.py:847	needs a node, a document or a context item
+test_xpath2_parser.py:849	needs a node, a document or a context item
+test_xpath2_parser.py:850	needs a node, a document or a context item
+test_xpath2_parser.py:851	needs a node, a document or a context item
+test_xpath2_parser.py:852	needs a node, a document or a context item
+test_xpath2_parser.py:854	needs a node, a document or a context item
+test_xpath2_parser.py:855	needs a node, a document or a context item
+test_xpath2_parser.py:856	needs a node, a document or a context item
+test_xpath2_parser.py:857	needs a node, a document or a context item
+test_xpath2_parser.py:858	needs a node, a document or a context item
+test_xpath2_parser.py:875	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:877	needs a node, a document or a context item
+test_xpath2_parser.py:879	needs a node, a document or a context item
+test_xpath2_parser.py:881	needs a node, a document or a context item
+test_xpath2_parser.py:883	needs a node, a document or a context item
+test_xpath2_parser.py:894	needs a node, a document or a context item
+test_xpath2_parser.py:896	needs a node, a document or a context item
+test_xpath2_parser.py:898	needs a node, a document or a context item
+test_xpath2_parser.py:902	needs a node, a document or a context item
+test_xpath2_parser.py:903	needs a node, a document or a context item
+test_xpath2_parser.py:905	needs a node, a document or a context item
+test_xpath2_parser.py:910	needs a node, a document or a context item
+test_xpath2_parser.py:924	needs a node, a document or a context item
+test_xpath2_parser.py:928	needs a node, a document or a context item
+test_xpath2_parser.py:932	needs a node, a document or a context item
+test_xpath2_parser.py:937	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:938	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:939	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:944	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:947	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:948	needs a node, a document or a context item
+test_xpath2_parser.py:951	asks for a context that the expression does not use
+test_xpath2_parser.py:956	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:959	needs a node, a document or a context item
+test_xpath2_parser.py:963	needs a node, a document or a context item
+test_xpath2_parser.py:976	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:977	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:978	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:979	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:982	needs a node, a document or a context item
+test_xpath2_parser.py:984	needs a node, a document or a context item
+test_xpath2_parser.py:986	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:987	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:988	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:990	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:991	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:993	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:995	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:997	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1009	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1010	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1011	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1012	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1022	needs a node, a document or a context item
+test_xpath2_parser.py:1042	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1043	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1044	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1045	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1046	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1054	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1066	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1073	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1102	needs a schema
+test_xpath2_parser.py:1103	needs a schema
+test_xpath2_parser.py:1104	needs a schema
+test_xpath2_parser.py:1105	needs a schema
+test_xpath2_parser.py:1106	needs a schema
+test_xpath2_parser.py:1107	needs a schema
+test_xpath2_parser.py:1108	needs a schema
+test_xpath2_parser.py:1165	needs a node, a document or a context item
+test_xpath2_parser.py:1167	needs a node, a document or a context item
+test_xpath2_parser.py:1169	needs a node, a document or a context item
+test_xpath2_parser.py:1171	needs a node, a document or a context item
+test_xpath2_parser.py:1175	needs a node, a document or a context item
+test_xpath2_parser.py:1179	needs a node, a document or a context item
+test_xpath2_parser.py:1183	needs a node, a document or a context item
+test_xpath2_parser.py:1188	expects a class, a node or a value that Python computes
+test_xpath2_parser.py:1192	an example of the standard, whose licence allows no copy
+test_xpath2_parser.py:1193	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_parser.py:1196	needs a node, a document or a context item
+test_xpath2_parser.py:1197	needs a node, a document or a context item
+test_xpath2_parser.py:1206	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1287	needs a node, a document or a context item
+test_xpath2_parser.py:1288	needs a node, a document or a context item
+test_xpath2_parser.py:1312	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1315	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1323	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1334	for another version of XPath
+test_xpath2_parser.py:1336	for another version of XPath
+test_xpath2_parser.py:1373	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1381	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1391	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1400	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1409	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1419	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1420	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1429	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1430	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1431	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1440	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1441	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1450	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1451	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:1462	no fixed text, or a parser that the test changes
+test_xpath2_parser.py:127	about the parser and not about the value of an expression
+test_xpath2_parser.py:128	about the parser and not about the value of an expression
+test_xpath2_parser.py:129	about the parser and not about the value of an expression
+test_xpath2_parser.py:138	about the parser and not about the value of an expression
+test_xpath2_parser.py:139	asks for a class of Python
+test_xpath2_parser.py:142	about the parser and not about the value of an expression
+test_xpath2_parser.py:154	needs a node, a document or a context item
+test_xpath2_parser.py:156	asks for an error of the function or for its text
+test_xpath2_parser.py:162	about the parser and not about the value of an expression
+test_xpath2_parser.py:165	about the parser and not about the value of an expression
+test_xpath2_parser.py:169	about the parser and not about the value of an expression
+test_xpath2_parser.py:170	about the parser and not about the value of an expression
+test_xpath2_parser.py:171	asks for an error of the function or for its text
+test_xpath2_parser.py:173	asks for an error of the function or for its text
+test_xpath2_parser.py:174	about the parser and not about the value of an expression
+test_xpath2_parser.py:177	asks for an error of the function or for its text
+test_xpath2_parser.py:180	asks for an error of the function or for its text
+test_xpath2_parser.py:181	about the parser and not about the value of an expression
+test_xpath2_parser.py:184	asks for an error of the function or for its text
+test_xpath2_parser.py:191	about the tokens and the tree of the parser
+test_xpath2_parser.py:193	about the tokens and the tree of the parser
+test_xpath2_parser.py:197	about the tokens and the tree of the parser
+test_xpath2_parser.py:198	about the tokens and the tree of the parser
+test_xpath2_parser.py:199	about the tokens and the tree of the parser
+test_xpath2_parser.py:204	about the tokens and the tree of the parser
+test_xpath2_parser.py:205	about the tokens and the tree of the parser
+test_xpath2_parser.py:206	about the tokens and the tree of the parser
+test_xpath2_parser.py:207	about the tokens and the tree of the parser
+test_xpath2_parser.py:208	about the tokens and the tree of the parser
+test_xpath2_parser.py:209	about the tokens and the tree of the parser
+test_xpath2_parser.py:210	about the tokens and the tree of the parser
+test_xpath2_parser.py:211	about the tokens and the tree of the parser
+test_xpath2_parser.py:212	about the tokens and the tree of the parser
+test_xpath2_parser.py:213	about the tokens and the tree of the parser
+test_xpath2_parser.py:214	about the tokens and the tree of the parser
+test_xpath2_parser.py:215	about the tokens and the tree of the parser
+test_xpath2_parser.py:216	about the tokens and the tree of the parser
+test_xpath2_parser.py:217	about the tokens and the tree of the parser
+test_xpath2_parser.py:218	about the tokens and the tree of the parser
+test_xpath2_parser.py:227	about the tokens and the tree of the parser
+test_xpath2_parser.py:228	about the tokens and the tree of the parser
+test_xpath2_parser.py:233	about the tokens and the tree of the parser
+test_xpath2_parser.py:273	about the parser and not about the value of an expression
+test_xpath2_parser.py:274	about the parser and not about the value of an expression
+test_xpath2_parser.py:281	about the parser and not about the value of an expression
+test_xpath2_parser.py:282	about the parser and not about the value of an expression
+test_xpath2_parser.py:335	about the parser and not about the value of an expression
+test_xpath2_parser.py:336	about the parser and not about the value of an expression
+test_xpath2_parser.py:351	about the tokens and the tree of the parser
+test_xpath2_parser.py:379	about the tokens and the tree of the parser
+test_xpath2_parser.py:558	asks for an error of the function or for its text
+test_xpath2_parser.py:569	asks for an error of the function or for its text
+test_xpath2_parser.py:760	needs a node, a document or a context item
+test_xpath2_parser.py:761	needs a node, a document or a context item
+test_xpath2_parser.py:766	needs a node, a document or a context item
+test_xpath2_parser.py:767	needs a node, a document or a context item
+test_xpath2_parser.py:768	needs a node, a document or a context item
+test_xpath2_parser.py:775	needs a node, a document or a context item
+test_xpath2_parser.py:776	needs a node, a document or a context item
+test_xpath2_parser.py:777	needs a node, a document or a context item
+test_xpath2_parser.py:778	needs a node, a document or a context item
+test_xpath2_parser.py:784	needs a node, a document or a context item
+test_xpath2_parser.py:785	needs a node, a document or a context item
+test_xpath2_parser.py:786	needs a node, a document or a context item
+test_xpath2_parser.py:798	needs a node, a document or a context item
+test_xpath2_parser.py:799	needs a node, a document or a context item
+test_xpath2_parser.py:806	needs a node, a document or a context item
+test_xpath2_parser.py:807	needs a node, a document or a context item
+test_xpath2_parser.py:808	needs a node, a document or a context item
+test_xpath2_parser.py:809	needs a node, a document or a context item
+test_xpath2_parser.py:826	needs a node, a document or a context item
+test_xpath2_parser.py:827	needs a node, a document or a context item
+test_xpath2_parser.py:828	needs a node, a document or a context item
+test_xpath2_parser.py:829	needs a node, a document or a context item
+test_xpath2_parser.py:836	needs a node, a document or a context item
+test_xpath2_parser.py:837	needs a node, a document or a context item
+test_xpath2_parser.py:840	needs a node, a document or a context item
+test_xpath2_parser.py:842	needs a node, a document or a context item
+test_xpath2_parser.py:868	needs a node, a document or a context item
+test_xpath2_parser.py:869	needs a node, a document or a context item
+test_xpath2_parser.py:870	needs a node, a document or a context item
+test_xpath2_parser.py:871	needs a node, a document or a context item
+test_xpath2_parser.py:872	needs a node, a document or a context item
+test_xpath2_parser.py:873	needs a node, a document or a context item
+test_xpath2_parser.py:1003	about the parser and not about the value of an expression
+test_xpath2_parser.py:1005	asks for an error of the function or for its text
+test_xpath2_parser.py:1037	about the parser and not about the value of an expression
+test_xpath2_parser.py:1039	asks for an error of the function or for its text
+test_xpath2_parser.py:1085	about the parser and not about the value of an expression
+test_xpath2_parser.py:1087	asks for an error of the function or for its text
+test_xpath2_parser.py:1128	needs a node, a document or a context item
+test_xpath2_parser.py:1130	needs a node, a document or a context item
+test_xpath2_parser.py:1132	needs a node, a document or a context item
+test_xpath2_parser.py:1134	needs a node, a document or a context item
+test_xpath2_parser.py:1136	needs a node, a document or a context item
+test_xpath2_parser.py:1146	needs a node, a document or a context item
+test_xpath2_parser.py:1150	needs a node, a document or a context item
+test_xpath2_parser.py:1157	about the tokens and the tree of the parser
+test_xpath2_parser.py:1158	about the tokens and the tree of the parser
+test_xpath2_parser.py:1159	about the tokens and the tree of the parser
+test_xpath2_parser.py:1163	about the tokens and the tree of the parser
+test_xpath2_parser.py:1214	asks for a class of Python
+test_xpath2_parser.py:1216	asks for an error of the function or for its text
+test_xpath2_parser.py:1220	asks for a class of Python
+test_xpath2_parser.py:1226	about the parser and not about the value of an expression
+test_xpath2_parser.py:1227	about the parser and not about the value of an expression
+test_xpath2_parser.py:1229	asks for a class of Python
+test_xpath2_parser.py:1231	asks for an error of the function or for its text
+test_xpath2_parser.py:1237	about the parser and not about the value of an expression
+test_xpath2_parser.py:1238	about the parser and not about the value of an expression
+test_xpath2_parser.py:1240	asks for a class of Python
+test_xpath2_parser.py:1242	asks for an error of the function or for its text
+test_xpath2_parser.py:1248	about the parser and not about the value of an expression
+test_xpath2_parser.py:1249	about the parser and not about the value of an expression
+test_xpath2_parser.py:1251	asks for a class of Python
+test_xpath2_parser.py:1253	asks for an error of the function or for its text
+test_xpath2_parser.py:1258	about the parser and not about the value of an expression
+test_xpath2_parser.py:1260	asks for a class of Python
+test_xpath2_parser.py:1262	asks for an error of the function or for its text
+test_xpath2_parser.py:1269	asks for a class of Python
+test_xpath2_parser.py:1272	about the parser and not about the value of an expression
+test_xpath2_parser.py:1296	asks for a class of Python
+test_xpath2_parser.py:1298	asks for a class of Python
+test_xpath2_parser.py:1300	about the parser and not about the value of an expression
+test_xpath2_parser.py:1301	about the parser and not about the value of an expression
+test_xpath2_parser.py:1304	asks for a class of Python
+test_xpath2_parser.py:1305	asks for a class of Python
+test_xpath2_parser.py:1307	asks for a class of Python
+test_xpath2_parser.py:1308	about the parser and not about the value of an expression
+test_xpath2_parser.py:1309	about the parser and not about the value of an expression
+test_xpath2_parser.py:1317	about the parser and not about the value of an expression
+test_xpath2_parser.py:1319	asks for an error of the function or for its text
+test_xpath2_parser.py:1325	about the parser and not about the value of an expression
+test_xpath2_parser.py:1327	asks for an error of the function or for its text
+test_xpath2_parser.py:1329	about the parser and not about the value of an expression
+test_xpath2_parser.py:1331	asks for an error of the function or for its text
+test_xpath2_parser.py:1338	about the parser and not about the value of an expression
+test_xpath2_parser.py:1340	asks for an error of the function or for its text
+test_xpath2_parser.py:1347	about the parser and not about the value of an expression
+test_xpath2_parser.py:1348	about the parser and not about the value of an expression
+test_xpath2_parser.py:1349	about the parser and not about the value of an expression
+test_xpath2_parser.py:1352	asks for a class of Python
+test_xpath2_parser.py:1353	asks for a class of Python
+test_xpath2_parser.py:1355	asks for a class of Python
+test_xpath2_parser.py:1356	about the parser and not about the value of an expression
+test_xpath2_parser.py:1357	about the parser and not about the value of an expression
+test_xpath2_parser.py:1358	about the parser and not about the value of an expression
+test_xpath2_parser.py:1361	asks for a class of Python
+test_xpath2_parser.py:1363	asks for a class of Python
+test_xpath2_parser.py:1364	about the parser and not about the value of an expression
+test_xpath2_parser.py:1365	about the parser and not about the value of an expression
+test_xpath2_parser.py:1366	about the parser and not about the value of an expression
+test_xpath2_parser.py:1368	about the parser and not about the value of an expression
+test_xpath2_parser.py:1370	asks for an error of the function or for its text
+test_xpath2_parser.py:1375	asks for an error of the function or for its text
+test_xpath2_parser.py:1377	asks for an error of the function or for its text
+test_xpath2_parser.py:1390	about the parser and not about the value of an expression
+test_xpath2_parser.py:1392	asks for an error of the function or for its text
+test_xpath2_parser.py:1399	about the parser and not about the value of an expression
+test_xpath2_parser.py:1401	asks for an error of the function or for its text
+test_xpath2_parser.py:1408	about the parser and not about the value of an expression
+test_xpath2_parser.py:1410	asks for an error of the function or for its text
+test_xpath2_parser.py:1411	asks for an error of the function or for its text
+test_xpath2_parser.py:1418	about the parser and not about the value of an expression
+test_xpath2_parser.py:1421	asks for an error of the function or for its text
+test_xpath2_parser.py:1428	about the parser and not about the value of an expression
+test_xpath2_parser.py:1432	asks for an error of the function or for its text
+test_xpath2_parser.py:1439	about the parser and not about the value of an expression
+test_xpath2_parser.py:1442	asks for an error of the function or for its text
+test_xpath2_parser.py:1449	about the parser and not about the value of an expression
+test_xpath2_parser.py:1452	asks for an error of the function or for its text
+test_xpath2_parser.py:1461	about the parser and not about the value of an expression
+test_xpath2_parser.py:1463	asks for an error of the function or for its text
+test_xpath2_parser.py:1479	about the parser and not about the value of an expression
+test_xpath2_parser.py:1488	needs a node, a document or a context item
+test_xpath2_parser.py:1518	needs a node, a document or a context item
+test_xpath2_parser.py:1524	needs a node, a document or a context item
+test_xpath2_parser.py:1525	needs a node, a document or a context item
+test_xpath2_parser.py:1526	needs a node, a document or a context item
+test_xpath2_parser.py:1531	needs a node, a document or a context item
+test_xpath2_parser.py:1532	needs a node, a document or a context item
+test_xpath2_parser.py:1535	needs a node, a document or a context item
+test_xpath2_parser.py:1536	needs a node, a document or a context item
+test_xpath2_parser.py:1541	needs a node, a document or a context item
+test_xpath2_parser.py:1542	looks at one item of a result, or at the result of a function of Python
+test_xpath2_parser.py:1543	looks at one item of a result, or at the result of a function of Python
+test_xpath2_parser.py:1549	looks at one item of a result, or at the result of a function of Python
+test_xpath2_parser.py:1588	looks at one item of a result, or at the result of a function of Python
+test_xpath2_parser.py:1600	needs a node, a document or a context item
+test_xpath2_parser.py:1607	needs a node, a document or a context item
+test_xpath2_parser.py:1611	needs a node, a document or a context item
+test_xpath2_parser.py:1622	looks at one item of a result, or at the result of a function of Python
+test_xpath2_functions.py:93	needs a node, a document or a context item
+test_xpath2_functions.py:95	needs a node, a document or a context item
+test_xpath2_functions.py:99	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:100	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:101	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:105	needs a node, a document or a context item
+test_xpath2_functions.py:108	needs a node, a document or a context item
+test_xpath2_functions.py:111	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:114	needs a node, a document or a context item
+test_xpath2_functions.py:120	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:122	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:123	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:125	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:126	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:127	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:134	needs a node, a document or a context item
+test_xpath2_functions.py:148	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:149	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:152	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:153	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:155	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:163	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:166	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:169	needs a node, a document or a context item
+test_xpath2_functions.py:173	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:175	compares by a collation of the operating system
+test_xpath2_functions.py:176	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:178	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:180	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:182	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:185	needs a node, a document or a context item
+test_xpath2_functions.py:186	needs a node, a document or a context item
+test_xpath2_functions.py:201	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:203	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:204	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:206	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:208	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:211	needs a node, a document or a context item
+test_xpath2_functions.py:212	needs a node, a document or a context item
+test_xpath2_functions.py:226	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:233	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:234	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:242	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:244	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:245	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:254	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:258	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:264	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:265	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:269	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:284	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:290	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:291	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:294	compares by a collation of the operating system
+test_xpath2_functions.py:296	compares by a collation of the operating system
+test_xpath2_functions.py:301	compares by a collation of the operating system
+test_xpath2_functions.py:306	compares by a collation of the operating system
+test_xpath2_functions.py:321	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:332	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:333	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:334	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:335	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:337	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:338	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:339	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:340	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:342	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:343	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:344	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:345	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:347	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:348	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:350	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:351	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:353	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:354	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:356	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:357	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:370	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:380	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:381	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:385	needs a node, a document or a context item
+test_xpath2_functions.py:388	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:392	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:406	needs a node, a document or a context item
+test_xpath2_functions.py:407	needs a node, a document or a context item
+test_xpath2_functions.py:408	needs a node, a document or a context item
+test_xpath2_functions.py:409	needs a node, a document or a context item
+test_xpath2_functions.py:410	needs a node, a document or a context item
+test_xpath2_functions.py:419	needs a node, a document or a context item
+test_xpath2_functions.py:420	needs a node, a document or a context item
+test_xpath2_functions.py:421	needs a node, a document or a context item
+test_xpath2_functions.py:422	needs a node, a document or a context item
+test_xpath2_functions.py:423	needs a node, a document or a context item
+test_xpath2_functions.py:427	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:428	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:429	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:430	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:433	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:435	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:437	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:438	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:441	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:445	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:449	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:450	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:453	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:455	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:457	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:465	for another version of XPath
+test_xpath2_functions.py:468	needs a node, a document or a context item
+test_xpath2_functions.py:470	needs a node, a document or a context item
+test_xpath2_functions.py:472	needs a node, a document or a context item
+test_xpath2_functions.py:474	needs a node, a document or a context item
+test_xpath2_functions.py:476	needs a node, a document or a context item
+test_xpath2_functions.py:477	needs a node, a document or a context item
+test_xpath2_functions.py:480	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:481	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:482	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:497	needs a node, a document or a context item
+test_xpath2_functions.py:498	needs a node, a document or a context item
+test_xpath2_functions.py:499	needs a node, a document or a context item
+test_xpath2_functions.py:500	needs a node, a document or a context item
+test_xpath2_functions.py:501	needs a node, a document or a context item
+test_xpath2_functions.py:504	needs a node, a document or a context item
+test_xpath2_functions.py:505	needs a node, a document or a context item
+test_xpath2_functions.py:506	needs a node, a document or a context item
+test_xpath2_functions.py:507	needs a node, a document or a context item
+test_xpath2_functions.py:508	needs a node, a document or a context item
+test_xpath2_functions.py:509	needs a node, a document or a context item
+test_xpath2_functions.py:510	needs a node, a document or a context item
+test_xpath2_functions.py:518	needs a node, a document or a context item
+test_xpath2_functions.py:519	needs a node, a document or a context item
+test_xpath2_functions.py:520	needs a node, a document or a context item
+test_xpath2_functions.py:521	needs a node, a document or a context item
+test_xpath2_functions.py:522	needs a node, a document or a context item
+test_xpath2_functions.py:523	needs a node, a document or a context item
+test_xpath2_functions.py:529	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:532	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:533	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:534	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:535	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:541	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:543	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:544	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:545	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:546	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:547	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:550	needs a node, a document or a context item
+test_xpath2_functions.py:551	needs a node, a document or a context item
+test_xpath2_functions.py:552	needs a node, a document or a context item
+test_xpath2_functions.py:553	needs a node, a document or a context item
+test_xpath2_functions.py:554	needs a node, a document or a context item
+test_xpath2_functions.py:555	needs a node, a document or a context item
+test_xpath2_functions.py:558	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:559	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:561	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:562	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:563	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:569	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:599	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:600	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:601	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:602	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:603	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:604	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:609	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:610	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:613	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:620	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:643	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:645	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:646	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:661	needs a node, a document or a context item
+test_xpath2_functions.py:662	needs a node, a document or a context item
+test_xpath2_functions.py:663	needs a node, a document or a context item
+test_xpath2_functions.py:668	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:669	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:670	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:671	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:672	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:678	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:679	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:680	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:682	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:687	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:688	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:689	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:716	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:721	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:753	needs a schema
+test_xpath2_functions.py:771	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:784	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:798	needs a node, a document or a context item
+test_xpath2_functions.py:806	needs a node, a document or a context item
+test_xpath2_functions.py:811	needs a node, a document or a context item
+test_xpath2_functions.py:813	needs a node, a document or a context item
+test_xpath2_functions.py:815	needs a node, a document or a context item
+test_xpath2_functions.py:816	needs a node, a document or a context item
+test_xpath2_functions.py:824	needs a node, a document or a context item
+test_xpath2_functions.py:835	needs a node, a document or a context item
+test_xpath2_functions.py:836	needs a node, a document or a context item
+test_xpath2_functions.py:838	needs a node, a document or a context item
+test_xpath2_functions.py:844	needs a node, a document or a context item
+test_xpath2_functions.py:849	needs a node, a document or a context item
+test_xpath2_functions.py:850	needs a node, a document or a context item
+test_xpath2_functions.py:908	needs a schema
+test_xpath2_functions.py:915	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:917	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:924	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:925	says that a check of the tests fails
+test_xpath2_functions.py:926	says that a check of the tests fails
+test_xpath2_functions.py:930	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:932	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:937	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:938	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:939	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:940	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:944	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:945	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:946	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:950	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:951	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:952	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:956	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:957	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:958	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:960	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:961	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:964	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:965	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:968	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:973	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:978	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:979	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:983	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:984	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:987	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:988	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:991	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:993	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:998	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:999	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1000	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1001	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1003	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1006	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1010	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1015	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1021	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1022	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1023	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1027	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1028	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1029	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1033	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1034	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1035	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1039	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1040	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1041	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1042	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1046	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1047	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1051	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1052	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1058	needs a node, a document or a context item
+test_xpath2_functions.py:1059	needs a node, a document or a context item
+test_xpath2_functions.py:1060	needs a node, a document or a context item
+test_xpath2_functions.py:1062	needs a node, a document or a context item
+test_xpath2_functions.py:1063	needs a node, a document or a context item
+test_xpath2_functions.py:1072	needs a node, a document or a context item
+test_xpath2_functions.py:1075	needs a node, a document or a context item
+test_xpath2_functions.py:1077	needs a node, a document or a context item
+test_xpath2_functions.py:1081	needs a node, a document or a context item
+test_xpath2_functions.py:1084	needs a node, a document or a context item
+test_xpath2_functions.py:1092	needs a node, a document or a context item
+test_xpath2_functions.py:1099	needs a node, a document or a context item
+test_xpath2_functions.py:1100	needs a node, a document or a context item
+test_xpath2_functions.py:1101	needs a node, a document or a context item
+test_xpath2_functions.py:1102	needs a node, a document or a context item
+test_xpath2_functions.py:1103	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1104	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1127	needs a schema
+test_xpath2_functions.py:1130	needs a schema
+test_xpath2_functions.py:1138	needs a node, a document or a context item
+test_xpath2_functions.py:1139	needs a node, a document or a context item
+test_xpath2_functions.py:1143	needs a node, a document or a context item
+test_xpath2_functions.py:1144	needs a node, a document or a context item
+test_xpath2_functions.py:1145	needs a node, a document or a context item
+test_xpath2_functions.py:1146	needs a node, a document or a context item
+test_xpath2_functions.py:1147	needs a node, a document or a context item
+test_xpath2_functions.py:1148	needs a node, a document or a context item
+test_xpath2_functions.py:1159	needs a node, a document or a context item
+test_xpath2_functions.py:1160	needs a node, a document or a context item
+test_xpath2_functions.py:1161	needs a node, a document or a context item
+test_xpath2_functions.py:1162	needs a node, a document or a context item
+test_xpath2_functions.py:1170	needs a node, a document or a context item
+test_xpath2_functions.py:1175	needs a node, a document or a context item
+test_xpath2_functions.py:1179	needs a node, a document or a context item
+test_xpath2_functions.py:1183	needs a node, a document or a context item
+test_xpath2_functions.py:1184	needs a node, a document or a context item
+test_xpath2_functions.py:1283	needs a node, a document or a context item
+test_xpath2_functions.py:1284	needs a node, a document or a context item
+test_xpath2_functions.py:1285	needs a node, a document or a context item
+test_xpath2_functions.py:1288	needs a node, a document or a context item
+test_xpath2_functions.py:1291	needs a node, a document or a context item
+test_xpath2_functions.py:1297	needs a node, a document or a context item
+test_xpath2_functions.py:1300	needs a node, a document or a context item
+test_xpath2_functions.py:1303	needs a node, a document or a context item
+test_xpath2_functions.py:1306	needs a node, a document or a context item
+test_xpath2_functions.py:1317	needs a node, a document or a context item
+test_xpath2_functions.py:1318	needs a node, a document or a context item
+test_xpath2_functions.py:1319	needs a node, a document or a context item
+test_xpath2_functions.py:1320	needs a node, a document or a context item
+test_xpath2_functions.py:1321	needs a node, a document or a context item
+test_xpath2_functions.py:1322	needs a node, a document or a context item
+test_xpath2_functions.py:1323	needs a node, a document or a context item
+test_xpath2_functions.py:1324	needs a node, a document or a context item
+test_xpath2_functions.py:1328	needs a node, a document or a context item
+test_xpath2_functions.py:1350	compares by a collation of the operating system
+test_xpath2_functions.py:1352	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:1371	needs a node, a document or a context item
+test_xpath2_functions.py:1372	needs a node, a document or a context item
+test_xpath2_functions.py:1377	needs a node, a document or a context item
+test_xpath2_functions.py:1378	needs a node, a document or a context item
+test_xpath2_functions.py:1382	needs a node, a document or a context item
+test_xpath2_functions.py:1383	needs a node, a document or a context item
+test_xpath2_functions.py:1397	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1399	adjusts to the implicit time zone without a context, which gives one
+test_xpath2_functions.py:1401	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1403	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1405	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1409	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1412	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1415	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1417	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1428	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1430	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1432	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1434	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1436	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1438	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1442	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:1452	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1454	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1456	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1458	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1460	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1462	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1464	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1470	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1475	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1477	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1479	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1481	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1484	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1489	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1491	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1498	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1501	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:1507	asks for a context that the expression does not use
+test_xpath2_functions.py:1511	asks for a context that the expression does not use
+test_xpath2_functions.py:1513	needs a node, a document or a context item
+test_xpath2_functions.py:1517	needs a node, a document or a context item
+test_xpath2_functions.py:1523	needs a node, a document or a context item
+test_xpath2_functions.py:1527	needs a node, a document or a context item
+test_xpath2_functions.py:1530	needs a node, a document or a context item
+test_xpath2_functions.py:1535	needs a node, a document or a context item
+test_xpath2_functions.py:1539	needs a node, a document or a context item
+test_xpath2_functions.py:1543	needs a node, a document or a context item
+test_xpath2_functions.py:1548	needs a node, a document or a context item
+test_xpath2_functions.py:1555	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:1556	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_functions.py:1557	needs a node, a document or a context item
+test_xpath2_functions.py:1558	needs a node, a document or a context item
+test_xpath2_functions.py:1560	needs a node, a document or a context item
+test_xpath2_functions.py:1561	needs a node, a document or a context item
+test_xpath2_functions.py:1563	needs a node, a document or a context item
+test_xpath2_functions.py:1564	needs a node, a document or a context item
+test_xpath2_functions.py:1567	needs a node, a document or a context item
+test_xpath2_functions.py:1568	needs a node, a document or a context item
+test_xpath2_functions.py:1574	needs a node, a document or a context item
+test_xpath2_functions.py:1575	needs a node, a document or a context item
+test_xpath2_functions.py:1578	needs a node, a document or a context item
+test_xpath2_functions.py:1579	needs a node, a document or a context item
+test_xpath2_functions.py:1580	needs a node, a document or a context item
+test_xpath2_functions.py:1583	no fixed text, or a parser that the test changes
+test_xpath2_functions.py:1592	needs a node, a document or a context item
+test_xpath2_functions.py:1595	needs a node, a document or a context item
+test_xpath2_functions.py:1597	needs a node, a document or a context item
+test_xpath2_functions.py:1599	needs a node, a document or a context item
+test_xpath2_functions.py:1601	needs a node, a document or a context item
+test_xpath2_functions.py:1603	needs a node, a document or a context item
+test_xpath2_functions.py:1607	needs a node, a document or a context item
+test_xpath2_functions.py:1608	needs a node, a document or a context item
+test_xpath2_functions.py:1613	needs a node, a document or a context item
+test_xpath2_functions.py:1616	needs a node, a document or a context item
+test_xpath2_functions.py:1620	needs a node, a document or a context item
+test_xpath2_functions.py:1629	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1634	needs a node, a document or a context item
+test_xpath2_functions.py:1637	needs a node, a document or a context item
+test_xpath2_functions.py:1640	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1645	needs a node, a document or a context item
+test_xpath2_functions.py:1649	expects a class, a node or a value that Python computes
+test_xpath2_functions.py:1660	needs a schema
+test_xpath2_functions.py:1664	an example of the standard, whose licence allows no copy
+test_xpath2_functions.py:115	asks for an error of the function or for its text
+test_xpath2_functions.py:116	asks for an error of the function or for its text
+test_xpath2_functions.py:252	about the parser and not about the value of an expression
+test_xpath2_functions.py:312	asks for an error of the function or for its text
+test_xpath2_functions.py:389	asks for an error of the function or for its text
+test_xpath2_functions.py:393	asks for an error of the function or for its text
+test_xpath2_functions.py:397	asks for an error of the function or for its text
+test_xpath2_functions.py:628	looks at one item of a result, or at the result of a function of Python
+test_xpath2_functions.py:629	looks at one item of a result, or at the result of a function of Python
+test_xpath2_functions.py:630	looks at one item of a result, or at the result of a function of Python
+test_xpath2_functions.py:788	needs a node, a document or a context item
+test_xpath2_functions.py:801	about the parser and not about the value of an expression
+test_xpath2_functions.py:803	needs a node, a document or a context item
+test_xpath2_functions.py:808	needs a node, a document or a context item
+test_xpath2_functions.py:822	needs a node, a document or a context item
+test_xpath2_functions.py:840	needs a node, a document or a context item
+test_xpath2_functions.py:861	needs a node, a document or a context item
+test_xpath2_functions.py:862	needs a node, a document or a context item
+test_xpath2_functions.py:863	needs a node, a document or a context item
+test_xpath2_functions.py:865	needs a node, a document or a context item
+test_xpath2_functions.py:866	needs a node, a document or a context item
+test_xpath2_functions.py:867	needs a node, a document or a context item
+test_xpath2_functions.py:873	needs a node, a document or a context item
+test_xpath2_functions.py:874	needs a node, a document or a context item
+test_xpath2_functions.py:875	needs a node, a document or a context item
+test_xpath2_functions.py:877	asks for a class of Python
+test_xpath2_functions.py:884	needs a node, a document or a context item
+test_xpath2_functions.py:885	needs a node, a document or a context item
+test_xpath2_functions.py:886	needs a node, a document or a context item
+test_xpath2_functions.py:888	needs a node, a document or a context item
+test_xpath2_functions.py:889	needs a node, a document or a context item
+test_xpath2_functions.py:890	needs a node, a document or a context item
+test_xpath2_functions.py:1166	asks for an error of the function or for its text
+test_xpath2_functions.py:1171	asks for an error of the function or for its text
+test_xpath2_functions.py:1176	asks for an error of the function or for its text
+test_xpath2_functions.py:1212	needs a node, a document or a context item
+test_xpath2_functions.py:1214	asks how Python shows, hashes or stores an object
+test_xpath2_functions.py:1232	needs a node, a document or a context item
+test_xpath2_functions.py:1234	asks how Python shows, hashes or stores an object
+test_xpath2_functions.py:1251	needs a node, a document or a context item
+test_xpath2_functions.py:1253	asks how Python shows, hashes or stores an object
+test_xpath2_functions.py:1254	asks how Python shows, hashes or stores an object
+test_xpath2_functions.py:1261	needs a node, a document or a context item
+test_xpath2_functions.py:1263	asks how Python shows, hashes or stores an object
+test_xpath2_functions.py:1264	asks how Python shows, hashes or stores an object
+test_xpath2_functions.py:1508	asks for an error of the function or for its text
+test_xpath2_functions.py:1509	asks for an error of the function or for its text
+test_xpath2_functions.py:1621	asks for an error of the function or for its text
+test_xpath2_functions.py:1625	asks for an error of the function or for its text
+test_xpath2_functions.py:1665	asks for an error of the function or for its text
+test_xpath2_functions.py:1669	asks for an error of the function or for its text
+test_xpath2_functions.py:1675	asks for an error of the function or for its text
+test_xpath2_functions.py:1682	asks for an error of the function or for its text
+test_xpath2_constructors.py:77	needs a node, a document or a context item
+test_xpath2_constructors.py:87	needs a node, a document or a context item
+test_xpath2_constructors.py:101	needs a node, a document or a context item
+test_xpath2_constructors.py:112	needs a node, a document or a context item
+test_xpath2_constructors.py:129	needs a node, a document or a context item
+test_xpath2_constructors.py:148	needs a node, a document or a context item
+test_xpath2_constructors.py:171	for another version of XPath
+test_xpath2_constructors.py:189	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:198	needs a node, a document or a context item
+test_xpath2_constructors.py:214	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:217	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:218	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:222	needs a node, a document or a context item
+test_xpath2_constructors.py:226	needs a node, a document or a context item
+test_xpath2_constructors.py:228	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:229	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:232	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:233	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:234	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:236	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:238	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:245	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:247	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:248	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:252	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:253	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:254	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:261	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:262	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:263	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:269	expects a class, a node or a value that Python computes
+test_xpath2_constructors.py:273	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:277	needs a node, a document or a context item
+test_xpath2_constructors.py:284	expects a class, a node or a value that Python computes
+test_xpath2_constructors.py:289	needs a node, a document or a context item
+test_xpath2_constructors.py:290	needs a node, a document or a context item
+test_xpath2_constructors.py:298	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:303	expects a class, a node or a value that Python computes
+test_xpath2_constructors.py:304	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:305	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:310	needs a node, a document or a context item
+test_xpath2_constructors.py:311	needs a node, a document or a context item
+test_xpath2_constructors.py:331	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:336	expects a class, a node or a value that Python computes
+test_xpath2_constructors.py:337	says that a check of the tests fails
+test_xpath2_constructors.py:338	says that a check of the tests fails
+test_xpath2_constructors.py:343	expects a class, a node or a value that Python computes
+test_xpath2_constructors.py:358	needs a node, a document or a context item
+test_xpath2_constructors.py:361	needs a node, a document or a context item
+test_xpath2_constructors.py:364	needs a node, a document or a context item
+test_xpath2_constructors.py:367	needs a node, a document or a context item
+test_xpath2_constructors.py:375	for XSD 1.0, which has no dateTimeStamp
+test_xpath2_constructors.py:408	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:412	needs a node, a document or a context item
+test_xpath2_constructors.py:415	needs a node, a document or a context item
+test_xpath2_constructors.py:435	needs a node, a document or a context item
+test_xpath2_constructors.py:455	needs a node, a document or a context item
+test_xpath2_constructors.py:458	needs a node, a document or a context item
+test_xpath2_constructors.py:461	needs a node, a document or a context item
+test_xpath2_constructors.py:465	needs a node, a document or a context item
+test_xpath2_constructors.py:469	needs a node, a document or a context item
+test_xpath2_constructors.py:472	needs a node, a document or a context item
+test_xpath2_constructors.py:486	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:491	needs a node, a document or a context item
+test_xpath2_constructors.py:494	needs a node, a document or a context item
+test_xpath2_constructors.py:499	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:502	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:508	needs a node, a document or a context item
+test_xpath2_constructors.py:511	needs a node, a document or a context item
+test_xpath2_constructors.py:531	needs a node, a document or a context item
+test_xpath2_constructors.py:534	needs a node, a document or a context item
+test_xpath2_constructors.py:548	asks for the largest year of the source
+test_xpath2_constructors.py:552	needs a node, a document or a context item
+test_xpath2_constructors.py:555	needs a node, a document or a context item
+test_xpath2_constructors.py:567	asks for the largest year of the source
+test_xpath2_constructors.py:571	needs a node, a document or a context item
+test_xpath2_constructors.py:574	needs a node, a document or a context item
+test_xpath2_constructors.py:590	needs a node, a document or a context item
+test_xpath2_constructors.py:593	needs a node, a document or a context item
+test_xpath2_constructors.py:597	needs a node, a document or a context item
+test_xpath2_constructors.py:600	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:602	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:603	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:615	needs a node, a document or a context item
+test_xpath2_constructors.py:618	needs a node, a document or a context item
+test_xpath2_constructors.py:621	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:625	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:626	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:630	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:632	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:633	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:634	an example of the standard, whose licence allows no copy
+test_xpath2_constructors.py:636	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:641	needs a node, a document or a context item
+test_xpath2_constructors.py:644	needs a node, a document or a context item
+test_xpath2_constructors.py:654	needs a node, a document or a context item
+test_xpath2_constructors.py:657	needs a node, a document or a context item
+test_xpath2_constructors.py:660	needs a node, a document or a context item
+test_xpath2_constructors.py:663	needs a node, a document or a context item
+test_xpath2_constructors.py:666	needs a node, a document or a context item
+test_xpath2_constructors.py:669	needs a node, a document or a context item
+test_xpath2_constructors.py:684	needs a node, a document or a context item
+test_xpath2_constructors.py:687	needs a node, a document or a context item
+test_xpath2_constructors.py:690	needs a node, a document or a context item
+test_xpath2_constructors.py:693	needs a node, a document or a context item
+test_xpath2_constructors.py:700	needs a node, a document or a context item
+test_xpath2_constructors.py:703	needs a node, a document or a context item
+test_xpath2_constructors.py:706	also in a test suite or a document of W3C, whose licence for it is not clear
+test_xpath2_constructors.py:42	about the parser and not about the value of an expression
+test_xpath2_constructors.py:43	about the parser and not about the value of an expression
+test_xpath2_constructors.py:44	about the parser and not about the value of an expression
+test_xpath2_constructors.py:47	about the parser and not about the value of an expression
+test_xpath2_constructors.py:48	about the parser and not about the value of an expression
+test_xpath2_constructors.py:374	about the parser and not about the value of an expression
+test_xpath2_constructors.py:727	looks at one item of a result, or at the result of a function of Python
+test_xpath2_constructors.py:729	looks at one item of a result, or at the result of a function of Python
+test_regex.py:1059	a pattern with a backslash that starts no escape of XSD
+test_regex.py:1060	a pattern with a backslash that starts no escape of XSD
+test_regex.py:1062	a pattern with a backslash that starts no escape of XSD
+test_regex.py:1070	a pattern that matches a part of the text
+test_regex.py:1076	a pattern that matches a part of the text
+test_regex.py:1083	a pattern with a group or a quantifier that XSD does not have
+test_regex.py:1085	a pattern with a group or a quantifier that XSD does not have
+test_regex.py:1087	a pattern with a group or a quantifier that XSD does not have
+test_regex.py:1143	a pattern that matches a part of the text
+test_regex.py:1144	a pattern that matches a part of the text
+test_regex.py:1147	no fixed pattern, or one with flags
+test_regex.py:1149	no fixed pattern, or one with flags
+test_regex.py:1153	a pattern with a backslash that starts no escape of XSD
+test_regex.py:1171	no fixed pattern, or one with flags
+test_regex.py:44	about the class for a set of characters
+test_regex.py:45	about the class for a set of characters
+test_regex.py:46	about the class for a set of characters
+test_regex.py:48	about the class for a set of characters
+test_regex.py:52	about the class for a set of characters
+test_regex.py:56	about the class for a set of characters
+test_regex.py:66	about the class for a set of characters
+test_regex.py:72	about the class for a set of characters
+test_regex.py:73	about the class for a set of characters
+test_regex.py:75	about the class for a set of characters
+test_regex.py:77	about the class for a set of characters
+test_regex.py:79	about the class for a set of characters
+test_regex.py:81	about the class for a set of characters
+test_regex.py:85	about the class for a set of characters
+test_regex.py:86	about the class for a set of characters
+test_regex.py:87	about the class for a set of characters
+test_regex.py:90	about the class for a set of characters
+test_regex.py:91	about the class for a set of characters
+test_regex.py:93	about the class for a set of characters
+test_regex.py:95	asks for an error of the function or for its text
+test_regex.py:97	about the class for a set of characters
+test_regex.py:99	asks for an error of the function or for its text
+test_regex.py:101	about the class for a set of characters
+test_regex.py:102	about the class for a set of characters
+test_regex.py:104	about the class for a set of characters
+test_regex.py:106	asks for an error of the function or for its text
+test_regex.py:108	about the class for a set of characters
+test_regex.py:110	asks for an error of the function or for its text
+test_regex.py:113	about the class for a set of characters
+test_regex.py:115	about the class for a set of characters
+test_regex.py:119	about the class for a set of characters
+test_regex.py:121	asks for an error of the function or for its text
+test_regex.py:123	about the class for a set of characters
+test_regex.py:125	asks for an error of the function or for its text
+test_regex.py:128	about the class for a set of characters
+test_regex.py:139	about the class for a set of characters
+test_regex.py:140	about the class for a set of characters
+test_regex.py:141	about the class for a set of characters
+test_regex.py:144	about the class for a set of characters
+test_regex.py:147	about the class for a set of characters
+test_regex.py:150	asks how Python shows, hashes or stores an object
+test_regex.py:151	about the class for a set of characters
+test_regex.py:155	asks how Python shows, hashes or stores an object
+test_regex.py:161	about the class for a set of characters
+test_regex.py:162	about the class for a set of characters
+test_regex.py:163	about the class for a set of characters
+test_regex.py:166	about the class for a set of characters
+test_regex.py:169	about the class for a set of characters
+test_regex.py:171	about the class for a set of characters
+test_regex.py:173	about the class for a set of characters
+test_regex.py:180	about the class for a set of characters
+test_regex.py:184	about the class for a set of characters
+test_regex.py:186	about the class for a set of characters
+test_regex.py:189	about the class for a set of characters
+test_regex.py:191	about the class for a set of characters
+test_regex.py:193	asks for an error of the function or for its text
+test_regex.py:195	about the class for a set of characters
+test_regex.py:201	about the class for a set of characters
+test_regex.py:203	about the class for a set of characters
+test_regex.py:207	about the class for a set of characters
+test_regex.py:211	about the class for a set of characters
+test_regex.py:215	about the class for a set of characters
+test_regex.py:217	about the class for a set of characters
+test_regex.py:223	about the class for a set of characters
+test_regex.py:227	about the class for a set of characters
+test_regex.py:231	about the class for a set of characters
+test_regex.py:232	about the class for a set of characters
+test_regex.py:236	about the class for a set of characters
+test_regex.py:242	about the class for a set of characters
+test_regex.py:243	about the class for a set of characters
+test_regex.py:244	about the class for a set of characters
+test_regex.py:246	about the class for a set of characters
+test_regex.py:247	about the class for a set of characters
+test_regex.py:248	about the class for a set of characters
+test_regex.py:249	about the class for a set of characters
+test_regex.py:250	about the class for a set of characters
+test_regex.py:252	about the class for a set of characters
+test_regex.py:254	about the class for a set of characters
+test_regex.py:255	about the class for a set of characters
+test_regex.py:256	about the class for a set of characters
+test_regex.py:260	about the class for a set of characters
+test_regex.py:263	about the class for a set of characters
+test_regex.py:266	about the class for a set of characters
+test_regex.py:279	about the class for a set of characters
+test_regex.py:283	about the class for a set of characters
+test_regex.py:285	asks for an error of the function or for its text
+test_regex.py:289	about the class for a set of characters
+test_regex.py:292	about the class for a set of characters
+test_regex.py:293	about the class for a set of characters
+test_regex.py:298	about the class for a set of characters
+test_regex.py:299	about the class for a set of characters
+test_regex.py:303	about the class for a set of characters
+test_regex.py:305	about the class for a set of characters
+test_regex.py:307	about the class for a set of characters
+test_regex.py:311	about the class for a set of characters
+test_regex.py:313	about the class for a set of characters
+test_regex.py:315	asks for an error of the function or for its text
+test_regex.py:318	asks for an error of the function or for its text
+test_regex.py:320	asks for an error of the function or for its text
+test_regex.py:323	asks for an error of the function or for its text
+test_regex.py:329	about the class for a set of characters
+test_regex.py:330	about the class for a set of characters
+test_regex.py:331	about the class for a set of characters
+test_regex.py:335	about the class for a set of characters
+test_regex.py:339	about the class for a set of characters
+test_regex.py:343	about the class for a set of characters
+test_regex.py:345	asks for an error of the function or for its text
+test_regex.py:348	asks for an error of the function or for its text
+test_regex.py:353	about the class for a set of characters
+test_regex.py:357	about the class for a set of characters
+test_regex.py:361	about the class for a set of characters
+test_regex.py:363	asks for an error of the function or for its text
+test_regex.py:366	asks for an error of the function or for its text
+test_regex.py:370	about the class for a set of characters
+test_regex.py:377	about the class for a character class
+test_regex.py:378	about the class for a character class
+test_regex.py:381	about the class for a character class
+test_regex.py:382	about the class for a character class
+test_regex.py:386	asks how Python shows, hashes or stores an object
+test_regex.py:388	asks how Python shows, hashes or stores an object
+test_regex.py:393	about the class for a character class
+test_regex.py:394	about the class for a character class
+test_regex.py:395	about the class for a character class
+test_regex.py:396	about the class for a character class
+test_regex.py:400	about the class for a character class
+test_regex.py:401	about the class for a character class
+test_regex.py:402	about the class for a character class
+test_regex.py:405	about the class for a character class
+test_regex.py:409	about the class for a character class
+test_regex.py:410	about the class for a character class
+test_regex.py:413	about the class for a character class
+test_regex.py:414	about the class for a character class
+test_regex.py:415	about the class for a character class
+test_regex.py:419	about the class for a character class
+test_regex.py:424	about the class for a character class
+test_regex.py:430	about the class for a character class
+test_regex.py:437	about the class for a character class
+test_regex.py:444	about the class for a character class
+test_regex.py:447	asks for an error of the function or for its text
+test_regex.py:452	about the class for a character class
+test_regex.py:453	about the class for a character class
+test_regex.py:454	about the class for a character class
+test_regex.py:455	about the class for a character class
+test_regex.py:458	about the class for a character class
+test_regex.py:459	about the class for a character class
+test_regex.py:460	about the class for a character class
+test_regex.py:461	about the class for a character class
+test_regex.py:465	about the class for a character class
+test_regex.py:469	about the class for a character class
+test_regex.py:474	about the class for a character class
+test_regex.py:475	about the class for a character class
+test_regex.py:476	about the class for a character class
+test_regex.py:479	about the class for a character class
+test_regex.py:480	about the class for a character class
+test_regex.py:481	about the class for a character class
+test_regex.py:484	about the class for a character class
+test_regex.py:485	about the class for a character class
+test_regex.py:486	about the class for a character class
+test_regex.py:487	about the class for a character class
+test_regex.py:490	about the class for a character class
+test_regex.py:491	about the class for a character class
+test_regex.py:492	about the class for a character class
+test_regex.py:493	about the class for a character class
+test_regex.py:496	about the class for a character class
+test_regex.py:497	about the class for a character class
+test_regex.py:498	about the class for a character class
+test_regex.py:502	about the class for a character class
+test_regex.py:503	about the class for a character class
+test_regex.py:504	about the class for a character class
+test_regex.py:507	about the class for a character class
+test_regex.py:508	about the class for a character class
+test_regex.py:509	about the class for a character class
+test_regex.py:513	about the class for a character class
+test_regex.py:517	about the class for a character class
+test_regex.py:519	about the class for a character class
+test_regex.py:521	about the class for a character class
+test_regex.py:524	about the class for a character class
+test_regex.py:528	about the class for a character class
+test_regex.py:536	about the class for a character class
+test_regex.py:537	about the class for a character class
+test_regex.py:538	about the class for a character class
+test_regex.py:542	about the class for a character class
+test_regex.py:546	about the class for a character class
+test_regex.py:548	about the class for a character class
+test_regex.py:551	about the class for a character class
+test_regex.py:553	about the class for a character class
+test_regex.py:556	about the class for a character class
+test_regex.py:561	about the class for a character class
+test_regex.py:563	about the class for a character class
+test_regex.py:566	about the class for a character class
+test_regex.py:570	about the class for a character class
+test_regex.py:575	about the class for a character class
+test_regex.py:576	about the class for a character class
+test_regex.py:577	about the class for a character class
+test_regex.py:579	about the class for a character class
+test_regex.py:581	about the class for a character class
+test_regex.py:583	about the class for a character class
+test_regex.py:588	about the class for a character class
+test_regex.py:589	about the class for a character class
+test_regex.py:593	about the class for a character class
+test_regex.py:595	about the class for a character class
+test_regex.py:596	about the class for a character class
+test_regex.py:597	about the class for a character class
+test_regex.py:609	about the tables of Unicode characters
+test_regex.py:611	about the tables of Unicode characters
+test_regex.py:613	about the tables of Unicode characters
+test_regex.py:615	about the tables of Unicode characters
+test_regex.py:616	about the tables of Unicode characters
+test_regex.py:621	about the tables of Unicode characters
+test_regex.py:629	about the tables of Unicode characters
+test_regex.py:634	about the tables of Unicode characters
+test_regex.py:636	about the tables of Unicode characters
+test_regex.py:641	about the tables of Unicode characters
+test_regex.py:646	about the class for a set of characters
+test_regex.py:648	about the class for a set of characters
+test_regex.py:650	about the class for a set of characters
+test_regex.py:651	about the class for a set of characters
+test_regex.py:652	about the class for a set of characters
+test_regex.py:655	about the tables of Unicode characters
+test_regex.py:660	about the class for a set of characters
+test_regex.py:662	about the class for a set of characters
+test_regex.py:664	about the class for a set of characters
+test_regex.py:665	about the class for a set of characters
+test_regex.py:666	about the class for a set of characters
+test_regex.py:669	about the tables of Unicode characters
+test_regex.py:674	about the class for a set of characters
+test_regex.py:676	about the class for a set of characters
+test_regex.py:678	about the class for a set of characters
+test_regex.py:679	about the class for a set of characters
+test_regex.py:680	about the class for a set of characters
+test_regex.py:683	about the tables of Unicode characters
+test_regex.py:688	about the class for a set of characters
+test_regex.py:690	about the class for a set of characters
+test_regex.py:692	about the class for a set of characters
+test_regex.py:693	about the class for a set of characters
+test_regex.py:694	about the class for a set of characters
+test_regex.py:697	about the tables of Unicode characters
+test_regex.py:698	about the tables of Unicode characters
+test_regex.py:699	about the tables of Unicode characters
+test_regex.py:700	about the tables of Unicode characters
+test_regex.py:701	about the tables of Unicode characters
+test_regex.py:705	about the tables of Unicode characters
+test_regex.py:709	about the tables of Unicode characters
+test_regex.py:710	about the tables of Unicode characters
+test_regex.py:713	about the tables of Unicode characters
+test_regex.py:714	about the tables of Unicode characters
+test_regex.py:717	about the tables of Unicode characters
+test_regex.py:718	about the tables of Unicode characters
+test_regex.py:721	about the tables of Unicode characters
+test_regex.py:722	about the tables of Unicode characters
+test_regex.py:725	about the tables of Unicode characters
+test_regex.py:726	about the tables of Unicode characters
+test_regex.py:728	about the tables of Unicode characters
+test_regex.py:730	asks for an error of the function or for its text
+test_regex.py:732	asks for an error of the function or for its text
+test_regex.py:734	asks for an error of the function or for its text
+test_regex.py:736	about the tables of Unicode characters
+test_regex.py:740	about the tables of Unicode characters
+test_regex.py:741	about the tables of Unicode characters
+test_regex.py:744	about the tables of Unicode characters
+test_regex.py:745	about the tables of Unicode characters
+test_regex.py:748	about the tables of Unicode characters
+test_regex.py:749	about the tables of Unicode characters
+test_regex.py:752	about the tables of Unicode characters
+test_regex.py:753	about the tables of Unicode characters
+test_regex.py:756	about the tables of Unicode characters
+test_regex.py:757	about the tables of Unicode characters
+test_regex.py:759	about the tables of Unicode characters
+test_regex.py:761	asks for an error of the function or for its text
+test_regex.py:763	asks for an error of the function or for its text
+test_regex.py:765	asks for an error of the function or for its text
+test_regex.py:767	about the tables of Unicode characters
+test_regex.py:772	about the tables of Unicode characters
+test_regex.py:773	about the tables of Unicode characters
+test_regex.py:778	about the tables of Unicode characters
+test_regex.py:782	about the tables of Unicode characters
+test_regex.py:783	about the tables of Unicode characters
+test_regex.py:786	about the tables of Unicode characters
+test_regex.py:787	about the tables of Unicode characters
+test_regex.py:797	about the text that a pattern is translated to
+test_regex.py:808	about the text that a pattern is translated to
+test_regex.py:817	about the text that a pattern is translated to
+test_regex.py:826	about the text that a pattern is translated to
+test_regex.py:842	about the text that a pattern is translated to
+test_regex.py:849	about the text that a pattern is translated to
+test_regex.py:857	about the text that a pattern is translated to
+test_regex.py:868	about the text that a pattern is translated to
+test_regex.py:875	about the text that a pattern is translated to
+test_regex.py:885	about the text that a pattern is translated to
+test_regex.py:893	about the text that a pattern is translated to
+test_regex.py:900	about the text that a pattern is translated to
+test_regex.py:909	about the text that a pattern is translated to
+test_regex.py:921	about the text that a pattern is translated to
+test_regex.py:928	about the text that a pattern is translated to
+test_regex.py:940	about the text that a pattern is translated to
+test_regex.py:951	about the text that a pattern is translated to
+test_regex.py:960	about the text that a pattern is translated to
+test_regex.py:1010	about the text that a pattern is translated to
+test_regex.py:1014	about the text that a pattern is translated to
+test_regex.py:1018	about the text that a pattern is translated to
+test_regex.py:1028	asks for an error of the function or for its text
+test_regex.py:1032	asks for an error of the function or for its text
+test_regex.py:1036	asks for an error of the function or for its text
+test_regex.py:1040	asks for an error of the function or for its text
+test_regex.py:1044	asks for an error of the function or for its text
+test_regex.py:1048	about the text that a pattern is translated to
+test_regex.py:1063	about the text that a pattern is translated to
+test_regex.py:1067	asks for an error of the function or for its text
+test_regex.py:1071	about the text that a pattern is translated to
+test_regex.py:1074	about the text that a pattern is translated to
+test_regex.py:1077	about the text that a pattern is translated to
+test_regex.py:1080	about the text that a pattern is translated to
+test_regex.py:1084	about the text that a pattern is translated to
+test_regex.py:1086	about the text that a pattern is translated to
+test_regex.py:1088	about the text that a pattern is translated to
+test_regex.py:1091	about the text that a pattern is translated to
+test_regex.py:1095	asks for an error of the function or for its text
+test_regex.py:1109	asks for an error of the function or for its text
+test_regex.py:1113	asks for an error of the function or for its text
+test_regex.py:1117	asks for an error of the function or for its text
+test_regex.py:1122	asks for an error of the function or for its text
+test_regex.py:1125	about the text that a pattern is translated to
+test_regex.py:1132	asks for an error of the function or for its text
+test_regex.py:1136	asks for an error of the function or for its text
+test_regex.py:1140	asks for an error of the function or for its text
+test_regex.py:1148	about the text that a pattern is translated to
+test_regex.py:1150	about the text that a pattern is translated to
+test_regex.py:1154	about the text that a pattern is translated to
+test_regex.py:1156	about the text that a pattern is translated to
+test_regex.py:1158	about the text that a pattern is translated to
+test_regex.py:1160	about the text that a pattern is translated to
+test_regex.py:1162	about the text that a pattern is translated to
+test_regex.py:1166	about the text that a pattern is translated to
+test_regex.py:1168	about the text that a pattern is translated to
+test_regex.py:1170	about the text that a pattern is translated to
+test_regex.py:1172	about the text that a pattern is translated to
+test_regex.py:1176	asks for an error of the function or for its text
+test_regex.py:1180	asks for an error of the function or for its text
+test_regex.py:1184	asks for an error of the function or for its text
+test_regex.py:1187	about the text that a pattern is translated to
+test_regex.py:1191	asks for an error of the function or for its text
+test_regex.py:1210	asks for an error of the function or for its text
+test_regex.py:1214	asks for an error of the function or for its text

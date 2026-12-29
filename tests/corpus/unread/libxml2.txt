@@ -1,0 +1,240 @@
+issue1103:7	a pattern with a backslash that starts no escape of XSD
+issue1103:8	a pattern with a backslash that starts no escape of XSD
+issue1103:9	a pattern with a backslash that starts no escape of XSD
+issue1103:10	a pattern with a backslash that starts no escape of XSD
+issue1103:11	a pattern with a backslash that starts no escape of XSD
+issue1103:13	a pattern with a backslash that starts no escape of XSD
+issue1103:14	a pattern with a backslash that starts no escape of XSD
+issue1103:15	a pattern with a backslash that starts no escape of XSD
+issue1103:16	a pattern with a backslash that starts no escape of XSD
+issue1103:18	a pattern with a backslash that starts no escape of XSD
+issue1103:19	a pattern with a backslash that starts no escape of XSD
+issue1103:20	a pattern with a backslash that starts no escape of XSD
+issue1103:21	a pattern with a backslash that starts no escape of XSD
+issue1230:2	a pattern with a backslash that starts no escape of XSD
+issue1230:4	a pattern with a backslash that starts no escape of XSD
+issue1230:6	a pattern with a backslash that starts no escape of XSD
+issue1230:7	a pattern with a backslash that starts no escape of XSD
+issue1230:8	a pattern with a backslash that starts no escape of XSD
+570702_0_0.err	the root element has no simple type
+579746_0_0.err	the root element has no simple type of its own
+579746_0_1.err	the root element has no simple type
+579746_0_2.err	the root element has no simple type
+579746_0_3.err	the root element has no simple type
+579746_0_4.err	the root element has no simple type
+579746_0_5.err	the root element has no simple type
+579746_1_0.err	the root element has no simple type of its own
+579746_1_1.err	the root element has no simple type
+579746_1_2.err	the root element has no simple type
+579746_1_3.err	the root element has no simple type
+579746_1_4.err	the root element has no simple type
+579746_1_5.err	the root element has no simple type
+582887_0_0.err	the root element has no simple type
+582906-1_0_0.err	the root element has no simple type of its own
+582906-2_0_0.err	the root element has no simple type of its own
+all1_0_0.err	the root element has no simple type
+all_0_0.err	the root element has no simple type
+all_0_1.err	the root element has no simple type
+all_0_2.err	the root element has no simple type
+all_0_3.err	the root element has no simple type
+all_0_4.err	the root element has no simple type of its own
+all_0_5.err	the root element has no simple type
+all_0_6.err	the root element has no simple type
+all_0_7.err	the root element has no simple type
+all_1_0.err	the root element has no simple type
+all_1_1.err	the root element has no simple type
+all_1_2.err	the root element has no simple type
+all_1_3.err	the root element has no simple type
+all_1_4.err	the root element has no simple type of its own
+all_1_5.err	the root element has no simple type
+all_1_6.err	the root element has no simple type
+all_1_7.err	the root element has no simple type
+all_2_0.err	the root element has no simple type
+all_2_1.err	the root element has no simple type
+all_2_2.err	the root element has no simple type
+all_2_3.err	the root element has no simple type
+all_2_4.err	the root element has no simple type of its own
+all_2_5.err	the root element has no simple type
+all_2_6.err	the root element has no simple type
+all_2_7.err	the root element has no simple type
+allsg_0_0.err	the root element has no simple type
+allsg_0_1.err	the root element has no simple type
+allsg_0_2.err	the root element has no simple type
+allsg_0_3.err	the root element has no simple type
+allsg_0_4.err	the root element has no simple type
+allsg_0_5.err	the root element has no simple type
+annot-err_0_0.err	the root element has no simple type of its own
+any1_0_0.err	the root element has no simple type
+any2_0_0.err	the root element has no simple type
+any3_0_0.err	the root element has no simple type
+any4_0_0.err	the root element has no simple type
+any5_0_0.err	the root element has no simple type
+any5_0_1.err	the root element has no simple type
+any5_0_2.err	the root element has no simple type
+any5_0_3.err	the root element has no simple type
+any5_0_4.err	the root element has no simple type
+any5_0_5.err	the root element has no simple type
+any5_0_6.err	the root element has no simple type
+any5_1_0.err	the root element has no simple type
+any5_1_1.err	the root element has no simple type
+any5_1_2.err	the root element has no simple type
+any5_1_3.err	the root element has no simple type
+any5_1_4.err	the root element has no simple type
+any5_1_5.err	the root element has no simple type
+any5_1_6.err	the root element has no simple type
+any6_1_0.err	the root element has no simple type
+any6_2_0.err	the root element has no simple type
+any7_1_0.err	the root element has no simple type
+any7_1_1.err	the root element has no simple type
+any7_1_2.err	the root element has no simple type
+any7_2_0.err	the root element has no simple type
+any7_2_1.err	the root element has no simple type
+any7_2_2.err	the root element has no simple type
+any8_1_0.err	the root element has no simple type
+anyAttr-derive-errors1_0_0.err	the root element has no simple type
+anyAttr-derive1_0_0.err	the root element has no simple type
+anyAttr-derive2_0_0.err	the root element has no simple type of its own
+anyAttr-processContents-err1_0_0.err	the root element has no simple type
+anyAttr-processContents1_0_0.err	the root element has no simple type
+anyAttr1_0_0.err	the root element has no simple type
+attr0_0_0.err	the root element has no simple type of its own
+attruse_0_0.err	the schema or the instance has another name
+attruse_0_1.err	the schema or the instance has another name
+attruse_0_2.err	the schema or the instance has another name
+bug141312_0_0.err	the root element has no simple type of its own
+bug141333_0_0.err	the root element has no simple type
+bug143951_0_0.err	the root element has no simple type
+bug145246_0_0.err	the root element has no simple type
+bug152470_1_1.err	the root element has no simple type
+bug167754_0_0.err	the root element has no simple type
+bug303566_1_1.err	the root element has no simple type
+bug306806_1_0.err	the root element has no simple type
+bug310264_0_0.err	the root element has no simple type
+bug312957_1_0.err	the root element has no simple type
+bug321475_1_0.err	the root element has no simple type
+bug322411_1_0.err	the root element has no simple type
+bug322411_1_1.err	the root element has no simple type
+bug323510_1_0.err	the root element has no simple type of its own
+bug455953_0_0.err	the root element has no simple type
+changelog093_1_0.err	the root element has no simple type
+choice_0_0.err	the root element has no simple type
+choice_0_1.err	the root element has no simple type
+choice_0_2.err	the root element has no simple type
+choice_0_3.err	the root element has no simple type
+choice_0_4.err	the root element has no simple type of its own
+choice_0_5.err	the root element has no simple type
+choice_0_6.err	the root element has no simple type
+choice_1_0.err	the root element has no simple type
+choice_1_1.err	the root element has no simple type
+choice_1_2.err	the root element has no simple type
+choice_1_3.err	the root element has no simple type
+choice_1_4.err	the root element has no simple type of its own
+choice_1_5.err	the root element has no simple type
+choice_1_6.err	the root element has no simple type
+choice_2_0.err	the root element has no simple type
+choice_2_1.err	the root element has no simple type
+choice_2_2.err	the root element has no simple type
+choice_2_3.err	the root element has no simple type
+choice_2_4.err	the root element has no simple type of its own
+choice_2_5.err	the root element has no simple type
+choice_2_6.err	the root element has no simple type
+complex-type-extension_0_0.err	the root element has no simple type
+cos-ct-extends-1-3_0_0.err	the root element has no simple type
+ct-sc-nobase_0_0.err	the root element has no simple type of its own
+date-whitespace_0_0.err	the root element has no simple type
+date-whitespace_0_1.err	the root element has no simple type
+date_0_0.err	the root element has no simple type
+decimal-1_1_0.err	the root element has no simple type
+decimal-2_1_0.err	the root element has no simple type
+decimal-3_1_0.err	the root element has no simple type
+derivation-ok-extension-err_0_0.err	the root element has no simple type of its own
+derivation-ok-extension_0_0.err	the root element has no simple type of its own
+derivation-ok-restriction-2-1-1_0_0.err	the root element has no simple type of its own
+derivation-ok-restriction-4-1-err_0_0.err	the root element has no simple type
+derivation-restriction-anyAttr_0_0.err	the root element has no simple type
+deter0_0_0.err	the root element has no simple type
+dur_0_0.err	the root element has no simple type
+elem0_0_0.err	the root element has no simple type of its own
+element-err_0_0.err	the root element has no simple type of its own
+element-minmax-err_0_0.err	the root element has no simple type
+empty-value_1_1.err	the root element has no simple type of its own
+empty_0_0.err	the root element has no simple type of its own
+empty_1_0.err	the root element has no simple type of its own
+extension0_0_0.err	the root element has no simple type
+extension1_0_0.err	the root element has no simple type of its own
+extension1_0_1.err	the root element has no simple type of its own
+extension1_0_2.err	the root element has no simple type
+extension2_1_0.err	the root element has no simple type of its own
+group0_0_0.err	the root element has no simple type
+hexbinary_0_0.err	the root element has no simple type
+hexbinary_0_1.err	the root element has no simple type
+idc-keyref-err1_1_0.err	the root element has no simple type
+import0_0_0.err	the root element has no simple type
+import1_0_0.err	the root element has no simple type
+import2_0_0.err	the root element has no simple type
+include1_0_0.err	the root element has no simple type
+include2_0_0.err	the root element has no simple type
+include3_0_0.err	the root element has no simple type
+issue303_0_0.err	the root element has no simple type
+issue40_0_0.err	the root element has no simple type
+issue491_0_0.err	the root element has no simple type of its own
+item_0_0.err	the root element has no simple type
+item_1_0.err	the root element has no simple type
+length1_0_0.err	the root element has no simple type of its own
+length2_0_0.err	the root element has no simple type
+length3_0_0.err	the root element has no simple type
+list0_0_0.err	the root element has no simple type
+list0_0_1.err	the root element has no simple type
+list0_0_2.err	the root element has no simple type
+list0_1_0.err	the root element has no simple type
+list0_1_1.err	the root element has no simple type
+list0_1_2.err	the root element has no simple type
+mixed0_0_0.err	the root element has no simple type of its own
+mixed1_0_0.err	the root element has no simple type of its own
+ns0_0_0.err	the root element has no simple type of its own
+ns0_0_1.err	the root element has no simple type of its own
+ns0_0_2.err	the root element has no simple type of its own
+ns0_0_3.err	the root element has no simple type of its own
+ns0_0_4.err	the root element has no simple type of its own
+ns0_1_0.err	the root element has no simple type of its own
+ns0_1_1.err	the root element has no simple type of its own
+ns0_1_2.err	the root element has no simple type of its own
+ns0_1_3.err	the root element has no simple type of its own
+ns0_1_4.err	the root element has no simple type of its own
+ns1_0_0.err	the root element has no simple type of its own
+ns2_0_0.err	the root element has no simple type of its own
+nvdcve_0_0.err	the root element has no simple type
+oss-fuzz-51295_0_0.err	the root element has no simple type of its own
+po0_0_0.err	the root element has no simple type
+po1_0_0.err	the root element has no simple type
+regexp-char-ref_0_0.err	the root element has no simple type of its own
+regexp-char-ref_1_0.err	the root element has no simple type of its own
+restrict-CT-attr-ref_0_0.err	the root element has no simple type of its own
+restriction-attr1_0_0.err	the root element has no simple type of its own
+restriction0_0_0.err	the root element has no simple type
+scc-no-xmlns_0_0.err	the root element has no simple type of its own
+scc-no-xsi_0_0.err	the root element has no simple type of its own
+seq-dubl-elem1_0_0.err	the root element has no simple type
+seq0_0_0.err	the root element has no simple type
+src-attribute1_0_0.err	the root element has no simple type of its own
+src-attribute2_0_0.err	the root element has no simple type of its own
+src-attribute3-1_0_0.err	the root element has no simple type of its own
+src-attribute3-2-form_0_0.err	the root element has no simple type of its own
+src-attribute3-2-st_0_0.err	the root element has no simple type of its own
+src-attribute3-2-type_0_0.err	the root element has no simple type of its own
+src-attribute4_0_0.err	the root element has no simple type of its own
+src-element1_0_0.err	the root element has no simple type of its own
+src-element2-1_0_0.err	the root element has no simple type of its own
+src-element2-2_0_0.err	the root element has no simple type of its own
+src-element3_0_0.err	the root element has no simple type of its own
+subst-group-1_0_1.err	the root element has no simple type
+union_0_0.err	the schema or the instance has another name
+vdv-first0_0_0.err	the root element has no simple type
+vdv-first1_0_0.err	the root element has no simple type
+vdv-first2_0_0.err	the root element has no simple type
+vdv-first3_0_0.err	the root element has no simple type
+vdv-first4_0_0.err	the root element has no simple type
+vdv-first4_0_1.err	the root element has no simple type
+vdv-first4_0_2.err	the root element has no simple type
+vdv-first5_0_0.err	the root element has no simple type
+xsd-simpleType-varieties_0_0.err	the root element has no simple type

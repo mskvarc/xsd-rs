@@ -1,0 +1,132 @@
+test_datatype.py:41	the argument is not a fixed text
+test_datatype.py:174	the argument is not a fixed text
+test_datatype.py:311	the argument is not a fixed text
+test_datatype.py:376	the argument is not a fixed text
+test_datatype.py:556	the argument is not a fixed text
+test_datatype.py:24	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:55	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:69	asks how Python shows, hashes or stores an object
+test_datatype.py:76	about the conversion from a class of Python and to one
+test_datatype.py:77	about the conversion from a class of Python and to one
+test_datatype.py:78	about the conversion from a class of Python and to one
+test_datatype.py:81	about the conversion from a class of Python and to one
+test_datatype.py:82	about the conversion from a class of Python and to one
+test_datatype.py:86	about the conversion from a class of Python and to one
+test_datatype.py:89	about the conversion from a class of Python and to one
+test_datatype.py:93	about the conversion from a class of Python and to one
+test_datatype.py:94	about the conversion from a class of Python and to one
+test_datatype.py:96	about the conversion from a class of Python and to one
+test_datatype.py:99	about the conversion from a class of Python and to one
+test_datatype.py:103	about a changed copy of a value
+test_datatype.py:104	about a changed copy of a value
+test_datatype.py:105	about a changed copy of a value
+test_datatype.py:106	about a changed copy of a value
+test_datatype.py:107	about a changed copy of a value
+test_datatype.py:108	about a changed copy of a value
+test_datatype.py:114	about a value that is made from numbers, or about one of Python
+test_datatype.py:115	says that one value is not greater than another one, which leaves two relations
+test_datatype.py:116	about a changed copy of a value
+test_datatype.py:117	about a value that is made from numbers, or about one of Python
+test_datatype.py:118	says that one value is not greater than another one, which leaves two relations
+test_datatype.py:119	about a changed copy of a value
+test_datatype.py:120	about a changed copy of a value
+test_datatype.py:121	about a value that is made from numbers, or about one of Python
+test_datatype.py:123	about a changed copy of a value
+test_datatype.py:124	about a changed copy of a value
+test_datatype.py:125	about a changed copy of a value
+test_datatype.py:132	asks how Python shows, hashes or stores an object
+test_datatype.py:158	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:194	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:212	asks how Python shows, hashes or stores an object
+test_datatype.py:219	about the conversion from a class of Python and to one
+test_datatype.py:220	about the conversion from a class of Python and to one
+test_datatype.py:224	about the conversion from a class of Python and to one
+test_datatype.py:225	about the conversion from a class of Python and to one
+test_datatype.py:229	about the conversion from a class of Python and to one
+test_datatype.py:230	about the conversion from a class of Python and to one
+test_datatype.py:233	about the conversion from a class of Python and to one
+test_datatype.py:243	about a changed copy of a value
+test_datatype.py:249	about a changed copy of a value
+test_datatype.py:255	about a changed copy of a value
+test_datatype.py:265	about a value that is made from numbers, or about one of Python
+test_datatype.py:266	says that one value is not greater than another one, which leaves two relations
+test_datatype.py:267	about a changed copy of a value
+test_datatype.py:268	about a value that is made from numbers, or about one of Python
+test_datatype.py:269	says that one value is not greater than another one, which leaves two relations
+test_datatype.py:270	about a changed copy of a value
+test_datatype.py:271	about a changed copy of a value
+test_datatype.py:272	about a value that is made from numbers, or about one of Python
+test_datatype.py:275	about a changed copy of a value
+test_datatype.py:276	about a changed copy of a value
+test_datatype.py:277	about a changed copy of a value
+test_datatype.py:280	about the conversion from a class of Python and to one
+test_datatype.py:281	asks for a part of a value
+test_datatype.py:299	asks how Python shows, hashes or stores an object
+test_datatype.py:318	about a changed copy of a value
+test_datatype.py:319	about a changed copy of a value
+test_datatype.py:320	about a changed copy of a value
+test_datatype.py:321	about a changed copy of a value
+test_datatype.py:322	about a changed copy of a value
+test_datatype.py:325	about a changed copy of a value
+test_datatype.py:328	about a changed copy of a value
+test_datatype.py:331	about a changed copy of a value
+test_datatype.py:335	about a changed copy of a value
+test_datatype.py:339	about a changed copy of a value
+test_datatype.py:343	about a changed copy of a value
+test_datatype.py:363	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:391	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:406	asks how Python shows, hashes or stores an object
+test_datatype.py:413	about the conversion from a class of Python and to one
+test_datatype.py:414	about the conversion from a class of Python and to one
+test_datatype.py:418	about the conversion from a class of Python and to one
+test_datatype.py:419	about the conversion from a class of Python and to one
+test_datatype.py:423	about the conversion from a class of Python and to one
+test_datatype.py:424	about the conversion from a class of Python and to one
+test_datatype.py:427	about the conversion from a class of Python and to one
+test_datatype.py:430	about a changed copy of a value
+test_datatype.py:436	about a changed copy of a value
+test_datatype.py:442	about a changed copy of a value
+test_datatype.py:453	says that one value is not greater than another one, which leaves two relations
+test_datatype.py:454	about a changed copy of a value
+test_datatype.py:456	says that one value is not greater than another one, which leaves two relations
+test_datatype.py:457	about a changed copy of a value
+test_datatype.py:458	about a changed copy of a value
+test_datatype.py:461	asks how Python shows, hashes or stores an object
+test_datatype.py:462	about a value that is made from numbers, or about one of Python
+test_datatype.py:463	about a changed copy of a value
+test_datatype.py:464	about a changed copy of a value
+test_datatype.py:469	asks for a part of a value
+test_datatype.py:477	asks how Python shows, hashes or stores an object
+test_datatype.py:478	asks for a part of a value
+test_datatype.py:484	about a changed copy of a value
+test_datatype.py:485	about a changed copy of a value
+test_datatype.py:486	about a changed copy of a value
+test_datatype.py:487	about a changed copy of a value
+test_datatype.py:488	about a changed copy of a value
+test_datatype.py:489	about a changed copy of a value
+test_datatype.py:490	about a changed copy of a value
+test_datatype.py:496	asks for a part of a value
+test_datatype.py:497	asks for a part of a value
+test_datatype.py:498	asks for a part of a value
+test_datatype.py:499	asks for a part of a value
+test_datatype.py:500	asks for a part of a value
+test_datatype.py:501	asks for a part of a value
+test_datatype.py:502	asks for a part of a value
+test_datatype.py:527	about the conversion from a class of Python and to one
+test_datatype.py:528	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:560	asks for the parts of a value, or for a text that is no canonical representation
+test_datatype.py:561	asks for a part of a value
+test_datatype.py:565	asks how Python shows, hashes or stores an object
+test_datatype.py:580	about the conversion from a class of Python and to one
+test_datatype.py:581	about the conversion from a class of Python and to one
+test_datatype.py:587	asks for a part of a value
+test_datatype.py:588	asks for a part of a value
+test_datatype.py:589	asks for a part of a value
+test_datatype.py:590	asks for a part of a value
+test_datatype.py:593	asks for a part of a value
+test_datatype.py:594	asks for a part of a value
+test_datatype.py:595	asks for a part of a value
+test_datatype.py:596	asks for a part of a value
+test_datatype.py:677	asks how Python shows, hashes or stores an object
+test_datatype.py:687	asks how Python shows, hashes or stores an object
+test_datatype.py:696	about a value that is made from numbers, or about one of Python

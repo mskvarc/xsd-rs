@@ -1,0 +1,107 @@
+test_literal.py:190	None is no datatype of XSD
+test_literal.py:195	RDF.langString is no datatype of XSD
+test_literal.py:197	EGDC.unrecognized is no datatype of XSD
+test_literal.py:940	without a value, which a valid literal can be here too
+test_literal.py:941	without a value, which a valid literal can be here too
+test_literal.py:942	without a value, which a valid literal can be here too
+test_literal.py:943	without a value, which a valid literal can be here too
+test_literal.py:944	without a value, which a valid literal can be here too
+test_literal.py:945	without a value, which a valid literal can be here too
+test_literal.py:946	without a value, which a valid literal can be here too
+test_literal.py:947	without a value, which a valid literal can be here too
+test_literal.py:948	without a value, which a valid literal can be here too
+test_literal.py:949	without a value, which a valid literal can be here too
+test_literal.py:950	without a value, which a valid literal can be here too
+test_literal.py:951	without a value, which a valid literal can be here too
+test_literal.py:952	without a value, which a valid literal can be here too
+test_literal.py:954	without a value, which a valid literal can be here too
+test_literal.py:955	without a value, which a valid literal can be here too
+test_literal.py:956	without a value, which a valid literal can be here too
+test_literal.py:957	without a value, which a valid literal can be here too
+test_literal.py:958	without a value, which a valid literal can be here too
+test_literal.py:959	without a value, which a valid literal can be here too
+test_literal.py:960	without a value, which a valid literal can be here too
+test_literal.py:961	without a value, which a valid literal can be here too
+test_literal.py:962	without a value, which a valid literal can be here too
+test_literal.py:963	without a value, which a valid literal can be here too
+test_literal.py:964	without a value, which a valid literal can be here too
+test_literal.py:965	without a value, which a valid literal can be here too
+test_literal.py:978	without a value, which a valid literal can be here too
+test_literal.py:979	without a value, which a valid literal can be here too
+test_literal.py:980	without a value, which a valid literal can be here too
+test_literal.py:981	without a value, which a valid literal can be here too
+test_special_doubles.py:28	a value that is made from a number or changed by a method
+test_special_doubles.py:29	a value that is made from a number or changed by a method
+test_special_doubles.py:30	a value that is made from a number or changed by a method
+test_special_doubles.py:31	a value that is made from a number or changed by a method
+test_special_doubles.py:32	a value that is made from a number or changed by a method
+test_special_doubles.py:40	a value that is made from a number or changed by a method
+test_special_doubles.py:108	a value that is made from a number or changed by a method
+test_special_doubles.py:109	a value that is made from a number or changed by a method
+test_special_doubles.py:110	a value that is made from a number or changed by a method
+test_special_doubles.py:111	a value that is made from a number or changed by a method
+test_special_doubles.py:112	a value that is made from a number or changed by a method
+test_special_doubles.py:117	a value that is made from a number or changed by a method
+test_literal.py:69	about the class for literals and how it is written
+test_literal.py:75	about the class for literals and how it is written
+test_literal.py:92	about the class for literals and how it is written
+test_literal.py:113	asks for the result of an operation on values
+test_literal.py:118	about the class for literals and how it is written
+test_literal.py:139	about the class for literals and how it is written
+test_literal.py:209	asked of every row of a table
+test_literal.py:212	asked of every row of a table
+test_literal.py:722	asks how Python shows, hashes or stores an object
+test_literal.py:752	asks for the result of an operation on values
+test_literal.py:757	asks for the result of an operation on values
+test_literal.py:758	asks for the result of an operation on values
+test_literal.py:776	asks for the result of an operation on values
+test_literal.py:780	asks for an error of the function or for its text
+test_literal.py:785	asks for an error of the function or for its text
+test_literal.py:790	asks for the result of an operation on values
+test_literal.py:797	asks for a class of Python
+test_literal.py:798	asks for a class of Python
+test_literal.py:803	asks for a class of Python
+test_literal.py:810	asks for a class of Python
+test_literal.py:813	about the class for literals and how it is written
+test_literal.py:817	asks how Python shows, hashes or stores an object
+test_literal.py:821	asks how Python shows, hashes or stores an object
+test_literal.py:825	asks how Python shows, hashes or stores an object
+test_literal.py:836	asks how Python shows, hashes or stores an object
+test_literal.py:843	about the class for literals and how it is written
+test_literal.py:848	about the class for literals and how it is written
+test_literal.py:850	about the class for literals and how it is written
+test_literal.py:855	about the class for literals and how it is written
+test_literal.py:857	about the class for literals and how it is written
+test_literal.py:866	about the class for literals and how it is written
+test_literal.py:873	about the class for literals and how it is written
+test_literal.py:889	about the class for literals and how it is written
+test_literal.py:890	about the class for literals and how it is written
+test_literal.py:893	asks for a class of Python
+test_literal.py:894	about the class for literals and how it is written
+test_literal.py:908	about the class for literals and how it is written
+test_literal.py:909	about the class for literals and how it is written
+test_literal.py:926	about the class for literals and how it is written
+test_literal.py:927	about the class for literals and how it is written
+test_literal.py:928	about the class for literals and how it is written
+test_literal.py:931	about the class for literals and how it is written
+test_literal.py:932	about the class for literals and how it is written
+test_literal.py:933	about the class for literals and how it is written
+test_literal.py:1004	asks for a class of Python
+test_literal.py:1006	asked of every row of a table
+test_literal.py:1007	asked of every row of a table
+test_literal.py:1014	asked of every row of a table
+test_literal.py:1015	about the class for literals and how it is written
+test_literal.py:1016	about the class for literals and how it is written
+test_literal.py:1037	about the class for literals and how it is written
+test_special_doubles.py:50	asked of every row of a table
+test_special_doubles.py:51	asked of every row of a table
+test_special_doubles.py:65	about the class for literals and how it is written
+test_special_doubles.py:67	about the class for literals and how it is written
+test_special_doubles.py:79	about the class for literals and how it is written
+test_special_doubles.py:89	about the class for literals and how it is written
+test_special_doubles.py:99	about the class for literals and how it is written
+test_special_doubles.py:122	asked of every row of a table
+test_special_doubles.py:144	about the class for literals and how it is written
+test_special_doubles.py:152	about the class for literals and how it is written
+test_special_doubles.py:166	about the class for literals and how it is written
+test_special_doubles.py:168	about the class for literals and how it is written

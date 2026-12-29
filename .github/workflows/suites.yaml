@@ -1,0 +1,46 @@
+name: suites
+
+# Every test with every source, the exhaustive runs included, which take much more time than a change should wait for.
+# They run every week, on demand and before a release. tests.yaml runs the two W3C suites for every change.
+on:
+  schedule:
+    - cron: "23 3 * * 2"
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  suites:
+    name: cargo test with the test sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      XSD_CORPUS: /tmp/corpus
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: false
+      # The script checks every source against its SHA-256. No cache is used here, because this run also shows that
+      # every address still answers.
+      - run: tests/corpus/fetch.sh "${XSD_CORPUS}"
+      - run: cargo test --release --all-features --locked
+
+  x87:
+    name: cargo test (i586-unknown-linux-gnu)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      # This target has no SSE2. Its x87 rounds a result twice, so the floating-point numbers take another path there.
+      - uses: taiki-e/setup-cross-toolchain-action@be8cad6b026df20e8391bf21ae06f34a569cf34a # v1
+        with:
+          target: i586-unknown-linux-gnu
+      - run: cargo test --all-features --locked --test rules flt
+      - run: cargo test --all-features --locked --test exhaustive

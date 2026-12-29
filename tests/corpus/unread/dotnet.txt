@@ -1,0 +1,69 @@
+ToTypeTests.cs:491	guid is no single datatype of XSD
+ToTypeTests.cs:491	guid is no single datatype of XSD
+ToTypeTests.cs:619	char is no single datatype of XSD
+ToTypeTests.cs:619	char is no single datatype of XSD
+ToTypeTests.cs:619	char is no single datatype of XSD
+ToTypeTests.cs:619	char is no single datatype of XSD
+ToTypeTests.cs:619	char is no single datatype of XSD
+ToTypeTests.cs:619	char is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:772	datetime.Roundtrip is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:782	datetime.Local is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:793	datetime.Utc is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:805	datetime.Unspecified is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:837	datetimeOffset is no single datatype of XSD
+ToTypeTests.cs:563	char is no single datatype of XSD
+ToTypeTests.cs:584	guid is no single datatype of XSD
+ToTypeTests.cs:598	UInt64.MaxValue is no single datatype of XSD
+ToTypeTests.cs:599	UInt32.MaxValue is no single datatype of XSD
+ToTypeTests.cs:600	Int64.MaxValue is no single datatype of XSD
+ToTypeTests.cs:601	Int32.MaxValue is no single datatype of XSD
+ToTypeTests.cs:602	Int16.MaxValue is no single datatype of XSD
+ToTypeTests.cs (40 rows)	the call that goes through a table, whose texts are rows of their own
+ToTypeTests.cs (15 rows)	a value of .NET, or a text that is no literal of one datatype
+XmlConvertEndOfDayTests.cs:95	the argument is a time zone
+XmlConvertEndOfDayTests.cs:96	the argument is a time zone
+XmlConvertEndOfDayTests.cs:120	the argument is a time zone
+XmlConvertEndOfDayTests.cs:121	the argument is a time zone
+XmlConvertEndOfDayTests.cs (23 rows)	in a function that is called with the rows of a table
+VerifyNameTests1.cs:52	a loop over all characters, which the character ranges of the standard cover
+VerifyNameTests1.cs:129	a loop over all characters, which the character ranges of the standard cover
+VerifyNameTests1.cs:207	a loop over all characters, which the character ranges of the standard cover
+VerifyNameTests1.cs (8 rows)	in a function that is called with the rows of a table

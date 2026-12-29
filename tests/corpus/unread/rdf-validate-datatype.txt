@@ -1,0 +1,12 @@
+test-validate-term.ts:459	JSON is no built-in datatype
+test-validate-term.ts:460	JSON is no built-in datatype
+test-validate-term.ts:461	JSON is no built-in datatype
+test-validate-term.ts:462	JSON is no built-in datatype
+test-validate-term.ts:463	JSON is no built-in datatype
+test-validate-term.ts:464	JSON is no built-in datatype
+test-validate-term.ts:465	JSON is no built-in datatype
+test-validate-term.ts:466	JSON is no built-in datatype
+test-validate-term.ts:467	JSON is no built-in datatype
+test-validate-term.ts:468	JSON is no built-in datatype
+test-validate-term.ts:469	JSON is no built-in datatype
+test-validate-term.ts:470	JSON is no built-in datatype

@@ -1,0 +1,325 @@
+test-ENTITIES.py:12	the argument is not a fixed text
+test-ENTITIES.py:13	asks for a part of a value
+test-ENTITIES.py:14	asks for a class of Python
+test-ENTITIES.py:15	asks for a part of a value
+test-ENTITIES.py:19	asks for a part of a value
+test-ENTITIES.py:20	asks for a part of a value
+test-ENTITIES.py:21	asks for a class of Python
+test-IDREFS.py:12	the argument is not a fixed text
+test-IDREFS.py:13	asks for a part of a value
+test-IDREFS.py:14	asks for a class of Python
+test-IDREFS.py:15	asks for a part of a value
+test-IDREFS.py:19	asks for a part of a value
+test-IDREFS.py:20	asks for a part of a value
+test-IDREFS.py:21	asks for a class of Python
+test-IntegerTypes.py:29	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:34	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:35	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:37	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:39	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:41	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:58	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:62	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:63	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:65	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:67	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-IntegerTypes.py:69	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-NMTOKENS.py:12	the argument is not a fixed text
+test-NMTOKENS.py:26	the argument is not a fixed text
+test-NMTOKENS.py:13	asks for a part of a value
+test-NMTOKENS.py:14	asks for a class of Python
+test-NMTOKENS.py:15	asks for a part of a value
+test-NMTOKENS.py:19	asks for a part of a value
+test-NMTOKENS.py:20	asks for a part of a value
+test-NMTOKENS.py:21	asks for a class of Python
+test-NMTOKENS.py:27	asks for a part of a value
+test-NMTOKENS.py:29	asks for a part of a value
+test-NMTOKENS.py:31	asks for a part of a value
+test-QName.py:22	refused for a prefix that the test does not declare
+test-QName.py:24	asks for an error of the function or for its text
+test-QName.py:25	asks for an error of the function or for its text
+test-QName.py:26	refused for a prefix that the test does not declare
+test-QName.py:28	asks for an error of the function or for its text
+test-QName.py:29	asks for an error of the function or for its text
+test-anyType.py:14	asks for a part of a value
+test-anyType.py:15	asks for a part of a value
+test-anyType.py:16	asks for a part of a value
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:28	the argument is not a fixed text
+test-base64Binary.py:33	the argument is not a fixed text
+test-base64Binary.py:33	the argument is not a fixed text
+test-base64Binary.py:33	the argument is not a fixed text
+test-base64Binary.py:47	the test has changed how the class checks the length
+test-base64Binary.py:49	the test has changed how the class checks the length
+test-base64Binary.py:51	the test has changed how the class checks the length
+test-base64Binary.py:40	asks for an error of the function or for its text
+test-boolean.py:12	the argument is not a fixed text
+test-boolean.py:14	the argument is not a fixed text
+test-boolean.py:18	the argument is not a fixed text
+test-boolean.py:20	the argument is not a fixed text
+test-boolean.py:22	about a value that is made from numbers or from nothing
+test-date.py:35	the argument is not a fixed text
+test-date.py:14	asks for a part of a value
+test-date.py:15	asks for a part of a value
+test-date.py:16	asks for a part of a value
+test-date.py:17	asks for a part of a value
+test-date.py:32	asks for an error of the function or for its text
+test-date.py:33	asks for an error of the function or for its text
+test-date.py:34	asks for an error of the function or for its text
+test-date.py:43	asks for a part of a value
+test-date.py:47	asks for a part of a value
+test-date.py:50	asks for a part of a value
+test-date.py:54	asks for a part of a value
+test-date.py:57	asks for a part of a value
+test-date.py:61	asks for a part of a value
+test-date.py:64	asks for a part of a value
+test-dateTime.py:67	the argument is not a fixed text
+test-dateTime.py:70	the argument is not a fixed text
+test-dateTime.py:81	the argument is not a fixed text
+test-dateTime.py:82	the argument is not a fixed text
+test-dateTime.py:18	asks for a part of a value
+test-dateTime.py:19	asks for a part of a value
+test-dateTime.py:20	asks for a part of a value
+test-dateTime.py:22	asks for a part of a value
+test-dateTime.py:23	asks for a part of a value
+test-dateTime.py:24	asks for a part of a value
+test-dateTime.py:26	asks for a part of a value
+test-dateTime.py:27	asks for a part of a value
+test-dateTime.py:52	asks for a part of a value
+test-dateTime.py:59	asks for a part of a value
+test-dateTime.py:66	asks for a part of a value
+test-dateTime.py:68	about a value that is made from numbers or from nothing
+test-dateTime.py:71	about a value that is made from numbers or from nothing
+test-decimal.py:55	the argument is not a fixed text
+test-decimal.py:57	the argument is not a fixed text
+test-decimal.py:60	the argument is not a fixed text
+test-decimal.py:24	about the class for decimals of Python
+test-decimal.py:25	about the class for decimals of Python
+test-decimal.py:26	about the class for decimals of Python
+test-decimal.py:27	about the class for decimals of Python
+test-decimal.py:28	about the class for decimals of Python
+test-decimal.py:29	about the class for decimals of Python
+test-decimal.py:30	about the class for decimals of Python
+test-decimal.py:31	about the class for decimals of Python
+test-decimal.py:32	about the class for decimals of Python
+test-decimal.py:33	about the class for decimals of Python
+test-decimal.py:34	about the class for decimals of Python
+test-decimal.py:35	about the class for decimals of Python
+test-decimal.py:36	about the class for decimals of Python
+test-decimal.py:37	about the class for decimals of Python
+test-decimal.py:38	about the class for decimals of Python
+test-decimal.py:39	about the class for decimals of Python
+test-decimal.py:40	about the class for decimals of Python
+test-decimal.py:41	about the class for decimals of Python
+test-decimal.py:44	about the class for decimals of Python
+test-decimal.py:45	about the class for decimals of Python
+test-decimal.py:46	about the class for decimals of Python
+test-decimal.py:47	about the class for decimals of Python
+test-decimal.py:48	about the class for decimals of Python
+test-decimal.py:49	about the class for decimals of Python
+test-decimal.py:50	about the class for decimals of Python
+test-decimal.py:51	about the class for decimals of Python
+test-decimal.py:59	about the class for decimals of Python
+test-decimal.py:65	about the class for decimals of Python
+test-decimal.py:66	about the class for decimals of Python
+test-decimal.py:73	about the class for decimals of Python
+test-decimal.py:74	about the class for decimals of Python
+test-decimal.py:75	about the class for decimals of Python
+test-decimal.py:79	about the class for decimals of Python
+test-decimal.py:80	about the class for decimals of Python
+test-decimal.py:81	about the class for decimals of Python
+test-duration.py:76	the argument is not a fixed text
+test-duration.py:78	the argument is not a fixed text
+test-duration.py:80	the argument is not a fixed text
+test-duration.py:82	the argument is not a fixed text
+test-duration.py:84	the argument is not a fixed text
+test-duration.py:86	the argument is not a fixed text
+test-duration.py:93	the argument is not a fixed text
+test-duration.py:99	the argument is not a fixed text
+test-duration.py:101	the argument is not a fixed text
+test-duration.py:111	the argument is not a fixed text
+test-duration.py:113	the argument is not a fixed text
+test-duration.py:114	the argument is not a fixed text
+test-duration.py:119	the argument is not a fixed text
+test-duration.py:125	the argument is not a fixed text
+test-duration.py:14	asks for a part of a value
+test-duration.py:15	asks for a part of a value
+test-duration.py:16	asks for a part of a value
+test-duration.py:17	asks for a part of a value
+test-duration.py:21	asks for a part of a value
+test-duration.py:22	asks for a part of a value
+test-duration.py:23	asks for a part of a value
+test-duration.py:24	asks for a part of a value
+test-duration.py:28	asks for a part of a value
+test-duration.py:29	asks for a part of a value
+test-duration.py:30	asks for a part of a value
+test-duration.py:31	asks for a part of a value
+test-duration.py:32	asks for a part of a value
+test-duration.py:36	asks for a part of a value
+test-duration.py:37	asks for a part of a value
+test-duration.py:38	asks for a part of a value
+test-duration.py:39	asks for a part of a value
+test-duration.py:43	asks for a part of a value
+test-duration.py:44	asks for a part of a value
+test-duration.py:45	asks for a part of a value
+test-duration.py:49	asks for a part of a value
+test-duration.py:50	asks for a part of a value
+test-duration.py:51	asks for a part of a value
+test-duration.py:55	asks for a part of a value
+test-duration.py:56	asks for a part of a value
+test-duration.py:57	asks for a part of a value
+test-duration.py:58	asks for a part of a value
+test-duration.py:59	asks for a part of a value
+test-duration.py:64	asks for a part of a value
+test-duration.py:65	asks for a part of a value
+test-duration.py:66	asks for a part of a value
+test-duration.py:67	asks for a part of a value
+test-duration.py:68	asks for a part of a value
+test-duration.py:77	about a value that is made from numbers or from nothing
+test-duration.py:79	about a value that is made from numbers or from nothing
+test-duration.py:81	about a value that is made from numbers or from nothing
+test-duration.py:83	about a value that is made from numbers or from nothing
+test-duration.py:85	about a value that is made from numbers or from nothing
+test-duration.py:87	about a value that is made from numbers or from nothing
+test-duration.py:94	asks for a part of a value
+test-duration.py:95	asks for a part of a value
+test-duration.py:96	asks for a part of a value
+test-duration.py:97	about a value that is made from numbers or from nothing
+test-duration.py:100	asks for a part of a value
+test-duration.py:102	about a value that is made from numbers or from nothing
+test-duration.py:107	asks for a part of a value
+test-duration.py:120	asks for a part of a value
+test-duration.py:121	asks for a part of a value
+test-duration.py:122	about a value that is made from numbers or from nothing
+test-duration.py:123	about a value that is made from numbers or from nothing
+test-duration.py:124	about a value that is made from numbers or from nothing
+test-duration.py:126	about a value that is made from numbers or from nothing
+test-gDay.py:16	the argument is not a fixed text
+test-gDay.py:20	the argument is not a fixed text
+test-gDay.py:37	the argument is not a fixed text
+test-gDay.py:12	about a value that is made from numbers or from nothing
+test-gDay.py:13	about a value that is made from numbers or from nothing
+test-gDay.py:15	asks for a part of a value
+test-gDay.py:17	asks for a part of a value
+test-gDay.py:21	about a value that is made from numbers or from nothing
+test-gDay.py:25	asks for a part of a value
+test-gDay.py:29	asks for a part of a value
+test-gDay.py:33	asks for a part of a value
+test-gDay.py:38	asks for a part of a value
+test-gDay.py:39	asks for a part of a value
+test-gDay.py:41	asks for a part of a value
+test-gDay.py:42	asks for a part of a value
+test-gDay.py:43	asks for a part of a value
+test-gMonth.py:17	the argument is not a fixed text
+test-gMonth.py:21	the argument is not a fixed text
+test-gMonth.py:38	the argument is not a fixed text
+test-gMonth.py:13	about a value that is made from numbers or from nothing
+test-gMonth.py:14	about a value that is made from numbers or from nothing
+test-gMonth.py:16	asks for a part of a value
+test-gMonth.py:18	asks for a part of a value
+test-gMonth.py:22	about a value that is made from numbers or from nothing
+test-gMonth.py:26	asks for a part of a value
+test-gMonth.py:30	asks for a part of a value
+test-gMonth.py:34	asks for a part of a value
+test-gMonth.py:39	asks for a part of a value
+test-gMonth.py:41	asks for a part of a value
+test-gMonth.py:42	asks for a part of a value
+test-gMonth.py:43	asks for a part of a value
+test-gMonth.py:44	asks for a part of a value
+test-gMonthDay.py:15	the argument is not a fixed text
+test-gMonthDay.py:22	the argument is not a fixed text
+test-gMonthDay.py:53	the argument is not a fixed text
+test-gMonthDay.py:13	asks for a part of a value
+test-gMonthDay.py:14	asks for a part of a value
+test-gMonthDay.py:17	asks for a part of a value
+test-gMonthDay.py:18	asks for a part of a value
+test-gMonthDay.py:19	asks for an error of the function or for its text
+test-gMonthDay.py:23	about a value that is made from numbers or from nothing
+test-gMonthDay.py:28	asks for a part of a value
+test-gMonthDay.py:32	asks for a part of a value
+test-gMonthDay.py:35	asks for a part of a value
+test-gMonthDay.py:39	asks for a part of a value
+test-gMonthDay.py:42	asks for a part of a value
+test-gMonthDay.py:46	asks for a part of a value
+test-gMonthDay.py:49	asks for a part of a value
+test-gMonthDay.py:54	asks for a part of a value
+test-gMonthDay.py:57	asks for a part of a value
+test-gMonthDay.py:58	asks for a part of a value
+test-gMonthDay.py:59	asks for a part of a value
+test-gYear.py:14	the argument is not a fixed text
+test-gYear.py:18	the argument is not a fixed text
+test-gYear.py:35	the argument is not a fixed text
+test-gYear.py:13	asks for a part of a value
+test-gYear.py:15	asks for a part of a value
+test-gYear.py:19	about a value that is made from numbers or from nothing
+test-gYear.py:23	asks for a part of a value
+test-gYear.py:27	asks for a part of a value
+test-gYear.py:31	asks for a part of a value
+test-gYear.py:37	asks for a part of a value
+test-gYear.py:38	asks for a part of a value
+test-gYear.py:39	asks for a part of a value
+test-gYear.py:40	asks for a part of a value
+test-gYear.py:41	asks for a part of a value
+test-gYearMonth.py:14	the argument is not a fixed text
+test-gYearMonth.py:20	the argument is not a fixed text
+test-gYearMonth.py:50	the argument is not a fixed text
+test-gYearMonth.py:12	asks for a part of a value
+test-gYearMonth.py:13	asks for a part of a value
+test-gYearMonth.py:15	asks for a part of a value
+test-gYearMonth.py:16	asks for a part of a value
+test-gYearMonth.py:17	asks for an error of the function or for its text
+test-gYearMonth.py:21	about a value that is made from numbers or from nothing
+test-gYearMonth.py:25	asks for a part of a value
+test-gYearMonth.py:29	asks for a part of a value
+test-gYearMonth.py:32	asks for a part of a value
+test-gYearMonth.py:36	asks for a part of a value
+test-gYearMonth.py:39	asks for a part of a value
+test-gYearMonth.py:43	asks for a part of a value
+test-gYearMonth.py:46	asks for a part of a value
+test-gYearMonth.py:53	asks for a part of a value
+test-gYearMonth.py:54	asks for a part of a value
+test-gYearMonth.py:55	asks for a part of a value
+test-gYearMonth.py:56	asks for a part of a value
+test-hexBinary.py:17	the argument is not a fixed text
+test-hexBinary.py:17	the argument is not a fixed text
+test-hexBinary.py:17	the argument is not a fixed text
+test-hexBinary.py:17	the argument is not a fixed text
+test-hexBinary.py:24	the argument is not a fixed text
+test-hexBinary.py:24	the argument is not a fixed text
+test-hexBinary.py:24	the argument is not a fixed text
+test-hexBinary.py:24	the argument is not a fixed text
+test-hexBinary.py:24	the argument is not a fixed text
+test-hexBinary.py:41	the argument is not a fixed text
+test-hexBinary.py:18	asks for a part of a value
+test-hexBinary.py:25	asks for a part of a value
+test-hexBinary.py:27	asks for a part of a value
+test-hexBinary.py:28	about a value that is made from numbers or from nothing
+test-hexBinary.py:30	asks for a part of a value
+test-hexBinary.py:32	asks for a part of a value
+test-integer.py:20	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:23	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:24	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:25	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:26	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:27	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:38	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:41	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:42	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:44	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:46	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-integer.py:47	asked of every class for integers, with the bounds that test-IntegerTypes.py gives
+test-time.py:40	the argument is not a fixed text
+test-time.py:41	the argument is not a fixed text
+test-time.py:15	asks for a part of a value
+test-time.py:16	asks for a part of a value
+test-time.py:17	asks for a part of a value
+test-time.py:19	asks for a part of a value
+test-time.py:20	asks for a part of a value
+test-time.py:27	about a value that is made from numbers or from nothing
+test-time.py:46	asks for a part of a value
+test-time.py:53	asks for a part of a value

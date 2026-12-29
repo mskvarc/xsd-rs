@@ -1,0 +1,312 @@
+{"expression":"(xs:decimal(\"-170141183460469231731.687303715884105728\") + xs:decimal(\"0.000000000000000001\")) * xs:decimal(\"-1\")","result":[["decimal","170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:783"]}}
+{"expression":"(xs:decimal(\"-170141183460469231731.687303715884105728\") + xs:decimal(\"0.000000000000000001\")) div xs:decimal(\"-1\")","result":[["decimal","170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:810"]}}
+{"expression":"(xs:double(\"NaN\") lt xs:double(\"0.0\"), xs:double(\"NaN\") eq xs:double(\"0.0\"), xs:double(\"NaN\") gt xs:double(\"0.0\"))","result":[["boolean","false"],["boolean","false"],["boolean","false"]],"tests":{"oxsdatatypes":["double.rs:331"]}}
+{"expression":"(xs:double(\"NaN\") lt xs:double(\"NaN\"), xs:double(\"NaN\") eq xs:double(\"NaN\"), xs:double(\"NaN\") gt xs:double(\"NaN\"))","result":[["boolean","false"],["boolean","false"],["boolean","false"]],"tests":{"oxsdatatypes":["double.rs:332"]}}
+{"expression":"fn:adjust-date-to-timezone(xs:date(\"2002-03-07-07:00\"), xs:dayTimeDuration(\"-PT10H\"))","result":[["date","2002-03-06-10:00"]],"tests":{"oxsdatatypes":["date_time.rs:3079"]}}
+{"expression":"fn:adjust-date-to-timezone(xs:date(\"2002-03-07\"), xs:dayTimeDuration(\"-PT10H\"))","result":[["date","2002-03-07-10:00"]],"tests":{"oxsdatatypes":["date_time.rs:3074"]}}
+{"expression":"fn:adjust-time-to-timezone(xs:time(\"10:00:00-07:00\"), xs:dayTimeDuration(\"-PT10H\"))","result":[["time","07:00:00-10:00"]],"tests":{"oxsdatatypes":["date_time.rs:3098"]}}
+{"expression":"fn:adjust-time-to-timezone(xs:time(\"10:00:00\"), xs:dayTimeDuration(\"-PT10H\"))","result":[["time","10:00:00-10:00"]],"tests":{"oxsdatatypes":["date_time.rs:3093"]}}
+{"expression":"fn:ceiling(xs:decimal(\"-10.5\"))","result":[["decimal","-10"]],"tests":{"oxsdatatypes":["decimal.rs:915"]}}
+{"expression":"fn:ceiling(xs:decimal(\"-10\"))","result":[["decimal","-10"]],"tests":{"oxsdatatypes":["decimal.rs:910"]}}
+{"expression":"fn:ceiling(xs:decimal(\"-170141183460469231731.687303715884105728\"))","result":[["decimal","-170141183460469231731"]],"tests":{"oxsdatatypes":["decimal.rs:935"]}}
+{"expression":"fn:ceiling(xs:decimal(\"-9223372036854775808\"))","result":[["decimal","-9223372036854775808"]],"tests":{"oxsdatatypes":["decimal.rs:919"]}}
+{"expression":"fn:ceiling(xs:decimal(\"10.5\"))","result":[["decimal","11"]],"tests":{"oxsdatatypes":["decimal.rs:911"]}}
+{"expression":"fn:ceiling(xs:decimal(\"10\"))","result":[["decimal","10"]],"tests":{"oxsdatatypes":["decimal.rs:909"]}}
+{"expression":"fn:ceiling(xs:decimal(\"170141183460469231731.687303715884105727\") - xs:decimal(\"1\"))","result":[["decimal","170141183460469231731"]],"tests":{"oxsdatatypes":["decimal.rs:928"]}}
+{"expression":"fn:ceiling(xs:decimal(\"9223372036854775807\"))","result":[["decimal","9223372036854775807"]],"tests":{"oxsdatatypes":["decimal.rs:923"]}}
+{"expression":"fn:days-from-duration(xs:duration(\"P3DT10H\"))","result":[["integer","3"]],"tests":{"oxsdatatypes":["duration.rs:1152"]}}
+{"expression":"fn:days-from-duration(xs:duration(\"P3DT55H\"))","result":[["integer","5"]],"tests":{"oxsdatatypes":["duration.rs:1153"]}}
+{"expression":"fn:days-from-duration(xs:duration(\"P3Y5M\"))","result":[["integer","0"]],"tests":{"oxsdatatypes":["duration.rs:1154"]}}
+{"expression":"fn:floor(xs:decimal(\"-10.5\"))","result":[["decimal","-11"]],"tests":{"oxsdatatypes":["decimal.rs:950"]}}
+{"expression":"fn:floor(xs:decimal(\"-10\"))","result":[["decimal","-10"]],"tests":{"oxsdatatypes":["decimal.rs:945"]}}
+{"expression":"fn:floor(xs:decimal(\"-170141183460469231731.687303715884105728\") + xs:decimal(\"1\"))","result":[["decimal","-170141183460469231731"]],"tests":{"oxsdatatypes":["decimal.rs:967"]}}
+{"expression":"fn:floor(xs:decimal(\"-9223372036854775808\"))","result":[["decimal","-9223372036854775808"]],"tests":{"oxsdatatypes":["decimal.rs:954"]}}
+{"expression":"fn:floor(xs:decimal(\"10.5\"))","result":[["decimal","10"]],"tests":{"oxsdatatypes":["decimal.rs:946"]}}
+{"expression":"fn:floor(xs:decimal(\"10\"))","result":[["decimal","10"]],"tests":{"oxsdatatypes":["decimal.rs:944"]}}
+{"expression":"fn:floor(xs:decimal(\"170141183460469231731.687303715884105727\"))","result":[["decimal","170141183460469231731"]],"tests":{"oxsdatatypes":["decimal.rs:962"]}}
+{"expression":"fn:floor(xs:decimal(\"9223372036854775807\"))","result":[["decimal","9223372036854775807"]],"tests":{"oxsdatatypes":["decimal.rs:958"]}}
+{"expression":"fn:hours-from-duration(xs:duration(\"-P3DT10H\"))","result":[["integer","-10"]],"tests":{"oxsdatatypes":["duration.rs:1163"]}}
+{"expression":"fn:hours-from-duration(xs:duration(\"P3DT10H\"))","result":[["integer","10"]],"tests":{"oxsdatatypes":["duration.rs:1160"]}}
+{"expression":"fn:hours-from-duration(xs:duration(\"P3DT12H32M12S\"))","result":[["integer","12"]],"tests":{"oxsdatatypes":["duration.rs:1161"]}}
+{"expression":"fn:hours-from-duration(xs:duration(\"PT123H\"))","result":[["integer","3"]],"tests":{"oxsdatatypes":["duration.rs:1162"]}}
+{"expression":"fn:hours-from-time(xs:time(\"11:23:00-05:00\"))","result":[["integer","11"]],"tests":{"oxsdatatypes":["date_time.rs:2832"]}}
+{"expression":"fn:hours-from-time(xs:time(\"21:23:00-05:00\"))","result":[["integer","21"]],"tests":{"oxsdatatypes":["date_time.rs:2833"]}}
+{"expression":"fn:minutes-from-duration(xs:duration(\"-P5DT12H30M\"))","result":[["integer","-30"]],"tests":{"oxsdatatypes":["duration.rs:1170"]}}
+{"expression":"fn:minutes-from-duration(xs:duration(\"P3DT10H\"))","result":[["integer","0"]],"tests":{"oxsdatatypes":["duration.rs:1169"]}}
+{"expression":"fn:months-from-duration(xs:duration(\"-P20Y18M\"))","result":[["integer","-6"]],"tests":{"oxsdatatypes":["duration.rs:1145"]}}
+{"expression":"fn:months-from-duration(xs:duration(\"-P2DT15H0M0S\"))","result":[["integer","0"]],"tests":{"oxsdatatypes":["duration.rs:1146"]}}
+{"expression":"fn:months-from-duration(xs:duration(\"P20Y15M\"))","result":[["integer","3"]],"tests":{"oxsdatatypes":["duration.rs:1144"]}}
+{"expression":"fn:round(xs:decimal(\"-10\"))","result":[["decimal","-10"]],"tests":{"oxsdatatypes":["decimal.rs:859"]}}
+{"expression":"fn:round(xs:decimal(\"-170141183460469231731.687303715884105728\") + xs:decimal(\"0.5\"))","result":[["decimal","-170141183460469231731"]],"tests":{"oxsdatatypes":["decimal.rs:897"]}}
+{"expression":"fn:round(xs:decimal(\"-2.4999\"))","result":[["decimal","-2"]],"tests":{"oxsdatatypes":["decimal.rs:880"]}}
+{"expression":"fn:round(xs:decimal(\"-2.5001\"))","result":[["decimal","-3"]],"tests":{"oxsdatatypes":["decimal.rs:884"]}}
+{"expression":"fn:round(xs:decimal(\"-2.5\"))","result":[["decimal","-2"]],"tests":{"oxsdatatypes":["decimal.rs:876"]}}
+{"expression":"fn:round(xs:decimal(\"-9223372036854775808\"))","result":[["decimal","-9223372036854775808"]],"tests":{"oxsdatatypes":["decimal.rs:860"]}}
+{"expression":"fn:round(xs:decimal(\"10\"))","result":[["decimal","10"]],"tests":{"oxsdatatypes":["decimal.rs:858"]}}
+{"expression":"fn:round(xs:decimal(\"170141183460469231731.687303715884105727\") - xs:decimal(\"0.5\"))","result":[["decimal","170141183460469231731"]],"tests":{"oxsdatatypes":["decimal.rs:889"]}}
+{"expression":"fn:round(xs:decimal(\"2.4999\"))","result":[["decimal","2"]],"tests":{"oxsdatatypes":["decimal.rs:872"]}}
+{"expression":"fn:round(xs:decimal(\"2.5\"))","result":[["decimal","3"]],"tests":{"oxsdatatypes":["decimal.rs:868"]}}
+{"expression":"fn:round(xs:decimal(\"9223372036854775807\"))","result":[["decimal","9223372036854775807"]],"tests":{"oxsdatatypes":["decimal.rs:864"]}}
+{"expression":"fn:round(xs:double(\"-0.0\"))","result":[["double","-0.0"]],"tests":{"oxsdatatypes":["double.rs:362"]}}
+{"expression":"fn:round(xs:double(\"-0.1\"))","result":[["double","-0.0"]],"tests":{"oxsdatatypes":["double.rs:357"]}}
+{"expression":"fn:round(xs:double(\"-0.5\"))","result":[["double","-0.0"]],"tests":{"oxsdatatypes":["double.rs:352"]}}
+{"expression":"fn:round(xs:double(\"-1.5\"))","result":[["double","-1.0"]],"tests":{"oxsdatatypes":["double.rs:351"]}}
+{"expression":"fn:round(xs:double(\"-2.5\"))","result":[["double","-2.0"]],"tests":{"oxsdatatypes":["double.rs:350"]}}
+{"expression":"fn:round(xs:double(\"0.0\"))","result":[["double","0.0"]],"tests":{"oxsdatatypes":["double.rs:367"]}}
+{"expression":"fn:round(xs:double(\"2.499999\"))","result":[["double","2.0"]],"tests":{"oxsdatatypes":["double.rs:349"]}}
+{"expression":"fn:round(xs:double(\"2.5\"))","result":[["double","3.0"]],"tests":{"oxsdatatypes":["double.rs:348"]}}
+{"expression":"fn:seconds-from-duration(xs:duration(\"-PT256S\"))","result":[["decimal","-16.0"]],"tests":{"oxsdatatypes":["duration.rs:1180"]}}
+{"expression":"fn:seconds-from-duration(xs:duration(\"P3DT10H12.5S\"))","result":[["decimal","12.5"]],"tests":{"oxsdatatypes":["duration.rs:1176"]}}
+{"expression":"fn:year-from-date(xs:date(\"-0002-06-01\"))","result":[["integer","-2"]],"tests":{"oxsdatatypes":["date_time.rs:2791"]}}
+{"expression":"fn:year-from-dateTime(xs:dateTime(\"-0002-06-06T00:00:00\"))","result":[["integer","-2"]],"tests":{"oxsdatatypes":["date_time.rs:2787"]}}
+{"expression":"fn:years-from-duration(xs:duration(\"-P15M\"))","result":[["integer","-1"]],"tests":{"oxsdatatypes":["duration.rs:1137"]}}
+{"expression":"fn:years-from-duration(xs:duration(\"-P2DT15H\"))","result":[["integer","0"]],"tests":{"oxsdatatypes":["duration.rs:1138"]}}
+{"expression":"fn:years-from-duration(xs:duration(\"P20Y15M\"))","result":[["integer","21"]],"tests":{"oxsdatatypes":["duration.rs:1136"]}}
+{"expression":"xs:date(\"2000-01-01\") + xs:yearMonthDuration(\"-P3M\")","result":[["date","1999-10-01"]],"tests":{"oxsdatatypes":["date_time.rs:2944"]}}
+{"expression":"xs:date(\"2000-01-12\") + xs:dayTimeDuration(\"PT33H\")","result":[["date","2000-01-13"]],"tests":{"oxsdatatypes":["date_time.rs:2948"]}}
+{"expression":"xs:date(\"2000-02-29Z\") - xs:yearMonthDuration(\"P1Y\")","result":[["date","1999-02-28Z"]],"tests":{"oxsdatatypes":["date_time.rs:3018"]}}
+{"expression":"xs:date(\"2000-03-30\") + xs:dayTimeDuration(\"P1D\")","result":[["date","2000-03-31"]],"tests":{"oxsdatatypes":["date_time.rs:2952"]}}
+{"expression":"xs:date(\"2000-03-30\") + xs:yearMonthDuration(\"P1M\")","result":[["date","2000-04-30"]],"tests":{"oxsdatatypes":["date_time.rs:2960"]}}
+{"expression":"xs:date(\"2000-03-31\") + xs:yearMonthDuration(\"P1M\")","result":[["date","2000-04-30"]],"tests":{"oxsdatatypes":["date_time.rs:2956"]}}
+{"expression":"xs:date(\"2000-04-30\") + xs:dayTimeDuration(\"P1D\")","result":[["date","2000-05-01"]],"tests":{"oxsdatatypes":["date_time.rs:2964"]}}
+{"expression":"xs:date(\"2000-10-15-05:00\") - xs:date(\"2000-10-10+02:00\")","result":[["dayTimeDuration","P5DT7H"]],"tests":{"oxsdatatypes":["date_time.rs:2913"]}}
+{"expression":"xs:date(\"2000-10-30+05:00\") - xs:date(\"1999-11-28Z\")","result":[["dayTimeDuration","P336DT19H"]],"tests":{"oxsdatatypes":["date_time.rs:2909"]}}
+{"expression":"xs:date(\"2000-10-30\") + xs:yearMonthDuration(\"P1Y2M\")","result":[["date","2001-12-30"]],"tests":{"oxsdatatypes":["date_time.rs:2980"]}}
+{"expression":"xs:date(\"2000-10-30\") - xs:date(\"1999-11-28\")","result":[["dayTimeDuration","P337D"]],"tests":{"oxsdatatypes":["date_time.rs:2905"]}}
+{"expression":"xs:date(\"2000-10-30\") - xs:dayTimeDuration(\"P3DT1H15M\")","result":[["date","2000-10-26"]],"tests":{"oxsdatatypes":["date_time.rs:3026"]}}
+{"expression":"xs:date(\"2000-10-30\") - xs:yearMonthDuration(\"P1Y2M\")","result":[["date","1999-08-30"]],"tests":{"oxsdatatypes":["date_time.rs:3014"]}}
+{"expression":"xs:date(\"2000-10-31-05:00\") - xs:yearMonthDuration(\"P1Y1M\")","result":[["date","1999-09-30-05:00"]],"tests":{"oxsdatatypes":["date_time.rs:3022"]}}
+{"expression":"xs:date(\"2004-10-30Z\") + xs:dayTimeDuration(\"P2DT2H30M0S\")","result":[["date","2004-11-01Z"]],"tests":{"oxsdatatypes":["date_time.rs:2984"]}}
+{"expression":"xs:date(\"2004-12-25-12:00\") eq xs:date(\"2004-12-26+12:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2680"]}}
+{"expression":"xs:date(\"2004-12-25-12:00\") gt xs:date(\"2004-12-26+12:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2752"]}}
+{"expression":"xs:date(\"2004-12-25-12:00\") lt xs:date(\"2004-12-26+12:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2749"]}}
+{"expression":"xs:date(\"2004-12-25Z\") eq xs:date(\"2004-12-25+07:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2676"]}}
+{"expression":"xs:date(\"2004-12-25Z\") gt xs:date(\"2004-12-25+07:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2751"]}}
+{"expression":"xs:date(\"2004-12-25Z\") lt xs:date(\"2004-12-25-05:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2748"]}}
+{"expression":"xs:dateTime(\"1999-12-31T24:00:00-05:00\") eq xs:dateTime(\"2000-01-01T00:00:00-05:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2667"]}}
+{"expression":"xs:dateTime(\"2000-10-30T06:12:00-05:00\") - xs:dateTime(\"1999-11-28T09:00:00Z\")","result":[["dayTimeDuration","P337DT2H12M"]],"tests":{"oxsdatatypes":["date_time.rs:2899"]}}
+{"expression":"xs:dateTime(\"2000-10-30T11:12:00\") + xs:dayTimeDuration(\"P3DT1H15M\")","result":[["dateTime","2000-11-02T12:27:00"]],"tests":{"oxsdatatypes":["date_time.rs:2974"]}}
+{"expression":"xs:dateTime(\"2000-10-30T11:12:00\") + xs:yearMonthDuration(\"P1Y2M\")","result":[["dateTime","2001-12-30T11:12:00"]],"tests":{"oxsdatatypes":["date_time.rs:2969"]}}
+{"expression":"xs:dateTime(\"2000-10-30T11:12:00\") - xs:dayTimeDuration(\"P3DT1H15M\")","result":[["dateTime","2000-10-27T09:57:00"]],"tests":{"oxsdatatypes":["date_time.rs:3008"]}}
+{"expression":"xs:dateTime(\"2000-10-30T11:12:00\") - xs:yearMonthDuration(\"P1Y2M\")","result":[["dateTime","1999-08-30T11:12:00"]],"tests":{"oxsdatatypes":["date_time.rs:3003"]}}
+{"expression":"xs:dateTime(\"2002-04-02T12:00:00-01:00\") eq xs:dateTime(\"2002-04-02T17:00:00+04:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2647"]}}
+{"expression":"xs:dateTime(\"2002-04-02T12:00:00-05:00\") eq xs:dateTime(\"2002-04-02T12:00:00-05:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2659"]}}
+{"expression":"xs:dateTime(\"2002-04-02T12:00:00-05:00\") eq xs:dateTime(\"2002-04-02T17:00:00-05:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2655"]}}
+{"expression":"xs:dateTime(\"2002-04-02T12:00:00-05:00\") eq xs:dateTime(\"2002-04-02T23:00:00+06:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2651"]}}
+{"expression":"xs:dateTime(\"2002-04-02T23:00:00-04:00\") eq xs:dateTime(\"2002-04-03T02:00:00-01:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2663"]}}
+{"expression":"xs:dateTime(\"2005-04-04T24:00:00-05:00\") eq xs:dateTime(\"2005-04-04T00:00:00-05:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2671"]}}
+{"expression":"xs:dateTime(\"2024-01-15T00:00:00Z\") - xs:yearMonthDuration(\"P13M\")","result":[["dateTime","2022-12-15T00:00:00Z"]],"tests":{"oxsdatatypes":["date_time.rs:3045"]}}
+{"expression":"xs:dateTime(\"2024-01-15T00:00:00Z\") - xs:yearMonthDuration(\"P1M\")","result":[["dateTime","2023-12-15T00:00:00Z"]],"tests":{"oxsdatatypes":["date_time.rs:3040"]}}
+{"expression":"xs:dayTimeDuration(\"P1D\") lt xs:dayTimeDuration(\"PT25H\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1124"]}}
+{"expression":"xs:dayTimeDuration(\"P2DT12H5M\") + xs:dayTimeDuration(\"P5DT12H\")","result":[["dayTimeDuration","P8DT5M"]],"tests":{"oxsdatatypes":["duration.rs:1193"]}}
+{"expression":"xs:dayTimeDuration(\"P2DT12H\") - xs:dayTimeDuration(\"P1DT10H30M\")","result":[["dayTimeDuration","P1DT1H30M"]],"tests":{"oxsdatatypes":["duration.rs:1214"]}}
+{"expression":"xs:dayTimeDuration(\"PT1H\") lt xs:dayTimeDuration(\"PT61M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1125"]}}
+{"expression":"xs:dayTimeDuration(\"PT1M\") lt xs:dayTimeDuration(\"PT61S\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1126"]}}
+{"expression":"xs:dayTimeDuration(\"PT24H\") eq xs:dayTimeDuration(\"P1D\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1088"]}}
+{"expression":"xs:dayTimeDuration(\"PT24H\") eq xs:duration(\"P1D\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1092"]}}
+{"expression":"xs:decimal(\"-170141183460469231731.687303715884105728\") * xs:decimal(\"1\")","result":[["decimal","-170141183460469231731.687303715884105728"]],"tests":{"oxsdatatypes":["decimal.rs:769"]}}
+{"expression":"xs:decimal(\"-170141183460469231731.687303715884105728\") div xs:decimal(\"1\")","result":[["decimal","-170141183460469231731.687303715884105728"]],"tests":{"oxsdatatypes":["decimal.rs:804"]}}
+{"expression":"xs:decimal(\"-170141183460469231731.687303715884105728\") mod xs:decimal(\"-170141183460469231731.687303715884105728\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:849"]}}
+{"expression":"xs:decimal(\"-170141183460469231731.687303715884105728\") mod xs:decimal(\"0.000000000000000001\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:841"]}}
+{"expression":"xs:decimal(\"-170141183460469231731.687303715884105728\") mod xs:decimal(\"1\")","result":[["decimal","-0.687303715884105728"]],"tests":{"oxsdatatypes":["decimal.rs:833"]}}
+{"expression":"xs:decimal(\"0.000000000000000002\") * xs:decimal(\"0.5\")","result":[["decimal","0.000000000000000001"]],"tests":{"oxsdatatypes":["decimal.rs:761"]}}
+{"expression":"xs:decimal(\"0.100000000000000000000000000\") eq xs:decimal(\"0.1\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["decimal.rs:677"]}}
+{"expression":"xs:decimal(\"0.1\") * xs:decimal(\"0.01\")","result":[["decimal","0.001"]],"tests":{"oxsdatatypes":["decimal.rs:753"]}}
+{"expression":"xs:decimal(\"0\") * xs:decimal(\"0.1\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:757"]}}
+{"expression":"xs:decimal(\"0\") * xs:decimal(\"1\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:766"]}}
+{"expression":"xs:decimal(\"0\") div xs:decimal(\"1\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:802"]}}
+{"expression":"xs:decimal(\"1000\") * xs:decimal(\"1000\")","result":[["decimal","1000000"]],"tests":{"oxsdatatypes":["decimal.rs:749"]}}
+{"expression":"xs:decimal(\"100\") div xs:decimal(\"10\")","result":[["decimal","10"]],"tests":{"oxsdatatypes":["decimal.rs:796"]}}
+{"expression":"xs:decimal(\"10\") div xs:decimal(\"100\")","result":[["decimal","0.1"]],"tests":{"oxsdatatypes":["decimal.rs:797"]}}
+{"expression":"xs:decimal(\"10\") mod xs:decimal(\"3\")","result":[["decimal","1"]],"tests":{"oxsdatatypes":["decimal.rs:822"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") * xs:decimal(\"-1\")","result":[["decimal","-170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:778"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") * xs:decimal(\"1\")","result":[["decimal","170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:768"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") + xs:decimal(\"-170141183460469231731.687303715884105728\")","result":[["decimal","-0.000000000000000001"]],"tests":{"oxsdatatypes":["decimal.rs:734"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") div xs:decimal(\"-1\")","result":[["decimal","-170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:805"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") div xs:decimal(\"1\")","result":[["decimal","170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:803"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") mod xs:decimal(\"0.000000000000000001\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:837"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") mod xs:decimal(\"170141183460469231731.687303715884105727\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:845"]}}
+{"expression":"xs:decimal(\"170141183460469231731.687303715884105727\") mod xs:decimal(\"1\")","result":[["decimal","0.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:829"]}}
+{"expression":"xs:decimal(\"1\") * xs:decimal(\"-170141183460469231731.687303715884105728\")","result":[["decimal","-170141183460469231731.687303715884105728"]],"tests":{"oxsdatatypes":["decimal.rs:774"]}}
+{"expression":"xs:decimal(\"1\") * xs:decimal(\"-1\")","result":[["decimal","-1"]],"tests":{"oxsdatatypes":["decimal.rs:748"]}}
+{"expression":"xs:decimal(\"1\") * xs:decimal(\"0\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:767"]}}
+{"expression":"xs:decimal(\"1\") * xs:decimal(\"170141183460469231731.687303715884105727\")","result":[["decimal","170141183460469231731.687303715884105727"]],"tests":{"oxsdatatypes":["decimal.rs:770"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"0\")","error":[],"tests":{"oxsdatatypes":["decimal.rs:801"]}}
+{"expression":"xs:decimal(\"1\") div xs:decimal(\"1\")","result":[["decimal","1"]],"tests":{"oxsdatatypes":["decimal.rs:795"]}}
+{"expression":"xs:decimal(\"1\") mod xs:decimal(\"0\")","error":[],"tests":{"oxsdatatypes":["decimal.rs:828"]}}
+{"expression":"xs:decimal(\"4.5\") mod xs:decimal(\"1.2\")","result":[["decimal","0.9"]],"tests":{"oxsdatatypes":["decimal.rs:824"]}}
+{"expression":"xs:decimal(\"6\") mod xs:decimal(\"-2\")","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:823"]}}
+{"expression":"xs:decimal(fn:false())","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:1012"]}}
+{"expression":"xs:decimal(fn:true())","result":[["decimal","1"]],"tests":{"oxsdatatypes":["decimal.rs:1013"]}}
+{"expression":"xs:decimal(xs:double(\"-0.0\"))","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:1048"]}}
+{"expression":"xs:decimal(xs:double(\"-INF\"))","error":[],"tests":{"oxsdatatypes":["decimal.rs:1092"]}}
+{"expression":"xs:decimal(xs:double(\"0.0\"))","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:1044"]}}
+{"expression":"xs:decimal(xs:double(\"1672507302466.0\"))","result":[["decimal","1672507302466"]],"tests":{"oxsdatatypes":["decimal.rs:1056"]}}
+{"expression":"xs:decimal(xs:double(\"INF\"))","error":[],"tests":{"oxsdatatypes":["decimal.rs:1091"]}}
+{"expression":"xs:decimal(xs:double(\"NaN\"))","error":[],"tests":{"oxsdatatypes":["decimal.rs:1090"]}}
+{"expression":"xs:decimal(xs:float(\"-0.0\"))","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:1022"]}}
+{"expression":"xs:decimal(xs:float(\"-123.5\"))","result":[["decimal","-123.5"]],"tests":{"oxsdatatypes":["decimal.rs:1026"]}}
+{"expression":"xs:decimal(xs:float(\"-INF\"))","error":[],"tests":{"oxsdatatypes":["decimal.rs:1032"]}}
+{"expression":"xs:decimal(xs:float(\"0.0\"))","result":[["decimal","0"]],"tests":{"oxsdatatypes":["decimal.rs:1018"]}}
+{"expression":"xs:decimal(xs:float(\"1672507300000.0\"))","result":[["decimal","1672507293696"]],"tests":{"oxsdatatypes":["decimal.rs:1035"]}}
+{"expression":"xs:decimal(xs:float(\"INF\"))","error":[],"tests":{"oxsdatatypes":["decimal.rs:1031"]}}
+{"expression":"xs:decimal(xs:float(\"NaN\"))","error":[],"tests":{"oxsdatatypes":["decimal.rs:1030"]}}
+{"expression":"xs:double(\"-0.0\") eq xs:double(\"0.0\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["double.rs:314"]}}
+{"expression":"xs:double(\"-INF\") lt xs:double(\"-1.7976931348623157E308\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["double.rs:327"]}}
+{"expression":"xs:double(\"0.0\") eq xs:double(\"-0.0\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["double.rs:333"]}}
+{"expression":"xs:double(\"0.0\") eq xs:double(\"0.0\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["double.rs:319"]}}
+{"expression":"xs:double(\"0\") eq xs:double(\"0\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["double.rs:312"]}}
+{"expression":"xs:double(\"INF\") gt xs:double(\"1.7976931348623157E308\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["double.rs:323"]}}
+{"expression":"xs:double(\"NaN\") eq xs:double(\"NaN\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["double.rs:313"]}}
+{"expression":"xs:double(xs:decimal(\"0\"))","result":[["double","0.0"]],"tests":{"oxsdatatypes":["decimal.rs:1111"]}}
+{"expression":"xs:double(xs:decimal(\"10\"))","result":[["double","10.0"]],"tests":{"oxsdatatypes":["decimal.rs:1113"]}}
+{"expression":"xs:double(xs:decimal(\"1\"))","result":[["double","1.0"]],"tests":{"oxsdatatypes":["decimal.rs:1112"]}}
+{"expression":"xs:duration(\"P0Y0M10D\") eq xs:duration(\"PT240H\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1110"]}}
+{"expression":"xs:duration(\"P0Y\") eq xs:duration(\"P0D\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1102"]}}
+{"expression":"xs:duration(\"P10D\") eq xs:duration(\"PT240H\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1105"]}}
+{"expression":"xs:duration(\"P1M\") eq xs:duration(\"P30D\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["duration.rs:1114"]}}
+{"expression":"xs:duration(\"P1Y\") eq xs:duration(\"P12M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1087"]}}
+{"expression":"xs:duration(\"P1Y\") eq xs:duration(\"P365D\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["duration.rs:1101","duration.rs:1103"]}}
+{"expression":"xs:duration(\"P1Y\") eq xs:yearMonthDuration(\"P12M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1083"]}}
+{"expression":"xs:duration(\"P2Y0M0DT0H0M0S\") eq xs:duration(\"P24M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1106"]}}
+{"expression":"xs:duration(\"P2Y\") eq xs:duration(\"P24M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1104"]}}
+{"expression":"xs:duration(\"PT24H\") eq xs:dayTimeDuration(\"P1D\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1096"]}}
+{"expression":"xs:duration(\"PT24H\") eq xs:duration(\"P1D\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1100"]}}
+{"expression":"xs:float(xs:decimal(\"0.1\"))","result":[["float","0.1"]],"tests":{"oxsdatatypes":["decimal.rs:1103"]}}
+{"expression":"xs:float(xs:decimal(\"0\"))","result":[["float","0.0"]],"tests":{"oxsdatatypes":["decimal.rs:1100"]}}
+{"expression":"xs:float(xs:decimal(\"10\"))","result":[["float","10.0"]],"tests":{"oxsdatatypes":["decimal.rs:1102"]}}
+{"expression":"xs:float(xs:decimal(\"1\"))","result":[["float","1.0"]],"tests":{"oxsdatatypes":["decimal.rs:1101"]}}
+{"expression":"xs:gDay(\"---15-11:00\") eq xs:gDay(\"---16+13:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2763"]}}
+{"expression":"xs:gDay(\"---25-14:00\") eq xs:gDay(\"---25+10:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2737"]}}
+{"expression":"xs:gMonth(\"--12-14:00\") eq xs:gMonth(\"--12+10:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2731"]}}
+{"expression":"xs:gMonthDay(\"--12-25-14:00\") eq xs:gMonthDay(\"--12-26+10:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2722"]}}
+{"expression":"xs:gMonthDay(xs:date(\"2020-02-29\"))","result":[["gMonthDay","--02-29"]],"tests":{"oxsdatatypes":["date_time.rs:2583"]}}
+{"expression":"xs:gYear(\"2005-12:00\") eq xs:gYear(\"2005+12:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2716"]}}
+{"expression":"xs:gYearMonth(\"1986-02\") eq xs:gYearMonth(\"1986-03\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2707"]}}
+{"expression":"xs:string(xs:date(\"0001-01-01Z\"))","result":[["string","0001-01-01Z"]],"tests":{"oxsdatatypes":["date_time.rs:2443"]}}
+{"expression":"xs:string(xs:date(\"0001-01-01\"))","result":[["string","0001-01-01"]],"tests":{"oxsdatatypes":["date_time.rs:2444"]}}
+{"expression":"xs:string(xs:dateTime(\"-0899-03-01T00:00:00\"))","result":[["string","-0899-03-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2522"]}}
+{"expression":"xs:string(xs:dateTime(\"-1000000000-01-01T00:00:00\"))","result":[["string","-1000000000-01-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2543"]}}
+{"expression":"xs:string(xs:dateTime(\"-1899-12-31T23:59:59\"))","result":[["string","-1899-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2563"]}}
+{"expression":"xs:string(xs:dateTime(\"-1900-12-31T23:59:59\"))","result":[["string","-1900-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2555"]}}
+{"expression":"xs:string(xs:dateTime(\"-2000-12-31T23:59:59\"))","result":[["string","-2000-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2559"]}}
+{"expression":"xs:string(xs:dateTime(\"-2001-12-31T23:59:59\"))","result":[["string","-2001-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2547"]}}
+{"expression":"xs:string(xs:dateTime(\"-2004-12-31T23:59:59\"))","result":[["string","-2004-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2551"]}}
+{"expression":"xs:string(xs:dateTime(\"0000-12-31T23:59:59.5Z\"))","result":[["string","0000-12-31T23:59:59.5Z"]],"tests":{"oxsdatatypes":["date_time.rs:2453"]}}
+{"expression":"xs:string(xs:dateTime(\"0001-01-01T00:00:00Z\"))","result":[["string","0001-01-01T00:00:00Z"]],"tests":{"oxsdatatypes":["date_time.rs:2445"]}}
+{"expression":"xs:string(xs:dateTime(\"0001-01-01T00:00:00\"))","result":[["string","0001-01-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2449"]}}
+{"expression":"xs:string(xs:dateTime(\"1000000000-01-01T00:00:00\"))","result":[["string","1000000000-01-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2457"]}}
+{"expression":"xs:string(xs:dateTime(\"1899-02-28T23:59:59\"))","result":[["string","1899-02-28T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2498"]}}
+{"expression":"xs:string(xs:dateTime(\"1899-03-01T00:00:00\"))","result":[["string","1899-03-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2518"]}}
+{"expression":"xs:string(xs:dateTime(\"1899-12-31T23:59:59\"))","result":[["string","1899-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2477"]}}
+{"expression":"xs:string(xs:dateTime(\"1900-02-28T23:59:59\"))","result":[["string","1900-02-28T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2490"]}}
+{"expression":"xs:string(xs:dateTime(\"1900-03-01T00:00:00\"))","result":[["string","1900-03-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2510"]}}
+{"expression":"xs:string(xs:dateTime(\"1900-12-31T23:59:59\"))","result":[["string","1900-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2469"]}}
+{"expression":"xs:string(xs:dateTime(\"2000-01-01T00:00:00.1234567\"))","result":[["string","2000-01-01T00:00:00.1234567"]],"tests":{"oxsdatatypes":["date_time.rs:2526"]}}
+{"expression":"xs:string(xs:dateTime(\"2000-01-01T00:00:00.678Z\"))","result":[["string","2000-01-01T00:00:00.678Z"]],"tests":{"oxsdatatypes":["date_time.rs:3202"]}}
+{"expression":"xs:string(xs:dateTime(\"2000-01-01T00:00:12.1234567\"))","result":[["string","2000-01-01T00:00:12.1234567"]],"tests":{"oxsdatatypes":["date_time.rs:2530"]}}
+{"expression":"xs:string(xs:dateTime(\"2000-02-29T23:59:59\"))","result":[["string","2000-02-29T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2494"]}}
+{"expression":"xs:string(xs:dateTime(\"2000-03-01T00:00:00\"))","result":[["string","2000-03-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2514"]}}
+{"expression":"xs:string(xs:dateTime(\"2000-12-31T23:59:59\"))","result":[["string","2000-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2473"]}}
+{"expression":"xs:string(xs:dateTime(\"2001-02-28T23:59:59\"))","result":[["string","2001-02-28T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2482"]}}
+{"expression":"xs:string(xs:dateTime(\"2001-03-01T00:00:00\"))","result":[["string","2001-03-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2502"]}}
+{"expression":"xs:string(xs:dateTime(\"2001-12-31T23:59:59\"))","result":[["string","2001-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2461"]}}
+{"expression":"xs:string(xs:dateTime(\"2004-02-29T23:59:59\"))","result":[["string","2004-02-29T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2486"]}}
+{"expression":"xs:string(xs:dateTime(\"2004-03-01T00:00:00\"))","result":[["string","2004-03-01T00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2506"]}}
+{"expression":"xs:string(xs:dateTime(\"2004-12-31T23:59:59\"))","result":[["string","2004-12-31T23:59:59"]],"tests":{"oxsdatatypes":["date_time.rs:2465"]}}
+{"expression":"xs:string(xs:dateTime(\"9999-12-31T23:59:59Z\"))","result":[["string","9999-12-31T23:59:59Z"]],"tests":{"oxsdatatypes":["date_time.rs:3189"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"-P1D\"))","result":[["string","-P1D"]],"tests":{"oxsdatatypes":["duration.rs:1007"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"-PT1.1S\"))","result":[["string","-PT1.1S"]],"tests":{"oxsdatatypes":["duration.rs:1015"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"-PT1H\"))","result":[["string","-PT1H"]],"tests":{"oxsdatatypes":["duration.rs:1009"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"-PT1M\"))","result":[["string","-PT1M"]],"tests":{"oxsdatatypes":["duration.rs:1011"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"-PT1S\"))","result":[["string","-PT1S"]],"tests":{"oxsdatatypes":["duration.rs:1013"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"P1D\"))","result":[["string","P1D"]],"tests":{"oxsdatatypes":["duration.rs:995"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"PT0H\"))","result":[["string","PT0S"]],"tests":{"oxsdatatypes":["duration.rs:1022"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"PT1.1S\"))","result":[["string","PT1.1S"]],"tests":{"oxsdatatypes":["duration.rs:1001"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"PT1H\"))","result":[["string","PT1H"]],"tests":{"oxsdatatypes":["duration.rs:997"]}}
+{"expression":"xs:string(xs:dayTimeDuration(\"PT1M\"))","result":[["string","PT1M"]],"tests":{"oxsdatatypes":["duration.rs:999"]}}
+{"expression":"xs:string(xs:decimal(\"+100000.00\"))","result":[["string","100000"]],"tests":{"oxsdatatypes":["decimal.rs:665"]}}
+{"expression":"xs:string(xs:decimal(\"-0.1234567890123456\"))","result":[["string","-0.1234567890123456"]],"tests":{"oxsdatatypes":["decimal.rs:1145"]}}
+{"expression":"xs:string(xs:decimal(\"-0\"))","result":[["string","0"]],"tests":{"oxsdatatypes":["decimal.rs:672"]}}
+{"expression":"xs:string(xs:decimal(\"-1.23\"))","result":[["string","-1.23"]],"tests":{"oxsdatatypes":["decimal.rs:660"]}}
+{"expression":"xs:string(xs:decimal(\"-1234567890123456\"))","result":[["string","-1234567890123456"]],"tests":{"oxsdatatypes":["decimal.rs:1137"]}}
+{"expression":"xs:string(xs:decimal(\".12200\"))","result":[["string","0.122"]],"tests":{"oxsdatatypes":["decimal.rs:667"]}}
+{"expression":"xs:string(xs:decimal(\"0.1220\"))","result":[["string","0.122"]],"tests":{"oxsdatatypes":["decimal.rs:666"]}}
+{"expression":"xs:string(xs:decimal(\"0.1234567890123456\"))","result":[["string","0.1234567890123456"]],"tests":{"oxsdatatypes":["decimal.rs:1141"]}}
+{"expression":"xs:string(xs:decimal(\"01.0\"))","result":[["string","1"]],"tests":{"oxsdatatypes":["decimal.rs:670"]}}
+{"expression":"xs:string(xs:decimal(\"0\"))","result":[["string","0"]],"tests":{"oxsdatatypes":["decimal.rs:671"]}}
+{"expression":"xs:string(xs:decimal(\"1.0\"))","result":[["string","1"]],"tests":{"oxsdatatypes":["decimal.rs:669"]}}
+{"expression":"xs:string(xs:decimal(\"1.\"))","result":[["string","1"]],"tests":{"oxsdatatypes":["decimal.rs:668"]}}
+{"expression":"xs:string(xs:decimal(\"1000\"))","result":[["string","1000"]],"tests":{"oxsdatatypes":["decimal.rs:659"]}}
+{"expression":"xs:string(xs:decimal(\"1234567890123456\"))","result":[["string","1234567890123456"]],"tests":{"oxsdatatypes":["decimal.rs:1133"]}}
+{"expression":"xs:string(xs:decimal(\"12678967.543233\"))","result":[["string","12678967.543233"]],"tests":{"oxsdatatypes":["decimal.rs:661"]}}
+{"expression":"xs:string(xs:decimal(\"210\"))","result":[["string","210"]],"tests":{"oxsdatatypes":["decimal.rs:658"]}}
+{"expression":"xs:string(xs:duration(\"-P119999MT31622400S\"))","result":[["string","-P9999Y11M366D"]],"tests":{"oxsdatatypes":["duration.rs:1243"]}}
+{"expression":"xs:string(xs:duration(\"-P1D\"))","result":[["string","-P1D"]],"tests":{"oxsdatatypes":["duration.rs:1008"]}}
+{"expression":"xs:string(xs:duration(\"-P1M\"))","result":[["string","-P1M"]],"tests":{"oxsdatatypes":["duration.rs:1006"]}}
+{"expression":"xs:string(xs:duration(\"-P1Y\"))","result":[["string","-P1Y"]],"tests":{"oxsdatatypes":["duration.rs:1004"]}}
+{"expression":"xs:string(xs:duration(\"-PT0.001S\"))","result":[["string","-PT0.001S"]],"tests":{"oxsdatatypes":["duration.rs:1234"]}}
+{"expression":"xs:string(xs:duration(\"-PT0H\"))","result":[["string","PT0S"]],"tests":{"oxsdatatypes":["duration.rs:1020"]}}
+{"expression":"xs:string(xs:duration(\"-PT1.1S\"))","result":[["string","-PT1.1S"]],"tests":{"oxsdatatypes":["duration.rs:1016"]}}
+{"expression":"xs:string(xs:duration(\"-PT1H\"))","result":[["string","-PT1H"]],"tests":{"oxsdatatypes":["duration.rs:1010"]}}
+{"expression":"xs:string(xs:duration(\"-PT1M\"))","result":[["string","-PT1M"]],"tests":{"oxsdatatypes":["duration.rs:1012"]}}
+{"expression":"xs:string(xs:duration(\"-PT1S\"))","result":[["string","-PT1S"]],"tests":{"oxsdatatypes":["duration.rs:1014"]}}
+{"expression":"xs:string(xs:duration(\"P119999MT31622400S\"))","result":[["string","P9999Y11M366D"]],"tests":{"oxsdatatypes":["duration.rs:1239"]}}
+{"expression":"xs:string(xs:duration(\"P1D\"))","result":[["string","P1D"]],"tests":{"oxsdatatypes":["duration.rs:996"]}}
+{"expression":"xs:string(xs:duration(\"P1M\"))","result":[["string","P1M"]],"tests":{"oxsdatatypes":["duration.rs:994"]}}
+{"expression":"xs:string(xs:duration(\"P1Y\"))","result":[["string","P1Y"]],"tests":{"oxsdatatypes":["duration.rs:992"]}}
+{"expression":"xs:string(xs:duration(\"PT0.001S\"))","result":[["string","PT0.001S"]],"tests":{"oxsdatatypes":["duration.rs:1233"]}}
+{"expression":"xs:string(xs:duration(\"PT0H\"))","result":[["string","PT0S"]],"tests":{"oxsdatatypes":["duration.rs:1019"]}}
+{"expression":"xs:string(xs:duration(\"PT1.1S\"))","result":[["string","PT1.1S"]],"tests":{"oxsdatatypes":["duration.rs:1002"]}}
+{"expression":"xs:string(xs:duration(\"PT1H\"))","result":[["string","PT1H"]],"tests":{"oxsdatatypes":["duration.rs:998"]}}
+{"expression":"xs:string(xs:duration(\"PT1M\"))","result":[["string","PT1M"]],"tests":{"oxsdatatypes":["duration.rs:1000"]}}
+{"expression":"xs:string(xs:gDay(\"---01+01:00\"))","result":[["string","---01+01:00"]],"tests":{"oxsdatatypes":["date_time.rs:2588"]}}
+{"expression":"xs:string(xs:gDay(\"---01\"))","result":[["string","---01"]],"tests":{"oxsdatatypes":["date_time.rs:2589"]}}
+{"expression":"xs:string(xs:gMonth(\"--01+01:00\"))","result":[["string","--01+01:00"]],"tests":{"oxsdatatypes":["date_time.rs:2590"]}}
+{"expression":"xs:string(xs:gMonth(\"--01\"))","result":[["string","--01"]],"tests":{"oxsdatatypes":["date_time.rs:2591"]}}
+{"expression":"xs:string(xs:gMonthDay(\"--01-01+01:00\"))","result":[["string","--01-01+01:00"]],"tests":{"oxsdatatypes":["date_time.rs:2575"]}}
+{"expression":"xs:string(xs:gMonthDay(\"--01-01\"))","result":[["string","--01-01"]],"tests":{"oxsdatatypes":["date_time.rs:2579"]}}
+{"expression":"xs:string(xs:gMonthDay(\"--02-29\"))","result":[["string","--02-29"]],"tests":{"oxsdatatypes":["date_time.rs:2580"]}}
+{"expression":"xs:string(xs:gYear(\"-1899+01:00\"))","result":[["string","-1899+01:00"]],"tests":{"oxsdatatypes":["date_time.rs:2573"]}}
+{"expression":"xs:string(xs:gYear(\"-1899\"))","result":[["string","-1899"]],"tests":{"oxsdatatypes":["date_time.rs:2574"]}}
+{"expression":"xs:string(xs:gYear(\"9999\"))","result":[["string","9999"]],"tests":{"oxsdatatypes":["date_time.rs:3188"]}}
+{"expression":"xs:string(xs:gYearMonth(\"-1899-12+01:00\"))","result":[["string","-1899-12+01:00"]],"tests":{"oxsdatatypes":["date_time.rs:2568"]}}
+{"expression":"xs:string(xs:gYearMonth(\"-1899-12\"))","result":[["string","-1899-12"]],"tests":{"oxsdatatypes":["date_time.rs:2572"]}}
+{"expression":"xs:string(xs:time(\"00:00:00+00:00\"))","result":[["string","00:00:00Z"]],"tests":{"oxsdatatypes":["date_time.rs:2425"]}}
+{"expression":"xs:string(xs:time(\"00:00:00+02:00\"))","result":[["string","00:00:00+02:00"]],"tests":{"oxsdatatypes":["date_time.rs:2428"]}}
+{"expression":"xs:string(xs:time(\"00:00:00+14:00\"))","result":[["string","00:00:00+14:00"]],"tests":{"oxsdatatypes":["date_time.rs:2432"]}}
+{"expression":"xs:string(xs:time(\"00:00:00-00:00\"))","result":[["string","00:00:00Z"]],"tests":{"oxsdatatypes":["date_time.rs:2426"]}}
+{"expression":"xs:string(xs:time(\"00:00:00.678Z\"))","result":[["string","00:00:00.678Z"]],"tests":{"oxsdatatypes":["date_time.rs:3198"]}}
+{"expression":"xs:string(xs:time(\"00:00:00Z\"))","result":[["string","00:00:00Z"]],"tests":{"oxsdatatypes":["date_time.rs:2424"]}}
+{"expression":"xs:string(xs:time(\"00:00:00\"))","result":[["string","00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2427"]}}
+{"expression":"xs:string(xs:time(\"01:02:03.1234567\"))","result":[["string","01:02:03.1234567"]],"tests":{"oxsdatatypes":["date_time.rs:2534"]}}
+{"expression":"xs:string(xs:time(\"01:02:13.1234567\"))","result":[["string","01:02:13.1234567"]],"tests":{"oxsdatatypes":["date_time.rs:2538"]}}
+{"expression":"xs:string(xs:time(\"23:59:59.9999999999\"))","result":[["string","23:59:59.9999999999"]],"tests":{"oxsdatatypes":["date_time.rs:2438"]}}
+{"expression":"xs:string(xs:time(\"24:00:00.00\"))","result":[["string","00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2437"]}}
+{"expression":"xs:string(xs:time(\"24:00:00\"))","result":[["string","00:00:00"]],"tests":{"oxsdatatypes":["date_time.rs:2436"]}}
+{"expression":"xs:string(xs:yearMonthDuration(\"-P1M\"))","result":[["string","-P1M"]],"tests":{"oxsdatatypes":["duration.rs:1005"]}}
+{"expression":"xs:string(xs:yearMonthDuration(\"-P1Y\"))","result":[["string","-P1Y"]],"tests":{"oxsdatatypes":["duration.rs:1003"]}}
+{"expression":"xs:string(xs:yearMonthDuration(\"P0Y\"))","result":[["string","P0M"]],"tests":{"oxsdatatypes":["duration.rs:1021"]}}
+{"expression":"xs:string(xs:yearMonthDuration(\"P1M\"))","result":[["string","P1M"]],"tests":{"oxsdatatypes":["duration.rs:993"]}}
+{"expression":"xs:string(xs:yearMonthDuration(\"P1Y\"))","result":[["string","P1Y"]],"tests":{"oxsdatatypes":["duration.rs:991"]}}
+{"expression":"xs:time(\"05:00:00-03:00\") eq xs:time(\"10:00:00+02:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2698"]}}
+{"expression":"xs:time(\"08:00:00+09:00\") eq xs:time(\"17:00:00-06:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2685"]}}
+{"expression":"xs:time(\"08:00:00+09:00\") gt xs:time(\"17:00:00-06:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2758"]}}
+{"expression":"xs:time(\"08:20:00-05:00\") - xs:dayTimeDuration(\"P23DT10H10M\")","result":[["time","22:10:00-05:00"]],"tests":{"oxsdatatypes":["date_time.rs:3035"]}}
+{"expression":"xs:time(\"11:00:00-05:00\") - xs:time(\"21:30:00+05:30\")","result":[["dayTimeDuration","PT0S"]],"tests":{"oxsdatatypes":["date_time.rs:2922"]}}
+{"expression":"xs:time(\"11:00:00-05:00\") lt xs:time(\"17:00:00Z\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2755"]}}
+{"expression":"xs:time(\"11:12:00Z\") - xs:time(\"04:00:00-05:00\")","result":[["dayTimeDuration","PT2H12M"]],"tests":{"oxsdatatypes":["date_time.rs:2918"]}}
+{"expression":"xs:time(\"11:12:00\") + xs:dayTimeDuration(\"P3DT1H15M\")","result":[["time","12:27:00"]],"tests":{"oxsdatatypes":["date_time.rs:2989"]}}
+{"expression":"xs:time(\"11:12:00\") - xs:dayTimeDuration(\"P3DT1H15M\")","result":[["time","09:57:00"]],"tests":{"oxsdatatypes":["date_time.rs:3031"]}}
+{"expression":"xs:time(\"17:00:00-06:00\") - xs:time(\"08:00:00+09:00\")","result":[["dayTimeDuration","P1D"]],"tests":{"oxsdatatypes":["date_time.rs:2926"]}}
+{"expression":"xs:time(\"21:30:00+10:30\") eq xs:time(\"06:00:00-05:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2689"]}}
+{"expression":"xs:time(\"23:00:00-03:00\") eq xs:time(\"02:00:00Z\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2702"]}}
+{"expression":"xs:time(\"23:12:00+03:00\") + xs:dayTimeDuration(\"P1DT3H15M\")","result":[["time","02:27:00+03:00"]],"tests":{"oxsdatatypes":["date_time.rs:2993"]}}
+{"expression":"xs:time(\"23:59:59\") lt xs:time(\"24:00:00\")","result":[["boolean","false"]],"tests":{"oxsdatatypes":["date_time.rs:2756"]}}
+{"expression":"xs:time(\"24:00:00+01:00\") eq xs:time(\"00:00:00+01:00\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["date_time.rs:2693"]}}
+{"expression":"xs:time(\"24:00:00\") - xs:time(\"23:59:59\")","result":[["dayTimeDuration","-PT23H59M59S"]],"tests":{"oxsdatatypes":["date_time.rs:2930"]}}
+{"expression":"xs:yearMonthDuration(\"P1Y\") eq xs:duration(\"P12M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1079"]}}
+{"expression":"xs:yearMonthDuration(\"P1Y\") eq xs:yearMonthDuration(\"P12M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1075"]}}
+{"expression":"xs:yearMonthDuration(\"P1Y\") lt xs:yearMonthDuration(\"P13M\")","result":[["boolean","true"]],"tests":{"oxsdatatypes":["duration.rs:1121"]}}
+{"expression":"xs:yearMonthDuration(\"P2Y11M\") + xs:yearMonthDuration(\"P3Y3M\")","result":[["yearMonthDuration","P6Y2M"]],"tests":{"oxsdatatypes":["duration.rs:1189"]}}
+{"expression":"xs:yearMonthDuration(\"P2Y11M\") - xs:yearMonthDuration(\"P3Y3M\")","result":[["yearMonthDuration","-P4M"]],"tests":{"oxsdatatypes":["duration.rs:1210"]}}

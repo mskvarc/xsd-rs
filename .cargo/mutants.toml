@@ -1,0 +1,53 @@
+# cargo-mutants configuration.
+#
+# Every mutant must be caught by the tests, except those that `exclude_re` lists here. A test cannot catch them, because
+# they change nothing a caller sees or make a loop endless. Each entry matches one mutant by the name that
+# `cargo mutants --list` prints, and a comment above it gives the reason. When an edit moves an entry that holds a line
+# and a column, check that the reason still holds before you update them.
+
+# cargo-mutants ignores `cfg`, so in another feature set it reports code that was never compiled as missed.
+all_features = true
+additional_cargo_args = ["--locked"]
+exclude_re = [
+    # Both ways to read the digits give the same number for a text of any length, and only the time differs.
+    'src/numeric/decimal/unscaled\.rs:.* replace > with (==|>=) in with_power',
+    'src/numeric/decimal/unscaled\.rs:.* replace / with % in number_of',
+    # Zero is stored without a sign, whatever sign is asked for.
+    'src/numeric/decimal\.rs:.* replace < with <= in Decimal::new',
+    # The literal without its needless digits reads as the same number, and a number that this file does not find itself is
+    # read by the parser of Rust with the same value. Only the time differs.
+    'src/numeric/float/nearest\.rs:.* replace match guard exponent\.is_none_or\(is_near\) with false in read',
+    'src/numeric/float/nearest\.rs:.* replace magnitude -> .* with None',
+    # 21 × 128 is a multiple of 128, so the slot is the same. Only the sum of a name of hundreds of megabytes gets too large
+    # for a machine with 32 bits.
+    'src/datatype/iri\.rs:39:86: replace % with \+ in slot',
+    # The replacement is the same value.
+    'src/error/excerpt\.rs:.* replace <impl Write for Nowhere>::write_str -> fmt::Result with Ok\(Default::default\(\)\)',
+    # A range from a character to itself is that character.
+    'src/regular_expression/compiler/character_group\.rs:.* replace < with <= in CharacterGroup::write_members',
+    # A duration of no length has no sign, whatever sign is asked for.
+    'src/interop/chrono\.rs:.* replace < with <= in <impl From<TimeDelta> for DayTimeDuration>::from',
+    'src/temporal/timeline\.rs:.* replace < with <= in Place::since',
+    # Two equal lengths have the same sum in either order, and with two signs the sum is zero.
+    'src/temporal/duration/sum\.rs:.* replace < with <= in sum_of_seconds',
+    # An exponent of four digits is beyond the largest one of both types, and four digits fit 32 bits.
+    'src/numeric/float/canonical\.rs:33:52: replace < with <= in is_canonical',
+    # What is added is a multiple of 2^31, which the remainder takes away again.
+    'src/xpath/casts/numbers\.rs:141:20: replace - with \+ in shortened',
+    # The bit that is added is the sign, and the sign of the argument takes its place.
+    'src/xpath/casts/numbers\.rs:151:26: replace % with \+ in shortened',
+    # No number of 128 bits has more digits than 39, so a limit of 39 refuses none.
+    'src/xpath/budget\.rs:.* replace < with <= in Budget::limits_128_bits',
+    # Zero is stored without a sign.
+    'src/xpath/operators/exact\.rs:95:40: replace < with <= in in_128_bits',
+    # The way for larger numbers gives the same quotient.
+    'src/xpath/operators/exact\.rs:122:57: replace > with >= in quotient_in_128_bits',
+    # A quotient whose rest is half of the divisor ends with the next digit, and those that end are not rounded.
+    'src/xpath/operators/exact\.rs:130:112: replace > with >= in quotient_in_128_bits',
+    # The two numbers have no bit in common.
+    'src/xpath/operators/floating_point\.rs:.* replace \| with \^ in parts',
+    # Zero has no fraction and does not get there.
+    'src/xpath/operators/rounding\.rs:.* replace < with <= in Rounding::whole_binary',
+    # Only a build without `std` has this function.
+    'src/xpath/clock\.rs:52:5: replace system_time -> .*',
+]

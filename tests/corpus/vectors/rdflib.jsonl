@@ -1,0 +1,61 @@
+{"datatype":"string","literal":"valid ASCII","valid":true,"tests":{"rdflib":["test_literal.py:187"]}}
+{"datatype":"string","literal":"\u0647\u0630\u0627 \u0631\u062c\u0644 \u062b\u0644\u062c\u26c4","valid":true,"tests":{"rdflib":["test_literal.py:188"]}}
+{"datatype":"boolean","literal":"0","valid":true,"tests":{"rdflib":["test_literal.py:149"]}}
+{"datatype":"boolean","literal":"1","valid":true,"tests":{"rdflib":["test_literal.py:147"]}}
+{"datatype":"boolean","literal":"false","valid":true,"tests":{"rdflib":["test_literal.py:148"]}}
+{"datatype":"boolean","literal":"true","valid":true,"tests":{"rdflib":["test_literal.py:146","test_literal.py:971"]}}
+{"datatype":"boolean","literal":"yes","valid":false,"tests":{"rdflib":["test_literal.py:150"]}}
+{"datatype":"decimal","literal":"","valid":false,"tests":{"rdflib":["test_literal.py:181"]}}
+{"datatype":"decimal","literal":" 1.5 ","valid":true,"tests":{"rdflib":["test_literal.py:168"]}}
+{"datatype":"decimal","literal":"+1.5","valid":true,"tests":{"rdflib":["test_literal.py:167"]}}
+{"datatype":"decimal","literal":"+INF","valid":false,"tests":{"rdflib":["test_literal.py:174"]}}
+{"datatype":"decimal","literal":"-INF","valid":false,"tests":{"rdflib":["test_literal.py:173"]}}
+{"datatype":"decimal","literal":"-Infinity","valid":false,"tests":{"rdflib":["test_literal.py:176"]}}
+{"datatype":"decimal","literal":".","valid":false,"tests":{"rdflib":["test_literal.py:182"]}}
+{"datatype":"decimal","literal":".5","valid":true,"tests":{"rdflib":["test_literal.py:165"]}}
+{"datatype":"decimal","literal":"0.0000000000000000000000000000001","valid":true,"tests":{"rdflib":["test_literal.py:976"]}}
+{"datatype":"decimal","literal":"0.1","valid":true,"tests":{"rdflib":["test_literal.py:164","test_literal.py:977"]}}
+{"datatype":"decimal","literal":"0.g","valid":false,"tests":{"rdflib":["test_literal.py:169"]}}
+{"datatype":"decimal","literal":"1_000","valid":false,"tests":{"rdflib":["test_literal.py:179"]}}
+{"datatype":"decimal","literal":"1e-31","valid":false,"tests":{"rdflib":["test_literal.py:178"]}}
+{"datatype":"decimal","literal":"1e5","valid":false,"tests":{"rdflib":["test_literal.py:177"]}}
+{"datatype":"decimal","literal":"5.","valid":true,"tests":{"rdflib":["test_literal.py:166"]}}
+{"datatype":"decimal","literal":"INF","valid":false,"tests":{"rdflib":["test_literal.py:172"]}}
+{"datatype":"decimal","literal":"Infinity","valid":false,"tests":{"rdflib":["test_literal.py:175"]}}
+{"datatype":"decimal","literal":"NaN","valid":false,"tests":{"rdflib":["test_literal.py:170"]}}
+{"datatype":"decimal","literal":"sNaN","valid":false,"tests":{"rdflib":["test_literal.py:171"]}}
+{"datatype":"decimal","literal":"\u0661.\u0662","valid":false,"tests":{"rdflib":["test_literal.py:180"]}}
+{"datatype":"float","literal":"INF","valid":true,"canonical":"INF","tests":{"rdflib":["test_special_doubles.py:39"]}}
+{"datatype":"double","literal":"+INF","valid":true,"canonical":"INF","tests":{"rdflib":["test_special_doubles.py:34"]}}
+{"datatype":"double","literal":"-INF","valid":true,"canonical":"-INF","tests":{"rdflib":["test_special_doubles.py:35"]}}
+{"datatype":"double","literal":"0","valid":true,"tests":{"rdflib":["test_literal.py:162"]}}
+{"datatype":"double","literal":"0.1","valid":true,"tests":{"rdflib":["test_literal.py:163"]}}
+{"datatype":"double","literal":"INF","valid":true,"canonical":"INF","tests":{"rdflib":["test_special_doubles.py:33"]}}
+{"datatype":"double","literal":"NaN","valid":true,"canonical":"NaN","tests":{"rdflib":["test_special_doubles.py:38"]}}
+{"datatype":"double","literal":"a","valid":false,"tests":{"rdflib":["test_literal.py:161"]}}
+{"datatype":"dateTime","literal":"1921-05-01T00:00:00","valid":true,"tests":{"rdflib":["test_literal.py:968"]}}
+{"datatype":"dateTime","literal":"1921-05-01T00:00:00+00:30","valid":true,"tests":{"rdflib":["test_literal.py:969"]}}
+{"datatype":"dateTime","literal":"1921-05-01T00:00:00-00:30","valid":true,"tests":{"rdflib":["test_literal.py:970"]}}
+{"datatype":"time","literal":"Not a valid time","valid":false,"tests":{"rdflib":["test_literal.py:191"]}}
+{"datatype":"date","literal":"1921-05-01","valid":true,"tests":{"rdflib":["test_literal.py:967"]}}
+{"datatype":"date","literal":"Not a valid date","valid":false,"tests":{"rdflib":["test_literal.py:192"]}}
+{"datatype":"hexBinary","literal":"","valid":true,"tests":{"rdflib":["test_literal.py:973"]}}
+{"datatype":"hexBinary","literal":"7264666c6962","valid":true,"tests":{"rdflib":["test_literal.py:193"]}}
+{"datatype":"hexBinary","literal":"abcdef0123","valid":true,"tests":{"rdflib":["test_literal.py:972"]}}
+{"datatype":"base64Binary","literal":"","valid":true,"tests":{"rdflib":["test_literal.py:975"]}}
+{"datatype":"base64Binary","literal":"UkRGTGli","valid":true,"tests":{"rdflib":["test_literal.py:974"]}}
+{"datatype":"integer","literal":"1","valid":true,"tests":{"rdflib":["test_literal.py:982"]}}
+{"datatype":"integer","literal":"2147483648","valid":true,"tests":{"rdflib":["test_literal.py:186"]}}
+{"datatype":"integer","literal":"b","valid":false,"tests":{"rdflib":["test_literal.py:183"]}}
+{"datatype":"int","literal":"2147483647","valid":true,"tests":{"rdflib":["test_literal.py:184"]}}
+{"datatype":"int","literal":"2147483648","valid":false,"tests":{"rdflib":["test_literal.py:185"]}}
+{"datatype":"short","literal":"-6000","valid":true,"tests":{"rdflib":["test_literal.py:158"]}}
+{"datatype":"short","literal":"64300","valid":false,"tests":{"rdflib":["test_literal.py:157"]}}
+{"datatype":"byte","literal":"-128","valid":true,"tests":{"rdflib":["test_literal.py:152"]}}
+{"datatype":"byte","literal":"127","valid":true,"tests":{"rdflib":["test_literal.py:153"]}}
+{"datatype":"byte","literal":"200","valid":false,"tests":{"rdflib":["test_literal.py:151"]}}
+{"datatype":"nonNegativeInteger","literal":"-100","valid":false,"tests":{"rdflib":["test_literal.py:160"]}}
+{"datatype":"nonNegativeInteger","literal":"1000000","valid":true,"tests":{"rdflib":["test_literal.py:159"]}}
+{"datatype":"unsignedByte","literal":"-100","valid":false,"tests":{"rdflib":["test_literal.py:155"]}}
+{"datatype":"unsignedByte","literal":"200","valid":true,"tests":{"rdflib":["test_literal.py:156"]}}
+{"datatype":"unsignedByte","literal":"255","valid":true,"tests":{"rdflib":["test_literal.py:154"]}}
