@@ -205,7 +205,7 @@ fn assert_pairs<T: DateTimeType>(example: &str) {
     let (count, parts) = PAIRS;
     // How often a pair was less, equal, greater, and incomparable.
     let found = [const { AtomicU64::new(0) }; 4];
-    share(&T::DATATYPE.to_string(), parts, |part| {
+    let taken = share(&T::DATATYPE.to_string(), parts, |part| {
         let mut generator = Generator::new(part, example);
         for index in 0..count {
             let pair = loop {
@@ -226,7 +226,7 @@ fn assert_pairs<T: DateTimeType>(example: &str) {
     let found = found.map(AtomicU64::into_inner);
     println!("{}: {found:?} less, equal, greater and incomparable", T::DATATYPE);
     let is_partial = example.properties().timezone_offset.is_none();
-    let least = u64::from(count) * u64::from(parts) / 100;
+    let least = u64::from(count) * u64::from(taken) / 100;
     assert!(found[..3].iter().all(|count| *count > least) && (found[3] > least) == is_partial, "{found:?}");
 }
 

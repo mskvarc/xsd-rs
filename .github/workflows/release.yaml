@@ -19,7 +19,7 @@ jobs:
   verify:
     name: verify the release
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -76,8 +76,6 @@ jobs:
       # The checks of main that bear on what the package promises run again on the tagged commit, because a tag on main
       # does not show that main passed. Formatting, licences, unused dependencies, the fuzz targets, the mutants, the
       # other targets and the pairs of features gate main alone.
-      - run: cargo test --all-features --locked
-      - run: cargo test --no-default-features --locked
       - name: No rule waits for its test
         run: "! grep -vE '^(#|$)' tests/rules/pending.txt"
       - run: cargo clippy --all-features --all-targets --locked -- -D warnings
@@ -101,6 +99,24 @@ jobs:
       - name: Package and build the crate
         run: cargo package --locked
 
+  # Beside the verify job, so that a release waits for the longest of them and not for their sum.
+  test:
+    name: cargo test (${{ matrix.features }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        features: [--all-features, --no-default-features]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: false
+      - run: cargo test ${{ matrix.features }} --no-fail-fast --locked
+
   # The conformance claim of the release rests on these runs, which are too long for every change.
   suites:
     uses: ./.github/workflows/suites.yaml
@@ -109,7 +125,7 @@ jobs:
   # every dependency's build script with the token in the environment.
   publish:
     name: publish to crates.io
-    needs: [verify, suites]
+    needs: [verify, test, suites]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

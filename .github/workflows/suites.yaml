@@ -12,10 +12,12 @@ permissions:
   contents: read
 
 jobs:
-  suites:
+  # The jobs share the work, because a release waits for the slowest one. What one pattern or filter leaves out, that of
+  # another job takes.
+  sources:
     name: cargo test with the test sources
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 30
     env:
       XSD_CORPUS: /tmp/corpus
     steps:
@@ -28,7 +30,29 @@ jobs:
       # The script checks every source against its SHA-256. No cache is used here, because this run also shows that
       # every address still answers.
       - run: tests/corpus/fetch.sh "${XSD_CORPUS}"
-      - run: cargo test --release --all-features --locked
+      - run: "cargo test --release --all-features --no-fail-fast --locked --lib --test '[!e]*' -- --skip kernel::"
+
+  # A release build takes whole value spaces and compares each kernel with its portable form on every text. A debug build
+  # takes a sample of both.
+  whole:
+    name: cargo test (whole value spaces and kernels, shard ${{ matrix.shard }} of 12)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      XSD_SHARD: ${{ matrix.shard }}/12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Install pinned toolchain
+        run: rustup toolchain install --profile minimal
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          save-if: false
+      - run: cargo test --release --all-features --locked --test 'e*'
+      - run: "cargo test --release --all-features --locked --lib kernel::"
 
   x87:
     name: cargo test (i586-unknown-linux-gnu)

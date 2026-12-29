@@ -112,6 +112,7 @@ The lint levels in `Cargo.toml`, `fuzz/Cargo.toml`, `clippy.toml`, `rustfmt.toml
 - Every refusal has a test that matches on the error kind and the position, never on the text of a message.
 - Every operation on a literal has a test of its cost on two lengths.
 - A kernel gives the same answers as its plain form in `kernel::portable`, at each level that the CPU has. The kernels for numbers are the same on every target, and their tests compare them with plain readers. `src/kernel/tests/inputs.rs` makes the texts for that test, and a release build takes all of them with `cargo test --release --all-features --locked --lib kernel::`.
+- `XSD_SHARD=0/8` to `XSD_SHARD=7/8` divide the two release runs above among eight runs. CI divides them in the same way.
 - `RUSTFLAGS='--cfg xsd_level="sse2"'` runs the whole crate at one level. The other values are `ssse3`, `avx2` and `portable`, which takes the vectors away from every target.
 - The tests that read the W3C suites and the other sources need them in a directory that `XSD_CORPUS` names. Without it they say so and pass. `tests/corpus/fetch.sh DIRECTORY` downloads them, 726 MB of files, and `XSD_CORPUS=DIRECTORY cargo test --release --all-features --locked` runs everything. Such a run needs Python 3.10 or later as `python3`, because it imports the vectors again.
 - The fuzz targets live in `fuzz/`: `cargo +nightly-2026-09-25 fuzz run <target>`. A change to a scanner, a parser or a mapping runs the targets it reaches for a few minutes.

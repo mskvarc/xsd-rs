@@ -3,7 +3,10 @@
 //! A release build takes all of them, and a debug build a sample. Miri takes two for each length at which a kernel turns to
 //! another branch.
 
-use crate::kernel::{at_every_level, tests::guarded_text::GuardedText};
+use crate::kernel::{
+    at_every_level,
+    tests::{guarded_text::GuardedText, shard::Shard},
+};
 use alloc::{vec, vec::Vec};
 use core::{fmt::Debug, ops::RangeInclusive};
 
@@ -47,16 +50,18 @@ impl Inputs {
     /// Compares a kernel at each level that the CPU has with its portable form.
     ///
     /// The texts have every length up to 400 bytes. Each of the other pieces stands at every place of them, each text
-    /// stands at every alignment and next to memory that cannot be read, and ten million texts are random.
+    /// stands at every alignment and next to memory that cannot be read, and ten million texts are random. Several runs can
+    /// share the places and the random texts.
     pub(super) fn compare<A: Debug + PartialEq>(&self, portable: impl Fn(&[u8]) -> A, kernel: impl Fn(&[u8]) -> A) {
         at_every_level(|| {
             let assert_same = |text: &[u8]| assert_eq!(kernel(text), portable(text), "{:?}", text.escape_ascii());
             if cfg!(miri) {
                 return self.every_branch(assert_same);
             }
-            self.every_piece_at_every_place(assert_same);
+            let shard = Shard::of_this_run();
+            self.every_piece_at_every_place(&shard, assert_same);
             self.every_alignment_and_guard(assert_same);
-            self.random(assert_same);
+            self.random(&shard, assert_same);
         });
     }
 
@@ -71,7 +76,7 @@ impl Inputs {
     }
 
     /// Texts of the filling piece, each with one other piece in it.
-    fn every_piece_at_every_place(&self, mut check: impl FnMut(&[u8])) {
+    fn every_piece_at_every_place(&self, shard: &Shard, mut check: impl FnMut(&[u8])) {
         // A sample has one piece at each place.
         let step = if cfg!(debug_assertions) { self.other.len() } else { 1 };
         let mut turn = 0;
@@ -79,6 +84,9 @@ impl Inputs {
             for place in 0..=length {
                 // Each place starts with another piece, so that a sample has all of them too.
                 turn += 1;
+                if !shard.takes(turn) {
+                    continue;
+                }
                 for piece in self.other.iter().skip(turn % step).step_by(step) {
                     if place + piece.len() <= length {
                         let mut text = vec![self.usual[0][0]; length];
@@ -111,9 +119,14 @@ impl Inputs {
     }
 
     /// Texts of a random length, with none, a few or many of the other pieces.
-    fn random(&self, mut check: impl FnMut(&[u8])) {
-        let mut random = Random(2);
-        for _ in 0..RANDOM {
+    fn random(&self, shard: &Shard, mut check: impl FnMut(&[u8])) {
+        let mut seeds = Random(2);
+        for number in 0..RANDOM {
+            // Every text has numbers of its own, so it is the same one in every run.
+            let mut random = Random(seeds.bits());
+            if !shard.takes(number) {
+                continue;
+            }
             let length = random.below(LONGEST + 1);
             // One in 64 of the pieces in most texts, and one in two in the others.
             let others = [0, 1, 1, 32][random.below(4)];

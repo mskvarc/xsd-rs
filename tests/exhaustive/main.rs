@@ -14,4 +14,6 @@ mod plus_duration;
 mod random;
 #[path = "../properties/seven_properties.rs"]
 mod seven_properties;
+#[path = "../../src/kernel/tests/shard.rs"]
+mod shard;
 mod share;

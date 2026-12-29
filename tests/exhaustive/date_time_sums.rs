@@ -130,7 +130,7 @@ fn assert_sums<T: DateTimeType + PlusDuration>(example: &str) {
     let example = xsd_rs::parse::<T>(example).unwrap();
     let (count, parts) = SUMS;
     let beyond = AtomicU64::new(0);
-    share(&format!("sums of {}", T::DATATYPE), parts, |part| {
+    let taken = share(&format!("sums of {}", T::DATATYPE), parts, |part| {
         let mut generator = Generator::new(part, example);
         for _ in 0..count {
             let (start, properties) = loop {
@@ -146,7 +146,7 @@ fn assert_sums<T: DateTimeType + PlusDuration>(example: &str) {
             }
         }
     });
-    let (beyond, all) = (beyond.into_inner(), u64::from(count) * u64::from(parts));
+    let (beyond, all) = (beyond.into_inner(), u64::from(count) * u64::from(taken));
     println!("sums of {}: {beyond} of {all} beyond a limit", T::DATATYPE);
     assert!(beyond < all / 2, "{beyond} of {all} sums of {} are beyond a limit", T::DATATYPE);
 }
